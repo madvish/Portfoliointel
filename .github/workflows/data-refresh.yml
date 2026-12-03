@@ -60,7 +60,7 @@ jobs:
         run: python -m pipeline.build_brief
 
       - name: Run pipeline tests
-        run: pytest pipeline/tests
+        run: python -m pytest pipeline/tests
 
       - name: Commit updated data snapshots only on change
         run: |
