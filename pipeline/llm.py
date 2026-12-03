@@ -85,6 +85,45 @@ def _parse_retry_after(header_val: str | None) -> float:
         return 1.0
 
 
+def _extract_error_detail(resp: requests.Response) -> str:
+    try:
+        err_obj = resp.json()
+        if isinstance(err_obj, list) and err_obj:
+            err_obj = err_obj[0]
+        if isinstance(err_obj, dict):
+            inner = err_obj.get("error")
+            if isinstance(inner, dict):
+                return str(inner.get("message", ""))[:100]
+            return str(err_obj.get("message", ""))[:100]
+    except Exception:  # noqa: BLE001
+        pass
+    return ""
+
+
+def _discover_fallback_model(base_url: str, api_key: str, timeout_sec: float) -> str | None:
+    try:
+        resp = requests.get(
+            f"{base_url}/models",
+            headers={"Authorization": f"Bearer {api_key}"},
+            timeout=min(10.0, timeout_sec),
+        )
+        if not resp.ok:
+            return None
+        data = resp.json()
+        models = data.get("data", []) if isinstance(data, dict) else []
+        ids = [str(m.get("id", "")) for m in models if isinstance(m, dict) and m.get("id")]
+        for cand in ids:
+            low = cand.lower()
+            if "flash" in low and "lite" not in low and "image" not in low and "audio" not in low:
+                return cand
+        for cand in ids:
+            if "flash" in cand.lower():
+                return cand
+    except Exception:  # noqa: BLE001
+        return None
+    return None
+
+
 def _post_chat_completion(
     provider: dict[str, Any],
     api_key: str,
@@ -92,7 +131,7 @@ def _post_chat_completion(
     user: str,
     timeout_sec: float,
     max_retries: int,
-) -> str:
+) -> tuple[str, str]:
     base_url = str(provider.get("base_url", "")).rstrip("/")
     model = str(provider.get("model", ""))
     endpoint = f"{base_url}/chat/completions"
@@ -112,6 +151,7 @@ def _post_chat_completion(
     }
 
     last_err: Exception | None = None
+    tried_discovery = False
     for attempt in range(max_retries + 1):
         try:
             resp = requests.post(endpoint, headers=headers, json=body, timeout=timeout_sec)
@@ -121,6 +161,13 @@ def _post_chat_completion(
                     time.sleep(retry_after)
                     continue
                 raise RuntimeError(f"HTTP 429 rate limited (Retry-After={retry_after}s)")
+            if resp.status_code == 404 and not tried_discovery:
+                tried_discovery = True
+                discovered = _discover_fallback_model(base_url, api_key, timeout_sec)
+                if discovered and discovered != model:
+                    model = discovered
+                    body["model"] = discovered
+                    resp = requests.post(endpoint, headers=headers, json=body, timeout=timeout_sec)
             if resp.status_code >= 500:
                 raise RuntimeError(f"HTTP {resp.status_code} upstream error")
             if resp.status_code == 400 and "response_format" in resp.text and "response_format" in body:
@@ -128,13 +175,7 @@ def _post_chat_completion(
                 body = {k: v for k, v in body.items() if k != "response_format"}
                 resp = requests.post(endpoint, headers=headers, json=body, timeout=timeout_sec)
             if resp.status_code >= 400:
-                err_msg = ""
-                try:
-                    err_obj = resp.json()
-                    if isinstance(err_obj, dict):
-                        err_msg = str((err_obj.get("error") or {}).get("message", ""))[:100]
-                except Exception:  # noqa: BLE001
-                    pass
+                err_msg = _extract_error_detail(resp)
                 raise RuntimeError(f"HTTP {resp.status_code} {err_msg}".strip())
             payload = resp.json()
             choices = payload.get("choices") or []
@@ -143,7 +184,7 @@ def _post_chat_completion(
             content = choices[0].get("message", {}).get("content", "")
             if not isinstance(content, str) or not content.strip():
                 raise ValueError("Empty content in LLM response")
-            return content
+            return content, model
         except Exception as exc:  # noqa: BLE001
             # Never propagate raw request headers or API key in error messages
             detail = str(exc) if isinstance(exc, RuntimeError) else exc.__class__.__name__
@@ -186,7 +227,7 @@ def complete_json(
             continue
 
         try:
-            raw = _post_chat_completion(
+            raw, used_model = _post_chat_completion(
                 provider,
                 api_key,
                 system,
@@ -206,7 +247,7 @@ def complete_json(
             return {
                 "data": parsed,
                 "provider": name,
-                "model": str(provider.get("model", "unknown")),
+                "model": used_model,
             }
         except Exception as exc:  # noqa: BLE001
             msg = f"{exc}"

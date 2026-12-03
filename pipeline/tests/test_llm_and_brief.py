@@ -86,6 +86,61 @@ def test_complete_json_strips_think_fences_retries_429_and_falls_back(
     assert p2_calls["n"] == 2
 
 
+def test_complete_json_discovers_flash_model_on_404(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    cfg_path = tmp_path / "llm.json"
+    cfg_path.write_text(
+        json.dumps(
+            {
+                "timeout_sec": 5,
+                "max_retries": 0,
+                "providers": [
+                    {
+                        "name": "gemini-free",
+                        "base_url": "https://gemini.local/openai",
+                        "model": "retired-flash",
+                        "api_key_env": "KEY_G",
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setenv("KEY_G", "secret-g")
+
+    class FakeResp:
+        def __init__(self, status: int, data: Any = None):
+            self.status_code = status
+            self._data = data
+            self.headers: dict[str, str] = {}
+            self.text = json.dumps(data)
+            self.ok = status < 400
+
+        def json(self) -> Any:
+            return self._data
+
+    def fake_post(url: str, **kwargs: Any) -> FakeResp:
+        model = kwargs["json"]["model"]
+        if model == "retired-flash":
+            return FakeResp(404, [{"error": {"message": "Model not found"}}])
+        assert model == "gemini-3.8-flash"
+        return FakeResp(200, {"choices": [{"message": {"content": '{"ok": "live"}'}}]})
+
+    def fake_get(url: str, **_kwargs: Any) -> FakeResp:
+        assert url.endswith("/models")
+        return FakeResp(200, {"data": [{"id": "gemini-3.8-flash"}, {"id": "gemini-3.8-pro"}]})
+
+    monkeypatch.setattr(llm.requests, "post", fake_post)
+    monkeypatch.setattr(llm.requests, "get", fake_get)
+
+    schema = {"type": "object", "required": ["ok"], "properties": {"ok": {"type": "string"}}}
+    res = llm.complete_json("sys", "usr", schema, config_path=cfg_path)
+    assert res is not None
+    assert res["model"] == "gemini-3.8-flash"
+    assert res["data"] == {"ok": "live"}
+
+
 def test_build_brief_number_check_cache_and_voice(tmp_path: Path) -> None:
     data_dir = tmp_path / "data"
     data_dir.mkdir()

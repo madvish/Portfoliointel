@@ -13,7 +13,7 @@ export const BROWSER_LLM_PRESETS: Record<
   gemini: {
     label: "Gemini Free Tier",
     baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai",
-    defaultModel: "gemini-2.5-flash",
+    defaultModel: "gemini-flash-latest",
   },
   openrouter: {
     label: "OpenRouter Free DeepSeek",
