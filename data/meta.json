@@ -1,38 +1,38 @@
 {
   "source": "pipeline",
-  "as_of": "2026-12-03T18:47:45+05:30",
+  "as_of": "2026-12-03T18:59:19+05:30",
   "freshness": "fresh",
   "datasets": {
     "prices": {
       "source": "yfinance",
-      "as_of": "2026-12-03T18:47:11+05:30",
+      "as_of": "2026-12-03T18:56:31+05:30",
       "freshness": "fresh",
       "count": 28
     },
     "macro": {
       "source": "yfinance",
-      "as_of": "2026-12-03T18:47:19+05:30",
+      "as_of": "2026-12-03T18:56:37+05:30",
       "freshness": "fresh",
       "count": 10
     },
     "news": {
       "source": "rss-aggregator",
-      "as_of": "2026-12-03T18:47:22+05:30",
+      "as_of": "2026-12-03T18:56:39+05:30",
       "freshness": "fresh",
-      "count": 164
+      "count": 170
     },
     "forecasts": {
       "source": "forecast-engine-t1-t2-t3",
-      "as_of": "2026-12-03T18:47:37+05:30",
+      "as_of": "2026-12-03T18:56:55+05:30",
       "freshness": "fresh",
       "count": 28
     },
     "brief": {
       "source": "deterministic-template",
-      "as_of": "2026-12-03T18:47:44+05:30",
+      "as_of": "2026-12-03T18:56:59+05:30",
       "freshness": "fresh",
       "count": 8,
-      "reason": "generated_by=template (deterministic-template) | gemini-free: HTTP 404; openrouter-free-deepseek: OPENROUTER_API_KEY unset; groq: GROQ_API_KEY unset"
+      "reason": "generated_by=template (deterministic-template) | gemini-free: ReadTimeout; gemini-3.8-flash: ReadTimeout; openrouter-free-deepseek: OPENROUTER_API_KEY unset"
     }
   }
 }
