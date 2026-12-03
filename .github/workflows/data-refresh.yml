@@ -49,6 +49,9 @@ jobs:
           python -m pipeline.fetch_news
           python -m pipeline.score_news
 
+      - name: Build tiered 3-year forecasts (T1/T2/T3)
+        run: python -m pipeline.fetch_forecasts
+
       - name: Run pipeline tests
         run: pytest pipeline/tests
 

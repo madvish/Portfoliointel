@@ -1,0 +1,4 @@
+fiscal_year,revenue,ebitda,pat,eps,target_price,as_of,note
+FY27E,125000.00,32000.00,21000.00,58.50,1650.00,2026-12-03T17:00:00+05:30,Sample template (values in INR Cr except EPS & target_price in INR/share). Copy to <TICKER>.csv.
+FY28E,142500.00,37000.00,24500.00,68.20,1850.00,2026-12-03T17:00:00+05:30,Leave blank for unknown cells (never fabricate); missing cells become n/a.
+FY29E,161000.00,42500.00,28200.00,78.50,2050.00,2026-12-03T17:00:00+05:30,Rename file to e.g. data/forecasts/manual/BEL.csv to activate Tier 1.

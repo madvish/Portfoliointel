@@ -18,7 +18,7 @@ interface AppShellProps {
 const NAV_ITEMS = [
   { to: "/", label: "Dashboard", end: true },
   { to: "/portfolio", label: "Portfolio" },
-  { to: "/stock/INFY", label: "Stock" },
+  { to: "/stock/BEL", label: "Stock" },
   { to: "/macro", label: "Macro" },
   { to: "/news", label: "News" },
   { to: "/consolidation", label: "Consolidation" },

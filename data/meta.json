@@ -1,6 +1,6 @@
 {
   "source": "pipeline",
-  "as_of": "2026-12-03T16:59:54+05:30",
+  "as_of": "2026-12-03T17:04:25+05:30",
   "freshness": "fresh",
   "datasets": {
     "prices": {
@@ -22,11 +22,10 @@
       "count": 98
     },
     "forecasts": {
-      "source": "phase0-scaffold",
-      "as_of": "2026-12-03T16:25:00+05:30",
-      "freshness": "stale",
-      "count": 0,
-      "reason": "Forecast pipeline pending (Phase 4)"
+      "source": "forecast-engine-t1-t2-t3",
+      "as_of": "2026-12-03T17:04:13+05:30",
+      "freshness": "fresh",
+      "count": 28
     },
     "brief": {
       "source": "phase0-scaffold",

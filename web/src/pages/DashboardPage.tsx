@@ -7,7 +7,7 @@ import { Sparkline } from "../components/Sparkline";
 import { analyzePortfolio } from "../lib/analytics/portfolio";
 import { fetchDataFile } from "../lib/dataClient";
 import { formatInr, formatIstTimestamp, formatSignedPct, isStale } from "../lib/format";
-import type { MacroPayload, PricesPayload } from "../types/data";
+import type { ForecastsPayload, MacroPayload, PricesPayload } from "../types/data";
 import type { Holding, NumberScale } from "../types/portfolio";
 
 interface DashboardPageProps {
@@ -23,6 +23,7 @@ export function DashboardPage({ holdings, numberScale }: DashboardPageProps) {
   const [prices, setPrices] = useState<PricesPayload | null>(null);
   const [pricesLoading, setPricesLoading] = useState(true);
   const [pricesError, setPricesError] = useState<string | null>(null);
+  const [forecasts, setForecasts] = useState<ForecastsPayload | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -37,6 +38,10 @@ export function DashboardPage({ holdings, numberScale }: DashboardPageProps) {
       setPrices(res.data);
       setPricesError(res.error);
       setPricesLoading(false);
+    });
+    void fetchDataFile<ForecastsPayload>("forecasts.json").then((res) => {
+      if (!active) return;
+      setForecasts(res.data);
     });
     return () => {
       active = false;
@@ -193,6 +198,8 @@ export function DashboardPage({ holdings, numberScale }: DashboardPageProps) {
                   <th className="px-3 py-2 text-right">1D %</th>
                   <th className="px-3 py-2 text-right">52W Low</th>
                   <th className="px-3 py-2 text-right">52W High</th>
+                  <th className="px-3 py-2 text-right">3Y Upside</th>
+                  <th className="px-3 py-2">Tier</th>
                   <th className="px-3 py-2">1Y Trend</th>
                   <th className="px-3 py-2">Freshness</th>
                 </tr>
@@ -200,6 +207,14 @@ export function DashboardPage({ holdings, numberScale }: DashboardPageProps) {
               <tbody className="divide-y divide-slate-200 dark:divide-zinc-800/80">
                 {priceItems.map((item) => {
                   const stale = isStale(item.as_of, item.freshness);
+                  const fc = forecasts?.tickers?.[item.ticker];
+                  const upside = fc?.implied_upside_pct ?? null;
+                  const upsideClass =
+                    upside === null
+                      ? "text-slate-500 dark:text-zinc-400"
+                      : upside >= 0
+                        ? "text-emerald-600 dark:text-emerald-400"
+                        : "text-red-600 dark:text-red-400";
                   const chg = item.day_change_pct;
                   const chgClass =
                     chg === null
@@ -229,6 +244,17 @@ export function DashboardPage({ holdings, numberScale }: DashboardPageProps) {
                       </td>
                       <td className="px-3 py-2 text-right font-mono text-slate-600 dark:text-zinc-400 num-tabular">
                         {formatInr(item.high_52w, "exact")}
+                      </td>
+                      <td className={`px-3 py-2 text-right font-mono font-medium num-tabular ${upsideClass}`}>
+                        {upside !== null ? formatSignedPct(upside) : "n/a"}
+                      </td>
+                      <td className="px-3 py-2 font-mono text-[11px]">
+                        <span
+                          title={fc?.confidence_label ?? "unavailable"}
+                          className="rounded border border-slate-300 px-1.5 py-0.5 text-[10px] text-slate-600 dark:border-zinc-700 dark:text-zinc-300"
+                        >
+                          {fc?.tier ?? "n/a"}
+                        </span>
                       </td>
                       <td className="px-3 py-2">
                         <Sparkline

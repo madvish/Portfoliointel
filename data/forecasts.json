@@ -1,6 +1,1099 @@
 {
-  "source": "phase0-scaffold",
-  "as_of": "2026-12-03T16:25:00+05:30",
-  "freshness": "stale",
-  "tickers": {}
+  "source": "forecast-engine-t1-t2-t3",
+  "as_of": "2026-12-03T17:04:13+05:30",
+  "freshness": "fresh",
+  "tickers": {
+    "BEL": {
+      "ticker": "BEL",
+      "tier": "T2",
+      "confidence_label": "consensus",
+      "implied_upside_pct": 17.11,
+      "estimates": [
+        {
+          "fiscal_year": "FY27E",
+          "revenue": 32141.07,
+          "ebitda": null,
+          "pat": null,
+          "eps": 9.57,
+          "target_price": null,
+          "note": "yfinance consensus (21 analysts)"
+        },
+        {
+          "fiscal_year": "FY28E",
+          "revenue": 37376.52,
+          "ebitda": null,
+          "pat": null,
+          "eps": 11.18,
+          "target_price": 496.78,
+          "note": "yfinance consensus (21 analysts)"
+        },
+        {
+          "fiscal_year": "FY29E",
+          "revenue": 43464.77,
+          "ebitda": null,
+          "pat": null,
+          "eps": 13.06,
+          "target_price": 496.78,
+          "note": "FY29E extrapolated from +1y consensus growth"
+        }
+      ],
+      "source": "yfinance-consensus",
+      "as_of": "2026-12-03T17:04:13+05:30",
+      "freshness": "fresh",
+      "reason": null
+    },
+    "FORCEMOT": {
+      "ticker": "FORCEMOT",
+      "tier": "T2",
+      "confidence_label": "consensus",
+      "implied_upside_pct": 12.29,
+      "estimates": [
+        {
+          "fiscal_year": "FY27E",
+          "revenue": 11115.0,
+          "ebitda": null,
+          "pat": null,
+          "eps": 835.02,
+          "target_price": null,
+          "note": "yfinance consensus (1 analysts)"
+        },
+        {
+          "fiscal_year": "FY28E",
+          "revenue": 13021.2,
+          "ebitda": null,
+          "pat": null,
+          "eps": 1029.49,
+          "target_price": 25737.0,
+          "note": "yfinance consensus (1 analysts)"
+        },
+        {
+          "fiscal_year": "FY29E",
+          "revenue": 15254.31,
+          "ebitda": null,
+          "pat": null,
+          "eps": 1269.25,
+          "target_price": 25737.0,
+          "note": "FY29E extrapolated from +1y consensus growth"
+        }
+      ],
+      "source": "yfinance-consensus",
+      "as_of": "2026-12-03T17:04:13+05:30",
+      "freshness": "fresh",
+      "reason": null
+    },
+    "GRANULES": {
+      "ticker": "GRANULES",
+      "tier": "T2",
+      "confidence_label": "consensus",
+      "implied_upside_pct": 10.01,
+      "estimates": [
+        {
+          "fiscal_year": "FY27E",
+          "revenue": 6349.8,
+          "ebitda": null,
+          "pat": null,
+          "eps": 29.66,
+          "target_price": null,
+          "note": "yfinance consensus (7 analysts)"
+        },
+        {
+          "fiscal_year": "FY28E",
+          "revenue": 7308.4,
+          "ebitda": null,
+          "pat": null,
+          "eps": 38.36,
+          "target_price": 911.78,
+          "note": "yfinance consensus (7 analysts)"
+        },
+        {
+          "fiscal_year": "FY29E",
+          "revenue": 8411.72,
+          "ebitda": null,
+          "pat": null,
+          "eps": 49.61,
+          "target_price": 911.78,
+          "note": "FY29E extrapolated from +1y consensus growth"
+        }
+      ],
+      "source": "yfinance-consensus",
+      "as_of": "2026-12-03T17:04:13+05:30",
+      "freshness": "fresh",
+      "reason": null
+    },
+    "CHOLAFIN": {
+      "ticker": "CHOLAFIN",
+      "tier": "T2",
+      "confidence_label": "consensus",
+      "implied_upside_pct": 9.18,
+      "estimates": [
+        {
+          "fiscal_year": "FY27E",
+          "revenue": 21008.98,
+          "ebitda": null,
+          "pat": null,
+          "eps": 83.47,
+          "target_price": null,
+          "note": "yfinance consensus (30 analysts)"
+        },
+        {
+          "fiscal_year": "FY28E",
+          "revenue": 25084.54,
+          "ebitda": null,
+          "pat": null,
+          "eps": 97.29,
+          "target_price": 1937.9,
+          "note": "yfinance consensus (30 analysts)"
+        },
+        {
+          "fiscal_year": "FY29E",
+          "revenue": 29950.72,
+          "ebitda": null,
+          "pat": null,
+          "eps": 113.4,
+          "target_price": 1937.9,
+          "note": "FY29E extrapolated from +1y consensus growth"
+        }
+      ],
+      "source": "yfinance-consensus",
+      "as_of": "2026-12-03T17:04:13+05:30",
+      "freshness": "fresh",
+      "reason": null
+    },
+    "BHEL": {
+      "ticker": "BHEL",
+      "tier": "T2",
+      "confidence_label": "consensus",
+      "implied_upside_pct": -2.02,
+      "estimates": [
+        {
+          "fiscal_year": "FY27E",
+          "revenue": 43769.22,
+          "ebitda": null,
+          "pat": null,
+          "eps": 10.51,
+          "target_price": null,
+          "note": "yfinance consensus (16 analysts)"
+        },
+        {
+          "fiscal_year": "FY28E",
+          "revenue": 56368.84,
+          "ebitda": null,
+          "pat": null,
+          "eps": 16.14,
+          "target_price": 436.79,
+          "note": "yfinance consensus (16 analysts)"
+        },
+        {
+          "fiscal_year": "FY29E",
+          "revenue": 72595.45,
+          "ebitda": null,
+          "pat": null,
+          "eps": 21.79,
+          "target_price": 436.79,
+          "note": "FY29E extrapolated from +1y consensus growth"
+        }
+      ],
+      "source": "yfinance-consensus",
+      "as_of": "2026-12-03T17:04:13+05:30",
+      "freshness": "fresh",
+      "reason": null
+    },
+    "SBIN": {
+      "ticker": "SBIN",
+      "tier": "T2",
+      "confidence_label": "consensus",
+      "implied_upside_pct": 10.4,
+      "estimates": [
+        {
+          "fiscal_year": "FY27E",
+          "revenue": 277867.9,
+          "ebitda": null,
+          "pat": null,
+          "eps": 97.0,
+          "target_price": null,
+          "note": "yfinance consensus (27 analysts)"
+        },
+        {
+          "fiscal_year": "FY28E",
+          "revenue": 308347.17,
+          "ebitda": null,
+          "pat": null,
+          "eps": 106.34,
+          "target_price": 1232.03,
+          "note": "yfinance consensus (27 analysts)"
+        },
+        {
+          "fiscal_year": "FY29E",
+          "revenue": 342169.7,
+          "ebitda": null,
+          "pat": null,
+          "eps": 116.58,
+          "target_price": 1232.03,
+          "note": "FY29E extrapolated from +1y consensus growth"
+        }
+      ],
+      "source": "yfinance-consensus",
+      "as_of": "2026-12-03T17:04:13+05:30",
+      "freshness": "fresh",
+      "reason": null
+    },
+    "EICHERMOT": {
+      "ticker": "EICHERMOT",
+      "tier": "T2",
+      "confidence_label": "consensus",
+      "implied_upside_pct": 4.51,
+      "estimates": [
+        {
+          "fiscal_year": "FY27E",
+          "revenue": 29042.55,
+          "ebitda": null,
+          "pat": null,
+          "eps": 234.15,
+          "target_price": null,
+          "note": "yfinance consensus (33 analysts)"
+        },
+        {
+          "fiscal_year": "FY28E",
+          "revenue": 33247.6,
+          "ebitda": null,
+          "pat": null,
+          "eps": 275.88,
+          "target_price": 8540.62,
+          "note": "yfinance consensus (33 analysts)"
+        },
+        {
+          "fiscal_year": "FY29E",
+          "revenue": 38061.5,
+          "ebitda": null,
+          "pat": null,
+          "eps": 325.05,
+          "target_price": 8540.62,
+          "note": "FY29E extrapolated from +1y consensus growth"
+        }
+      ],
+      "source": "yfinance-consensus",
+      "as_of": "2026-12-03T17:04:13+05:30",
+      "freshness": "fresh",
+      "reason": null
+    },
+    "ICICIBANK": {
+      "ticker": "ICICIBANK",
+      "tier": "T2",
+      "confidence_label": "consensus",
+      "implied_upside_pct": 8.67,
+      "estimates": [
+        {
+          "fiscal_year": "FY27E",
+          "revenue": 138303.85,
+          "ebitda": null,
+          "pat": null,
+          "eps": 83.66,
+          "target_price": null,
+          "note": "yfinance consensus (35 analysts)"
+        },
+        {
+          "fiscal_year": "FY28E",
+          "revenue": 163977.75,
+          "ebitda": null,
+          "pat": null,
+          "eps": 98.04,
+          "target_price": 1785.44,
+          "note": "yfinance consensus (35 analysts)"
+        },
+        {
+          "fiscal_year": "FY29E",
+          "revenue": 194417.6,
+          "ebitda": null,
+          "pat": null,
+          "eps": 114.89,
+          "target_price": 1785.44,
+          "note": "FY29E extrapolated from +1y consensus growth"
+        }
+      ],
+      "source": "yfinance-consensus",
+      "as_of": "2026-12-03T17:04:13+05:30",
+      "freshness": "fresh",
+      "reason": null
+    },
+    "LT": {
+      "ticker": "LT",
+      "tier": "T2",
+      "confidence_label": "consensus",
+      "implied_upside_pct": 9.89,
+      "estimates": [
+        {
+          "fiscal_year": "FY27E",
+          "revenue": 318504.11,
+          "ebitda": null,
+          "pat": null,
+          "eps": 150.93,
+          "target_price": null,
+          "note": "yfinance consensus (24 analysts)"
+        },
+        {
+          "fiscal_year": "FY28E",
+          "revenue": 370960.26,
+          "ebitda": null,
+          "pat": null,
+          "eps": 180.28,
+          "target_price": 4538.57,
+          "note": "yfinance consensus (24 analysts)"
+        },
+        {
+          "fiscal_year": "FY29E",
+          "revenue": 432055.69,
+          "ebitda": null,
+          "pat": null,
+          "eps": 215.34,
+          "target_price": 4538.57,
+          "note": "FY29E extrapolated from +1y consensus growth"
+        }
+      ],
+      "source": "yfinance-consensus",
+      "as_of": "2026-12-03T17:04:13+05:30",
+      "freshness": "fresh",
+      "reason": null
+    },
+    "BANKBARODA": {
+      "ticker": "BANKBARODA",
+      "tier": "T2",
+      "confidence_label": "consensus",
+      "implied_upside_pct": 5.12,
+      "estimates": [
+        {
+          "fiscal_year": "FY27E",
+          "revenue": 70676.02,
+          "ebitda": null,
+          "pat": null,
+          "eps": 37.02,
+          "target_price": null,
+          "note": "yfinance consensus (31 analysts)"
+        },
+        {
+          "fiscal_year": "FY28E",
+          "revenue": 78001.57,
+          "ebitda": null,
+          "pat": null,
+          "eps": 44.25,
+          "target_price": 291.03,
+          "note": "yfinance consensus (31 analysts)"
+        },
+        {
+          "fiscal_year": "FY29E",
+          "revenue": 86086.41,
+          "ebitda": null,
+          "pat": null,
+          "eps": 52.89,
+          "target_price": 291.03,
+          "note": "FY29E extrapolated from +1y consensus growth"
+        }
+      ],
+      "source": "yfinance-consensus",
+      "as_of": "2026-12-03T17:04:13+05:30",
+      "freshness": "fresh",
+      "reason": null
+    },
+    "SUNPHARMA": {
+      "ticker": "SUNPHARMA",
+      "tier": "T2",
+      "confidence_label": "consensus",
+      "implied_upside_pct": 10.95,
+      "estimates": [
+        {
+          "fiscal_year": "FY27E",
+          "revenue": 64781.38,
+          "ebitda": null,
+          "pat": null,
+          "eps": 53.05,
+          "target_price": null,
+          "note": "yfinance consensus (29 analysts)"
+        },
+        {
+          "fiscal_year": "FY28E",
+          "revenue": 72284.06,
+          "ebitda": null,
+          "pat": null,
+          "eps": 62.47,
+          "target_price": 2108.61,
+          "note": "yfinance consensus (29 analysts)"
+        },
+        {
+          "fiscal_year": "FY29E",
+          "revenue": 80655.67,
+          "ebitda": null,
+          "pat": null,
+          "eps": 73.56,
+          "target_price": 2108.61,
+          "note": "FY29E extrapolated from +1y consensus growth"
+        }
+      ],
+      "source": "yfinance-consensus",
+      "as_of": "2026-12-03T17:04:13+05:30",
+      "freshness": "fresh",
+      "reason": null
+    },
+    "ONGC": {
+      "ticker": "ONGC",
+      "tier": "T2",
+      "confidence_label": "consensus",
+      "implied_upside_pct": 28.48,
+      "estimates": [
+        {
+          "fiscal_year": "FY27E",
+          "revenue": 839183.26,
+          "ebitda": null,
+          "pat": null,
+          "eps": 45.45,
+          "target_price": null,
+          "note": "yfinance consensus (20 analysts)"
+        },
+        {
+          "fiscal_year": "FY28E",
+          "revenue": 772454.69,
+          "ebitda": null,
+          "pat": null,
+          "eps": 41.34,
+          "target_price": 287.07,
+          "note": "yfinance consensus (20 analysts)"
+        },
+        {
+          "fiscal_year": "FY29E",
+          "revenue": 711032.11,
+          "ebitda": null,
+          "pat": null,
+          "eps": 37.6,
+          "target_price": 287.07,
+          "note": "FY29E extrapolated from +1y consensus growth"
+        }
+      ],
+      "source": "yfinance-consensus",
+      "as_of": "2026-12-03T17:04:13+05:30",
+      "freshness": "fresh",
+      "reason": null
+    },
+    "HDFCBANK": {
+      "ticker": "HDFCBANK",
+      "tier": "T2",
+      "confidence_label": "consensus",
+      "implied_upside_pct": 11.83,
+      "estimates": [
+        {
+          "fiscal_year": "FY27E",
+          "revenue": 199095.13,
+          "ebitda": null,
+          "pat": null,
+          "eps": 52.98,
+          "target_price": null,
+          "note": "yfinance consensus (37 analysts)"
+        },
+        {
+          "fiscal_year": "FY28E",
+          "revenue": 229400.82,
+          "ebitda": null,
+          "pat": null,
+          "eps": 61.28,
+          "target_price": 963.95,
+          "note": "yfinance consensus (37 analysts)"
+        },
+        {
+          "fiscal_year": "FY29E",
+          "revenue": 264319.56,
+          "ebitda": null,
+          "pat": null,
+          "eps": 70.88,
+          "target_price": 963.95,
+          "note": "FY29E extrapolated from +1y consensus growth"
+        }
+      ],
+      "source": "yfinance-consensus",
+      "as_of": "2026-12-03T17:04:13+05:30",
+      "freshness": "fresh",
+      "reason": null
+    },
+    "TMCV": {
+      "ticker": "TMCV",
+      "tier": "T2",
+      "confidence_label": "consensus",
+      "implied_upside_pct": 23.43,
+      "estimates": [
+        {
+          "fiscal_year": "FY27E",
+          "revenue": 95826.56,
+          "ebitda": null,
+          "pat": null,
+          "eps": 20.74,
+          "target_price": null,
+          "note": "yfinance consensus (11 analysts)"
+        },
+        {
+          "fiscal_year": "FY28E",
+          "revenue": 103034.93,
+          "ebitda": null,
+          "pat": null,
+          "eps": 23.47,
+          "target_price": 509.71,
+          "note": "yfinance consensus (11 analysts)"
+        },
+        {
+          "fiscal_year": "FY29E",
+          "revenue": 110785.54,
+          "ebitda": null,
+          "pat": null,
+          "eps": 26.56,
+          "target_price": 509.71,
+          "note": "FY29E extrapolated from +1y consensus growth"
+        }
+      ],
+      "source": "yfinance-consensus",
+      "as_of": "2026-12-03T17:04:13+05:30",
+      "freshness": "fresh",
+      "reason": null
+    },
+    "MOTHERSON": {
+      "ticker": "MOTHERSON",
+      "tier": "T2",
+      "confidence_label": "consensus",
+      "implied_upside_pct": 10.62,
+      "estimates": [
+        {
+          "fiscal_year": "FY27E",
+          "revenue": 153363.5,
+          "ebitda": null,
+          "pat": null,
+          "eps": 5.32,
+          "target_price": null,
+          "note": "yfinance consensus (15 analysts)"
+        },
+        {
+          "fiscal_year": "FY28E",
+          "revenue": 173020.9,
+          "ebitda": null,
+          "pat": null,
+          "eps": 7.17,
+          "target_price": 184.95,
+          "note": "yfinance consensus (15 analysts)"
+        },
+        {
+          "fiscal_year": "FY29E",
+          "revenue": 195197.89,
+          "ebitda": null,
+          "pat": null,
+          "eps": 9.66,
+          "target_price": 184.95,
+          "note": "FY29E extrapolated from +1y consensus growth"
+        }
+      ],
+      "source": "yfinance-consensus",
+      "as_of": "2026-12-03T17:04:13+05:30",
+      "freshness": "fresh",
+      "reason": null
+    },
+    "NATIONALUM": {
+      "ticker": "NATIONALUM",
+      "tier": "T2",
+      "confidence_label": "consensus",
+      "implied_upside_pct": 28.25,
+      "estimates": [
+        {
+          "fiscal_year": "FY27E",
+          "revenue": 21057.55,
+          "ebitda": null,
+          "pat": null,
+          "eps": 39.79,
+          "target_price": null,
+          "note": "yfinance consensus (13 analysts)"
+        },
+        {
+          "fiscal_year": "FY28E",
+          "revenue": 21639.9,
+          "ebitda": null,
+          "pat": null,
+          "eps": 39.65,
+          "target_price": 388.29,
+          "note": "yfinance consensus (13 analysts)"
+        },
+        {
+          "fiscal_year": "FY29E",
+          "revenue": 22238.35,
+          "ebitda": null,
+          "pat": null,
+          "eps": 39.51,
+          "target_price": 388.29,
+          "note": "FY29E extrapolated from +1y consensus growth"
+        }
+      ],
+      "source": "yfinance-consensus",
+      "as_of": "2026-12-03T17:04:13+05:30",
+      "freshness": "fresh",
+      "reason": null
+    },
+    "NTPC": {
+      "ticker": "NTPC",
+      "tier": "T2",
+      "confidence_label": "consensus",
+      "implied_upside_pct": 28.1,
+      "estimates": [
+        {
+          "fiscal_year": "FY27E",
+          "revenue": 211710.65,
+          "ebitda": null,
+          "pat": null,
+          "eps": 26.73,
+          "target_price": null,
+          "note": "yfinance consensus (22 analysts)"
+        },
+        {
+          "fiscal_year": "FY28E",
+          "revenue": 225635.04,
+          "ebitda": null,
+          "pat": null,
+          "eps": 28.28,
+          "target_price": 418.0,
+          "note": "yfinance consensus (22 analysts)"
+        },
+        {
+          "fiscal_year": "FY29E",
+          "revenue": 240475.25,
+          "ebitda": null,
+          "pat": null,
+          "eps": 29.92,
+          "target_price": 418.0,
+          "note": "FY29E extrapolated from +1y consensus growth"
+        }
+      ],
+      "source": "yfinance-consensus",
+      "as_of": "2026-12-03T17:04:13+05:30",
+      "freshness": "fresh",
+      "reason": null
+    },
+    "COALINDIA": {
+      "ticker": "COALINDIA",
+      "tier": "T2",
+      "confidence_label": "consensus",
+      "implied_upside_pct": 16.61,
+      "estimates": [
+        {
+          "fiscal_year": "FY27E",
+          "revenue": 185750.6,
+          "ebitda": null,
+          "pat": null,
+          "eps": 54.91,
+          "target_price": null,
+          "note": "yfinance consensus (21 analysts)"
+        },
+        {
+          "fiscal_year": "FY28E",
+          "revenue": 190825.09,
+          "ebitda": null,
+          "pat": null,
+          "eps": 56.25,
+          "target_price": 455.36,
+          "note": "yfinance consensus (21 analysts)"
+        },
+        {
+          "fiscal_year": "FY29E",
+          "revenue": 196038.21,
+          "ebitda": null,
+          "pat": null,
+          "eps": 57.62,
+          "target_price": 455.36,
+          "note": "FY29E extrapolated from +1y consensus growth"
+        }
+      ],
+      "source": "yfinance-consensus",
+      "as_of": "2026-12-03T17:04:13+05:30",
+      "freshness": "fresh",
+      "reason": null
+    },
+    "TATAPOWER": {
+      "ticker": "TATAPOWER",
+      "tier": "T2",
+      "confidence_label": "consensus",
+      "implied_upside_pct": 23.03,
+      "estimates": [
+        {
+          "fiscal_year": "FY27E",
+          "revenue": 74847.73,
+          "ebitda": null,
+          "pat": null,
+          "eps": 15.57,
+          "target_price": null,
+          "note": "yfinance consensus (21 analysts)"
+        },
+        {
+          "fiscal_year": "FY28E",
+          "revenue": 80822.83,
+          "ebitda": null,
+          "pat": null,
+          "eps": 16.85,
+          "target_price": 402.32,
+          "note": "yfinance consensus (21 analysts)"
+        },
+        {
+          "fiscal_year": "FY29E",
+          "revenue": 87274.92,
+          "ebitda": null,
+          "pat": null,
+          "eps": 18.24,
+          "target_price": 402.32,
+          "note": "FY29E extrapolated from +1y consensus growth"
+        }
+      ],
+      "source": "yfinance-consensus",
+      "as_of": "2026-12-03T17:04:13+05:30",
+      "freshness": "fresh",
+      "reason": null
+    },
+    "TMPV": {
+      "ticker": "TMPV",
+      "tier": "T2",
+      "confidence_label": "consensus",
+      "implied_upside_pct": 19.55,
+      "estimates": [
+        {
+          "fiscal_year": "FY27E",
+          "revenue": 401240.69,
+          "ebitda": null,
+          "pat": null,
+          "eps": 16.53,
+          "target_price": null,
+          "note": "yfinance consensus (18 analysts)"
+        },
+        {
+          "fiscal_year": "FY28E",
+          "revenue": 443037.29,
+          "ebitda": null,
+          "pat": null,
+          "eps": 37.38,
+          "target_price": 310.96,
+          "note": "yfinance consensus (18 analysts)"
+        },
+        {
+          "fiscal_year": "FY29E",
+          "revenue": 489187.77,
+          "ebitda": null,
+          "pat": null,
+          "eps": 50.46,
+          "target_price": 310.96,
+          "note": "FY29E extrapolated from +1y consensus growth"
+        }
+      ],
+      "source": "yfinance-consensus",
+      "as_of": "2026-12-03T17:04:13+05:30",
+      "freshness": "fresh",
+      "reason": null
+    },
+    "HCLTECH": {
+      "ticker": "HCLTECH",
+      "tier": "T2",
+      "confidence_label": "consensus",
+      "implied_upside_pct": -5.49,
+      "estimates": [
+        {
+          "fiscal_year": "FY27E",
+          "revenue": 143584.08,
+          "ebitda": null,
+          "pat": null,
+          "eps": 74.06,
+          "target_price": null,
+          "note": "yfinance consensus (40 analysts)"
+        },
+        {
+          "fiscal_year": "FY28E",
+          "revenue": 151259.62,
+          "ebitda": null,
+          "pat": null,
+          "eps": 80.1,
+          "target_price": 1302.79,
+          "note": "yfinance consensus (40 analysts)"
+        },
+        {
+          "fiscal_year": "FY29E",
+          "revenue": 159345.47,
+          "ebitda": null,
+          "pat": null,
+          "eps": 86.63,
+          "target_price": 1302.79,
+          "note": "FY29E extrapolated from +1y consensus growth"
+        }
+      ],
+      "source": "yfinance-consensus",
+      "as_of": "2026-12-03T17:04:13+05:30",
+      "freshness": "fresh",
+      "reason": null
+    },
+    "LUPIN": {
+      "ticker": "LUPIN",
+      "tier": "T2",
+      "confidence_label": "consensus",
+      "implied_upside_pct": 8.08,
+      "estimates": [
+        {
+          "fiscal_year": "FY27E",
+          "revenue": 30396.39,
+          "ebitda": null,
+          "pat": null,
+          "eps": 94.44,
+          "target_price": null,
+          "note": "yfinance consensus (34 analysts)"
+        },
+        {
+          "fiscal_year": "FY28E",
+          "revenue": 32243.96,
+          "ebitda": null,
+          "pat": null,
+          "eps": 96.99,
+          "target_price": 2286.86,
+          "note": "yfinance consensus (34 analysts)"
+        },
+        {
+          "fiscal_year": "FY29E",
+          "revenue": 34203.83,
+          "ebitda": null,
+          "pat": null,
+          "eps": 99.61,
+          "target_price": 2286.86,
+          "note": "FY29E extrapolated from +1y consensus growth"
+        }
+      ],
+      "source": "yfinance-consensus",
+      "as_of": "2026-12-03T17:04:13+05:30",
+      "freshness": "fresh",
+      "reason": null
+    },
+    "HINDUNILVR": {
+      "ticker": "HINDUNILVR",
+      "tier": "T2",
+      "confidence_label": "consensus",
+      "implied_upside_pct": 3.82,
+      "estimates": [
+        {
+          "fiscal_year": "FY27E",
+          "revenue": 71781.26,
+          "ebitda": null,
+          "pat": null,
+          "eps": 48.22,
+          "target_price": null,
+          "note": "yfinance consensus (21 analysts)"
+        },
+        {
+          "fiscal_year": "FY28E",
+          "revenue": 77464.75,
+          "ebitda": null,
+          "pat": null,
+          "eps": 53.33,
+          "target_price": 2250.27,
+          "note": "yfinance consensus (21 analysts)"
+        },
+        {
+          "fiscal_year": "FY29E",
+          "revenue": 83598.25,
+          "ebitda": null,
+          "pat": null,
+          "eps": 58.98,
+          "target_price": 2250.27,
+          "note": "FY29E extrapolated from +1y consensus growth"
+        }
+      ],
+      "source": "yfinance-consensus",
+      "as_of": "2026-12-03T17:04:13+05:30",
+      "freshness": "fresh",
+      "reason": null
+    },
+    "KOTAKBANK": {
+      "ticker": "KOTAKBANK",
+      "tier": "T2",
+      "confidence_label": "consensus",
+      "implied_upside_pct": -2.84,
+      "estimates": [
+        {
+          "fiscal_year": "FY27E",
+          "revenue": 90225.51,
+          "ebitda": null,
+          "pat": null,
+          "eps": 21.29,
+          "target_price": null,
+          "note": "yfinance consensus (33 analysts)"
+        },
+        {
+          "fiscal_year": "FY28E",
+          "revenue": 97928.86,
+          "ebitda": null,
+          "pat": null,
+          "eps": 24.53,
+          "target_price": 502.68,
+          "note": "yfinance consensus (33 analysts)"
+        },
+        {
+          "fiscal_year": "FY29E",
+          "revenue": 106289.91,
+          "ebitda": null,
+          "pat": null,
+          "eps": 28.26,
+          "target_price": 502.68,
+          "note": "FY29E extrapolated from +1y consensus growth"
+        }
+      ],
+      "source": "yfinance-consensus",
+      "as_of": "2026-12-03T17:04:13+05:30",
+      "freshness": "fresh",
+      "reason": null
+    },
+    "PIIND": {
+      "ticker": "PIIND",
+      "tier": "T2",
+      "confidence_label": "consensus",
+      "implied_upside_pct": 34.51,
+      "estimates": [
+        {
+          "fiscal_year": "FY27E",
+          "revenue": 7466.0,
+          "ebitda": null,
+          "pat": null,
+          "eps": 88.7,
+          "target_price": null,
+          "note": "yfinance consensus (20 analysts)"
+        },
+        {
+          "fiscal_year": "FY28E",
+          "revenue": 8578.0,
+          "ebitda": null,
+          "pat": null,
+          "eps": 106.2,
+          "target_price": 2214.64,
+          "note": "yfinance consensus (20 analysts)"
+        },
+        {
+          "fiscal_year": "FY29E",
+          "revenue": 9855.62,
+          "ebitda": null,
+          "pat": null,
+          "eps": 127.15,
+          "target_price": 2214.64,
+          "note": "FY29E extrapolated from +1y consensus growth"
+        }
+      ],
+      "source": "yfinance-consensus",
+      "as_of": "2026-12-03T17:04:13+05:30",
+      "freshness": "fresh",
+      "reason": null
+    },
+    "LEMONTREE": {
+      "ticker": "LEMONTREE",
+      "tier": "T2",
+      "confidence_label": "consensus",
+      "implied_upside_pct": 23.34,
+      "estimates": [
+        {
+          "fiscal_year": "FY27E",
+          "revenue": 1628.02,
+          "ebitda": null,
+          "pat": null,
+          "eps": 3.78,
+          "target_price": null,
+          "note": "yfinance consensus (20 analysts)"
+        },
+        {
+          "fiscal_year": "FY28E",
+          "revenue": 1790.52,
+          "ebitda": null,
+          "pat": null,
+          "eps": 4.84,
+          "target_price": 154.68,
+          "note": "yfinance consensus (20 analysts)"
+        },
+        {
+          "fiscal_year": "FY29E",
+          "revenue": 1969.24,
+          "ebitda": null,
+          "pat": null,
+          "eps": 6.2,
+          "target_price": 154.68,
+          "note": "FY29E extrapolated from +1y consensus growth"
+        }
+      ],
+      "source": "yfinance-consensus",
+      "as_of": "2026-12-03T17:04:13+05:30",
+      "freshness": "fresh",
+      "reason": null
+    },
+    "SHRIRAMFIN": {
+      "ticker": "SHRIRAMFIN",
+      "tier": "T2",
+      "confidence_label": "consensus",
+      "implied_upside_pct": 23.0,
+      "estimates": [
+        {
+          "fiscal_year": "FY27E",
+          "revenue": 34884.46,
+          "ebitda": null,
+          "pat": null,
+          "eps": 65.63,
+          "target_price": null,
+          "note": "yfinance consensus (33 analysts)"
+        },
+        {
+          "fiscal_year": "FY28E",
+          "revenue": 41385.85,
+          "ebitda": null,
+          "pat": null,
+          "eps": 70.66,
+          "target_price": 1127.12,
+          "note": "yfinance consensus (33 analysts)"
+        },
+        {
+          "fiscal_year": "FY29E",
+          "revenue": 49098.9,
+          "ebitda": null,
+          "pat": null,
+          "eps": 76.08,
+          "target_price": 1127.12,
+          "note": "FY29E extrapolated from +1y consensus growth"
+        }
+      ],
+      "source": "yfinance-consensus",
+      "as_of": "2026-12-03T17:04:13+05:30",
+      "freshness": "fresh",
+      "reason": null
+    },
+    "ITCHOTELS": {
+      "ticker": "ITCHOTELS",
+      "tier": "T2",
+      "confidence_label": "consensus",
+      "implied_upside_pct": 9.28,
+      "estimates": [
+        {
+          "fiscal_year": "FY27E",
+          "revenue": 4731.07,
+          "ebitda": null,
+          "pat": null,
+          "eps": 5.08,
+          "target_price": null,
+          "note": "yfinance consensus (16 analysts)"
+        },
+        {
+          "fiscal_year": "FY28E",
+          "revenue": 5386.93,
+          "ebitda": null,
+          "pat": null,
+          "eps": 6.01,
+          "target_price": 217.19,
+          "note": "yfinance consensus (16 analysts)"
+        },
+        {
+          "fiscal_year": "FY29E",
+          "revenue": 6133.71,
+          "ebitda": null,
+          "pat": null,
+          "eps": 7.11,
+          "target_price": 217.19,
+          "note": "FY29E extrapolated from +1y consensus growth"
+        }
+      ],
+      "source": "yfinance-consensus",
+      "as_of": "2026-12-03T17:04:13+05:30",
+      "freshness": "fresh",
+      "reason": null
+    }
+  }
 }
