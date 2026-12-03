@@ -1,6 +1,6 @@
 {
   "source": "pipeline",
-  "as_of": "2026-12-03T17:09:48+05:30",
+  "as_of": "2026-12-03T17:18:58+05:30",
   "freshness": "fresh",
   "datasets": {
     "prices": {
@@ -28,11 +28,11 @@
       "count": 28
     },
     "brief": {
-      "source": "phase0-scaffold",
-      "as_of": "2026-12-03T16:25:00+05:30",
-      "freshness": "stale",
-      "count": 0,
-      "reason": "Brief pipeline pending (Phase 6)"
+      "source": "deterministic-template",
+      "as_of": "2026-12-03T17:18:58+05:30",
+      "freshness": "fresh",
+      "count": 8,
+      "reason": "generated_by=template (deterministic-template)"
     }
   }
 }

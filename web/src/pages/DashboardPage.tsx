@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { DailyBriefCard } from "../components/DailyBriefCard";
 import { KpiCards } from "../components/KpiCards";
 import { MacroStrip } from "../components/MacroStrip";
 import { SectorDonut } from "../components/SectorDonut";
@@ -7,7 +8,7 @@ import { Sparkline } from "../components/Sparkline";
 import { analyzePortfolio } from "../lib/analytics/portfolio";
 import { fetchDataFile } from "../lib/dataClient";
 import { formatInr, formatIstTimestamp, formatSignedPct, isStale } from "../lib/format";
-import type { ForecastsPayload, MacroPayload, PricesPayload } from "../types/data";
+import type { BriefPayload, ForecastsPayload, MacroPayload, NewsPayload, PricesPayload } from "../types/data";
 import type { Holding, NumberScale } from "../types/portfolio";
 
 interface DashboardPageProps {
@@ -24,6 +25,10 @@ export function DashboardPage({ holdings, numberScale }: DashboardPageProps) {
   const [pricesLoading, setPricesLoading] = useState(true);
   const [pricesError, setPricesError] = useState<string | null>(null);
   const [forecasts, setForecasts] = useState<ForecastsPayload | null>(null);
+  const [brief, setBrief] = useState<BriefPayload | null>(null);
+  const [briefLoading, setBriefLoading] = useState(true);
+  const [briefError, setBriefError] = useState<string | null>(null);
+  const [news, setNews] = useState<NewsPayload | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -42,6 +47,16 @@ export function DashboardPage({ holdings, numberScale }: DashboardPageProps) {
     void fetchDataFile<ForecastsPayload>("forecasts.json").then((res) => {
       if (!active) return;
       setForecasts(res.data);
+    });
+    void fetchDataFile<BriefPayload>("brief.json").then((res) => {
+      if (!active) return;
+      setBrief(res.data);
+      setBriefError(res.error);
+      setBriefLoading(false);
+    });
+    void fetchDataFile<NewsPayload>("news.json").then((res) => {
+      if (!active) return;
+      setNews(res.data);
     });
     return () => {
       active = false;
@@ -288,14 +303,12 @@ export function DashboardPage({ holdings, numberScale }: DashboardPageProps) {
         )}
       </section>
 
-      <section className="rounded border border-slate-200 bg-white p-3.5 text-xs dark:border-zinc-800 dark:bg-zinc-900/60">
-        <div className="font-mono uppercase tracking-wider text-slate-500 dark:text-zinc-400">
-          Daily Analyst Brief · Phase 6
-        </div>
-        <p className="mt-1 text-slate-600 dark:text-zinc-400">
-          Automated morning note grounded in macro moves, watchlist news, and schema-checked numbers will appear here in Phase 6.
-        </p>
-      </section>
+      <DailyBriefCard
+        brief={brief}
+        articles={news?.articles ?? []}
+        loading={briefLoading}
+        error={briefError}
+      />
     </div>
   );
 }

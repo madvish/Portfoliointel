@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import { AskStockPanel } from "../components/AskStockPanel";
 import { ConvictionCard } from "../components/ConvictionCard";
 import { ForecastPanel } from "../components/ForecastPanel";
 import { PriceChart } from "../components/PriceChart";
@@ -382,6 +383,28 @@ export function StockDetailPage({
               </ul>
             )}
           </section>
+
+          <AskStockPanel
+            ticker={ticker}
+            publicContext={{
+              ticker,
+              sector,
+              ltp: priceItem?.ltp ?? null,
+              day_change_pct: dayPct,
+              beta_1y: betaInfo.beta,
+              momentum_6m_pct: mom6m,
+              conviction_score: conviction.totalScore,
+              forecast,
+              factors: tickerFactors,
+              recent_news: stockNews.map((a) => ({
+                id: a.id,
+                title: a.title,
+                event_type: a.event_type,
+                sentiment: a.sentiment,
+                published_at: a.published_at,
+              })),
+            }}
+          />
         </>
       )}
     </div>

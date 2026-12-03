@@ -2,6 +2,14 @@ import { useEffect, useState } from "react";
 import { fetchDataFile } from "../lib/dataClient";
 import { formatIstTimestamp, isStale } from "../lib/format";
 import { DEFAULT_CONVICTION_WEIGHTS } from "../lib/storage/research";
+import {
+  BROWSER_LLM_PRESETS,
+  clearBrowserLlmConfig,
+  loadBrowserLlmConfig,
+  saveBrowserLlmConfig,
+  type BrowserLlmConfig,
+  type BrowserLlmProviderId,
+} from "../lib/storage/browserLlm";
 import type { FactorMapPayload, MetaPayload } from "../types/data";
 import type { ConvictionWeights } from "../types/portfolio";
 
@@ -47,6 +55,8 @@ export function SettingsPage({
   const [meta, setMeta] = useState<MetaPayload | null>(null);
   const [factorMap, setFactorMap] = useState<FactorMapPayload | null>(null);
   const [selectedTicker, setSelectedTicker] = useState("BEL");
+  const [browserLlm, setBrowserLlm] = useState<BrowserLlmConfig>(() => loadBrowserLlmConfig());
+  const [keySavedMsg, setKeySavedMsg] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -212,6 +222,92 @@ export function SettingsPage({
         <pre className="mt-3 overflow-x-auto rounded border border-slate-200 bg-slate-50 p-3 font-mono text-[11px] text-slate-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300">
           {MANUAL_FORECAST_TEMPLATE}
         </pre>
+      </section>
+
+      <section className="rounded border border-slate-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/60">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-zinc-200">
+              Optional Browser LLM API Key (localStorage Only)
+            </h2>
+            <p className="mt-0.5 text-xs text-slate-500 dark:text-zinc-400">
+              Powers on-demand &ldquo;Ask about this stock&rdquo; Q&amp;A in Stock Detail. Never committed or sent to any backend.
+            </p>
+          </div>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                saveBrowserLlmConfig(browserLlm);
+                setKeySavedMsg(true);
+              }}
+              className="rounded bg-sky-600 px-3 py-1 font-mono text-xs font-medium text-white hover:bg-sky-500"
+            >
+              {keySavedMsg ? "Saved ✓" : "Save Key"}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                clearBrowserLlmConfig();
+                setBrowserLlm(loadBrowserLlmConfig());
+                setKeySavedMsg(false);
+              }}
+              className="rounded border border-slate-300 px-2.5 py-1 font-mono text-xs text-slate-700 hover:bg-slate-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900"
+            >
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <div className="mt-3 grid gap-3 sm:grid-cols-3 text-xs">
+          <label className="space-y-1">
+            <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-400">Provider</span>
+            <select
+              value={browserLlm.provider}
+              onChange={(e) => {
+                const p = e.target.value as BrowserLlmProviderId;
+                setBrowserLlm({
+                  ...browserLlm,
+                  provider: p,
+                  model: BROWSER_LLM_PRESETS[p].defaultModel,
+                });
+                setKeySavedMsg(false);
+              }}
+              className="w-full rounded border border-slate-300 bg-slate-50 px-2 py-1.5 font-mono dark:border-zinc-700 dark:bg-zinc-950"
+            >
+              {Object.entries(BROWSER_LLM_PRESETS).map(([id, info]) => (
+                <option key={id} value={id}>
+                  {info.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="space-y-1">
+            <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-400">Model</span>
+            <input
+              type="text"
+              value={browserLlm.model}
+              onChange={(e) => {
+                setBrowserLlm({ ...browserLlm, model: e.target.value });
+                setKeySavedMsg(false);
+              }}
+              className="w-full rounded border border-slate-300 bg-slate-50 px-2 py-1.5 font-mono dark:border-zinc-700 dark:bg-zinc-950"
+            />
+          </label>
+          <label className="space-y-1">
+            <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-400">API Key</span>
+            <input
+              type="password"
+              value={browserLlm.apiKey}
+              onChange={(e) => {
+                setBrowserLlm({ ...browserLlm, apiKey: e.target.value });
+                setKeySavedMsg(false);
+              }}
+              placeholder="Paste key (stays in browser)"
+              className="w-full rounded border border-slate-300 bg-slate-50 px-2 py-1.5 font-mono dark:border-zinc-700 dark:bg-zinc-950"
+            />
+          </label>
+        </div>
       </section>
 
       <section className="rounded border border-slate-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/60">

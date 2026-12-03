@@ -1,12 +1,83 @@
 {
-  "source": "phase0-scaffold",
-  "as_of": "2026-12-03T16:25:00+05:30",
-  "freshness": "stale",
-  "generated_by": "n/a",
-  "provider": "n/a",
-  "model": "n/a",
-  "macro_summary": "",
-  "holdings_impact": [],
-  "risks": [],
-  "watchlist_actions": []
+  "source": "deterministic-template",
+  "as_of": "2026-12-03T17:18:58+05:30",
+  "freshness": "fresh",
+  "generated_by": "template",
+  "provider": "none",
+  "model": "deterministic-template",
+  "macro_summary": "Known market backdrop: Nifty 50 at 25648.5 (-0.08% 1D); India VIX at 15.31 (-4.91% 1D); US 10Y at 5.08 (+0.59% 1D); Brent at 91.11 (-4.43% 1D); USD/INR at 92.96 (+0.46% 1D). Inference: near-term positioning should stay anchored to earnings-revising stocks rather than macro beta alone, given limited cross-asset visibility.",
+  "holdings_impact": [
+    {
+      "ticker": "HDFCBANK",
+      "note": "Known: order_win headline (sentiment +0.00). Inference: Potentially material to forward estimates pending unit-economics check.",
+      "news_ids": [
+        "02d366fdc84d",
+        "0607230b64ab",
+        "77327ebfffa4"
+      ]
+    },
+    {
+      "ticker": "FORCEMOT",
+      "note": "Known: guidance headline (sentiment +0.00). Inference: Potentially material to forward estimates pending unit-economics check.",
+      "news_ids": [
+        "23cf8b1410ef",
+        "e09455453a9c"
+      ]
+    },
+    {
+      "ticker": "LUPIN",
+      "note": "Known: USFDA headline (sentiment +0.45). Inference: Potentially material to forward estimates pending unit-economics check.",
+      "news_ids": [
+        "33d1d5e768b0",
+        "d61b982c23a8"
+      ]
+    },
+    {
+      "ticker": "EICHERMOT",
+      "note": "Known: results headline (sentiment +0.00). Inference: Potentially material to forward estimates pending unit-economics check.",
+      "news_ids": [
+        "7d5c2102fc34",
+        "aca2b9736ef2"
+      ]
+    },
+    {
+      "ticker": "KOTAKBANK",
+      "note": "Known: management headline (sentiment -0.40). Inference: Low immediate earnings materiality; monitor for follow-through.",
+      "news_ids": [
+        "f87394b91719"
+      ]
+    },
+    {
+      "ticker": "NATIONALUM",
+      "note": "Known: regulatory headline (sentiment +0.00). Inference: Potentially material to forward estimates pending unit-economics check.",
+      "news_ids": [
+        "e760f24f2bc6"
+      ]
+    },
+    {
+      "ticker": "BHEL",
+      "note": "Known: regulatory headline (sentiment +0.00). Inference: Potentially material to forward estimates pending unit-economics check.",
+      "news_ids": [
+        "7ea9d6fd3a80"
+      ]
+    },
+    {
+      "ticker": "HINDUNILVR",
+      "note": "Known: guidance headline (sentiment +0.00). Inference: Potentially material to forward estimates pending unit-economics check.",
+      "news_ids": [
+        "47abc857adb1"
+      ]
+    }
+  ],
+  "risks": [
+    "KOTAKBANK: management risk flagged in [f87394b91719] (sentiment -0.4).",
+    "HDFCBANK: regulatory risk flagged in [0607230b64ab] (sentiment 0.0).",
+    "LUPIN: USFDA risk flagged in [33d1d5e768b0] (sentiment 0.45).",
+    "NATIONALUM: regulatory risk flagged in [e760f24f2bc6] (sentiment 0.0)."
+  ],
+  "watchlist_actions": [
+    "PIIND: T2 implied upside +34.51% vs LTP 1646.4; validate variant view and catalyst before sizing.",
+    "ONGC: T2 implied upside +28.48% vs LTP 223.44; validate variant view and catalyst before sizing.",
+    "NATIONALUM: T2 implied upside +28.25% vs LTP 302.75; validate variant view and catalyst before sizing."
+  ]
 }
