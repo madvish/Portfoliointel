@@ -1,11 +1,11 @@
 {
   "source": "deterministic-template",
-  "as_of": "2026-12-03T17:18:58+05:30",
+  "as_of": "2026-12-03T18:38:04+05:30",
   "freshness": "fresh",
   "generated_by": "template",
   "provider": "none",
   "model": "deterministic-template",
-  "macro_summary": "Known market backdrop: Nifty 50 at 25648.5 (-0.08% 1D); India VIX at 15.31 (-4.91% 1D); US 10Y at 5.08 (+0.59% 1D); Brent at 91.11 (-4.43% 1D); USD/INR at 92.96 (+0.46% 1D). Inference: near-term positioning should stay anchored to earnings-revising stocks rather than macro beta alone, given limited cross-asset visibility.",
+  "macro_summary": "Known market backdrop: Nifty 50 at 25648.5 (-0.08% 1D); India VIX at 15.31 (-4.91% 1D); US 10Y at 5.08 (+0.59% 1D); Brent at 91.04 (-4.50% 1D); USD/INR at 92.96 (+0.46% 1D). Inference: near-term positioning should stay anchored to earnings-revising stocks rather than macro beta alone, given limited cross-asset visibility.",
   "holdings_impact": [
     {
       "ticker": "HDFCBANK",
@@ -13,15 +13,42 @@
       "news_ids": [
         "02d366fdc84d",
         "0607230b64ab",
-        "77327ebfffa4"
+        "4de3272ff7a6"
       ]
     },
     {
-      "ticker": "FORCEMOT",
+      "ticker": "COALINDIA",
+      "note": "Known: guidance headline (sentiment +0.25). Inference: Potentially material to forward estimates pending unit-economics check.",
+      "news_ids": [
+        "d2b5d34f0b0a",
+        "499a25bdc045",
+        "287a082cca75"
+      ]
+    },
+    {
+      "ticker": "NATIONALUM",
+      "note": "Known: regulatory headline (sentiment +0.00). Inference: Potentially material to forward estimates pending unit-economics check.",
+      "news_ids": [
+        "b90abe4fee4e",
+        "5cfd4409d15e",
+        "e760f24f2bc6"
+      ]
+    },
+    {
+      "ticker": "SBIN",
       "note": "Known: guidance headline (sentiment +0.00). Inference: Potentially material to forward estimates pending unit-economics check.",
       "news_ids": [
-        "23cf8b1410ef",
-        "e09455453a9c"
+        "9c665afd6f3c",
+        "893e57773e59",
+        "129d14d5088f"
+      ]
+    },
+    {
+      "ticker": "KOTAKBANK",
+      "note": "Known: management headline (sentiment -0.40). Inference: Low immediate earnings materiality; monitor for follow-through.",
+      "news_ids": [
+        "f87394b91719",
+        "939fd91b1b58"
       ]
     },
     {
@@ -33,47 +60,27 @@
       ]
     },
     {
-      "ticker": "EICHERMOT",
-      "note": "Known: results headline (sentiment +0.00). Inference: Potentially material to forward estimates pending unit-economics check.",
+      "ticker": "PIIND",
+      "note": "Known: guidance headline (sentiment +0.00). Inference: Potentially material to forward estimates pending unit-economics check.",
       "news_ids": [
-        "7d5c2102fc34",
-        "aca2b9736ef2"
-      ]
-    },
-    {
-      "ticker": "KOTAKBANK",
-      "note": "Known: management headline (sentiment -0.40). Inference: Low immediate earnings materiality; monitor for follow-through.",
-      "news_ids": [
-        "f87394b91719"
-      ]
-    },
-    {
-      "ticker": "NATIONALUM",
-      "note": "Known: regulatory headline (sentiment +0.00). Inference: Potentially material to forward estimates pending unit-economics check.",
-      "news_ids": [
-        "e760f24f2bc6"
+        "98400af8a8ef",
+        "a3f5b64371fa"
       ]
     },
     {
       "ticker": "BHEL",
       "note": "Known: regulatory headline (sentiment +0.00). Inference: Potentially material to forward estimates pending unit-economics check.",
       "news_ids": [
-        "7ea9d6fd3a80"
-      ]
-    },
-    {
-      "ticker": "HINDUNILVR",
-      "note": "Known: guidance headline (sentiment +0.00). Inference: Potentially material to forward estimates pending unit-economics check.",
-      "news_ids": [
-        "47abc857adb1"
+        "7ea9d6fd3a80",
+        "a2a1053ccadb"
       ]
     }
   ],
   "risks": [
     "KOTAKBANK: management risk flagged in [f87394b91719] (sentiment -0.4).",
     "HDFCBANK: regulatory risk flagged in [0607230b64ab] (sentiment 0.0).",
-    "LUPIN: USFDA risk flagged in [33d1d5e768b0] (sentiment 0.45).",
-    "NATIONALUM: regulatory risk flagged in [e760f24f2bc6] (sentiment 0.0)."
+    "BANKBARODA: regulatory risk flagged in [f30d881e3a3a] (sentiment 0.0).",
+    "LUPIN: USFDA risk flagged in [33d1d5e768b0] (sentiment 0.45)."
   ],
   "watchlist_actions": [
     "PIIND: T2 implied upside +34.51% vs LTP 1646.4; validate variant view and catalyst before sizing.",
