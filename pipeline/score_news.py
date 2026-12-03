@@ -204,7 +204,8 @@ def classify_event_type(title: str) -> str:
 
 def score_sentiment_rules(title: str) -> tuple[float, list[str]]:
     """Score headline sentiment in [-1.0, 1.0] using transparent keyword rules."""
-    lowered = f" {re.sub(r'[^a-z0-9\\s]+', ' ', title.lower())} "
+    cleaned_title = re.sub(r"[^a-z0-9\s]+", " ", title.lower())
+    lowered = f" {cleaned_title} "
     score = 0.0
     signals: list[str] = []
 

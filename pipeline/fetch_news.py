@@ -67,22 +67,25 @@ def canonical_url(url: str) -> str:
     raw = url.strip()
     if not raw:
         return ""
-    parsed = urlparse(raw)
-    kept_query = [
-        (k, v)
-        for k, v in parse_qsl(parsed.query, keep_blank_values=False)
-        if not k.lower().startswith(TRACKING_QUERY_PREFIXES)
-    ]
-    return urlunparse(
-        (
-            parsed.scheme.lower() or "https",
-            parsed.netloc.lower(),
-            parsed.path.rstrip("/"),
-            "",
-            urlencode(kept_query),
-            "",
+    try:
+        parsed = urlparse(raw)
+        kept_query = [
+            (k, v)
+            for k, v in parse_qsl(parsed.query, keep_blank_values=False)
+            if not k.lower().startswith(TRACKING_QUERY_PREFIXES)
+        ]
+        return urlunparse(
+            (
+                parsed.scheme.lower() or "https",
+                parsed.netloc.lower(),
+                parsed.path.rstrip("/"),
+                "",
+                urlencode(kept_query),
+                "",
+            )
         )
-    )
+    except ValueError:
+        return raw
 
 
 def make_article_id(url: str, norm_title: str) -> str:
@@ -135,7 +138,7 @@ def parse_rss_bytes(xml_bytes: bytes, feed_name: str, fallback_iso: str) -> list
                     }
                 )
         return items
-    except ImportError:
+    except Exception:  # noqa: BLE001
         pass
 
     try:

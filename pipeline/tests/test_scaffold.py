@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import ast
 import json
 from datetime import datetime
 from pathlib import Path
@@ -49,3 +50,20 @@ def test_watchlist_contains_no_private_holding_fields() -> None:
     raw_lower = json.dumps(watchlist).lower()
     for key in FORBIDDEN_HOLDINGS_KEYS:
         assert f'"{key}"' not in raw_lower, f"Forbidden holdings field {key!r} found in watchlist.json"
+
+
+def test_pipeline_fstrings_compatible_with_python_311() -> None:
+    """Guard against PEP 701 backslashes inside f-string {...} expressions (SyntaxError in 3.11)."""
+    pipeline_dir = ROOT_DIR / "pipeline"
+    for py_file in pipeline_dir.rglob("*.py"):
+        source = py_file.read_text(encoding="utf-8")
+        tree = ast.parse(source)
+        for node in ast.walk(tree):
+            if isinstance(node, ast.JoinedStr):
+                for part in node.values:
+                    if isinstance(part, ast.FormattedValue):
+                        expr_src = ast.get_source_segment(source, part) or ""
+                        assert "\\" not in expr_src, (
+                            f"Python 3.11 incompatible backslash in f-string expression at "
+                            f"{py_file.name}:{node.lineno}: {expr_src}"
+                        )

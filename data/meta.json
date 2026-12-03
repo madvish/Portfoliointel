@@ -1,6 +1,6 @@
 {
   "source": "pipeline",
-  "as_of": "2026-12-03T17:18:58+05:30",
+  "as_of": "2026-12-03T18:27:19+05:30",
   "freshness": "fresh",
   "datasets": {
     "prices": {
@@ -17,9 +17,9 @@
     },
     "news": {
       "source": "rss-aggregator",
-      "as_of": "2026-12-03T16:59:20+05:30",
+      "as_of": "2026-12-03T18:24:28+05:30",
       "freshness": "fresh",
-      "count": 98
+      "count": 144
     },
     "forecasts": {
       "source": "forecast-engine-t1-t2-t3",
