@@ -15,7 +15,7 @@ interface MacroPageProps {
 }
 
 function changeColor(val: number | null): string {
-  if (val === null) return "text-slate-500 dark:text-zinc-400";
+  if (val === null) return "text-[#787164] dark:text-[#8f897d]";
   return val >= 0 ? "text-emerald-600 dark:text-emerald-400" : "text-red-600 dark:text-red-400";
 }
 
@@ -69,17 +69,17 @@ export function MacroPage({ holdings, factorOverrides }: MacroPageProps) {
   return (
     <div className="space-y-6">
       <section className="space-y-4">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-200 pb-3 dark:border-zinc-800">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#e8e2d6] pb-3 dark:border-[#20242e]">
           <div>
-            <h1 className="text-lg font-semibold tracking-tight text-slate-900 dark:text-zinc-100">
+            <h1 className="font-serif text-2xl tracking-tight text-[#1a1815] dark:text-[#f2ede3]">
               Macro Benchmarks &amp; Factor Sensitivity
             </h1>
-            <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">
+            <p className="mt-1 text-xs text-[#645d52] dark:text-[#9c968a]">
               Global &amp; Indian macro benchmarks, portfolio net factor sensitivity, and 1Y return correlations (&gt; 0.80 flagged).
             </p>
           </div>
           {macro ? (
-            <div className="flex items-center gap-2 font-mono text-xs text-slate-500 dark:text-zinc-400">
+            <div className="flex items-center gap-2 font-mono text-xs text-[#787164] dark:text-[#8c877c]">
               {isStale(macro.as_of, macro.freshness) ? (
                 <span className="rounded bg-red-600 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-white">
                   STALE
@@ -91,40 +91,40 @@ export function MacroPage({ holdings, factorOverrides }: MacroPageProps) {
         </div>
 
         {loading ? (
-          <div className="text-xs text-slate-500 dark:text-zinc-400">Loading macro benchmarks...</div>
+          <div className="text-xs text-[#787164] dark:text-[#8f897d]">Loading macro benchmarks...</div>
         ) : error ? (
-          <div className="rounded border border-red-500/40 bg-red-500/5 p-3 text-xs text-red-600 dark:text-red-400">
+          <div className="rounded-xl border border-red-500/40 bg-red-500/5 p-3.5 text-xs text-red-600 dark:text-red-400">
             {error}
           </div>
         ) : seriesList.length === 0 ? (
-          <div className="rounded border border-slate-200 bg-white p-4 text-xs text-slate-500 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-400">
+          <div className="lux-panel p-4 text-xs text-[#787164] dark:text-[#8f897d]">
             n/a (no macro series found in macro.json)
           </div>
         ) : (
-          <div className="overflow-x-auto rounded border border-slate-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/60">
+          <div className="lux-panel overflow-x-auto">
             <table className="w-full border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-200 font-mono text-[11px] uppercase text-slate-500 dark:border-zinc-800 dark:text-zinc-400">
-                  <th className="px-4 py-2.5">Benchmark</th>
-                  <th className="px-3 py-2.5">Symbol</th>
-                  <th className="px-3 py-2.5 text-right">Last</th>
-                  <th className="px-3 py-2.5 text-right">1D %</th>
-                  <th className="px-3 py-2.5 text-right">1M %</th>
-                  <th className="px-3 py-2.5 text-right">1Y %</th>
-                  <th className="px-3 py-2.5">30D Trend</th>
-                  <th className="px-3 py-2.5">Source / IST as_of</th>
-                  <th className="px-3 py-2.5">Status</th>
+                <tr className="border-b border-[#e8e2d6] font-mono text-[11px] uppercase tracking-wider text-[#787164] dark:border-[#20242e] dark:text-[#8c877c]">
+                  <th className="px-5 py-3">Benchmark</th>
+                  <th className="px-3 py-3">Symbol</th>
+                  <th className="px-3 py-3 text-right">Last</th>
+                  <th className="px-3 py-3 text-right">1D %</th>
+                  <th className="px-3 py-3 text-right">1M %</th>
+                  <th className="px-3 py-3 text-right">1Y %</th>
+                  <th className="px-3 py-3">30D Trend</th>
+                  <th className="px-3 py-3">Source / IST as_of</th>
+                  <th className="px-4 py-3">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-zinc-800/80">
+              <tbody className="divide-y divide-[#ece6da] dark:divide-[#1c202a]">
                 {seriesList.map((item) => {
                   const stale = isStale(item.as_of, item.freshness);
                   return (
-                    <tr key={item.symbol} className="hover:bg-slate-50 dark:hover:bg-zinc-900/90">
-                      <td className="px-4 py-2.5 font-medium text-slate-900 dark:text-zinc-100">
+                    <tr key={item.symbol} className="transition-colors hover:bg-alabaster-100/70 dark:hover:bg-obsidian-850/70">
+                      <td className="px-5 py-2.5 font-medium text-[#1a1815] dark:text-[#f2ede3]">
                         {item.label}
                       </td>
-                      <td className="px-3 py-2.5 font-mono text-slate-500 dark:text-zinc-400">
+                      <td className="px-3 py-2.5 font-mono text-[#787164] dark:text-[#8c877c]">
                         {item.symbol}
                       </td>
                       <td className="px-3 py-2.5 text-right font-mono font-semibold num-tabular">
@@ -148,10 +148,10 @@ export function MacroPage({ holdings, factorOverrides }: MacroPageProps) {
                           label={`${item.label} sparkline`}
                         />
                       </td>
-                      <td className="px-3 py-2.5 font-mono text-[11px] text-slate-500 dark:text-zinc-400 num-tabular">
+                      <td className="px-3 py-2.5 font-mono text-[11px] text-[#787164] dark:text-[#8c877c] num-tabular">
                         {item.source} · {formatIstTimestamp(item.as_of)}
                       </td>
-                      <td className="px-3 py-2.5 font-mono text-[11px]">
+                      <td className="px-4 py-2.5 font-mono text-[11px]">
                         {stale ? (
                           <span
                             title={item.reason ?? "Stale or missing"}
@@ -160,7 +160,7 @@ export function MacroPage({ holdings, factorOverrides }: MacroPageProps) {
                             stale
                           </span>
                         ) : (
-                          <span className="rounded border border-slate-300 px-1.5 py-0.5 text-[10px] text-slate-600 dark:border-zinc-700 dark:text-zinc-300">
+                          <span className="rounded border border-[#dad3c4] px-1.5 py-0.5 text-[10px] text-[#5c5549] dark:border-[#2a2f3c] dark:text-[#b8b2a6]">
                             ok
                           </span>
                         )}
@@ -174,14 +174,14 @@ export function MacroPage({ holdings, factorOverrides }: MacroPageProps) {
         )}
       </section>
 
-      <section className="rounded border border-slate-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/60">
-        <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-zinc-200">
+      <section className="lux-panel p-5">
+        <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#2c2821] dark:text-[#ebe5da]">
           Portfolio Net Factor Exposure vs Today&apos;s Macro Moves
         </h2>
         {holdings.length === 0 ? (
-          <p className="mt-2 text-xs text-slate-500 dark:text-zinc-400">
+          <p className="mt-2.5 text-xs text-[#645d52] dark:text-[#9c968a]">
             Import holdings on{" "}
-            <Link to="/portfolio" className="text-sky-600 underline dark:text-sky-400">
+            <Link to="/portfolio" className="text-champagne-700 underline dark:text-champagne-300">
               Portfolio
             </Link>{" "}
             to compute weighted portfolio factor exposures.
@@ -190,7 +190,7 @@ export function MacroPage({ holdings, factorOverrides }: MacroPageProps) {
           <div className="mt-3 overflow-x-auto">
             <table className="w-full border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-200 font-mono text-[11px] uppercase text-slate-500 dark:border-zinc-800 dark:text-zinc-400">
+                <tr className="border-b border-[#e8e2d6] font-mono text-[11px] uppercase tracking-wider text-[#787164] dark:border-[#20242e] dark:text-[#8c877c]">
                   <th className="py-2 pr-3">Factor</th>
                   <th className="py-2 pr-3 text-right">Net Exposure</th>
                   <th className="py-2 pr-3">Macro Proxy</th>
@@ -198,14 +198,14 @@ export function MacroPage({ holdings, factorOverrides }: MacroPageProps) {
                   <th className="py-2 text-right">Est. Sensitivity</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-zinc-800">
+              <tbody className="divide-y divide-[#ece6da] dark:divide-[#1c202a]">
                 {factorExposures.map((f) => (
                   <tr key={f.key}>
                     <td className="py-2 pr-3 font-medium">{f.label}</td>
                     <td className="py-2 pr-3 text-right font-mono font-semibold num-tabular">
                       {f.netExposure >= 0 ? `+${f.netExposure.toFixed(2)}` : f.netExposure.toFixed(2)}
                     </td>
-                    <td className="py-2 pr-3 font-mono text-slate-500 dark:text-zinc-400">
+                    <td className="py-2 pr-3 font-mono text-[#787164] dark:text-[#8c877c]">
                       {f.macroSymbol ?? "n/a"}
                     </td>
                     <td className={`py-2 pr-3 text-right font-mono num-tabular ${changeColor(f.macroMove1dPct)}`}>
@@ -222,12 +222,12 @@ export function MacroPage({ holdings, factorOverrides }: MacroPageProps) {
         )}
       </section>
 
-      <section className="space-y-3 rounded border border-slate-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/60">
+      <section className="lux-panel space-y-3 p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-zinc-200">
+          <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#2c2821] dark:text-[#ebe5da]">
             1Y Daily Return Correlation Matrix ({corrResult.tickers.length} Tickers)
           </h2>
-          <span className="font-mono text-[11px] text-amber-600 dark:text-amber-400">
+          <span className="font-mono text-[11px] text-champagne-700 dark:text-champagne-300">
             Flagged pairs (&gt; 0.80): {corrResult.highPairs.length}
           </span>
         </div>
@@ -237,7 +237,7 @@ export function MacroPage({ holdings, factorOverrides }: MacroPageProps) {
             {corrResult.highPairs.map((pair) => (
               <span
                 key={`${pair.a}-${pair.b}`}
-                className="rounded border border-amber-500/40 bg-amber-500/10 px-2 py-1 font-mono text-amber-700 dark:text-amber-400 num-tabular"
+                className="rounded-md border border-champagne-600/40 bg-champagne-500/12 px-2.5 py-1 font-mono text-champagne-700 dark:border-champagne-500/35 dark:text-champagne-300 num-tabular"
               >
                 {pair.a} ↔ {pair.b}: {pair.correlation.toFixed(2)}
               </span>
@@ -249,7 +249,7 @@ export function MacroPage({ holdings, factorOverrides }: MacroPageProps) {
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-center font-mono text-[11px] num-tabular">
               <thead>
-                <tr className="border-b border-slate-200 text-slate-500 dark:border-zinc-800 dark:text-zinc-400">
+                <tr className="border-b border-[#e8e2d6] text-[#787164] dark:border-[#20242e] dark:text-[#8c877c]">
                   <th className="px-2 py-1.5 text-left">Ticker</th>
                   {corrResult.tickers.map((t) => (
                     <th key={t} className="px-2 py-1.5">
@@ -258,7 +258,7 @@ export function MacroPage({ holdings, factorOverrides }: MacroPageProps) {
                   ))}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-zinc-800">
+              <tbody className="divide-y divide-[#ece6da] dark:divide-[#1c202a]">
                 {corrResult.tickers.map((rowT) => (
                   <tr key={rowT}>
                     <td className="px-2 py-1.5 text-left font-semibold">{rowT}</td>
@@ -270,10 +270,10 @@ export function MacroPage({ holdings, factorOverrides }: MacroPageProps) {
                           key={colT}
                           className={`px-2 py-1.5 ${
                             rowT === colT
-                              ? "text-slate-400 dark:text-zinc-600"
+                              ? "text-[#a39b8e] dark:text-[#555a66]"
                               : isFlag
-                                ? "bg-amber-500/15 font-semibold text-amber-600 dark:text-amber-400"
-                                : "text-slate-700 dark:text-zinc-300"
+                                ? "bg-champagne-500/15 font-semibold text-champagne-700 dark:text-champagne-300"
+                                : "text-[#3b362e] dark:text-[#ccc6ba]"
                           }`}
                         >
                           {val !== null ? val.toFixed(2) : "n/a"}
@@ -286,7 +286,7 @@ export function MacroPage({ holdings, factorOverrides }: MacroPageProps) {
             </table>
           </div>
         ) : (
-          <div className="text-xs text-slate-500 dark:text-zinc-400">
+          <div className="text-xs text-[#787164] dark:text-[#8f897d]">
             Need at least 2 tickers with 1Y daily history to build a correlation matrix.
           </div>
         )}

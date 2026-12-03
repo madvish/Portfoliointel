@@ -46,27 +46,27 @@ export function AskStockPanel({ ticker, publicContext }: AskStockPanelProps) {
   };
 
   return (
-    <section className="space-y-3 rounded border border-slate-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/60">
+    <section className="lux-panel space-y-3 p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-zinc-200">
+          <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#2c2821] dark:text-[#ebe5da]">
             Ask About {ticker} (Browser-Side · Optional Key)
           </h2>
-          <p className="mt-0.5 text-[11px] text-slate-500 dark:text-zinc-400">
+          <p className="mt-1 text-[11px] text-[#787164] dark:text-[#8c877c]">
             Sends only public ticker, price, forecast, factor, and news data — never your portfolio quantities or costs.
           </p>
         </div>
         {hasKey ? (
-          <span className="rounded border border-sky-500/40 bg-sky-500/10 px-2 py-0.5 font-mono text-[10px] text-sky-600 dark:text-sky-400">
+          <span className="rounded-md border border-champagne-600/35 bg-champagne-500/12 px-2 py-0.5 font-mono text-[10px] text-champagne-700 dark:border-champagne-500/35 dark:text-champagne-300">
             {cfg.provider} · {cfg.model}
           </span>
         ) : null}
       </div>
 
       {!hasKey ? (
-        <div className="rounded border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400">
+        <div className="lux-panel-soft p-3 text-xs text-[#5c5549] dark:text-[#9c968a]">
           Paste a free Gemini / OpenRouter / Groq API key in{" "}
-          <Link to="/settings" className="font-semibold text-sky-600 underline dark:text-sky-400">
+          <Link to="/settings" className="font-semibold text-champagne-700 underline dark:text-champagne-300">
             Settings
           </Link>{" "}
           (stored strictly in browser localStorage) to enable on-demand stock Q&amp;A.
@@ -83,7 +83,7 @@ export function AskStockPanel({ ticker, publicContext }: AskStockPanelProps) {
                   setQuestion(qp);
                   void submitQuestion(qp);
                 }}
-                className="rounded border border-slate-300 px-2 py-1 text-[11px] text-slate-700 hover:border-sky-500 hover:text-sky-600 disabled:opacity-40 dark:border-zinc-700 dark:text-zinc-300 dark:hover:text-sky-400"
+                className="lux-btn-secondary py-1 text-[11px]"
               >
                 {qp}
               </button>
@@ -96,12 +96,12 @@ export function AskStockPanel({ ticker, publicContext }: AskStockPanelProps) {
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
               placeholder={`Ask about ${ticker}...`}
-              className="flex-1 rounded border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs focus:border-sky-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950"
+              className="lux-input flex-1 text-xs"
             />
             <button
               type="submit"
               disabled={loading || !question.trim()}
-              className="rounded bg-sky-600 px-3 py-1.5 font-mono text-xs font-medium text-white hover:bg-sky-500 disabled:opacity-40"
+              className="lux-btn-primary font-mono"
             >
               {loading ? "Asking..." : "Ask"}
             </button>
@@ -112,7 +112,7 @@ export function AskStockPanel({ ticker, publicContext }: AskStockPanelProps) {
           ) : null}
 
           {answer ? (
-            <div className="whitespace-pre-wrap rounded border border-slate-200 bg-slate-50 p-3 text-xs leading-relaxed text-slate-800 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200">
+            <div className="lux-panel-soft whitespace-pre-wrap p-3.5 text-xs leading-relaxed text-[#2c2821] dark:text-[#e2ddd2]">
               {answer}
             </div>
           ) : null}

@@ -28,24 +28,24 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
       return (
         <div
           role="alert"
-          className="mx-auto my-8 max-w-xl rounded border border-red-500/40 bg-red-500/5 p-5 text-xs"
+          className="lux-panel mx-auto my-8 max-w-xl border-red-500/40 p-6 text-xs"
         >
-          <h2 className="font-mono text-sm font-semibold uppercase text-red-600 dark:text-red-400">
+          <h2 className="font-mono text-sm font-semibold uppercase tracking-wider text-red-600 dark:text-red-400">
             Dashboard View Error
           </h2>
-          <p className="mt-2 text-slate-700 dark:text-zinc-300">{this.state.message}</p>
+          <p className="mt-2 text-[#464037] dark:text-[#ccc6ba]">{this.state.message}</p>
           <div className="mt-4 flex gap-2">
             <button
               type="button"
               onClick={() => this.setState({ hasError: false, message: "" })}
-              className="rounded bg-sky-600 px-3 py-1.5 font-mono text-xs font-medium text-white hover:bg-sky-500"
+              className="lux-btn-primary font-mono"
             >
               Retry View
             </button>
             <button
               type="button"
               onClick={() => window.location.assign("#/")}
-              className="rounded border border-slate-300 px-3 py-1.5 font-mono text-xs text-slate-700 dark:border-zinc-700 dark:text-zinc-300"
+              className="lux-btn-secondary font-mono"
             >
               Back to Dashboard
             </button>

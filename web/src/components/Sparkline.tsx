@@ -41,7 +41,7 @@ export function Sparkline({
 
   const strokeClass =
     changePct === null
-      ? "stroke-sky-500"
+      ? "stroke-champagne-600 dark:stroke-champagne-400"
       : changePct >= 0
         ? "stroke-emerald-500"
         : "stroke-red-500";

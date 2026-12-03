@@ -94,37 +94,37 @@ export function SettingsPage({
 
   return (
     <div className="space-y-5">
-      <div className="border-b border-slate-200 pb-3 dark:border-zinc-800">
-        <h1 className="text-lg font-semibold tracking-tight text-slate-900 dark:text-zinc-100">
+      <div className="border-b border-[#e8e2d6] pb-3.5 dark:border-[#20242e]">
+        <h1 className="font-serif text-2xl tracking-tight text-[#1a1815] dark:text-[#f2ede3]">
           Settings &amp; Diagnostics
         </h1>
-        <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">
+        <p className="mt-1 text-xs text-[#645d52] dark:text-[#9c968a]">
           Conviction score weights, factor map overrides (localStorage), Tier-1 manual forecast template, and dataset freshness.
         </p>
       </div>
 
-      <section className="rounded border border-slate-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/60">
+      <section className="lux-panel p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-zinc-200">
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#2c2821] dark:text-[#ebe5da]">
               Conviction Score Weights (Normalized to 100%)
             </h2>
-            <p className="mt-0.5 text-xs text-slate-500 dark:text-zinc-400">
-              Current sum: <strong className="font-mono">{totalWeight}</strong> (auto-normalized during scoring).
+            <p className="mt-1 text-xs text-[#645d52] dark:text-[#9c968a]">
+              Current sum: <strong className="font-mono text-[#1a1815] dark:text-[#f2ede3]">{totalWeight}</strong> (auto-normalized during scoring).
             </p>
           </div>
           <button
             type="button"
             onClick={() => onChangeConvictionWeights(DEFAULT_CONVICTION_WEIGHTS)}
-            className="rounded border border-slate-300 px-2.5 py-1 font-mono text-xs text-slate-700 hover:bg-slate-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900"
+            className="lux-btn-secondary font-mono"
           >
             Reset Defaults
           </button>
         </div>
 
-        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-3.5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {WEIGHT_FIELDS.map(({ key, label }) => (
-            <label key={key} className="flex items-center justify-between gap-2 rounded border border-slate-200 p-2.5 text-xs dark:border-zinc-800">
+            <label key={key} className="lux-panel-soft flex items-center justify-between gap-2 px-3 py-2.5 text-xs">
               <span>{label}</span>
               <input
                 type="number"
@@ -137,20 +137,20 @@ export function SettingsPage({
                     [key]: Math.max(0, Number(e.target.value) || 0),
                   })
                 }
-                className="w-16 rounded border border-slate-300 bg-slate-50 px-2 py-1 text-right font-mono dark:border-zinc-700 dark:bg-zinc-950"
+                className="lux-input w-16 py-1 text-right font-mono text-xs"
               />
             </label>
           ))}
         </div>
       </section>
 
-      <section className="rounded border border-slate-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/60">
+      <section className="lux-panel p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-zinc-200">
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#2c2821] dark:text-[#ebe5da]">
               Factor Sensitivity Map Overrides (localStorage)
             </h2>
-            <p className="mt-0.5 text-xs text-slate-500 dark:text-zinc-400">
+            <p className="mt-1 text-xs text-[#645d52] dark:text-[#9c968a]">
               Defaults loaded from <code>pipeline/config/factor_map.json</code>. Override signed betas per ticker locally.
             </p>
           </div>
@@ -160,7 +160,7 @@ export function SettingsPage({
                 aria-label="Select ticker factor map"
                 value={selectedTicker}
                 onChange={(e) => setSelectedTicker(e.target.value)}
-                className="rounded border border-slate-300 bg-slate-50 px-2 py-1 font-mono text-xs dark:border-zinc-700 dark:bg-zinc-950"
+                className="lux-input py-1 font-mono text-xs"
               >
                 {Object.keys(factorMap.tickers)
                   .sort()
@@ -174,7 +174,7 @@ export function SettingsPage({
             <button
               type="button"
               onClick={() => onChangeFactorOverrides({})}
-              className="rounded border border-slate-300 px-2.5 py-1 font-mono text-xs text-slate-700 hover:bg-slate-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900"
+              className="lux-btn-secondary font-mono"
             >
               Clear Overrides
             </button>
@@ -182,9 +182,9 @@ export function SettingsPage({
         </div>
 
         {factorMap ? (
-          <div className="mt-3 grid gap-2 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="mt-3.5 grid gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
             {factorMap.factors.map((f) => (
-              <label key={f.key} className="flex items-center justify-between gap-2 rounded border border-slate-200 p-2 text-xs dark:border-zinc-800">
+              <label key={f.key} className="lux-panel-soft flex items-center justify-between gap-2 px-3 py-2 text-xs">
                 <span className="truncate">{f.label}</span>
                 <input
                   type="number"
@@ -193,7 +193,7 @@ export function SettingsPage({
                   max={2}
                   value={mergedFactors[f.key] ?? 0}
                   onChange={(e) => handleFactorEdit(f.key, Number(e.target.value) || 0)}
-                  className="w-16 rounded border border-slate-300 bg-slate-50 px-1.5 py-1 text-right font-mono dark:border-zinc-700 dark:bg-zinc-950"
+                  className="lux-input w-16 px-1.5 py-1 text-right font-mono text-xs"
                 />
               </label>
             ))}
@@ -201,36 +201,36 @@ export function SettingsPage({
         ) : null}
       </section>
 
-      <section className="rounded border border-slate-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/60">
+      <section className="lux-panel p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-zinc-200">
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#2c2821] dark:text-[#ebe5da]">
               Tier 1 Manual Forecast CSV Template
             </h2>
-            <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">
+            <p className="mt-1 text-xs text-[#645d52] dark:text-[#9c968a]">
               Place model files at <code>data/forecasts/manual/&lt;TICKER&gt;.csv</code> to override consensus (T2) and sector mean-reversion (T3).
             </p>
           </div>
           <button
             type="button"
             onClick={downloadTemplate}
-            className="rounded bg-sky-600 px-3 py-1.5 font-mono text-xs font-medium text-white hover:bg-sky-500"
+            className="lux-btn-primary font-mono"
           >
             Download _TEMPLATE.csv
           </button>
         </div>
-        <pre className="mt-3 overflow-x-auto rounded border border-slate-200 bg-slate-50 p-3 font-mono text-[11px] text-slate-700 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300">
+        <pre className="lux-panel-soft mt-3 overflow-x-auto p-3.5 font-mono text-[11px] text-[#3b362e] dark:text-[#ccc6ba]">
           {MANUAL_FORECAST_TEMPLATE}
         </pre>
       </section>
 
-      <section className="rounded border border-slate-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/60">
+      <section className="lux-panel p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-zinc-200">
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#2c2821] dark:text-[#ebe5da]">
               Optional Browser LLM API Key (localStorage Only)
             </h2>
-            <p className="mt-0.5 text-xs text-slate-500 dark:text-zinc-400">
+            <p className="mt-1 text-xs text-[#645d52] dark:text-[#9c968a]">
               Powers on-demand &ldquo;Ask about this stock&rdquo; Q&amp;A in Stock Detail. Never committed or sent to any backend.
             </p>
           </div>
@@ -241,7 +241,7 @@ export function SettingsPage({
                 saveBrowserLlmConfig(browserLlm);
                 setKeySavedMsg(true);
               }}
-              className="rounded bg-sky-600 px-3 py-1 font-mono text-xs font-medium text-white hover:bg-sky-500"
+              className="lux-btn-primary font-mono"
             >
               {keySavedMsg ? "Saved ✓" : "Save Key"}
             </button>
@@ -252,16 +252,16 @@ export function SettingsPage({
                 setBrowserLlm(loadBrowserLlmConfig());
                 setKeySavedMsg(false);
               }}
-              className="rounded border border-slate-300 px-2.5 py-1 font-mono text-xs text-slate-700 hover:bg-slate-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900"
+              className="lux-btn-secondary font-mono"
             >
               Clear
             </button>
           </div>
         </div>
 
-        <div className="mt-3 grid gap-3 sm:grid-cols-3 text-xs">
+        <div className="mt-3.5 grid gap-3 sm:grid-cols-3 text-xs">
           <label className="space-y-1">
-            <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-400">Provider</span>
+            <span className="font-mono text-[11px] text-[#645d52] dark:text-[#9c968a]">Provider</span>
             <select
               value={browserLlm.provider}
               onChange={(e) => {
@@ -273,7 +273,7 @@ export function SettingsPage({
                 });
                 setKeySavedMsg(false);
               }}
-              className="w-full rounded border border-slate-300 bg-slate-50 px-2 py-1.5 font-mono dark:border-zinc-700 dark:bg-zinc-950"
+              className="lux-input w-full font-mono text-xs"
             >
               {Object.entries(BROWSER_LLM_PRESETS).map(([id, info]) => (
                 <option key={id} value={id}>
@@ -283,7 +283,7 @@ export function SettingsPage({
             </select>
           </label>
           <label className="space-y-1">
-            <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-400">Model</span>
+            <span className="font-mono text-[11px] text-[#645d52] dark:text-[#9c968a]">Model</span>
             <input
               type="text"
               value={browserLlm.model}
@@ -291,11 +291,11 @@ export function SettingsPage({
                 setBrowserLlm({ ...browserLlm, model: e.target.value });
                 setKeySavedMsg(false);
               }}
-              className="w-full rounded border border-slate-300 bg-slate-50 px-2 py-1.5 font-mono dark:border-zinc-700 dark:bg-zinc-950"
+              className="lux-input w-full font-mono text-xs"
             />
           </label>
           <label className="space-y-1">
-            <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-400">API Key</span>
+            <span className="font-mono text-[11px] text-[#645d52] dark:text-[#9c968a]">API Key</span>
             <input
               type="password"
               value={browserLlm.apiKey}
@@ -304,52 +304,52 @@ export function SettingsPage({
                 setKeySavedMsg(false);
               }}
               placeholder="Paste key (stays in browser)"
-              className="w-full rounded border border-slate-300 bg-slate-50 px-2 py-1.5 font-mono dark:border-zinc-700 dark:bg-zinc-950"
+              className="lux-input w-full font-mono text-xs"
             />
           </label>
         </div>
       </section>
 
-      <section className="rounded border border-slate-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/60">
-        <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-zinc-200">
+      <section className="lux-panel p-5">
+        <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#2c2821] dark:text-[#ebe5da]">
           Dataset Freshness (meta.json)
         </h2>
         {!meta ? (
-          <div className="mt-2 text-xs text-slate-500 dark:text-zinc-400">Loading meta.json...</div>
+          <div className="mt-2.5 text-xs text-[#787164] dark:text-[#8f897d]">Loading meta.json...</div>
         ) : (
           <div className="mt-3 overflow-x-auto">
             <table className="w-full border-collapse text-left font-mono text-xs">
               <thead>
-                <tr className="border-b border-slate-200 text-[11px] uppercase text-slate-500 dark:border-zinc-800 dark:text-zinc-400">
-                  <th className="py-1.5 pr-3">Dataset</th>
-                  <th className="py-1.5 pr-3">Source</th>
-                  <th className="py-1.5 pr-3">as_of (IST)</th>
-                  <th className="py-1.5 pr-3 text-right">Count</th>
-                  <th className="py-1.5 pr-3">Status</th>
-                  <th className="py-1.5">Note</th>
+                <tr className="border-b border-[#e8e2d6] text-[11px] uppercase tracking-wider text-[#787164] dark:border-[#20242e] dark:text-[#8c877c]">
+                  <th className="py-2 pr-3">Dataset</th>
+                  <th className="py-2 pr-3">Source</th>
+                  <th className="py-2 pr-3">as_of (IST)</th>
+                  <th className="py-2 pr-3 text-right">Count</th>
+                  <th className="py-2 pr-3">Status</th>
+                  <th className="py-2">Note</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-zinc-800">
+              <tbody className="divide-y divide-[#ece6da] dark:divide-[#1c202a]">
                 {Object.entries(meta.datasets).map(([name, info]) => {
                   const stale = isStale(info.as_of, info.freshness);
                   return (
                     <tr key={name}>
-                      <td className="py-2 pr-3 font-semibold">{name}</td>
-                      <td className="py-2 pr-3 text-slate-500 dark:text-zinc-400">{info.source}</td>
-                      <td className="py-2 pr-3 num-tabular">{formatIstTimestamp(info.as_of)}</td>
-                      <td className="py-2 pr-3 text-right num-tabular">{info.count}</td>
-                      <td className="py-2 pr-3">
+                      <td className="py-2.5 pr-3 font-semibold">{name}</td>
+                      <td className="py-2.5 pr-3 text-[#645d52] dark:text-[#9c968a]">{info.source}</td>
+                      <td className="py-2.5 pr-3 num-tabular">{formatIstTimestamp(info.as_of)}</td>
+                      <td className="py-2.5 pr-3 text-right num-tabular">{info.count}</td>
+                      <td className="py-2.5 pr-3">
                         {stale ? (
                           <span className="rounded bg-red-600 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-white">
                             stale
                           </span>
                         ) : (
-                          <span className="rounded border border-slate-300 px-1.5 py-0.5 text-[10px] dark:border-zinc-700">
+                          <span className="rounded border border-champagne-600/40 bg-champagne-500/12 px-1.5 py-0.5 text-[10px] text-champagne-700 dark:border-champagne-500/40 dark:text-champagne-300">
                             fresh
                           </span>
                         )}
                       </td>
-                      <td className="py-2 text-slate-500 dark:text-zinc-400">{info.reason ?? "—"}</td>
+                      <td className="py-2.5 text-[#787164] dark:text-[#8c877c]">{info.reason ?? "—"}</td>
                     </tr>
                   );
                 })}

@@ -5,9 +5,67 @@
 @layer base {
   body {
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background-image: radial-gradient(
+      ellipse 80% 45% at 50% -10%,
+      rgba(200, 164, 100, 0.06),
+      transparent 70%
+    );
+    background-attachment: fixed;
+  }
+
+  .dark body {
+    background-image: radial-gradient(
+      ellipse 85% 45% at 50% -12%,
+      rgba(200, 164, 100, 0.075),
+      transparent 68%
+    );
+  }
+}
+
+@layer components {
+  .lux-panel {
+    @apply rounded-xl border border-[#e3ddd1] bg-[#fdfcf9]/95 shadow-lux-light transition-colors dark:border-[#232732] dark:bg-[#101218]/95 dark:shadow-lux;
+  }
+
+  .lux-panel-soft {
+    @apply rounded-lg border border-[#e7e1d5] bg-[#f8f6f1] dark:border-[#1e222c] dark:bg-[#14171f];
+  }
+
+  .lux-eyebrow {
+    @apply text-[10px] font-semibold uppercase tracking-[0.16em] text-[#7a7366] dark:text-[#8c877c];
+  }
+
+  .lux-input {
+    @apply rounded-lg border border-[#dbd4c6] bg-white px-3 py-1.5 text-sm text-[#1a1815] placeholder-[#9c9486] outline-none transition focus:border-champagne-600 focus:ring-1 focus:ring-champagne-500/30 dark:border-[#292e3b] dark:bg-[#0c0e13] dark:text-[#ece8df] dark:placeholder-[#656874] dark:focus:border-champagne-500;
+  }
+
+  .lux-btn-primary {
+    @apply inline-flex items-center justify-center rounded-lg bg-champagne-600 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#fdfcf9] shadow-sm transition hover:bg-champagne-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-500/50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-champagne-500 dark:text-[#0d0e12] dark:hover:bg-champagne-400;
+  }
+
+  .lux-btn-secondary {
+    @apply inline-flex items-center justify-center rounded-lg border border-[#dbd4c6] bg-white px-3 py-1.5 text-xs font-medium text-[#3b362e] transition hover:border-champagne-600/50 hover:text-champagne-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-500/40 disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#292e3b] dark:bg-[#14171f] dark:text-[#d5d0c5] dark:hover:border-champagne-500/50 dark:hover:text-champagne-300;
   }
 }
 
 .num-tabular {
   font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(138, 130, 117, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 164, 100, 0.45);
 }

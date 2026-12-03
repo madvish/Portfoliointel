@@ -22,25 +22,25 @@ export function PriceChart({ ticker, history, theme }: PriceChartProps) {
       width: el.clientWidth || 640,
       height: 250,
       layout: {
-        background: { type: ColorType.Solid, color: isDark ? "#09090b" : "#ffffff" },
-        textColor: isDark ? "#a1a1aa" : "#475569",
+        background: { type: ColorType.Solid, color: isDark ? "#101218" : "#fdfcf9" },
+        textColor: isDark ? "#9c968a" : "#645d52",
       },
       grid: {
-        vertLines: { color: isDark ? "#27272a" : "#e2e8f0" },
-        horzLines: { color: isDark ? "#27272a" : "#e2e8f0" },
+        vertLines: { color: isDark ? "#1d212b" : "#ebe5da" },
+        horzLines: { color: isDark ? "#1d212b" : "#ebe5da" },
       },
       rightPriceScale: {
-        borderColor: isDark ? "#27272a" : "#cbd5e1",
+        borderColor: isDark ? "#262b38" : "#ddd5c7",
       },
       timeScale: {
-        borderColor: isDark ? "#27272a" : "#cbd5e1",
+        borderColor: isDark ? "#262b38" : "#ddd5c7",
       },
     });
 
     const series = chart.addSeries(AreaSeries, {
-      lineColor: "#0ea5e9",
-      topColor: "rgba(14, 165, 233, 0.28)",
-      bottomColor: "rgba(14, 165, 233, 0.02)",
+      lineColor: isDark ? "#c8a464" : "#a88342",
+      topColor: isDark ? "rgba(200, 164, 100, 0.28)" : "rgba(168, 131, 66, 0.24)",
+      bottomColor: isDark ? "rgba(200, 164, 100, 0.02)" : "rgba(168, 131, 66, 0.02)",
       lineWidth: 2,
     });
 
@@ -66,19 +66,19 @@ export function PriceChart({ ticker, history, theme }: PriceChartProps) {
 
   if (history.length < 2) {
     return (
-      <div className="rounded border border-slate-200 bg-white p-4 text-xs text-slate-500 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-400">
+      <div className="lux-panel p-5 text-xs text-[#787164] dark:text-[#8f897d]">
         1Y Price Chart ({ticker}): n/a (insufficient daily close history)
       </div>
     );
   }
 
   return (
-    <section className="rounded border border-slate-200 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-900/60">
-      <div className="mb-2 flex items-center justify-between text-xs">
-        <span className="font-mono uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+    <section className="lux-panel p-4">
+      <div className="mb-2.5 flex items-center justify-between text-xs">
+        <span className="lux-eyebrow font-mono">
           {ticker} · 1Y Daily Close (TradingView Lightweight Charts)
         </span>
-        <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-400 num-tabular">
+        <span className="font-mono text-[11px] text-[#787164] dark:text-[#8c877c] num-tabular">
           {history.length} sessions
         </span>
       </div>

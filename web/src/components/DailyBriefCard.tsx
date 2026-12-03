@@ -17,7 +17,7 @@ export function DailyBriefCard({
 }: DailyBriefCardProps) {
   if (loading) {
     return (
-      <section className="rounded border border-slate-200 bg-white p-4 text-xs text-slate-500 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-400">
+      <section className="lux-panel p-5 text-xs text-[#787164] dark:text-[#8f897d]">
         Loading daily analyst brief...
       </section>
     );
@@ -25,7 +25,7 @@ export function DailyBriefCard({
 
   if (error || !brief) {
     return (
-      <section className="rounded border border-red-500/40 bg-red-500/5 p-4 text-xs text-red-600 dark:text-red-400">
+      <section className="rounded-xl border border-red-500/40 bg-red-500/5 p-5 text-xs text-red-600 dark:text-red-400">
         Daily brief unavailable: {error ?? "n/a"}
       </section>
     );
@@ -41,18 +41,18 @@ export function DailyBriefCard({
   return (
     <section
       aria-label="Daily Analyst Brief"
-      className="space-y-3 rounded border border-slate-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/60"
+      className="lux-panel space-y-3.5 p-5"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5 dark:border-zinc-800">
-        <div className="flex flex-wrap items-center gap-2">
-          <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-zinc-200">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e8e2d6] pb-3 dark:border-[#20242e]">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#2c2821] dark:text-[#ebe5da]">
             Morning Analyst Brief
           </h2>
           <span
-            className={`rounded border px-1.5 py-0.5 font-mono text-[10px] uppercase ${
+            className={`rounded-md border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider ${
               isLlm
-                ? "border-sky-500/40 bg-sky-500/15 text-sky-600 dark:text-sky-400"
-                : "border-slate-300 bg-slate-100 text-slate-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300"
+                ? "border-champagne-600/35 bg-champagne-500/12 text-champagne-700 dark:border-champagne-500/35 dark:text-champagne-300"
+                : "border-[#dad3c4] bg-alabaster-100 text-[#6c6559] dark:border-[#2a2f3c] dark:bg-obsidian-850 dark:text-[#b8b2a6]"
             }`}
           >
             {isLlm ? `LLM · ${brief.provider}` : "TEMPLATE"}
@@ -63,30 +63,30 @@ export function DailyBriefCard({
             </span>
           ) : null}
         </div>
-        <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-400 num-tabular">
+        <span className="font-mono text-[11px] text-[#787164] dark:text-[#8c877c] num-tabular">
           {brief.model} · as_of: {formatIstTimestamp(brief.as_of)}
         </span>
       </div>
 
-      <p className="text-xs leading-relaxed text-slate-800 dark:text-zinc-200">
+      <p className="text-[13px] leading-relaxed text-[#2c2821] dark:text-[#e2ddd2]">
         {brief.macro_summary || "n/a (no macro summary generated)"}
       </p>
 
       {impacts.length > 0 ? (
-        <div className="space-y-1.5">
-          <div className="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+        <div className="space-y-2">
+          <div className="lux-eyebrow font-mono">
             Watchlist Materiality &amp; News Impact
           </div>
-          <div className="grid gap-2 md:grid-cols-2">
+          <div className="grid gap-2.5 md:grid-cols-2">
             {impacts.map((item) => (
               <div
                 key={item.ticker}
-                className="rounded border border-slate-200 bg-slate-50/70 p-2.5 text-xs dark:border-zinc-800 dark:bg-zinc-950/60"
+                className="lux-panel-soft p-3 text-xs"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <Link
                     to={`/stock/${item.ticker}`}
-                    className="font-mono font-semibold text-sky-600 hover:underline dark:text-sky-400"
+                    className="font-mono font-semibold text-champagne-700 hover:underline dark:text-champagne-300"
                   >
                     {item.ticker}
                   </Link>
@@ -100,14 +100,14 @@ export function DailyBriefCard({
                           target="_blank"
                           rel="noopener noreferrer"
                           title={art.title}
-                          className="rounded border border-slate-300 px-1 py-0.5 font-mono text-[10px] text-slate-600 hover:border-sky-500 hover:text-sky-500 dark:border-zinc-700 dark:text-zinc-400"
+                          className="rounded border border-[#dad3c4] px-1.5 py-0.5 font-mono text-[10px] text-[#645d52] transition hover:border-champagne-500 hover:text-champagne-700 dark:border-[#2a2f3c] dark:text-[#9c968a] dark:hover:text-champagne-300"
                         >
                           #{nid.slice(0, 6)}
                         </a>
                       ) : (
                         <span
                           key={nid}
-                          className="rounded border border-slate-300 px-1 py-0.5 font-mono text-[10px] text-slate-500 dark:border-zinc-700 dark:text-zinc-500"
+                          className="rounded border border-[#dad3c4] px-1.5 py-0.5 font-mono text-[10px] text-[#8c877c] dark:border-[#2a2f3c] dark:text-[#6f6b63]"
                         >
                           #{nid.slice(0, 6)}
                         </span>
@@ -115,33 +115,33 @@ export function DailyBriefCard({
                     })}
                   </div>
                 </div>
-                <p className="mt-1 text-slate-700 dark:text-zinc-300">{item.note}</p>
+                <p className="mt-1.5 leading-relaxed text-[#464037] dark:text-[#ccc6ba]">{item.note}</p>
               </div>
             ))}
           </div>
         </div>
       ) : null}
 
-      <div className="grid gap-3 border-t border-slate-200 pt-3 text-xs dark:border-zinc-800 md:grid-cols-2">
+      <div className="grid gap-3 border-t border-[#e8e2d6] pt-3.5 text-xs dark:border-[#20242e] md:grid-cols-2">
         <div>
-          <div className="font-mono text-[11px] uppercase tracking-wider text-red-600 dark:text-red-400">
+          <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-red-600 dark:text-red-400">
             Key Risks
           </div>
-          <ul className="mt-1.5 space-y-1 text-slate-700 dark:text-zinc-300">
+          <ul className="mt-1.5 space-y-1 text-[#464037] dark:text-[#ccc6ba]">
             {risks.length === 0 ? (
-              <li className="text-slate-500 dark:text-zinc-400">n/a</li>
+              <li className="text-[#787164] dark:text-[#8c877c]">n/a</li>
             ) : (
               risks.map((r) => <li key={r}>• {r}</li>)
             )}
           </ul>
         </div>
         <div>
-          <div className="font-mono text-[11px] uppercase tracking-wider text-sky-600 dark:text-sky-400">
+          <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-champagne-700 dark:text-champagne-300">
             Watchlist Focus
           </div>
-          <ul className="mt-1.5 space-y-1 text-slate-700 dark:text-zinc-300">
+          <ul className="mt-1.5 space-y-1 text-[#464037] dark:text-[#ccc6ba]">
             {actions.length === 0 ? (
-              <li className="text-slate-500 dark:text-zinc-400">n/a</li>
+              <li className="text-[#787164] dark:text-[#8c877c]">n/a</li>
             ) : (
               actions.map((a) => <li key={a}>• {a}</li>)
             )}
