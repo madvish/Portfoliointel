@@ -1,6 +1,6 @@
 {
   "source": "yfinance",
-  "as_of": "2026-12-03T18:37:43+05:30",
+  "as_of": "2026-12-03T18:42:22+05:30",
   "freshness": "fresh",
   "series": {
     "^NSEI": {
@@ -43,7 +43,7 @@
         25648.5
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T18:37:43+05:30",
+      "as_of": "2026-12-03T18:42:22+05:30",
       "freshness": "fresh",
       "reason": null,
       "history_1y": [
@@ -1073,7 +1073,7 @@
         83367.37
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T18:37:43+05:30",
+      "as_of": "2026-12-03T18:42:22+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -1117,7 +1117,7 @@
         15.31
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T18:37:43+05:30",
+      "as_of": "2026-12-03T18:42:22+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -1161,7 +1161,7 @@
         7401.26
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T18:37:43+05:30",
+      "as_of": "2026-12-03T18:42:22+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -1205,17 +1205,17 @@
         24689.01
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T18:37:43+05:30",
+      "as_of": "2026-12-03T18:42:22+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "DX-Y.NYB": {
       "symbol": "DX-Y.NYB",
       "label": "US Dollar Index (DXY)",
-      "last": 104.86,
-      "change_1d_pct": 0.02,
-      "change_1m_pct": 2.94,
-      "change_1y_pct": 6.08,
+      "last": 104.89,
+      "change_1d_pct": 0.05,
+      "change_1m_pct": 2.96,
+      "change_1y_pct": 6.11,
       "sparkline": [
         101.61,
         101.81,
@@ -1246,10 +1246,10 @@
         104.39,
         104.72,
         104.84,
-        104.86
+        104.89
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T18:37:43+05:30",
+      "as_of": "2026-12-03T18:42:22+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -1293,17 +1293,17 @@
         5.08
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T18:37:43+05:30",
+      "as_of": "2026-12-03T18:42:22+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "BZ=F": {
       "symbol": "BZ=F",
       "label": "Brent Crude",
-      "last": 91.04,
-      "change_1d_pct": -4.5,
-      "change_1m_pct": -12.12,
-      "change_1y_pct": 45.27,
+      "last": 90.99,
+      "change_1d_pct": -4.55,
+      "change_1m_pct": -12.17,
+      "change_1y_pct": 45.19,
       "sparkline": [
         113.17,
         116.72,
@@ -1334,20 +1334,20 @@
         95.66,
         94.79,
         95.33,
-        91.04
+        90.99
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T18:37:43+05:30",
+      "as_of": "2026-12-03T18:42:22+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "GC=F": {
       "symbol": "GC=F",
       "label": "Gold",
-      "last": 3779.3,
-      "change_1d_pct": 2.71,
-      "change_1m_pct": -4.09,
-      "change_1y_pct": -10.71,
+      "last": 3778.7,
+      "change_1d_pct": 2.7,
+      "change_1m_pct": -4.1,
+      "change_1y_pct": -10.72,
       "sparkline": [
         4060.4,
         4007.9,
@@ -1378,10 +1378,10 @@
         3665.8,
         3627.7,
         3679.5,
-        3779.3
+        3778.7
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T18:37:43+05:30",
+      "as_of": "2026-12-03T18:42:22+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -1425,7 +1425,7 @@
         92.96
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T18:37:43+05:30",
+      "as_of": "2026-12-03T18:42:22+05:30",
       "freshness": "fresh",
       "reason": null
     }
