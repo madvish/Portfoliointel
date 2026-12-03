@@ -127,7 +127,8 @@ def _post_chat_completion(
                 # Some free endpoints reject response_format; retry without it
                 body = {k: v for k, v in body.items() if k != "response_format"}
                 resp = requests.post(endpoint, headers=headers, json=body, timeout=timeout_sec)
-            resp.raise_for_status()
+            if resp.status_code >= 400:
+                raise RuntimeError(f"HTTP {resp.status_code}")
             payload = resp.json()
             choices = payload.get("choices") or []
             if not choices:
@@ -138,7 +139,8 @@ def _post_chat_completion(
             return content
         except Exception as exc:  # noqa: BLE001
             # Never propagate raw request headers or API key in error messages
-            last_err = RuntimeError(f"{provider.get('name', 'provider')}: {exc.__class__.__name__}")
+            detail = str(exc) if isinstance(exc, RuntimeError) else exc.__class__.__name__
+            last_err = RuntimeError(f"{provider.get('name', 'provider')}: {detail}")
             if attempt < max_retries:
                 time.sleep(1.0)
                 continue
@@ -165,9 +167,11 @@ def complete_json(
     for provider in providers:
         if not isinstance(provider, dict):
             continue
+        name = str(provider.get("name", "unknown"))
         env_name = str(provider.get("api_key_env", "")).strip()
         api_key = os.environ.get(env_name, "").strip() if env_name else ""
         if not api_key:
+            print(f"llm: skip {name} ({env_name or 'key'} unset)")
             continue
 
         try:
@@ -183,13 +187,15 @@ def complete_json(
             parsed = json.loads(cleaned)
             errors = validate_json_schema(parsed, schema)
             if errors:
+                print(f"llm: {name} schema validation failed: {errors[0]}")
                 continue
             return {
                 "data": parsed,
-                "provider": str(provider.get("name", "unknown")),
+                "provider": name,
                 "model": str(provider.get("model", "unknown")),
             }
-        except Exception:  # noqa: BLE001
+        except Exception as exc:  # noqa: BLE001
+            print(f"llm: {name} failed: {exc}")
             continue
 
     return None

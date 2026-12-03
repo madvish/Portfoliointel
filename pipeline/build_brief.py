@@ -379,7 +379,9 @@ def run_build_brief(
 
     system_prompt = build_system_prompt(voice_path)
     user_prompt = (
-        "Generate today's concise portfolio brief JSON strictly from this data:\n"
+        "Return ONLY a valid JSON object matching this exact schema (use ONLY numbers present in the data; do not invent any counts, dates, horizons, or targets):\n"
+        '{"macro_summary":"string (<=120 words)","holdings_impact":[{"ticker":"TICKER","note":"string (<=40 words)","news_ids":["news_id"]}],"risks":["string"],"watchlist_actions":["string"]}\n\n'
+        "Supplied data:\n"
         + json.dumps(input_payload, ensure_ascii=False)
     )
 
@@ -394,6 +396,7 @@ def run_build_brief(
             llm_res["data"], allowed_numbers, valid_news_ids=valid_news_ids
         )
         if not sanitized["macro_summary"]:
+            print("brief: LLM macro_summary stripped by number-check guardrail; falling back to template")
             # If number-check stripped the whole summary, safely fall back to template
             brief = build_template_brief(input_payload, as_of=as_of, freshness="fresh")
         else:
@@ -427,7 +430,7 @@ def run_build_brief(
                 stock_allowed = collect_allowed_numbers(stock_ctx)
                 stock_res = complete_fn(
                     system_prompt,
-                    f"Write one concise <=40-word note for {ticker} citing news_ids:\n{json.dumps(stock_ctx)}",
+                    f'Return ONLY JSON {{"note":"string (<=40 words)","news_ids":["id"]}} for {ticker} using ONLY supplied numbers:\n{json.dumps(stock_ctx)}',
                     TICKER_NOTE_SCHEMA,
                     config_path=llm_config_path,
                 )
