@@ -1,11 +1,11 @@
 {
   "source": "deterministic-template",
-  "as_of": "2026-12-03T18:42:42+05:30",
+  "as_of": "2026-12-03T18:47:44+05:30",
   "freshness": "fresh",
   "generated_by": "template",
   "provider": "none",
   "model": "deterministic-template",
-  "macro_summary": "Known market backdrop: Nifty 50 at 25648.5 (-0.08% 1D); India VIX at 15.31 (-4.91% 1D); US 10Y at 5.08 (+0.59% 1D); Brent at 90.99 (-4.55% 1D); USD/INR at 92.96 (+0.46% 1D). Inference: near-term positioning should stay anchored to earnings-revising stocks rather than macro beta alone, given limited cross-asset visibility.",
+  "macro_summary": "Known market backdrop: Nifty 50 at 25648.5 (-0.08% 1D); India VIX at 15.31 (-4.91% 1D); US 10Y at 5.08 (+0.59% 1D); Brent at 90.88 (-4.67% 1D); USD/INR at 92.96 (+0.46% 1D). Inference: near-term positioning should stay anchored to earnings-revising stocks rather than macro beta alone, given limited cross-asset visibility.",
   "holdings_impact": [
     {
       "ticker": "HDFCBANK",
