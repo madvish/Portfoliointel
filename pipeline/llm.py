@@ -128,7 +128,14 @@ def _post_chat_completion(
                 body = {k: v for k, v in body.items() if k != "response_format"}
                 resp = requests.post(endpoint, headers=headers, json=body, timeout=timeout_sec)
             if resp.status_code >= 400:
-                raise RuntimeError(f"HTTP {resp.status_code}")
+                err_msg = ""
+                try:
+                    err_obj = resp.json()
+                    if isinstance(err_obj, dict):
+                        err_msg = str((err_obj.get("error") or {}).get("message", ""))[:100]
+                except Exception:  # noqa: BLE001
+                    pass
+                raise RuntimeError(f"HTTP {resp.status_code} {err_msg}".strip())
             payload = resp.json()
             choices = payload.get("choices") or []
             if not choices:
@@ -154,6 +161,7 @@ def complete_json(
     schema: dict[str, Any],
     *,
     config_path: Path | None = None,
+    diagnostics: list[str] | None = None,
 ) -> dict[str, Any] | None:
     """
     Call ordered OpenAI-compatible providers until one returns schema-valid JSON.
@@ -171,7 +179,10 @@ def complete_json(
         env_name = str(provider.get("api_key_env", "")).strip()
         api_key = os.environ.get(env_name, "").strip() if env_name else ""
         if not api_key:
-            print(f"llm: skip {name} ({env_name or 'key'} unset)")
+            msg = f"{name}: {env_name or 'key'} unset"
+            print(f"llm: skip {msg}")
+            if diagnostics is not None:
+                diagnostics.append(msg)
             continue
 
         try:
@@ -187,7 +198,10 @@ def complete_json(
             parsed = json.loads(cleaned)
             errors = validate_json_schema(parsed, schema)
             if errors:
-                print(f"llm: {name} schema validation failed: {errors[0]}")
+                msg = f"{name}: schema error ({errors[0]})"
+                print(f"llm: {msg}")
+                if diagnostics is not None:
+                    diagnostics.append(msg)
                 continue
             return {
                 "data": parsed,
@@ -195,7 +209,10 @@ def complete_json(
                 "model": str(provider.get("model", "unknown")),
             }
         except Exception as exc:  # noqa: BLE001
-            print(f"llm: {name} failed: {exc}")
+            msg = f"{exc}"
+            print(f"llm: {name} failed: {msg}")
+            if diagnostics is not None:
+                diagnostics.append(msg)
             continue
 
     return None

@@ -389,14 +389,26 @@ def run_build_brief(
     max_per_stock = int(llm_cfg.get("max_per_stock_calls", 10))
 
     # 1 main brief call
-    llm_res = complete_fn(system_prompt, user_prompt, BRIEF_SCHEMA, config_path=llm_config_path)
+    diagnostics: list[str] = []
+    if complete_fn is complete_json:
+        llm_res = complete_fn(
+            system_prompt,
+            user_prompt,
+            BRIEF_SCHEMA,
+            config_path=llm_config_path,
+            diagnostics=diagnostics,
+        )
+    else:
+        llm_res = complete_fn(system_prompt, user_prompt, BRIEF_SCHEMA, config_path=llm_config_path)
 
+    fallback_reason: str | None = None
     if llm_res and isinstance(llm_res.get("data"), dict):
         sanitized = _sanitize_llm_brief(
             llm_res["data"], allowed_numbers, valid_news_ids=valid_news_ids
         )
         if not sanitized["macro_summary"]:
-            print("brief: LLM macro_summary stripped by number-check guardrail; falling back to template")
+            fallback_reason = "LLM macro_summary stripped by number-check guardrail"
+            print(f"brief: {fallback_reason}; falling back to template")
             # If number-check stripped the whole summary, safely fall back to template
             brief = build_template_brief(input_payload, as_of=as_of, freshness="fresh")
         else:
@@ -481,13 +493,19 @@ def run_build_brief(
             "entries": cache_entries,
         },
     )
+    meta_reason = f"generated_by={brief['generated_by']} ({brief['model']})"
+    if fallback_reason:
+        meta_reason = f"{meta_reason} | {fallback_reason}"
+    elif brief["generated_by"] == "template" and diagnostics:
+        meta_reason = f"{meta_reason} | {'; '.join(diagnostics[:3])}"
+
     update_meta(
         "brief",
         source=str(brief["source"]),
         as_of=as_of,
         freshness=str(brief["freshness"]),
         count=len(brief["holdings_impact"]),
-        reason=f"generated_by={brief['generated_by']} ({brief['model']})",
+        reason=meta_reason,
         data_dir=data_dir,
     )
     return brief
