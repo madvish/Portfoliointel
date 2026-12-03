@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import ast
 import json
+import sys
 from datetime import datetime
 from pathlib import Path
 
@@ -58,6 +59,10 @@ def test_pipeline_fstrings_compatible_with_python_311() -> None:
     for py_file in pipeline_dir.rglob("*.py"):
         source = py_file.read_text(encoding="utf-8")
         tree = ast.parse(source)
+        # Python < 3.12 enforces this at parse time; FormattedValue offsets span the whole
+        # JoinedStr prior to PEP 701 (3.12), so segment-check only on 3.12+.
+        if sys.version_info < (3, 12):
+            continue
         for node in ast.walk(tree):
             if isinstance(node, ast.JoinedStr):
                 for part in node.values:
