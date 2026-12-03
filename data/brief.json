@@ -1,11 +1,11 @@
 {
   "source": "deterministic-template",
-  "as_of": "2026-12-03T18:56:59+05:30",
+  "as_of": "2026-12-03T19:02:58+05:30",
   "freshness": "fresh",
   "generated_by": "template",
   "provider": "none",
   "model": "deterministic-template",
-  "macro_summary": "Known market backdrop: Nifty 50 at 25648.5 (-0.08% 1D); India VIX at 15.31 (-4.91% 1D); US 10Y at 5.08 (+0.59% 1D); Brent at 90.84 (-4.71% 1D); USD/INR at 92.96 (+0.46% 1D). Inference: near-term positioning should stay anchored to earnings-revising stocks rather than macro beta alone, given limited cross-asset visibility.",
+  "macro_summary": "Known market backdrop: Nifty 50 at 25648.5 (-0.08% 1D); India VIX at 15.31 (-4.91% 1D); US 10Y at 5.08 (+0.59% 1D); Brent at 90.8 (-4.75% 1D); USD/INR at 92.96 (+0.46% 1D). Inference: near-term positioning should stay anchored to earnings-revising stocks rather than macro beta alone, given limited cross-asset visibility.",
   "holdings_impact": [
     {
       "ticker": "HDFCBANK",
@@ -14,15 +14,6 @@
         "02d366fdc84d",
         "0607230b64ab",
         "4de3272ff7a6"
-      ]
-    },
-    {
-      "ticker": "COALINDIA",
-      "note": "Known: guidance headline (sentiment +0.25). Inference: Potentially material to forward estimates pending unit-economics check.",
-      "news_ids": [
-        "d2b5d34f0b0a",
-        "499a25bdc045",
-        "287a082cca75"
       ]
     },
     {
@@ -35,20 +26,11 @@
       ]
     },
     {
-      "ticker": "SBIN",
+      "ticker": "BHEL",
       "note": "Known: guidance headline (sentiment +0.00). Inference: Potentially material to forward estimates pending unit-economics check.",
       "news_ids": [
-        "9c665afd6f3c",
-        "893e57773e59",
-        "129d14d5088f"
-      ]
-    },
-    {
-      "ticker": "LUPIN",
-      "note": "Known: USFDA headline (sentiment +0.45). Inference: Potentially material to forward estimates pending unit-economics check.",
-      "news_ids": [
-        "33d1d5e768b0",
-        "d61b982c23a8"
+        "5b52dff9d229",
+        "a2a1053ccadb"
       ]
     },
     {
@@ -60,19 +42,31 @@
       ]
     },
     {
-      "ticker": "BHEL",
-      "note": "Known: regulatory headline (sentiment +0.00). Inference: Potentially material to forward estimates pending unit-economics check.",
+      "ticker": "KOTAKBANK",
+      "note": "Known: management headline (sentiment -0.40). Inference: Low immediate earnings materiality; monitor for follow-through.",
       "news_ids": [
-        "7ea9d6fd3a80",
-        "a2a1053ccadb"
+        "f87394b91719"
       ]
     },
     {
-      "ticker": "SHRIRAMFIN",
-      "note": "Known: results headline (sentiment +0.45). Inference: Potentially material to forward estimates pending unit-economics check.",
+      "ticker": "COALINDIA",
+      "note": "Known: guidance headline (sentiment +0.25). Inference: Potentially material to forward estimates pending unit-economics check.",
       "news_ids": [
-        "ef6dbdd7f636",
-        "a3a588cfc258"
+        "d2b5d34f0b0a"
+      ]
+    },
+    {
+      "ticker": "BANKBARODA",
+      "note": "Known: regulatory headline (sentiment +0.00). Inference: Potentially material to forward estimates pending unit-economics check.",
+      "news_ids": [
+        "f30d881e3a3a"
+      ]
+    },
+    {
+      "ticker": "FORCEMOT",
+      "note": "Known: guidance headline (sentiment +0.00). Inference: Potentially material to forward estimates pending unit-economics check.",
+      "news_ids": [
+        "23cf8b1410ef"
       ]
     }
   ],
@@ -80,7 +74,7 @@
     "KOTAKBANK: management risk flagged in [f87394b91719] (sentiment -0.4).",
     "HDFCBANK: regulatory risk flagged in [0607230b64ab] (sentiment 0.0).",
     "BANKBARODA: regulatory risk flagged in [f30d881e3a3a] (sentiment 0.0).",
-    "LUPIN: USFDA risk flagged in [33d1d5e768b0] (sentiment 0.45)."
+    "SUNPHARMA: regulatory risk flagged in [8e17a8734903] (sentiment 0.0)."
   ],
   "watchlist_actions": [
     "PIIND: T2 implied upside +34.51% vs LTP 1646.4; validate variant view and catalyst before sizing.",
