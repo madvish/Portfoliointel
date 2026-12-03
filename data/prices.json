@@ -1,6 +1,6 @@
 {
   "source": "yfinance",
-  "as_of": "2026-12-03T16:59:11+05:30",
+  "as_of": "2026-12-03T17:09:37+05:30",
   "freshness": "fresh",
   "items": {
     "BEL": {
@@ -10,6 +10,7 @@
       "day_change_pct": 1.6,
       "high_52w": 473.45,
       "low_52w": 354.55,
+      "avg_turnover_cr_20d": 487.56,
       "history_1y": [
         {
           "date": "2025-12-03",
@@ -1001,7 +1002,7 @@
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T16:59:11+05:30",
+      "as_of": "2026-12-03T17:09:37+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -1012,6 +1013,7 @@
       "day_change_pct": 0.86,
       "high_52w": 26450.0,
       "low_52w": 16184.0,
+      "avg_turnover_cr_20d": 224.45,
       "history_1y": [
         {
           "date": "2025-12-03",
@@ -2003,7 +2005,7 @@
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T16:59:11+05:30",
+      "as_of": "2026-12-03T17:09:37+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -2014,6 +2016,7 @@
       "day_change_pct": -0.72,
       "high_52w": 923.65,
       "low_52w": 531.8,
+      "avg_turnover_cr_20d": 149.53,
       "history_1y": [
         {
           "date": "2025-12-03",
@@ -3001,7 +3004,7 @@
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T16:59:11+05:30",
+      "as_of": "2026-12-03T17:09:37+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -3012,6 +3015,7 @@
       "day_change_pct": -0.17,
       "high_52w": 1952.5,
       "low_52w": 1299.4,
+      "avg_turnover_cr_20d": 292.52,
       "history_1y": [
         {
           "date": "2025-12-03",
@@ -4003,7 +4007,7 @@
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T16:59:11+05:30",
+      "as_of": "2026-12-03T17:09:37+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -4014,6 +4018,7 @@
       "day_change_pct": -0.16,
       "high_52w": 464.0,
       "low_52w": 239.17,
+      "avg_turnover_cr_20d": 392.02,
       "history_1y": [
         {
           "date": "2025-12-03",
@@ -5005,7 +5010,7 @@
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T16:59:11+05:30",
+      "as_of": "2026-12-03T17:09:37+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -5016,6 +5021,7 @@
       "day_change_pct": -1.54,
       "high_52w": 1234.7,
       "low_52w": 933.9,
+      "avg_turnover_cr_20d": 1899.43,
       "history_1y": [
         {
           "date": "2025-12-03",
@@ -6007,7 +6013,7 @@
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T16:59:11+05:30",
+      "as_of": "2026-12-03T17:09:37+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -6018,6 +6024,7 @@
       "day_change_pct": 0.89,
       "high_52w": 8360.0,
       "low_52w": 6442.0,
+      "avg_turnover_cr_20d": 574.75,
       "history_1y": [
         {
           "date": "2025-12-03",
@@ -7009,7 +7016,7 @@
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T16:59:11+05:30",
+      "as_of": "2026-12-03T17:09:37+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -7020,6 +7027,7 @@
       "day_change_pct": -0.42,
       "high_52w": 1685.1,
       "low_52w": 1187.6,
+      "avg_turnover_cr_20d": 2974.51,
       "history_1y": [
         {
           "date": "2025-12-03",
@@ -8011,7 +8019,7 @@
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T16:59:11+05:30",
+      "as_of": "2026-12-03T17:09:37+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -8022,6 +8030,7 @@
       "day_change_pct": 0.49,
       "high_52w": 4440.0,
       "low_52w": 3288.1,
+      "avg_turnover_cr_20d": 849.42,
       "history_1y": [
         {
           "date": "2025-12-03",
@@ -9013,7 +9022,7 @@
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T16:59:11+05:30",
+      "as_of": "2026-12-03T17:09:37+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -9024,6 +9033,7 @@
       "day_change_pct": -0.4,
       "high_52w": 325.5,
       "low_52w": 223.82,
+      "avg_turnover_cr_20d": 409.69,
       "history_1y": [
         {
           "date": "2025-12-03",
@@ -10015,7 +10025,7 @@
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T16:59:11+05:30",
+      "as_of": "2026-12-03T17:09:37+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -10026,6 +10036,7 @@
       "day_change_pct": 0.26,
       "high_52w": 2046.9,
       "low_52w": 1583.7,
+      "avg_turnover_cr_20d": 451.93,
       "history_1y": [
         {
           "date": "2025-12-03",
@@ -11017,7 +11028,7 @@
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T16:59:11+05:30",
+      "as_of": "2026-12-03T17:09:37+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -11028,6 +11039,7 @@
       "day_change_pct": 1.1,
       "high_52w": 307.5,
       "low_52w": 218.53,
+      "avg_turnover_cr_20d": 324.66,
       "history_1y": [
         {
           "date": "2025-12-03",
@@ -12019,7 +12031,7 @@
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T16:59:11+05:30",
+      "as_of": "2026-12-03T17:09:37+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -12030,6 +12042,7 @@
       "day_change_pct": 0.45,
       "high_52w": 1008.0,
       "low_52w": 669.2,
+      "avg_turnover_cr_20d": 3616.64,
       "history_1y": [
         {
           "date": "2025-12-03",
@@ -13021,7 +13034,7 @@
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T16:59:11+05:30",
+      "as_of": "2026-12-03T17:09:37+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -13032,6 +13045,7 @@
       "day_change_pct": -1.74,
       "high_52w": 509.0,
       "low_52w": 346.5,
+      "avg_turnover_cr_20d": 387.29,
       "history_1y": [
         {
           "date": "2025-12-03",
@@ -14023,7 +14037,7 @@
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T16:59:11+05:30",
+      "as_of": "2026-12-03T17:09:37+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -14034,6 +14048,7 @@
       "day_change_pct": -0.18,
       "high_52w": 173.27,
       "low_52w": 102.82,
+      "avg_turnover_cr_20d": 360.88,
       "history_1y": [
         {
           "date": "2025-12-03",
@@ -15025,7 +15040,7 @@
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T16:59:11+05:30",
+      "as_of": "2026-12-03T17:09:37+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -15036,6 +15051,7 @@
       "day_change_pct": -0.59,
       "high_52w": 445.15,
       "low_52w": 259.3,
+      "avg_turnover_cr_20d": 221.5,
       "history_1y": [
         {
           "date": "2025-12-03",
@@ -16027,7 +16043,7 @@
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T16:59:11+05:30",
+      "as_of": "2026-12-03T17:09:37+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -16038,6 +16054,7 @@
       "day_change_pct": 0.4,
       "high_52w": 414.4,
       "low_52w": 292.05,
+      "avg_turnover_cr_20d": 327.07,
       "history_1y": [
         {
           "date": "2025-12-03",
@@ -17029,7 +17046,7 @@
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T16:59:11+05:30",
+      "as_of": "2026-12-03T17:09:37+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -17040,6 +17057,7 @@
       "day_change_pct": -0.41,
       "high_52w": 491.25,
       "low_52w": 372.2,
+      "avg_turnover_cr_20d": 376.55,
       "history_1y": [
         {
           "date": "2025-12-03",
@@ -18031,7 +18049,7 @@
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T16:59:11+05:30",
+      "as_of": "2026-12-03T17:09:37+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -18042,6 +18060,7 @@
       "day_change_pct": 0.12,
       "high_52w": 464.9,
       "low_52w": 319.1,
+      "avg_turnover_cr_20d": 296.22,
       "history_1y": [
         {
           "date": "2025-12-03",
@@ -19033,7 +19052,7 @@
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T16:59:11+05:30",
+      "as_of": "2026-12-03T17:09:37+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -19044,6 +19063,7 @@
       "day_change_pct": -1.05,
       "high_52w": 408.0,
       "low_52w": 251.5,
+      "avg_turnover_cr_20d": 366.72,
       "history_1y": [
         {
           "date": "2025-12-03",
@@ -20035,7 +20055,7 @@
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T16:59:11+05:30",
+      "as_of": "2026-12-03T17:09:37+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -20046,6 +20066,7 @@
       "day_change_pct": -1.18,
       "high_52w": 1780.1,
       "low_52w": 1030.0,
+      "avg_turnover_cr_20d": 444.32,
       "history_1y": [
         {
           "date": "2025-12-03",
@@ -21037,7 +21058,7 @@
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T16:59:11+05:30",
+      "as_of": "2026-12-03T17:09:37+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -21048,6 +21069,7 @@
       "day_change_pct": -0.97,
       "high_52w": 2529.5,
       "low_52w": 1892.9,
+      "avg_turnover_cr_20d": 189.11,
       "history_1y": [
         {
           "date": "2025-12-03",
@@ -22039,7 +22061,7 @@
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T16:59:11+05:30",
+      "as_of": "2026-12-03T17:09:37+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -22050,6 +22072,7 @@
       "day_change_pct": 0.8,
       "high_52w": 2484.9,
       "low_52w": 1758.2,
+      "avg_turnover_cr_20d": 414.7,
       "history_1y": [
         {
           "date": "2025-12-03",
@@ -23041,7 +23064,7 @@
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T16:59:11+05:30",
+      "as_of": "2026-12-03T17:09:37+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -23052,6 +23075,7 @@
       "day_change_pct": -0.39,
       "high_52w": 525.2,
       "low_52w": 345.5,
+      "avg_turnover_cr_20d": 921.27,
       "history_1y": [
         {
           "date": "2025-12-03",
@@ -24043,7 +24067,7 @@
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T16:59:11+05:30",
+      "as_of": "2026-12-03T17:09:37+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -24054,6 +24078,7 @@
       "day_change_pct": 1.6,
       "high_52w": 3432.1,
       "low_52w": 1568.4,
+      "avg_turnover_cr_20d": 311.05,
       "history_1y": [
         {
           "date": "2025-12-03",
@@ -25045,7 +25070,7 @@
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T16:59:11+05:30",
+      "as_of": "2026-12-03T17:09:37+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -25056,6 +25081,7 @@
       "day_change_pct": -0.96,
       "high_52w": 167.87,
       "low_52w": 99.61,
+      "avg_turnover_cr_20d": 59.47,
       "history_1y": [
         {
           "date": "2025-12-03",
@@ -26047,7 +26073,7 @@
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T16:59:11+05:30",
+      "as_of": "2026-12-03T17:09:37+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -26058,6 +26084,7 @@
       "day_change_pct": -0.49,
       "high_52w": 1153.7,
       "low_52w": 810.1,
+      "avg_turnover_cr_20d": 699.14,
       "history_1y": [
         {
           "date": "2025-12-03",
@@ -27049,7 +27076,7 @@
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T16:59:11+05:30",
+      "as_of": "2026-12-03T17:09:37+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -27060,6 +27087,7 @@
       "day_change_pct": 0.84,
       "high_52w": 211.99,
       "low_52w": 137.3,
+      "avg_turnover_cr_20d": 209.09,
       "history_1y": [
         {
           "date": "2025-12-03",
@@ -28051,7 +28079,7 @@
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-03T16:59:11+05:30",
+      "as_of": "2026-12-03T17:09:37+05:30",
       "freshness": "fresh",
       "reason": null
     }

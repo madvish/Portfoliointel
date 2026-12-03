@@ -27,6 +27,7 @@ export interface PriceItem {
   day_change_pct: number | null;
   high_52w: number | null;
   low_52w: number | null;
+  avg_turnover_cr_20d?: number | null;
   history_1y: DailyClosePoint[];
   source: string;
   as_of: string | null;
@@ -46,6 +47,7 @@ export interface MacroSeriesItem {
   change_1m_pct: number | null;
   change_1y_pct: number | null;
   sparkline: number[];
+  history_1y?: DailyClosePoint[];
   source: string;
   as_of: string | null;
   freshness: FreshnessStatus;
@@ -128,4 +130,16 @@ export interface BriefPayload extends DataEnvelope {
   holdings_impact: BriefImpactItem[];
   risks: string[];
   watchlist_actions: string[];
+}
+
+export interface FactorDescriptor {
+  key: string;
+  label: string;
+  macro_symbol: string | null;
+}
+
+export interface FactorMapPayload extends DataEnvelope {
+  factors: FactorDescriptor[];
+  sector_defaults: Record<string, Record<string, number>>;
+  tickers: Record<string, Record<string, number>>;
 }

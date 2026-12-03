@@ -140,6 +140,15 @@ def run_fetch_macro(*, data_dir: Path = DATA_DIR) -> dict[str, Any]:
                 else []
             )
             item = build_macro_series_item(symbol, label, closes, as_of, "yfinance")
+            if symbol == "^NSEI" and hist is not None and not hist.empty and "Close" in hist.columns:
+                history_1y: list[dict[str, Any]] = []
+                for idx, val in hist["Close"].dropna().items():
+                    c = safe_float(val)
+                    if c is None:
+                        continue
+                    date_str = idx.strftime("%Y-%m-%d") if hasattr(idx, "strftime") else str(idx)[:10]
+                    history_1y.append({"date": date_str, "close": c})
+                item["history_1y"] = history_1y
             if item["freshness"] == "fresh":
                 fresh_count += 1
             elif item.get("reason"):

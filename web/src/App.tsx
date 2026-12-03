@@ -9,6 +9,12 @@ import {
   saveNumberScale,
   saveTheme,
 } from "./lib/storage/preferences";
+import {
+  loadConvictionWeights,
+  loadFactorOverrides,
+  saveConvictionWeights,
+  saveFactorOverrides,
+} from "./lib/storage/research";
 import { ConsolidationPage } from "./pages/ConsolidationPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { MacroPage } from "./pages/MacroPage";
@@ -17,12 +23,23 @@ import { PortfolioPage } from "./pages/PortfolioPage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { StockDetailPage } from "./pages/StockDetailPage";
 import type { MetaPayload } from "./types/data";
-import type { Holding, NumberScale, ThemeMode } from "./types/portfolio";
+import type {
+  ConvictionWeights,
+  Holding,
+  NumberScale,
+  ThemeMode,
+} from "./types/portfolio";
 
 export function App() {
   const [theme, setTheme] = useState<ThemeMode>(() => loadTheme());
   const [numberScale, setNumberScale] = useState<NumberScale>(() => loadNumberScale());
   const [holdings, setHoldings] = useState<Holding[]>(() => loadHoldings());
+  const [convictionWeights, setConvictionWeights] = useState<ConvictionWeights>(() =>
+    loadConvictionWeights(),
+  );
+  const [factorOverrides, setFactorOverrides] = useState<Record<string, Record<string, number>>>(
+    () => loadFactorOverrides(),
+  );
   const [meta, setMeta] = useState<MetaPayload | null>(null);
   const [metaLoading, setMetaLoading] = useState<boolean>(true);
   const [metaError, setMetaError] = useState<string | null>(null);
@@ -44,6 +61,14 @@ export function App() {
   useEffect(() => {
     saveHoldings(holdings);
   }, [holdings]);
+
+  useEffect(() => {
+    saveConvictionWeights(convictionWeights);
+  }, [convictionWeights]);
+
+  useEffect(() => {
+    saveFactorOverrides(factorOverrides);
+  }, [factorOverrides]);
 
   useEffect(() => {
     let active = true;
@@ -88,11 +113,34 @@ export function App() {
               />
             }
           />
-          <Route path="/stock/:ticker" element={<StockDetailPage />} />
-          <Route path="/macro" element={<MacroPage />} />
+          <Route
+            path="/stock/:ticker"
+            element={
+              <StockDetailPage
+                holdings={holdings}
+                convictionWeights={convictionWeights}
+                factorOverrides={factorOverrides}
+                theme={theme}
+              />
+            }
+          />
+          <Route
+            path="/macro"
+            element={<MacroPage holdings={holdings} factorOverrides={factorOverrides} />}
+          />
           <Route path="/news" element={<NewsPage holdings={holdings} />} />
           <Route path="/consolidation" element={<ConsolidationPage />} />
-          <Route path="/settings" element={<SettingsPage />} />
+          <Route
+            path="/settings"
+            element={
+              <SettingsPage
+                convictionWeights={convictionWeights}
+                onChangeConvictionWeights={setConvictionWeights}
+                factorOverrides={factorOverrides}
+                onChangeFactorOverrides={setFactorOverrides}
+              />
+            }
+          />
         </Routes>
       </AppShell>
     </HashRouter>

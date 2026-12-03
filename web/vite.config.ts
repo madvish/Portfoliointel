@@ -14,6 +14,7 @@ function normalizeBasePath(raw: string | undefined): string {
 
 function repoDataPlugin(basePath: string): Plugin {
   const repoDataDir = path.resolve(__dirname, "..", "data");
+  const factorMapFile = path.resolve(__dirname, "..", "pipeline", "config", "factor_map.json");
   const outDataDir = path.resolve(__dirname, "dist", "data");
 
   return {
@@ -22,6 +23,11 @@ function repoDataPlugin(basePath: string): Plugin {
       server.middlewares.use(`${basePath}data`, (req, res, next) => {
         const reqPath = (req.url ?? "/").split("?")[0] ?? "/";
         const safeRel = reqPath.replace(/^\/+/, "");
+        if (safeRel === "factor_map.json" && fs.existsSync(factorMapFile)) {
+          res.setHeader("Content-Type", "application/json; charset=utf-8");
+          fs.createReadStream(factorMapFile).pipe(res);
+          return;
+        }
         const resolved = path.resolve(repoDataDir, safeRel);
         if (!resolved.startsWith(repoDataDir) || !fs.existsSync(resolved) || fs.statSync(resolved).isDirectory()) {
           next();
@@ -32,8 +38,13 @@ function repoDataPlugin(basePath: string): Plugin {
       });
     },
     closeBundle() {
-      if (!fs.existsSync(repoDataDir)) return;
-      fs.cpSync(repoDataDir, outDataDir, { recursive: true });
+      if (fs.existsSync(repoDataDir)) {
+        fs.cpSync(repoDataDir, outDataDir, { recursive: true });
+      }
+      if (fs.existsSync(factorMapFile)) {
+        fs.mkdirSync(outDataDir, { recursive: true });
+        fs.copyFileSync(factorMapFile, path.join(outDataDir, "factor_map.json"));
+      }
     },
   };
 }

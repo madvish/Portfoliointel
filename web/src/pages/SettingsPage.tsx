@@ -1,7 +1,16 @@
 import { useEffect, useState } from "react";
 import { fetchDataFile } from "../lib/dataClient";
 import { formatIstTimestamp, isStale } from "../lib/format";
-import type { MetaPayload } from "../types/data";
+import { DEFAULT_CONVICTION_WEIGHTS } from "../lib/storage/research";
+import type { FactorMapPayload, MetaPayload } from "../types/data";
+import type { ConvictionWeights } from "../types/portfolio";
+
+interface SettingsPageProps {
+  convictionWeights: ConvictionWeights;
+  onChangeConvictionWeights: (next: ConvictionWeights) => void;
+  factorOverrides: Record<string, Record<string, number>>;
+  onChangeFactorOverrides: (next: Record<string, Record<string, number>>) => void;
+}
 
 const MANUAL_FORECAST_TEMPLATE = [
   "fiscal_year,revenue,ebitda,pat,eps,target_price,as_of,note",
@@ -9,6 +18,15 @@ const MANUAL_FORECAST_TEMPLATE = [
   "FY28E,142500.00,37000.00,24500.00,68.20,1850.00,2026-12-03T17:00:00+05:30,Leave unknown cells blank",
   "FY29E,161000.00,42500.00,28200.00,78.50,2050.00,2026-12-03T17:00:00+05:30,Save as data/forecasts/manual/<TICKER>.csv",
 ].join("\n");
+
+const WEIGHT_FIELDS: Array<{ key: keyof ConvictionWeights; label: string }> = [
+  { key: "upsideToTarget", label: "Upside to Target" },
+  { key: "forecastGrowth", label: "Forecast Growth (CAGR)" },
+  { key: "valuationVsHistory", label: "Valuation vs 1Y History" },
+  { key: "newsSentimentTrend", label: "News Sentiment Trend" },
+  { key: "momentum6m", label: "6M Momentum" },
+  { key: "liquidity", label: "Liquidity (20D Turnover)" },
+];
 
 function downloadTemplate() {
   const blob = new Blob([MANUAL_FORECAST_TEMPLATE], { type: "text/csv;charset=utf-8;" });
@@ -20,18 +38,49 @@ function downloadTemplate() {
   URL.revokeObjectURL(url);
 }
 
-export function SettingsPage() {
+export function SettingsPage({
+  convictionWeights,
+  onChangeConvictionWeights,
+  factorOverrides,
+  onChangeFactorOverrides,
+}: SettingsPageProps) {
   const [meta, setMeta] = useState<MetaPayload | null>(null);
+  const [factorMap, setFactorMap] = useState<FactorMapPayload | null>(null);
+  const [selectedTicker, setSelectedTicker] = useState("BEL");
 
   useEffect(() => {
     let active = true;
-    void fetchDataFile<MetaPayload>("meta.json").then((res) => {
-      if (active && res.data) setMeta(res.data);
+    void Promise.all([
+      fetchDataFile<MetaPayload>("meta.json"),
+      fetchDataFile<FactorMapPayload>("factor_map.json"),
+    ]).then(([mRes, fRes]) => {
+      if (!active) return;
+      if (mRes.data) setMeta(mRes.data);
+      if (fRes.data) {
+        setFactorMap(fRes.data);
+        const first = Object.keys(fRes.data.tickers).sort()[0];
+        if (first) setSelectedTicker(first);
+      }
     });
     return () => {
       active = false;
     };
   }, []);
+
+  const totalWeight = Object.values(convictionWeights).reduce((acc, v) => acc + v, 0);
+  const baseFactors = factorMap?.tickers?.[selectedTicker] ?? {};
+  const mergedFactors = { ...baseFactors, ...(factorOverrides[selectedTicker] ?? {}) };
+
+  const handleFactorEdit = (factorKey: string, val: number) => {
+    const clamped = Math.max(-2, Math.min(2, val));
+    onChangeFactorOverrides({
+      ...factorOverrides,
+      [selectedTicker]: {
+        ...(factorOverrides[selectedTicker] ?? {}),
+        [factorKey]: clamped,
+      },
+    });
+  };
 
   return (
     <div className="space-y-5">
@@ -40,9 +89,107 @@ export function SettingsPage() {
           Settings &amp; Diagnostics
         </h1>
         <p className="mt-1 text-xs text-slate-500 dark:text-zinc-400">
-          Dataset freshness diagnostics, Tier-1 manual forecast template, and upcoming Phase 5–6 weights/API key controls.
+          Conviction score weights, factor map overrides (localStorage), Tier-1 manual forecast template, and dataset freshness.
         </p>
       </div>
+
+      <section className="rounded border border-slate-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/60">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-zinc-200">
+              Conviction Score Weights (Normalized to 100%)
+            </h2>
+            <p className="mt-0.5 text-xs text-slate-500 dark:text-zinc-400">
+              Current sum: <strong className="font-mono">{totalWeight}</strong> (auto-normalized during scoring).
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onChangeConvictionWeights(DEFAULT_CONVICTION_WEIGHTS)}
+            className="rounded border border-slate-300 px-2.5 py-1 font-mono text-xs text-slate-700 hover:bg-slate-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900"
+          >
+            Reset Defaults
+          </button>
+        </div>
+
+        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {WEIGHT_FIELDS.map(({ key, label }) => (
+            <label key={key} className="flex items-center justify-between gap-2 rounded border border-slate-200 p-2.5 text-xs dark:border-zinc-800">
+              <span>{label}</span>
+              <input
+                type="number"
+                min={0}
+                max={100}
+                value={convictionWeights[key]}
+                onChange={(e) =>
+                  onChangeConvictionWeights({
+                    ...convictionWeights,
+                    [key]: Math.max(0, Number(e.target.value) || 0),
+                  })
+                }
+                className="w-16 rounded border border-slate-300 bg-slate-50 px-2 py-1 text-right font-mono dark:border-zinc-700 dark:bg-zinc-950"
+              />
+            </label>
+          ))}
+        </div>
+      </section>
+
+      <section className="rounded border border-slate-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/60">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-zinc-200">
+              Factor Sensitivity Map Overrides (localStorage)
+            </h2>
+            <p className="mt-0.5 text-xs text-slate-500 dark:text-zinc-400">
+              Defaults loaded from <code>pipeline/config/factor_map.json</code>. Override signed betas per ticker locally.
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            {factorMap ? (
+              <select
+                aria-label="Select ticker factor map"
+                value={selectedTicker}
+                onChange={(e) => setSelectedTicker(e.target.value)}
+                className="rounded border border-slate-300 bg-slate-50 px-2 py-1 font-mono text-xs dark:border-zinc-700 dark:bg-zinc-950"
+              >
+                {Object.keys(factorMap.tickers)
+                  .sort()
+                  .map((t) => (
+                    <option key={t} value={t}>
+                      {t}
+                    </option>
+                  ))}
+              </select>
+            ) : null}
+            <button
+              type="button"
+              onClick={() => onChangeFactorOverrides({})}
+              className="rounded border border-slate-300 px-2.5 py-1 font-mono text-xs text-slate-700 hover:bg-slate-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900"
+            >
+              Clear Overrides
+            </button>
+          </div>
+        </div>
+
+        {factorMap ? (
+          <div className="mt-3 grid gap-2 sm:grid-cols-3 lg:grid-cols-4">
+            {factorMap.factors.map((f) => (
+              <label key={f.key} className="flex items-center justify-between gap-2 rounded border border-slate-200 p-2 text-xs dark:border-zinc-800">
+                <span className="truncate">{f.label}</span>
+                <input
+                  type="number"
+                  step="0.05"
+                  min={-2}
+                  max={2}
+                  value={mergedFactors[f.key] ?? 0}
+                  onChange={(e) => handleFactorEdit(f.key, Number(e.target.value) || 0)}
+                  className="w-16 rounded border border-slate-300 bg-slate-50 px-1.5 py-1 text-right font-mono dark:border-zinc-700 dark:bg-zinc-950"
+                />
+              </label>
+            ))}
+          </div>
+        ) : null}
+      </section>
 
       <section className="rounded border border-slate-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/60">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -114,11 +261,6 @@ export function SettingsPage() {
             </table>
           </div>
         )}
-      </section>
-
-      <section className="rounded border border-slate-200 bg-white p-4 text-xs text-slate-500 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-400">
-        <span className="font-mono uppercase tracking-wider">Upcoming Controls:</span>{" "}
-        Conviction score weights, factor map overrides (Phase 5), and optional browser-only LLM API key (Phase 6) will appear here.
       </section>
     </div>
   );

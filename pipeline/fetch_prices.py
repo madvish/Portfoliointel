@@ -91,6 +91,17 @@ def build_price_item(ticker: str, hist: pd.DataFrame, as_of: str) -> dict[str, A
         date_str = idx.strftime("%Y-%m-%d") if hasattr(idx, "strftime") else str(idx)[:10]
         history_1y.append({"date": date_str, "close": close_val})
 
+    avg_turnover_cr_20d: float | None = None
+    if "Volume" in clean.columns:
+        recent = clean.tail(20)
+        turnovers = [
+            float(r["Close"]) * float(r["Volume"]) / 1e7
+            for _, r in recent.iterrows()
+            if safe_float(r["Close"]) is not None and safe_float(r["Volume"]) is not None and float(r["Volume"]) > 0
+        ]
+        if turnovers:
+            avg_turnover_cr_20d = round(sum(turnovers) / len(turnovers), 2)
+
     return {
         "ticker": ticker,
         "symbol": f"{ticker}.NS",
@@ -98,6 +109,7 @@ def build_price_item(ticker: str, hist: pd.DataFrame, as_of: str) -> dict[str, A
         "day_change_pct": day_change_pct,
         "high_52w": high_52w,
         "low_52w": low_52w,
+        "avg_turnover_cr_20d": avg_turnover_cr_20d,
         "history_1y": history_1y,
         "source": "yfinance",
         "as_of": as_of,
