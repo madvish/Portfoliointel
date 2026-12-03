@@ -89,3 +89,15 @@ export function formatNumber(
     maximumFractionDigits: 2,
   });
 }
+
+export function canRenderCanvas(): boolean {
+  if (typeof document === "undefined" || typeof ResizeObserver === "undefined") {
+    return false;
+  }
+  try {
+    const probe = document.createElement("canvas");
+    return Boolean(probe.getContext && probe.getContext("2d"));
+  } catch {
+    return false;
+  }
+}

@@ -1,5 +1,6 @@
 import { AreaSeries, ColorType, createChart } from "lightweight-charts";
 import { useEffect, useRef } from "react";
+import { canRenderCanvas } from "../lib/format";
 import type { DailyClosePoint } from "../types/data";
 import type { ThemeMode } from "../types/portfolio";
 
@@ -14,12 +15,7 @@ export function PriceChart({ ticker, history, theme }: PriceChartProps) {
 
   useEffect(() => {
     const el = containerRef.current;
-    if (!el || history.length < 2) return;
-
-    // Guard for headless test environments (jsdom) without ResizeObserver or 2D canvas
-    if (typeof ResizeObserver === "undefined") return;
-    const probeCanvas = document.createElement("canvas");
-    if (!probeCanvas.getContext || !probeCanvas.getContext("2d")) return;
+    if (!el || history.length < 2 || !canRenderCanvas()) return;
 
     const isDark = theme === "dark";
     const chart = createChart(el, {

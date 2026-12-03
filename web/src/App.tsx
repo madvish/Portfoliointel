@@ -129,7 +129,16 @@ export function App() {
             element={<MacroPage holdings={holdings} factorOverrides={factorOverrides} />}
           />
           <Route path="/news" element={<NewsPage holdings={holdings} />} />
-          <Route path="/consolidation" element={<ConsolidationPage />} />
+          <Route
+            path="/consolidation"
+            element={
+              <ConsolidationPage
+                holdings={holdings}
+                convictionWeights={convictionWeights}
+                factorOverrides={factorOverrides}
+              />
+            }
+          />
           <Route
             path="/settings"
             element={

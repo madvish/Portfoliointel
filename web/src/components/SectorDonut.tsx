@@ -1,7 +1,7 @@
 import { ArcElement, Chart as ChartJS, Legend, Tooltip } from "chart.js";
 import { Doughnut } from "react-chartjs-2";
 import type { ExposureBucket } from "../lib/analytics/portfolio";
-import { formatInr } from "../lib/format";
+import { canRenderCanvas, formatInr } from "../lib/format";
 import type { NumberScale } from "../types/portfolio";
 
 ChartJS.register(ArcElement, Tooltip, Legend);
@@ -65,8 +65,12 @@ export function SectorDonut({
       </div>
 
       <div className="mt-3 grid items-center gap-4 sm:grid-cols-[170px_1fr]">
-        <div className="mx-auto h-40 w-40">
-          <Doughnut data={data} options={options} />
+        <div className="mx-auto flex h-40 w-40 items-center justify-center">
+          {canRenderCanvas() ? (
+            <Doughnut data={data} options={options} />
+          ) : (
+            <span className="font-mono text-[11px] text-slate-400">Chart preview</span>
+          )}
         </div>
 
         <div className="space-y-1.5 text-xs">
