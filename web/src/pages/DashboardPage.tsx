@@ -1,22 +1,38 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { AlertsPanel } from "../components/AlertsPanel";
 import { DailyBriefCard } from "../components/DailyBriefCard";
 import { KpiCards } from "../components/KpiCards";
 import { MacroStrip } from "../components/MacroStrip";
 import { SectorDonut } from "../components/SectorDonut";
 import { Sparkline } from "../components/Sparkline";
+import { buildAlerts } from "../lib/analytics/alerts";
 import { analyzePortfolio } from "../lib/analytics/portfolio";
 import { fetchDataFile } from "../lib/dataClient";
 import { formatInr, formatIstTimestamp, formatSignedPct, isStale } from "../lib/format";
-import type { BriefPayload, ForecastsPayload, MacroPayload, NewsPayload, PricesPayload } from "../types/data";
+import type {
+  BriefPayload,
+  ForecastsPayload,
+  MacroPayload,
+  MetaPayload,
+  NewsPayload,
+  PricesPayload,
+} from "../types/data";
 import type { Holding, NumberScale } from "../types/portfolio";
 
 interface DashboardPageProps {
   holdings: Holding[];
   numberScale: NumberScale;
+  meta: MetaPayload | null;
+  metaError: string | null;
 }
 
-export function DashboardPage({ holdings, numberScale }: DashboardPageProps) {
+export function DashboardPage({
+  holdings,
+  numberScale,
+  meta,
+  metaError,
+}: DashboardPageProps) {
   const [macro, setMacro] = useState<MacroPayload | null>(null);
   const [macroLoading, setMacroLoading] = useState(true);
   const [macroError, setMacroError] = useState<string | null>(null);
@@ -69,6 +85,19 @@ export function DashboardPage({ holdings, numberScale }: DashboardPageProps) {
   const { summary } = useMemo(
     () => analyzePortfolio(holdings, priceItemsMap, prices?.as_of),
     [holdings, priceItemsMap, prices?.as_of],
+  );
+
+  const alerts = useMemo(
+    () =>
+      buildAlerts({
+        meta,
+        metaError,
+        holdings,
+        summary,
+        prices: priceItemsMap,
+        articles: news?.articles ?? [],
+      }),
+    [meta, metaError, holdings, summary, priceItemsMap, news],
   );
 
   return (
@@ -303,12 +332,15 @@ export function DashboardPage({ holdings, numberScale }: DashboardPageProps) {
         )}
       </section>
 
-      <DailyBriefCard
-        brief={brief}
-        articles={news?.articles ?? []}
-        loading={briefLoading}
-        error={briefError}
-      />
+      <div className="grid gap-4 lg:grid-cols-[2fr_1fr]">
+        <DailyBriefCard
+          brief={brief}
+          articles={news?.articles ?? []}
+          loading={briefLoading}
+          error={briefError}
+        />
+        <AlertsPanel alerts={alerts} />
+      </div>
     </div>
   );
 }

@@ -54,5 +54,16 @@ export default defineConfig(() => {
   return {
     base: basePath,
     plugins: [react(), repoDataPlugin(basePath)],
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            "react-vendor": ["react", "react-dom", "react-router-dom"],
+            "chart-vendor": ["chart.js", "react-chartjs-2"],
+            "tv-charts": ["lightweight-charts"],
+          },
+        },
+      },
+    },
   };
 });

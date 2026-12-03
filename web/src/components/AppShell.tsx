@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { NavLink } from "react-router-dom";
 import type { MetaPayload } from "../types/data";
 import type { NumberScale, ThemeMode } from "../types/portfolio";
@@ -35,13 +35,16 @@ export function AppShell({
   numberScale,
   onChangeNumberScale,
 }: AppShellProps) {
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 dark:bg-zinc-950 dark:text-zinc-100">
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/95">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2.5">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5">
           <div className="flex items-center gap-4">
             <NavLink
               to="/"
+              onClick={() => setMobileNavOpen(false)}
               className="flex items-center gap-2 font-mono text-sm font-bold tracking-tight text-slate-900 dark:text-zinc-100"
             >
               <span className="inline-block h-2 w-2 rounded-sm bg-sky-500" />
@@ -51,7 +54,7 @@ export function AppShell({
               </span>
             </NavLink>
 
-            <nav aria-label="Primary navigation" className="flex flex-wrap items-center gap-1">
+            <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
               {NAV_ITEMS.map((item) => (
                 <NavLink
                   key={item.to}
@@ -101,8 +104,43 @@ export function AppShell({
             >
               {theme === "dark" ? "LIGHT" : "DARK"}
             </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileNavOpen((prev) => !prev)}
+              aria-expanded={mobileNavOpen}
+              aria-label="Toggle navigation menu"
+              className="rounded border border-slate-300 px-2 py-1 font-mono text-xs text-slate-700 md:hidden dark:border-zinc-800 dark:text-zinc-300"
+            >
+              {mobileNavOpen ? "CLOSE" : "MENU"}
+            </button>
           </div>
         </div>
+
+        {mobileNavOpen ? (
+          <nav
+            aria-label="Mobile navigation"
+            className="grid grid-cols-2 gap-1 border-t border-slate-200 px-4 py-2 md:hidden dark:border-zinc-800"
+          >
+            {NAV_ITEMS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                onClick={() => setMobileNavOpen(false)}
+                className={({ isActive }) =>
+                  `rounded px-2.5 py-1.5 text-xs font-medium ${
+                    isActive
+                      ? "bg-sky-500/15 text-sky-600 dark:text-sky-400"
+                      : "text-slate-600 hover:bg-slate-100 dark:text-zinc-400 dark:hover:bg-zinc-900"
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+        ) : null}
 
         <FreshnessBanner meta={meta} loading={metaLoading} error={metaError} />
       </header>

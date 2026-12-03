@@ -58,6 +58,7 @@ export function StockDetailPage({
   const [forecasts, setForecasts] = useState<ForecastsPayload | null>(null);
   const [news, setNews] = useState<NewsPayload | null>(null);
   const [factorMap, setFactorMap] = useState<FactorMapPayload | null>(null);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
   const [note, setNote] = useState<StockResearchNote>(() => loadStockNote(ticker) ?? EMPTY_NOTE);
@@ -83,6 +84,7 @@ export function StockDetailPage({
       setForecasts(fRes.data);
       setNews(nRes.data);
       setFactorMap(fmRes.data);
+      setLoadError(pRes.error);
       setLoading(false);
     });
     return () => {
@@ -215,6 +217,10 @@ export function StockDetailPage({
 
       {loading ? (
         <div className="text-xs text-slate-500 dark:text-zinc-400">Loading stock intelligence...</div>
+      ) : loadError ? (
+        <div className="rounded border border-red-500/40 bg-red-500/5 p-3 text-xs text-red-600 dark:text-red-400">
+          Price snapshot error: {loadError}
+        </div>
       ) : (
         <>
           <PriceChart ticker={ticker} history={priceItem?.history_1y ?? []} theme={theme} />

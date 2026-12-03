@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { HashRouter, Route, Routes } from "react-router-dom";
 import { AppShell } from "./components/AppShell";
+import { ErrorBoundary } from "./components/ErrorBoundary";
 import { fetchDataFile } from "./lib/dataClient";
 import { loadHoldings, saveHoldings } from "./lib/storage/holdings";
 import {
@@ -98,59 +99,68 @@ export function App() {
         numberScale={numberScale}
         onChangeNumberScale={setNumberScale}
       >
-        <Routes>
-          <Route
-            path="/"
-            element={<DashboardPage holdings={holdings} numberScale={numberScale} />}
-          />
-          <Route
-            path="/portfolio"
-            element={
-              <PortfolioPage
-                holdings={holdings}
-                onChangeHoldings={setHoldings}
-                numberScale={numberScale}
-              />
-            }
-          />
-          <Route
-            path="/stock/:ticker"
-            element={
-              <StockDetailPage
-                holdings={holdings}
-                convictionWeights={convictionWeights}
-                factorOverrides={factorOverrides}
-                theme={theme}
-              />
-            }
-          />
-          <Route
-            path="/macro"
-            element={<MacroPage holdings={holdings} factorOverrides={factorOverrides} />}
-          />
-          <Route path="/news" element={<NewsPage holdings={holdings} />} />
-          <Route
-            path="/consolidation"
-            element={
-              <ConsolidationPage
-                holdings={holdings}
-                convictionWeights={convictionWeights}
-                factorOverrides={factorOverrides}
-              />
-            }
-          />
-          <Route
-            path="/settings"
-            element={
-              <SettingsPage
-                convictionWeights={convictionWeights}
-                onChangeConvictionWeights={setConvictionWeights}
-                factorOverrides={factorOverrides}
-                onChangeFactorOverrides={setFactorOverrides}
-              />
-            }
-          />
-        </Routes>
+        <ErrorBoundary>
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <DashboardPage
+                  holdings={holdings}
+                  numberScale={numberScale}
+                  meta={meta}
+                  metaError={metaError}
+                />
+              }
+            />
+            <Route
+              path="/portfolio"
+              element={
+                <PortfolioPage
+                  holdings={holdings}
+                  onChangeHoldings={setHoldings}
+                  numberScale={numberScale}
+                />
+              }
+            />
+            <Route
+              path="/stock/:ticker"
+              element={
+                <StockDetailPage
+                  holdings={holdings}
+                  convictionWeights={convictionWeights}
+                  factorOverrides={factorOverrides}
+                  theme={theme}
+                />
+              }
+            />
+            <Route
+              path="/macro"
+              element={<MacroPage holdings={holdings} factorOverrides={factorOverrides} />}
+            />
+            <Route path="/news" element={<NewsPage holdings={holdings} />} />
+            <Route
+              path="/consolidation"
+              element={
+                <ConsolidationPage
+                  holdings={holdings}
+                  convictionWeights={convictionWeights}
+                  factorOverrides={factorOverrides}
+                />
+              }
+            />
+            <Route
+              path="/settings"
+              element={
+                <SettingsPage
+                  convictionWeights={convictionWeights}
+                  onChangeConvictionWeights={setConvictionWeights}
+                  factorOverrides={factorOverrides}
+                  onChangeFactorOverrides={setFactorOverrides}
+                />
+              }
+            />
+          </Routes>
+        </ErrorBoundary>
       </AppShell>
     </HashRouter>
   );
