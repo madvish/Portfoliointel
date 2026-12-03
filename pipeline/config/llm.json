@@ -1,19 +1,21 @@
 {
-  "timeout_sec": 45,
+  "timeout_sec": 60,
   "max_retries": 1,
-  "max_per_stock_calls": 10,
+  "max_per_stock_calls": 5,
   "providers": [
     {
       "name": "gemini-free",
       "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
       "model": "gemini-flash-latest",
-      "api_key_env": "GEMINI_API_KEY"
+      "api_key_env": "GEMINI_API_KEY",
+      "reasoning_effort": "low"
     },
     {
       "name": "gemini-3.8-flash",
       "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
       "model": "gemini-3.8-flash",
-      "api_key_env": "GEMINI_API_KEY"
+      "api_key_env": "GEMINI_API_KEY",
+      "reasoning_effort": "low"
     },
     {
       "name": "openrouter-free-deepseek",

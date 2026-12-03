@@ -172,7 +172,7 @@ def build_llm_input_payload(
     # Keep newest first within priority buckets
     material = [a for a in articles if isinstance(a, dict) and a.get("event_type", "other") != "other"]
     other = [a for a in articles if isinstance(a, dict) and a.get("event_type", "other") == "other"]
-    selected_news = (material[:25] + other[:10])[:35] if (material or other) else prioritized[:35]
+    selected_news = (material[:15] + other[:5])[:20] if (material or other) else prioritized[:20]
 
     news_rows = [
         {
@@ -382,7 +382,7 @@ def run_build_brief(
         "Return ONLY a valid JSON object matching this exact schema (use ONLY numbers present in the data; do not invent any counts, dates, horizons, or targets):\n"
         '{"macro_summary":"string (<=120 words)","holdings_impact":[{"ticker":"TICKER","note":"string (<=40 words)","news_ids":["news_id"]}],"risks":["string"],"watchlist_actions":["string"]}\n\n'
         "Supplied data:\n"
-        + json.dumps(input_payload, ensure_ascii=False)
+        + json.dumps(input_payload, ensure_ascii=False, separators=(",", ":"))
     )
 
     llm_cfg = load_llm_config(llm_config_path)

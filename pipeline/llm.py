@@ -149,6 +149,8 @@ def _post_chat_completion(
         ],
         "response_format": {"type": "json_object"},
     }
+    if provider.get("reasoning_effort"):
+        body["reasoning_effort"] = provider["reasoning_effort"]
 
     last_err: Exception | None = None
     tried_discovery = False
@@ -170,9 +172,15 @@ def _post_chat_completion(
                     resp = requests.post(endpoint, headers=headers, json=body, timeout=timeout_sec)
             if resp.status_code >= 500:
                 raise RuntimeError(f"HTTP {resp.status_code} upstream error")
-            if resp.status_code == 400 and "response_format" in resp.text and "response_format" in body:
-                # Some free endpoints reject response_format; retry without it
-                body = {k: v for k, v in body.items() if k != "response_format"}
+            if resp.status_code == 400 and (
+                "response_format" in resp.text or "reasoning_effort" in resp.text
+            ):
+                # Some providers reject response_format or reasoning_effort; retry cleanly without them
+                body = {
+                    k: v
+                    for k, v in body.items()
+                    if k not in {"response_format", "reasoning_effort"}
+                }
                 resp = requests.post(endpoint, headers=headers, json=body, timeout=timeout_sec)
             if resp.status_code >= 400:
                 err_msg = _extract_error_detail(resp)
