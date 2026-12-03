@@ -1,0 +1,91 @@
+import type { FreshnessStatus } from "../types/data";
+import type { NumberScale } from "../types/portfolio";
+
+export const STALE_THRESHOLD_MS = 24 * 60 * 60 * 1000;
+
+export function isStale(
+  asOf: string | null | undefined,
+  freshness?: FreshnessStatus,
+  nowMs: number = Date.now(),
+): boolean {
+  if (freshness && freshness !== "fresh") {
+    return true;
+  }
+  if (!asOf) {
+    return true;
+  }
+  const parsed = Date.parse(asOf);
+  if (Number.isNaN(parsed)) {
+    return true;
+  }
+  return nowMs - parsed > STALE_THRESHOLD_MS;
+}
+
+export function formatIstTimestamp(asOf: string | null | undefined): string {
+  if (!asOf) {
+    return "n/a (missing timestamp)";
+  }
+  const parsed = Date.parse(asOf);
+  if (Number.isNaN(parsed)) {
+    return "n/a (invalid timestamp)";
+  }
+  const formatted = new Intl.DateTimeFormat("en-IN", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "short",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).format(new Date(parsed));
+  return `${formatted} IST`;
+}
+
+export function formatInr(
+  value: number | null | undefined,
+  scale: NumberScale = "exact",
+  missingReason?: string,
+): string {
+  if (value === null || value === undefined || Number.isNaN(value)) {
+    return missingReason ? `n/a (${missingReason})` : "n/a";
+  }
+
+  if (scale === "crore") {
+    const cr = value / 1e7;
+    return `₹${cr.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Cr`;
+  }
+  if (scale === "lakh") {
+    const lakh = value / 1e5;
+    return `₹${lakh.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} L`;
+  }
+
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 2,
+  }).format(value);
+}
+
+export function formatSignedPct(
+  value: number | null | undefined,
+  missingReason?: string | null,
+): string {
+  if (value === null || value === undefined || Number.isNaN(value)) {
+    return missingReason ? `n/a (${missingReason})` : "n/a";
+  }
+  const sign = value > 0 ? "+" : "";
+  return `${sign}${value.toFixed(2)}%`;
+}
+
+export function formatNumber(
+  value: number | null | undefined,
+  missingReason?: string | null,
+): string {
+  if (value === null || value === undefined || Number.isNaN(value)) {
+    return missingReason ? `n/a (${missingReason})` : "n/a";
+  }
+  return value.toLocaleString("en-IN", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+}

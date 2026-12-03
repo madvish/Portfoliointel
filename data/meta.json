@@ -1,0 +1,40 @@
+{
+  "source": "pipeline",
+  "as_of": "2026-12-03T16:39:55+05:30",
+  "freshness": "fresh",
+  "datasets": {
+    "prices": {
+      "source": "yfinance",
+      "as_of": "2026-12-03T16:39:45+05:30",
+      "freshness": "fresh",
+      "count": 12
+    },
+    "macro": {
+      "source": "yfinance",
+      "as_of": "2026-12-03T16:39:52+05:30",
+      "freshness": "fresh",
+      "count": 10
+    },
+    "news": {
+      "source": "phase0-scaffold",
+      "as_of": "2026-12-03T16:25:00+05:30",
+      "freshness": "stale",
+      "count": 0,
+      "reason": "News pipeline pending (Phase 3)"
+    },
+    "forecasts": {
+      "source": "phase0-scaffold",
+      "as_of": "2026-12-03T16:25:00+05:30",
+      "freshness": "stale",
+      "count": 0,
+      "reason": "Forecast pipeline pending (Phase 4)"
+    },
+    "brief": {
+      "source": "phase0-scaffold",
+      "as_of": "2026-12-03T16:25:00+05:30",
+      "freshness": "stale",
+      "count": 0,
+      "reason": "Brief pipeline pending (Phase 6)"
+    }
+  }
+}

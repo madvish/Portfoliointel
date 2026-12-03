@@ -1,0 +1,24 @@
+# Personal portfolio data & secrets (never commit)
+holdings*.csv
+portfolio*.csv
+private/
+.env
+.env.*
+*.key
+
+# Local agent skills & scratch
+.agents/
+.agent/
+
+# Dependencies & build artifacts
+node_modules/
+web/dist/
+web/public/data/
+*.tsbuildinfo
+
+# Python / OS
+__pycache__/
+.venv/
+.pytest_cache/
+*.pyc
+.DS_Store
