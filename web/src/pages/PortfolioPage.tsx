@@ -1,16 +1,528 @@
-import { PagePlaceholder } from "../components/PagePlaceholder";
+import { useEffect, useMemo, useState, type ChangeEvent, type FormEvent } from "react";
+import { Link } from "react-router-dom";
+import { KpiCards } from "../components/KpiCards";
+import { analyzePortfolio, type EnrichedHolding } from "../lib/analytics/portfolio";
+import {
+  exportHoldingsCsv,
+  generateSampleHoldingsCsv,
+  parseHoldingsCsv,
+} from "../lib/csv/holdingsCsv";
+import { fetchDataFile } from "../lib/dataClient";
+import { formatInr, formatSignedPct } from "../lib/format";
+import { lookupNseMeta } from "../lib/metadata/nseCatalog";
+import { loadCapitalHint, saveCapitalHint } from "../lib/storage/holdings";
+import type { PricesPayload } from "../types/data";
+import type { Holding, NumberScale } from "../types/portfolio";
 
-export function PortfolioPage() {
+interface PortfolioPageProps {
+  holdings: Holding[];
+  onChangeHoldings: (next: Holding[]) => void;
+  numberScale: NumberScale;
+}
+
+type SortKey =
+  | "ticker"
+  | "sector"
+  | "quantity"
+  | "avgCost"
+  | "ltp"
+  | "currentValue"
+  | "weightPct"
+  | "dayChangePct"
+  | "pnl"
+  | "pnlPct"
+  | "xirrPct";
+
+function sortValue(row: EnrichedHolding, key: SortKey): number | string {
+  switch (key) {
+    case "ticker":
+      return row.ticker;
+    case "sector":
+      return row.sector;
+    case "quantity":
+      return row.holding.quantity;
+    case "avgCost":
+      return row.holding.avgCost;
+    case "ltp":
+      return row.ltp ?? -Infinity;
+    case "currentValue":
+      return row.currentValue ?? row.investedValue;
+    case "weightPct":
+      return row.weightPct ?? -Infinity;
+    case "dayChangePct":
+      return row.dayChangePct ?? -Infinity;
+    case "pnl":
+      return row.pnl ?? -Infinity;
+    case "pnlPct":
+      return row.pnlPct ?? -Infinity;
+    case "xirrPct":
+      return row.xirrPct ?? -Infinity;
+  }
+}
+
+function pnlTone(val: number | null): string {
+  if (val === null) return "text-slate-500 dark:text-zinc-400";
+  return val >= 0 ? "text-emerald-600 dark:text-emerald-400" : "text-red-600 dark:text-red-400";
+}
+
+function downloadTextFile(filename: string, content: string): void {
+  const blob = new Blob([content], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+export function PortfolioPage({
+  holdings,
+  onChangeHoldings,
+  numberScale,
+}: PortfolioPageProps) {
+  const [prices, setPrices] = useState<PricesPayload | null>(null);
+  const [sortKey, setSortKey] = useState<SortKey>("weightPct");
+  const [sortAsc, setSortAsc] = useState(false);
+
+  const [csvText, setCsvText] = useState("");
+  const [capitalHint, setCapitalHint] = useState<number>(() => loadCapitalHint());
+  const [showImport, setShowImport] = useState(holdings.length === 0);
+
+  // Quick manual add state
+  const [manualTicker, setManualTicker] = useState("");
+  const [manualQty, setManualQty] = useState("");
+  const [manualCost, setManualCost] = useState("");
+  const [manualDate, setManualDate] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    void fetchDataFile<PricesPayload>("prices.json").then((res) => {
+      if (active && res.data) setPrices(res.data);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    saveCapitalHint(capitalHint);
+  }, [capitalHint]);
+
+  const priceItems = prices?.items ?? {};
+
+  const { rows, summary } = useMemo(
+    () => analyzePortfolio(holdings, priceItems, prices?.as_of),
+    [holdings, priceItems, prices?.as_of],
+  );
+
+  const sortedRows = useMemo(() => {
+    const copy = [...rows];
+    copy.sort((a, b) => {
+      const av = sortValue(a, sortKey);
+      const bv = sortValue(b, sortKey);
+      const cmp =
+        typeof av === "string" && typeof bv === "string"
+          ? av.localeCompare(bv)
+          : Number(av) - Number(bv);
+      return sortAsc ? cmp : -cmp;
+    });
+    return copy;
+  }, [rows, sortKey, sortAsc]);
+
+  const preview = useMemo(() => {
+    if (!csvText.trim()) return null;
+    return parseHoldingsCsv(csvText, {
+      portfolioCapital: capitalHint,
+      prices: priceItems,
+    });
+  }, [csvText, capitalHint, priceItems]);
+
+  const handleSort = (key: SortKey) => {
+    if (sortKey === key) {
+      setSortAsc((prev) => !prev);
+    } else {
+      setSortKey(key);
+      setSortAsc(key === "ticker" || key === "sector");
+    }
+  };
+
+  const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        setCsvText(reader.result);
+      }
+    };
+    reader.readAsText(file);
+  };
+
+  const handleApplyImport = (mode: "replace" | "merge") => {
+    if (!preview || preview.validHoldings.length === 0) return;
+    if (mode === "replace") {
+      onChangeHoldings(preview.validHoldings);
+    } else {
+      const map = new Map<string, Holding>();
+      for (const h of holdings) map.set(h.ticker.toUpperCase(), h);
+      for (const h of preview.validHoldings) map.set(h.ticker.toUpperCase(), h);
+      onChangeHoldings(Array.from(map.values()));
+    }
+    setCsvText("");
+    setShowImport(false);
+  };
+
+  const handleManualAdd = (e: FormEvent) => {
+    e.preventDefault();
+    const ticker = manualTicker.trim().toUpperCase();
+    const quantity = Number(manualQty);
+    const avgCost = Number(manualCost);
+    if (!ticker || !Number.isFinite(quantity) || quantity <= 0 || !Number.isFinite(avgCost) || avgCost <= 0) {
+      return;
+    }
+    const meta = lookupNseMeta(ticker);
+    const nextHolding: Holding = {
+      ticker,
+      name: meta?.name,
+      sector: meta?.sector ?? "Unclassified",
+      marketCapBucket: meta?.marketCapBucket ?? "Unknown",
+      quantity,
+      avgCost,
+      ...(manualDate.trim() ? { buyDate: manualDate.trim() } : {}),
+    };
+    const filtered = holdings.filter((h) => h.ticker.toUpperCase() !== ticker);
+    onChangeHoldings([...filtered, nextHolding]);
+    setManualTicker("");
+    setManualQty("");
+    setManualCost("");
+    setManualDate("");
+  };
+
+  const handleDelete = (ticker: string) => {
+    onChangeHoldings(holdings.filter((h) => h.ticker.toUpperCase() !== ticker.toUpperCase()));
+  };
+
+  const sortHeader = (label: string, key: SortKey, right = false) => (
+    <th className={`px-3 py-2 ${right ? "text-right" : "text-left"}`}>
+      <button
+        type="button"
+        onClick={() => handleSort(key)}
+        className="inline-flex items-center gap-1 font-mono text-[11px] uppercase hover:text-sky-500"
+      >
+        <span>{label}</span>
+        {sortKey === key ? <span>{sortAsc ? "▲" : "▼"}</span> : null}
+      </button>
+    </th>
+  );
+
   return (
-    <PagePlaceholder
-      title="Portfolio Holdings"
-      phase="Phase 0 Scaffold"
-      description="Client-side portfolio ledger stored exclusively in browser localStorage with CSV import/export."
-      plannedItems={[
-        "Sortable holdings table with weight, P&L, day change, and XIRR",
-        "CSV import with schema validation, preview, and sample CSV download",
-        "CSV export with zero server persistence",
-      ]}
-    />
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3 dark:border-zinc-800">
+        <div>
+          <h1 className="text-lg font-semibold tracking-tight text-slate-900 dark:text-zinc-100">
+            Portfolio Holdings
+          </h1>
+          <p className="text-xs text-slate-500 dark:text-zinc-400">
+            Stored strictly in browser localStorage. Never uploaded or committed to GitHub.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setShowImport((v) => !v)}
+            className="rounded bg-sky-600 px-3 py-1.5 font-mono text-xs font-medium text-white hover:bg-sky-500"
+          >
+            {showImport ? "Hide CSV Import" : "Import CSV"}
+          </button>
+          <button
+            type="button"
+            onClick={() => downloadTextFile("sample_holdings.csv", generateSampleHoldingsCsv())}
+            className="rounded border border-slate-300 px-2.5 py-1.5 font-mono text-xs text-slate-700 hover:bg-slate-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900"
+          >
+            Sample CSV
+          </button>
+          <button
+            type="button"
+            disabled={holdings.length === 0}
+            onClick={() => downloadTextFile("portfolio_export.csv", exportHoldingsCsv(holdings))}
+            className="rounded border border-slate-300 px-2.5 py-1.5 font-mono text-xs text-slate-700 hover:bg-slate-100 disabled:opacity-40 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900"
+          >
+            Export CSV
+          </button>
+          {holdings.length > 0 ? (
+            <button
+              type="button"
+              onClick={() => onChangeHoldings([])}
+              className="rounded border border-red-500/40 px-2.5 py-1.5 font-mono text-xs text-red-600 hover:bg-red-500/10 dark:text-red-400"
+            >
+              Clear Local
+            </button>
+          ) : null}
+        </div>
+      </div>
+
+      {holdings.length > 0 ? <KpiCards summary={summary} numberScale={numberScale} /> : null}
+
+      {showImport ? (
+        <section className="space-y-3 rounded border border-slate-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/60">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-zinc-200">
+                CSV Import &amp; Preview
+              </h2>
+              <p className="mt-0.5 text-xs text-slate-500 dark:text-zinc-400">
+                Supports standard holdings CSV (<code>ticker,quantity,avg_cost,buy_date</code>) and allocation CSV (<code>Name,Avg. Price,%</code>).
+              </p>
+            </div>
+            <label className="cursor-pointer rounded border border-slate-300 px-2.5 py-1 font-mono text-xs text-slate-700 hover:bg-slate-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900">
+              Choose .CSV File
+              <input type="file" accept=".csv,text/csv" onChange={handleFileChange} className="hidden" />
+            </label>
+          </div>
+
+          <textarea
+            rows={5}
+            value={csvText}
+            onChange={(e) => setCsvText(e.target.value)}
+            placeholder={"Name,Avg. Price,\nTCS,3650.00,12.50%\nINFY,1480.00,10.00%"}
+            className="w-full rounded border border-slate-300 bg-slate-50 p-2.5 font-mono text-xs text-slate-900 focus:border-sky-500 focus:outline-none dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+          />
+
+          {preview ? (
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded border border-slate-200 bg-slate-50 px-3 py-2 text-xs dark:border-zinc-800 dark:bg-zinc-950">
+                <div className="flex flex-wrap items-center gap-3 font-mono">
+                  <span>
+                    Detected: <strong className="text-sky-500">{preview.mode}</strong>
+                  </span>
+                  <span>Valid rows: {preview.validHoldings.length}</span>
+                  {preview.errorCount > 0 ? (
+                    <span className="text-red-500">Errors: {preview.errorCount}</span>
+                  ) : null}
+                  {preview.warningCount > 0 ? (
+                    <span className="text-amber-500">Warnings: {preview.warningCount}</span>
+                  ) : null}
+                </div>
+
+                {preview.mode === "allocation" ? (
+                  <label className="flex items-center gap-2 font-mono text-xs">
+                    <span className="text-slate-500 dark:text-zinc-400">Total Capital (₹):</span>
+                    <input
+                      type="number"
+                      min={1000}
+                      step={10000}
+                      value={capitalHint}
+                      onChange={(e) => setCapitalHint(Number(e.target.value) || 1_000_000)}
+                      className="w-32 rounded border border-slate-300 bg-white px-2 py-1 text-right text-xs dark:border-zinc-700 dark:bg-zinc-900"
+                    />
+                  </label>
+                ) : null}
+              </div>
+
+              {preview.fileErrors.length > 0 ? (
+                <div className="rounded border border-red-500/40 bg-red-500/10 p-2.5 text-xs text-red-600 dark:text-red-400">
+                  {preview.fileErrors.map((err) => (
+                    <div key={err}>{err}</div>
+                  ))}
+                </div>
+              ) : null}
+
+              {preview.rows.length > 0 ? (
+                <div className="max-h-56 overflow-auto rounded border border-slate-200 dark:border-zinc-800">
+                  <table className="w-full border-collapse text-left font-mono text-[11px]">
+                    <thead className="bg-slate-100 text-slate-600 dark:bg-zinc-950 dark:text-zinc-400">
+                      <tr>
+                        <th className="px-2.5 py-1.5">Line</th>
+                        <th className="px-2.5 py-1.5">Ticker</th>
+                        <th className="px-2.5 py-1.5 text-right">Qty</th>
+                        <th className="px-2.5 py-1.5 text-right">Avg Cost</th>
+                        <th className="px-2.5 py-1.5">Sector</th>
+                        <th className="px-2.5 py-1.5">Validation</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-200 dark:divide-zinc-800">
+                      {preview.rows.map((row) => (
+                        <tr key={`${row.lineNumber}-${row.ticker}`}>
+                          <td className="px-2.5 py-1.5 text-slate-400">{row.lineNumber}</td>
+                          <td className="px-2.5 py-1.5 font-semibold">{row.ticker || "n/a"}</td>
+                          <td className="px-2.5 py-1.5 text-right num-tabular">
+                            {row.quantity !== null ? row.quantity.toFixed(2) : "n/a"}
+                          </td>
+                          <td className="px-2.5 py-1.5 text-right num-tabular">
+                            {row.avgCost.toFixed(2)}
+                          </td>
+                          <td className="px-2.5 py-1.5">{row.sector}</td>
+                          <td className="px-2.5 py-1.5">
+                            {row.errors.length > 0 ? (
+                              <span className="text-red-500">{row.errors.join("; ")}</span>
+                            ) : row.warnings.length > 0 ? (
+                              <span className="text-amber-500">{row.warnings.join("; ")}</span>
+                            ) : (
+                              <span className="text-sky-500">ok</span>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : null}
+
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  disabled={preview.validHoldings.length === 0}
+                  onClick={() => handleApplyImport("replace")}
+                  className="rounded bg-sky-600 px-3 py-1.5 font-mono text-xs font-medium text-white hover:bg-sky-500 disabled:opacity-40"
+                >
+                  Replace Portfolio ({preview.validHoldings.length})
+                </button>
+                <button
+                  type="button"
+                  disabled={preview.validHoldings.length === 0}
+                  onClick={() => handleApplyImport("merge")}
+                  className="rounded border border-slate-300 px-3 py-1.5 font-mono text-xs text-slate-700 hover:bg-slate-100 disabled:opacity-40 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900"
+                >
+                  Merge / Update Existing
+                </button>
+              </div>
+            </div>
+          ) : null}
+        </section>
+      ) : null}
+
+      <section className="rounded border border-slate-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/60">
+        <div className="border-b border-slate-200 px-4 py-2.5 dark:border-zinc-800">
+          <form onSubmit={handleManualAdd} className="flex flex-wrap items-center gap-2 text-xs">
+            <span className="font-mono text-[11px] uppercase text-slate-500 dark:text-zinc-400">
+              Quick Add:
+            </span>
+            <input
+              type="text"
+              placeholder="Ticker (e.g. TCS)"
+              value={manualTicker}
+              onChange={(e) => setManualTicker(e.target.value)}
+              className="w-32 rounded border border-slate-300 bg-slate-50 px-2 py-1 font-mono uppercase dark:border-zinc-700 dark:bg-zinc-950"
+            />
+            <input
+              type="number"
+              step="any"
+              min="0"
+              placeholder="Qty"
+              value={manualQty}
+              onChange={(e) => setManualQty(e.target.value)}
+              className="w-24 rounded border border-slate-300 bg-slate-50 px-2 py-1 font-mono dark:border-zinc-700 dark:bg-zinc-950"
+            />
+            <input
+              type="number"
+              step="any"
+              min="0"
+              placeholder="Avg Cost"
+              value={manualCost}
+              onChange={(e) => setManualCost(e.target.value)}
+              className="w-28 rounded border border-slate-300 bg-slate-50 px-2 py-1 font-mono dark:border-zinc-700 dark:bg-zinc-950"
+            />
+            <input
+              type="date"
+              value={manualDate}
+              onChange={(e) => setManualDate(e.target.value)}
+              className="rounded border border-slate-300 bg-slate-50 px-2 py-1 font-mono dark:border-zinc-700 dark:bg-zinc-950"
+            />
+            <button
+              type="submit"
+              className="rounded border border-sky-500/50 bg-sky-500/10 px-2.5 py-1 font-mono text-xs font-medium text-sky-600 hover:bg-sky-500/20 dark:text-sky-400"
+            >
+              Add / Update
+            </button>
+          </form>
+        </div>
+
+        {sortedRows.length === 0 ? (
+          <div className="px-4 py-8 text-center text-xs text-slate-500 dark:text-zinc-400">
+            No holdings in localStorage yet. Import a CSV above, download the sample CSV, or add a ticker manually.
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-left text-xs">
+              <thead>
+                <tr className="border-b border-slate-200 text-slate-500 dark:border-zinc-800 dark:text-zinc-400">
+                  {sortHeader("Ticker", "ticker")}
+                  {sortHeader("Sector", "sector")}
+                  {sortHeader("Qty", "quantity", true)}
+                  {sortHeader("Avg Cost", "avgCost", true)}
+                  {sortHeader("LTP", "ltp", true)}
+                  {sortHeader("Value", "currentValue", true)}
+                  {sortHeader("Wt %", "weightPct", true)}
+                  {sortHeader("1D %", "dayChangePct", true)}
+                  {sortHeader("P&L", "pnl", true)}
+                  {sortHeader("P&L %", "pnlPct", true)}
+                  {sortHeader("XIRR", "xirrPct", true)}
+                  <th className="px-3 py-2" />
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 dark:divide-zinc-800/80">
+                {sortedRows.map((row) => (
+                  <tr key={row.ticker} className="hover:bg-slate-50 dark:hover:bg-zinc-900/90">
+                    <td className="px-3 py-2 font-mono font-semibold">
+                      <Link
+                        to={`/stock/${row.ticker}`}
+                        className="text-sky-600 hover:underline dark:text-sky-400"
+                      >
+                        {row.ticker}
+                      </Link>
+                    </td>
+                    <td className="px-3 py-2 text-slate-600 dark:text-zinc-400">{row.sector}</td>
+                    <td className="px-3 py-2 text-right font-mono num-tabular">
+                      {row.holding.quantity.toLocaleString("en-IN", { maximumFractionDigits: 2 })}
+                    </td>
+                    <td className="px-3 py-2 text-right font-mono num-tabular">
+                      {formatInr(row.holding.avgCost, "exact")}
+                    </td>
+                    <td
+                      title={row.priceReason ?? undefined}
+                      className="px-3 py-2 text-right font-mono num-tabular"
+                    >
+                      {formatInr(row.ltp, "exact", row.priceReason ? "no LTP" : undefined)}
+                    </td>
+                    <td className="px-3 py-2 text-right font-mono num-tabular">
+                      {formatInr(row.currentValue, numberScale, row.priceReason ? "no LTP" : undefined)}
+                    </td>
+                    <td className="px-3 py-2 text-right font-mono num-tabular">
+                      {row.weightPct !== null ? `${row.weightPct.toFixed(2)}%` : "n/a"}
+                    </td>
+                    <td className={`px-3 py-2 text-right font-mono num-tabular ${pnlTone(row.dayChangePct)}`}>
+                      {formatSignedPct(row.dayChangePct)}
+                    </td>
+                    <td className={`px-3 py-2 text-right font-mono num-tabular ${pnlTone(row.pnl)}`}>
+                      {formatInr(row.pnl, numberScale)}
+                    </td>
+                    <td className={`px-3 py-2 text-right font-mono num-tabular ${pnlTone(row.pnlPct)}`}>
+                      {formatSignedPct(row.pnlPct)}
+                    </td>
+                    <td
+                      title={row.xirrReason ?? undefined}
+                      className={`px-3 py-2 text-right font-mono num-tabular ${pnlTone(row.xirrPct)}`}
+                    >
+                      {row.xirrPct !== null ? `${row.xirrPct.toFixed(1)}%` : "n/a"}
+                    </td>
+                    <td className="px-3 py-2 text-right">
+                      <button
+                        type="button"
+                        onClick={() => handleDelete(row.ticker)}
+                        aria-label={`Remove ${row.ticker}`}
+                        className="font-mono text-[11px] text-slate-400 hover:text-red-500"
+                      >
+                        ✕
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+    </div>
   );
 }

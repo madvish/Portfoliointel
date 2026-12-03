@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { HashRouter, Route, Routes } from "react-router-dom";
 import { AppShell } from "./components/AppShell";
 import { fetchDataFile } from "./lib/dataClient";
+import { loadHoldings, saveHoldings } from "./lib/storage/holdings";
 import {
   loadNumberScale,
   loadTheme,
@@ -16,11 +17,12 @@ import { PortfolioPage } from "./pages/PortfolioPage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { StockDetailPage } from "./pages/StockDetailPage";
 import type { MetaPayload } from "./types/data";
-import type { NumberScale, ThemeMode } from "./types/portfolio";
+import type { Holding, NumberScale, ThemeMode } from "./types/portfolio";
 
 export function App() {
   const [theme, setTheme] = useState<ThemeMode>(() => loadTheme());
   const [numberScale, setNumberScale] = useState<NumberScale>(() => loadNumberScale());
+  const [holdings, setHoldings] = useState<Holding[]>(() => loadHoldings());
   const [meta, setMeta] = useState<MetaPayload | null>(null);
   const [metaLoading, setMetaLoading] = useState<boolean>(true);
   const [metaError, setMetaError] = useState<string | null>(null);
@@ -38,6 +40,10 @@ export function App() {
   useEffect(() => {
     saveNumberScale(numberScale);
   }, [numberScale]);
+
+  useEffect(() => {
+    saveHoldings(holdings);
+  }, [holdings]);
 
   useEffect(() => {
     let active = true;
@@ -68,8 +74,20 @@ export function App() {
         onChangeNumberScale={setNumberScale}
       >
         <Routes>
-          <Route path="/" element={<DashboardPage />} />
-          <Route path="/portfolio" element={<PortfolioPage />} />
+          <Route
+            path="/"
+            element={<DashboardPage holdings={holdings} numberScale={numberScale} />}
+          />
+          <Route
+            path="/portfolio"
+            element={
+              <PortfolioPage
+                holdings={holdings}
+                onChangeHoldings={setHoldings}
+                numberScale={numberScale}
+              />
+            }
+          />
           <Route path="/stock/:ticker" element={<StockDetailPage />} />
           <Route path="/macro" element={<MacroPage />} />
           <Route path="/news" element={<NewsPage />} />
