@@ -1,6 +1,6 @@
 {
   "source": "manual-config",
-  "as_of": "2026-12-03T16:40:00+05:30",
+  "as_of": "2026-12-03T16:56:00+05:30",
   "sectors_focus": [
     "IT Services",
     "Chemicals",
@@ -8,17 +8,33 @@
     "Energy"
   ],
   "tickers": [
-    { "ticker": "TCS", "name": "Tata Consultancy Services", "sector": "IT Services" },
-    { "ticker": "INFY", "name": "Infosys", "sector": "IT Services" },
-    { "ticker": "PERSISTENT", "name": "Persistent Systems", "sector": "IT Services" },
-    { "ticker": "SRF", "name": "SRF Limited", "sector": "Chemicals" },
-    { "ticker": "DEEPAKNTR", "name": "Deepak Nitrite", "sector": "Chemicals" },
-    { "ticker": "PIIND", "name": "PI Industries", "sector": "Chemicals" },
-    { "ticker": "SUNPHARMA", "name": "Sun Pharmaceutical", "sector": "Healthcare" },
-    { "ticker": "CIPLA", "name": "Cipla", "sector": "Healthcare" },
-    { "ticker": "DRREDDY", "name": "Dr. Reddy's Laboratories", "sector": "Healthcare" },
-    { "ticker": "RELIANCE", "name": "Reliance Industries", "sector": "Energy" },
-    { "ticker": "ONGC", "name": "Oil and Natural Gas Corporation", "sector": "Energy" },
-    { "ticker": "NTPC", "name": "NTPC Limited", "sector": "Energy" }
+    { "ticker": "BEL", "name": "Bharat Electronics Limited", "sector": "Industrials" },
+    { "ticker": "FORCEMOT", "name": "Force Motors Limited", "sector": "Auto & Ancillaries" },
+    { "ticker": "GRANULES", "name": "Granules India Limited", "sector": "Healthcare" },
+    { "ticker": "CHOLAFIN", "name": "Cholamandalam Investment and Finance Company Limited", "sector": "Financials" },
+    { "ticker": "BHEL", "name": "Bharat Heavy Electricals Limited", "sector": "Industrials" },
+    { "ticker": "SBIN", "name": "State Bank of India", "sector": "Financials" },
+    { "ticker": "EICHERMOT", "name": "Eicher Motors Limited", "sector": "Auto & Ancillaries" },
+    { "ticker": "ICICIBANK", "name": "ICICI Bank Limited", "sector": "Financials" },
+    { "ticker": "LT", "name": "Larsen & Toubro Limited", "sector": "Industrials" },
+    { "ticker": "BANKBARODA", "name": "Bank of Baroda", "sector": "Financials" },
+    { "ticker": "SUNPHARMA", "name": "Sun Pharmaceutical Industries Limited", "sector": "Healthcare" },
+    { "ticker": "ONGC", "name": "Oil and Natural Gas Corporation Limited", "sector": "Energy" },
+    { "ticker": "HDFCBANK", "name": "HDFC Bank Limited", "sector": "Financials" },
+    { "ticker": "TMCV", "name": "Tata Motors Limited", "sector": "Auto & Ancillaries" },
+    { "ticker": "MOTHERSON", "name": "Samvardhana Motherson International Limited", "sector": "Auto & Ancillaries" },
+    { "ticker": "NATIONALUM", "name": "National Aluminium Company Limited", "sector": "Metals" },
+    { "ticker": "NTPC", "name": "NTPC Limited", "sector": "Energy" },
+    { "ticker": "COALINDIA", "name": "Coal India Limited", "sector": "Energy" },
+    { "ticker": "TATAPOWER", "name": "Tata Power Company Limited", "sector": "Energy" },
+    { "ticker": "TMPV", "name": "Tata Motors Passenger Vehicles Limited", "sector": "Auto & Ancillaries" },
+    { "ticker": "HCLTECH", "name": "HCL Technologies Limited", "sector": "IT Services" },
+    { "ticker": "LUPIN", "name": "Lupin Limited", "sector": "Healthcare" },
+    { "ticker": "HINDUNILVR", "name": "Hindustan Unilever Limited", "sector": "Consumer Staples" },
+    { "ticker": "KOTAKBANK", "name": "Kotak Mahindra Bank Limited", "sector": "Financials" },
+    { "ticker": "PIIND", "name": "PI Industries Limited", "sector": "Chemicals" },
+    { "ticker": "LEMONTREE", "name": "Lemon Tree Hotels Limited", "sector": "Hospitality" },
+    { "ticker": "SHRIRAMFIN", "name": "Shriram Finance Limited", "sector": "Financials" },
+    { "ticker": "ITCHOTELS", "name": "ITC Hotels Limited", "sector": "Hospitality" }
   ]
 }

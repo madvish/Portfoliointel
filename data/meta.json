@@ -1,13 +1,13 @@
 {
   "source": "pipeline",
-  "as_of": "2026-12-03T16:39:55+05:30",
+  "as_of": "2026-12-03T16:59:54+05:30",
   "freshness": "fresh",
   "datasets": {
     "prices": {
       "source": "yfinance",
-      "as_of": "2026-12-03T16:39:45+05:30",
+      "as_of": "2026-12-03T16:59:11+05:30",
       "freshness": "fresh",
-      "count": 12
+      "count": 28
     },
     "macro": {
       "source": "yfinance",
@@ -16,11 +16,10 @@
       "count": 10
     },
     "news": {
-      "source": "phase0-scaffold",
-      "as_of": "2026-12-03T16:25:00+05:30",
-      "freshness": "stale",
-      "count": 0,
-      "reason": "News pipeline pending (Phase 3)"
+      "source": "rss-aggregator",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh",
+      "count": 98
     },
     "forecasts": {
       "source": "phase0-scaffold",

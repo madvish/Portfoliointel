@@ -75,6 +75,8 @@ export interface NewsArticle {
   tickers: string[];
   event_type: NewsEventType;
   sentiment: number | null;
+  sentiment_method?: string | null;
+  sentiment_signals?: string[];
   source: string;
   as_of: string | null;
   freshness: FreshnessStatus;

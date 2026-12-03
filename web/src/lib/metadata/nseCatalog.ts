@@ -37,6 +37,8 @@ export const NSE_CATALOG: Record<string, NseStockMeta> = {
   EICHERMOT: { name: "Eicher Motors", sector: "Auto & Ancillaries", marketCapBucket: "Large" },
   FORCEMOT: { name: "Force Motors", sector: "Auto & Ancillaries", marketCapBucket: "Small" },
   MOTHERSON: { name: "Samvardhana Motherson", sector: "Auto & Ancillaries", marketCapBucket: "Large" },
+  TMCV: { name: "Tata Motors (CV)", sector: "Auto & Ancillaries", marketCapBucket: "Large" },
+  TMPV: { name: "Tata Motors Passenger Vehicles", sector: "Auto & Ancillaries", marketCapBucket: "Large" },
   HINDUNILVR: { name: "Hindustan Unilever", sector: "Consumer Staples", marketCapBucket: "Large" },
   ITCHOTELS: { name: "ITC Hotels", sector: "Hospitality", marketCapBucket: "Mid" },
   LEMONTREE: { name: "Lemon Tree Hotels", sector: "Hospitality", marketCapBucket: "Small" },

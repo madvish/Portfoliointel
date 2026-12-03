@@ -90,7 +90,7 @@ export function App() {
           />
           <Route path="/stock/:ticker" element={<StockDetailPage />} />
           <Route path="/macro" element={<MacroPage />} />
-          <Route path="/news" element={<NewsPage />} />
+          <Route path="/news" element={<NewsPage holdings={holdings} />} />
           <Route path="/consolidation" element={<ConsolidationPage />} />
           <Route path="/settings" element={<SettingsPage />} />
         </Routes>

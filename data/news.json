@@ -1,6 +1,1597 @@
 {
-  "source": "phase0-scaffold",
-  "as_of": "2026-12-03T16:25:00+05:30",
-  "freshness": "stale",
-  "articles": []
+  "source": "rss-aggregator",
+  "as_of": "2026-12-03T16:59:20+05:30",
+  "freshness": "fresh",
+  "articles": [
+    {
+      "id": "d93893a195db",
+      "title": "Tata Power Secures 40-Year Contract for 330 MW Pumped Storage Plant from SJVN - Kalkine Media",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQcjRqZVpydHVxT2xjRkFNTi1pZ2dfWTdnalExWVk5RnZDNnBGWDJkN2lGUUQ1eklZdnUzeDBVbEF3Zy1uUENnVm44NV9vckQwYTJMRXM3X0s5MGk3N3F6eVE0WDhuVnkyWmFqT0JUUFFJM25OWWJfOWdncFZuV3dnOGxSWkd5UUo2WUpuNWFfX1lGcWFETFNUVTIyV19UemRUZVUwWkZEWUJDV2E1MkpHX3I1eE52WEVIRXdQMTNfZFhLdw?oc=5",
+      "published_at": "2026-12-03T13:59:00+05:30",
+      "tickers": [
+        "TATAPOWER"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (TATAPOWER)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "b95111efbc00",
+      "title": "HDFCBANK Option Chain: Live NSE Option Chain Data, OI & Price - Kotak Neo",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPVGtXUDZCVlBSOXAyaXFzSzdwVV9vVWJoeE9SekVMUURpa0VFUXpmQTYxamNiYlN0bm83bGVmUzhNYkRsZjh0Y0pHTWhPU2lROHZMQUtLVjdUR1h4M0lIYmVaUlNmSDItVks1LXlaVGpDMnlyLW1HbXVocFdxMkZpZkEzSlpQS3luamhz?oc=5",
+      "published_at": "2026-12-03T12:37:07+05:30",
+      "tickers": [
+        "HDFCBANK"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (HDFCBANK)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "f87394b91719",
+      "title": "Kotak Mahindra Bank Limited (NSE:KOTAKBANK) Group General Counsel Resigns - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNaGNwa2ZSMjFfMGFJTGpjUl85SkREVGRiU1lKZkhNVVByNkxVZl9MY2NrQjZzeVNod3BoS2NhemdmREw4aVVaX08xMGtkTVRkMFVaVXhvbmp4a1JaOGhvelVERVljdVdqdG92QnNMRjFZOEpUV1hYMGdsQktvNXFfdUw0WHZzYzRSVG5Ydjg3UGxrMWMwU3dPYjN5dmh1MG1PdVZvd3FqNzdiLTVOMDI5VkRiR3pob0hROGxDRjZnMjZ3bjBGSVFrd01ZcUNRSk92QWJkWUtCQkFWeFhjUVVfUjJ5ZmQxYjBvUW5LUkd6VnQtQQ?oc=5",
+      "published_at": "2026-12-03T12:19:00+05:30",
+      "tickers": [
+        "KOTAKBANK"
+      ],
+      "event_type": "management",
+      "sentiment": -0.4,
+      "sentiment_method": "rules",
+      "sentiment_signals": [
+        "-resigns"
+      ],
+      "source": "Google News (KOTAKBANK)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "a0ec72554f8c",
+      "title": "NTPC Limited (NSE:NTPC) Signs Technical Services Pact With South African Utility - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPX0JUMG05bVl0NVhLbGVEa0p0WG0xUmpUMzFOMmhzUUJHSjFxMk9BWlZWVjAtdks1OEQ5ZXpnYkMxNDd6OV94ckthc29EdkFxZm9kR25adlVZdnotZFNXSzRmYVV6RHo2ODBFbks5U0tWS09RZVk4UmQ1LVpQOXNGZXd4ZHoyeGRCU1VhZHdHMzA0YjNFQVR5UU9TTGlkNHM1Y2ZpSnpueUd5Zk5YbG9oWFdFV1JMemNmeVQ1c2FZSF9iSGRVcGJrQlJScnhlUXRoZW5Sa2NfS0I?oc=5",
+      "published_at": "2026-12-03T12:15:00+05:30",
+      "tickers": [
+        "NTPC"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (NTPC)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "02d366fdc84d",
+      "title": "Eris Lifesciences Secures Rs 280 Crore Unsecured Term Loan from HDFC Bank to Optimize Borrowing Costs - Kalkine Media",
+      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOZ0cyTVBfVGRFQ3NiQnZSc09hbFItblNiSkROcy1wZUhqbHoyMEQ1bjRKNFNPX09ZSzZ5cmFqYWo5NWdKOGQyMHowcGhlUWc5bmRMTk5IcEZKSlFwUkhuRVdyNmt6Nk5qNWJyc0tSaTJxS2VaQ1YxMGgyWDNHYUtzN2xTZXc1YXBwSmlWZWY5cVR4TzlvTjRyd1FqQ0JnNnd0MVI3TmN3ZjQ4aFlDbElMWW40RXN5RU1mbWt3ZDgzWGVJRHJjUFZpcFBkYUw3Z21yeTRNUUZLVEVUdnQtazJ4U013?oc=5",
+      "published_at": "2026-12-03T12:09:00+05:30",
+      "tickers": [
+        "HDFCBANK"
+      ],
+      "event_type": "order_win",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (HDFCBANK)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "0607230b64ab",
+      "title": "HDFC Bank shares gain 0.22% as Bank Nifty struggles ahead of RBI policy - TradingView",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOWXJoNHoybnJkRk40azlSeDlDRXNaYmJldVN2WDFkc29iVnhBdTZoSXU0dmhnUE1jalQ4YlRWT2pvWWNzZGlBNVlrcGNMUTlPeDVHQU9naUltVXZTQUpma1U0RVJGUllDRkpUVldnZVJxU1pkQUk4TTJRVTFkNUZhT0RmdGZ0dXpaT29rU2xYeV8ydnBKaGx3YmNRWDZ2eG1FVnJkaVBSVGw1bS1NemxqeXJ1a3BlTmRTYW9qbDF5R3FaNm03Qmc?oc=5",
+      "published_at": "2026-12-03T11:21:00+05:30",
+      "tickers": [
+        "HDFCBANK"
+      ],
+      "event_type": "regulatory",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (HDFCBANK)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "e09455453a9c",
+      "title": "Aether Industries among 4 stocks showing White Marubozu pattern",
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/aether-industries-among-4-stocks-showing-white-marubozu-pattern/slideshow/136399950.cms",
+      "published_at": "2026-12-03T09:17:26+05:30",
+      "tickers": [
+        "FORCEMOT"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "ET Markets",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "bc710c2010da",
+      "title": "NTPC NSE:NTPC Signs Technical Services Deal with ESKOM - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOU1JldlE2SFdtUm1oNWtnWnJxd2pzam5ib080V0J1V1E3MzNqLVJzLUxvdkQ0WENyeUx0R29OZlByZVRZbDVOSE82VnVyUFVqM2puTWlWOFcyZmpxUVJXazQ1TV9HY01xUlFKc0htdjNOenQ5b0twNVo4VnRNZ09KV2RocHM0cTU1TnZEcHVfMGtIMWhzcFA3ZFZ3cDMwNkdRTXp3eWl1Yw?oc=5",
+      "published_at": "2026-12-02T21:41:00+05:30",
+      "tickers": [
+        "NTPC"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (NTPC)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "f0f0c445c1cb",
+      "title": "ONGC stock challenges NSE ESG score of 60 over factual errors - AD HOC NEWS",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPV2tyZG5RNkt6R25PMG5PTWxoOVl0U0NzOWl2TDlranMwTTgydW9oek5oM0dNdVhOdDlRMlItUHl2blpoLWNGdUlUUFNRR201UXh5UEE4ZUhYTlpkVVY4ZU4zUXFkdDdtS1M3Z0hwYVpUY3NiSWZadU9KVURWMTE2Uk5rcGNSU3BNMlpBR05VTDVBTDlqXzJlN1AyTzFWdHJiNFhCUTQ5NlhSZjFPaUlERmRnckpiQkhJeXkzdjhrRldzZw?oc=5",
+      "published_at": "2026-12-02T21:30:30+05:30",
+      "tickers": [
+        "ONGC"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (ONGC)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "d69a1ae1c17a",
+      "title": "Larsen & Toubro Share Price - Live NSE: LT Stock Price & Chart - Upstox",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9kVmU3ankyakd3LWZkTXJmN2xacmxRYlhfdjZlWmpWUzRKYjFZS1IzZ1RuOUxaSHVhS05NWHNGUVRKNTZ4VWEzc3V4RjdoMlJsWUNDSW5fY0hLZGR2bDN0TDM2Q1hYV2M?oc=5",
+      "published_at": "2026-12-02T20:52:48+05:30",
+      "tickers": [
+        "LT"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (LT)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "25f32454a3f3",
+      "title": "ONGC Disputes NSE ESG Rating Score of 60, Calls It Very Low - PSU Connect",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNSm5IZEd2dlhPY3VXeWt4VU5kMHdoeWl2S1prTGtucndQb1lRaG5TamNsNWV0YURHZlQxemhBa3M4U2pTMndMeXFIYlRDRFFYRjVWZ2hUZkJDRTVnQ1RVeDVkNU8tTUhDUGlrcS1KWnhjSlozMDFIQjdXUkw4S05rVW15UFM3Ung3dWtkMHBwTWkxRHNHbkNNcEc5cW5Jd1RL?oc=5",
+      "published_at": "2026-12-02T19:12:00+05:30",
+      "tickers": [
+        "ONGC"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (ONGC)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "aca2b9736ef2",
+      "title": "Eicher Motors Limited (NSE:EICHERMOT) Royal Enfield November 2026 Sales Up 10% - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNRnotSHVOaDBZN205UkRjVkhBRjF0Wjh1ckZGWWFBdTFldUVuaThaWGJYSXlZT0s0LXlGRDVSLXkzWWlfUWdacDBrcXRKMEYwQ1k0ZnU4OFB5RnFPdEFWdnZvdWlTMUU4bmlaTG81MHBpQ1JsZ3REeTFFZlU4LWpZLVltZmRjMGVPalJvUnM2Zl9haXU0NzBocmhNRmhTNnhXTjVzX2pkRGVuZHdzU1VSZ2pWcEpJWGQ0S3dCam9CTUNyZTN0cHFNbnFCV1lBU0hTWVE?oc=5",
+      "published_at": "2026-12-02T17:21:00+05:30",
+      "tickers": [
+        "EICHERMOT"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (EICHERMOT)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "5137903d13d1",
+      "title": "ICICI Bank Share Price - Live NSE: ICICIBANK Stock Price & Chart - Upstox",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE41ZWlLb1o0emplRlRyWWY3MnhuaG1TMzVobHB2ZVk4NGc5aTFkb3FrX2Q4ZjZaanV6V2oySlFPTlZZa05qUnNicW9pNktGdnlxU1BvalA3VjJVUlBqaUtSSmdaMA?oc=5",
+      "published_at": "2026-12-02T15:01:38+05:30",
+      "tickers": [
+        "ICICIBANK"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (ICICIBANK)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "18bba5517def",
+      "title": "NTPC Option Chain: Live NSE Option Chain Data, OI & Price - Kotak Neo",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOMFhTREtHX01SdHIzdV9wMWk5cENvc0NyZ0hSMGFFYllDakhRa3JkRm9EcS1sNWVhYll4UElFaXFQTUdja1ROVXhfS2I0N2VmdnZnMTM0SWhVWV9qN0hoLXBGcFJHaWRvSFIxY2NmdEg5SDlSZ3p1akJna0M4NmNCekttRmQ?oc=5",
+      "published_at": "2026-12-02T14:02:58+05:30",
+      "tickers": [
+        "NTPC"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (NTPC)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "f77c733db24a",
+      "title": "SBIN Share Price Today - State Bank of India on NSE/BSE - scanx.trade",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1aWHZ5LXcwV0pmVF9BUW1zdktZM3FabWptN3l2d0RpdXhfSm85ZGhJTWY1T0dOSnFCVjFFc05OcDNTOWo2YUpOR2tNZmdJYzRkQmVXaWNtWm53bUdvSTlVWA?oc=5",
+      "published_at": "2026-12-02T13:42:04+05:30",
+      "tickers": [
+        "SBIN"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (SBIN)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "bc12254aecf6",
+      "title": "Tata Motors Share Price - Live NSE: TMPV Stock Price & Chart - Upstox",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE4tRUNlRENKdi05NTFRNHg0VEZ1TURMZzlEWGg1Y2M2QnM0ZThZdHdRVzRpbG8yR0Z4NFV1dzNTdzJOZkFOUEZtaWFQMEJ5MFlMcmNiWkpWRFFmNVpoblVkMk1Qckx3TDcxX250eGdxMTY?oc=5",
+      "published_at": "2026-12-02T13:12:38+05:30",
+      "tickers": [
+        "TMCV",
+        "TMPV"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (TMPV)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "91943635c411",
+      "title": "SBI Share Price - Live NSE: SBIN Stock Price & Chart - Upstox",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBPa0lHTFVCTVBxWVRmVXR6cE5FMDhDc25ublZmbVllcFgyMU0wZF9NZmdZQWVjQmJrd0tPSFN2OUdVRnpfVVBWdDFCMmRPSkZFc1R4cFIyOGdMSmdtNThoam1zNGN6WnFKbGc?oc=5",
+      "published_at": "2026-12-02T13:02:05+05:30",
+      "tickers": [
+        "SBIN"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (SBIN)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "616a5b13d3c0",
+      "title": "HDFC Bank Share Price Live Updates: HDFC Bank Stock Price History",
+      "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/hdfc-bank-share-price-live-updates-02-dec-2026/liveblog/136363142.cms",
+      "published_at": "2026-12-02T12:19:04+05:30",
+      "tickers": [
+        "HDFCBANK"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "ET Markets",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "230ea7c0173e",
+      "title": "Tata Motors Share Price - Live NSE: TMCV Stock Price & Chart - Upstox",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1ac2Nnb09DcjJJTVp6OU1mREltZ1FHTThpb0dEbUdZSl95dHpvcXpFX3lCZ0RLZjNGUDd5M3BiQVA1SzNab1c2Y3JPbEtFbXpfOC1ncnUxRTdsc2laVURLQjRTSzFFS3R6VEE?oc=5",
+      "published_at": "2026-12-02T10:12:00+05:30",
+      "tickers": [
+        "TMCV"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (TMCV)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "3a7b995d39ce",
+      "title": "Sun Pharma Share Price Live Updates: Sun Pharma Stock Price History",
+      "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/sun-pharma-share-price-today-live-updates-02-dec-2026/liveblog/136358894.cms",
+      "published_at": "2026-12-02T10:08:02+05:30",
+      "tickers": [
+        "SUNPHARMA"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "ET Markets",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "5df36bad9090",
+      "title": "Kotak Bank Share Price Highlights: Kotak Bank Stock Price History",
+      "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/kotak-bank-stock-price-live-updates-02-dec-2026/liveblog/136358878.cms",
+      "published_at": "2026-12-02T10:07:49+05:30",
+      "tickers": [
+        "KOTAKBANK"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "ET Stocks",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "9aa468292916",
+      "title": "Eicher Motors Share Price Live Updates: Eicher Motors Stock Price History",
+      "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/eicher-motors-share-price-today-live-updates-02-dec-2026/liveblog/136358839.cms",
+      "published_at": "2026-12-02T10:07:19+05:30",
+      "tickers": [
+        "EICHERMOT"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "ET Stocks",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "b6bf886617d0",
+      "title": "L&T Share Price Highlights: L&T Stock Price History",
+      "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/lt-share-price-today-live-02-dec-2026/liveblog/136358830.cms",
+      "published_at": "2026-12-02T10:07:10+05:30",
+      "tickers": [
+        "LT"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "ET Stocks",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "2f2518b2fbf9",
+      "title": "HUL Share Price Live Updates: HUL Stock Price History",
+      "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/hul-stock-price-live-updates-02-dec-2026/liveblog/136358828.cms",
+      "published_at": "2026-12-02T10:07:09+05:30",
+      "tickers": [
+        "HINDUNILVR"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "ET Stocks",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "cca554075161",
+      "title": "NTPC Share Price Live Updates: NTPC Stock Price History",
+      "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/ntpc-stock-price-live-updates-02-dec-2026/liveblog/136358816.cms",
+      "published_at": "2026-12-02T10:06:57+05:30",
+      "tickers": [
+        "NTPC"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "ET Stocks",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "37a49a99bf71",
+      "title": "SBI Life Share Price Highlights: SBI Life Stock Price History",
+      "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/sbi-life-stock-price-today-live-02-dec-2026/liveblog/136358797.cms",
+      "published_at": "2026-12-02T10:06:44+05:30",
+      "tickers": [
+        "SBIN"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "ET Stocks",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "32d4b8f71e9c",
+      "title": "Tata Motors PV Share Price Highlights: Tata Motors PV Stock Price History",
+      "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/tata-motors-pv-share-price-live-02-dec-2026/liveblog/136358783.cms",
+      "published_at": "2026-12-02T10:06:32+05:30",
+      "tickers": [
+        "TMCV"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "ET Stocks",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "0dbb0fc1c382",
+      "title": "SBI Share Price Live Updates: SBI Stock Price History",
+      "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/sbi-stock-price-live-updates-02-dec-2026/liveblog/136358774.cms",
+      "published_at": "2026-12-02T10:06:19+05:30",
+      "tickers": [
+        "SBIN"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "ET Stocks",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "8249e9f1ebd0",
+      "title": "Motherson NSE:MOTHERSON AAA Credit Rating ICRA Ind-Ra 2026 - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOLXRfRkdEc1l1Qm5reUxOQWRMbk8xN19KaGpfZU5XUVNmcUJuWHcyelVjbTJMc1NDU0RrdlY5QnlXM2pWbWVzYlBFdDNVVWFBQ2NUZVpMeW5hOTF1Y0Q4YjBYbnRhMHFMTU9CRzJNU0tHVEhVNEItYWhoZVBaRGg4dDRVdTl1VDJWOHZPV1VZRTZQOWNjMDNGSnJlVS14NkIyYVdLNGNkX3hBNVNMS1MxZldMbVFUVlZKTlpFTFlQVUhsUQ?oc=5",
+      "published_at": "2026-12-01T21:07:00+05:30",
+      "tickers": [
+        "MOTHERSON"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (MOTHERSON)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "a3599cfdc5f9",
+      "title": "ITC Hotels Faces a New Chapter After BAT's Exit - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPVU5Ud1BJcXRRVDgwNkFaNHlKWnZqZXg0M3dYQm96QzBMZ1dGamJ6SXZhSF9kcFUyVE9iMWxuLTd3Um1HUWROQmlVZTJzb1dLZVR1OEc1NkxpMTJsNnpFeFQyVFlhNkNXdnB3RDcyT2NPN3FvUE9kQkVDY3BwaWppdnBlUHVEYUdZRFlVVk5MNUJlbGlGcXZteks5U2JIazQ4WWF6TnZ3ak1lWGhkZUFPVEpZYV9XT2NXTkVJNUp3?oc=5",
+      "published_at": "2026-12-01T18:31:00+05:30",
+      "tickers": [
+        "ITCHOTELS"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (ITCHOTELS)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "50edc272ba05",
+      "title": "State Bank of India (NSE:SBIN): Why Is It Meeting Institutional Investors on 7 December 2026? - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOSmVnbjB6alZZbk0xVkp5ejNQMWsyVUVpSlQ3Nl9rcklJd05Ub2pBcVNhSERPV3N2R0tYZ2J6clJkLVpKbG9pX1Rha0RzaWxNNW9GM3htdlAyaHRGaVEtRG4yYUtCUWVJeWx3WDYwaTdKQlQ1RlJWaUVnSzZkTDJTRnZGSWJiVkpNSzFxLW9IeWRObDVUWWpWWW5Ucll0d1Zad2RBVHl6bk1hdVcxRDBEcUNQbWxmN2VkRzFJWjFmMkNMTldGUmRBOFhmWTJLSUIxTmc?oc=5",
+      "published_at": "2026-12-01T17:57:00+05:30",
+      "tickers": [
+        "SBIN"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (SBIN)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "46e499778bb1",
+      "title": "HCL Technologies (NSE:HCLTECH): Why Is It Joining Two Investor Conferences in December 2026? - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOaThVNmp0UmRwR1pyS240NU0xalZVMk55cHg0dUF3VUdnZHZLeFc3QTFpTzVpS1NEc29JeFp2cDlSWUhZMWppcmFxOHEzakpvQXdPSXd6WnhFNHZvTkU3TVlxRGJXM1ZBeGZkNzdMREEwc09KV2kwUmhBd0RzMXBTc0pKOXR3eU5uV3FRWGFtekZCSURSYjVqZlNWbjUyZVJlTHpGSF9hVnkwLUk5b0JOSEZsdTAzSDB0N2lKY3hfSEhrUS1DVUlzdU1TWWwzeDgz?oc=5",
+      "published_at": "2026-12-01T17:43:00+05:30",
+      "tickers": [
+        "HCLTECH"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (HCLTECH)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "dd8c448c822b",
+      "title": "Lemon Tree Hotels Limited (NSE:LEMONTREE) Signs 75-Room Hotel in Mundra, Gujarat - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQQVZkcVV5Tmc0V2lKY2pWbHI2OWhjMjJibjVyY2JrWHctTnc5WnRDTk9TNDNoTS1Mbm5GYkhsYlk0YlpJeU5sdURDdS1ObFF4UWttenRJLWZLZGtHenJ2Z1ZCSWNLTm5YSmJ4bjB3ZkRNUVl5d3RHRElNaGxiT0FSekY1ekY1UXBsVWxab1lSYjBOSEhTNUF5Q056Q0VKX3lPQm5WM2I5Z2xOaUVUc2x0akEtYTRSMllCcWQ3Q09kZ1FKYklCLWxRWkNfNU9LTS1TbTdrVkY0QzVzZkVUV2tnUldIeDM?oc=5",
+      "published_at": "2026-12-01T16:53:00+05:30",
+      "tickers": [
+        "LEMONTREE"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (LEMONTREE)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "5b0625a78a20",
+      "title": "Force Motors Limited (NSE:FORCEMOT) November 2026 Sales Up 21.44% - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNQVY4UHhld014YllxcGpRWjZKV2xQbkJzZnhjQmowM0gwOVdGRlZieThzWVJBaEtrUG9VYkw5WS0zVlE0WHN0MDlJUDJWc2lYOF9ONVdEU3JvN1I2bnNQX2VTbGpZT0hiVDNmUVB4VEplVG5LcUJVQjY3N0IwNnpweV9JcnRLWjZmTFdzUFM1M0J6MzlCWVFOaWN4X1JENjRsTDd2WTV1eVFlbjNROXI0TlpLX1ZoeHJNQUc0VnFfS1pHZnE3azhKVHowdEhzaHZXWmxxOXJjblIzZFM1?oc=5",
+      "published_at": "2026-12-01T16:40:00+05:30",
+      "tickers": [
+        "FORCEMOT"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (FORCEMOT)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "a6394ed606ac",
+      "title": "Coal India Share Price - Live NSE: COALINDIA Stock Price & Chart - Upstox",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9CYnNoLXBwRzBIX3NScHRjbHFWcnRYOXZZblBIa29EV3hsLUg5aW84Qkw5aEx4c2JXSmNKYWxodmIzT2pDM1J6N2pxM1d0dTAwRmpzcWxLM1Q2ZWk3UUVldXVXYw?oc=5",
+      "published_at": "2026-12-01T16:32:14+05:30",
+      "tickers": [
+        "COALINDIA"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (COALINDIA)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "1ff57d5322e3",
+      "title": "Tata Power Share Price - Live NSE: TATAPOWER Stock Price & Chart - Upstox",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5UVUN0OGR1YVBaQW9KZGJRS25XcElwWU01Z3lqRUdOM2ZlOUx2d3RONV9NRW9GN2RWaWQyRktSdlBtSzgySUdFNDlUelQ4UUJmUjZzSGpObTNjeVVnUDZSSjJBVEtnVzg?oc=5",
+      "published_at": "2026-12-01T16:25:26+05:30",
+      "tickers": [
+        "TATAPOWER"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (TATAPOWER)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "e1481c3a58b3",
+      "title": "ITC Hotels Exit and Grasim's Capital Stake Purchase - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOc0JsSTB0bDBZWi1PaW1taVhQZTBIWUFZSENkM3pBd3Y1ZVhTNzFhdExrUlhPTEZzNGJacy1aaE82dGJkbWVMZDhmV1ZXYnliODJ2cG5heGdMeTd4OEZtb28xYk5BdGIzbjZiWUhDNHJMMW1pcmNlQW1oZ2ZvOGc4ZmFlQ1gyckp0VWVXYW95eWoySURVWVhLbnpKUnpNb2xXM0dwV0ZHUzBfTGR3Zk4za0tmS2dWT01aUmo2aUVaeV90b05EVHVPSUpkY3FBSDlZ?oc=5",
+      "published_at": "2026-12-01T15:30:00+05:30",
+      "tickers": [
+        "ITCHOTELS"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (ITCHOTELS)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "745890080892",
+      "title": "NTPC (NSE:NTPC): What Does Its ESG Score of 61 from NSE Sustainability Ratings Mean? - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQWkFkTEdQQkdwcms4bDlobGhsU01paDBmNmJNWlpSQUdvRllrQ0FyaHl5UzdUbzlKcTM5ZzJVMHBGcUJIVEc2NXczZTFtY0hVR09BUnlxWkcycUowbVpwWnQxdktoUFFDZGg3bkV5VGU0R1YzdGlsLTI5dFhya0pEbnZJRlJRSHI3UWlqZ29ZRUdjV0hrVHdkR3ZROE1UaFVJNExVdmw4UVFuVWZFeXdlZHhpMTlDVHoza2QxMFdJYmdPWkVWRUE?oc=5",
+      "published_at": "2026-12-01T14:42:00+05:30",
+      "tickers": [
+        "NTPC"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (NTPC)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "7fcc458238d1",
+      "title": "Tata Motors TMCV November 2026 CV Sales Up 18% YoY - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOXy03LWdaRkhzMjV6LXRHMHFDdWRzVGw2TnFKRzBpNE1uN1kxdUtQdnpnWXRmeW5HdGROOGVFd09vX1U3TU1nMGNaUFF3Zy00MmJfbm9oN0xJNGJSaUNsTF9jNE5vU1BYOXdfbW9YN3pLbnY1a3NzUHlnaHI3T1hXX0xsTWs1RU4yQ3JKTHd5ZXhIbXFaek81dy0wUUZ0OFByMjdEcWNoR0NFLVYzTEZXNjkydkdiLWM?oc=5",
+      "published_at": "2026-12-01T12:02:00+05:30",
+      "tickers": [
+        "TMCV"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (TMCV)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "c7c7fdb07f41",
+      "title": "Bank of Baroda Share Price - Live NSE: BANKBARODA Stock Price & Chart - Upstox",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9kMkkzR1p5aVA1NFZxUnNWWnVHdWpRMlZmMkYwNEVWUU1NcnhJbnBVdWFqVDV6d2ZURkxtV0VhYlI4X1BUbjZyd19kZGYtSklkendYamc4ZDNsZkNqb0RDVFlWNA?oc=5",
+      "published_at": "2026-12-01T11:56:25+05:30",
+      "tickers": [
+        "BANKBARODA"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (BANKBARODA)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "f7db6a41b25a",
+      "title": "ONGC Discloses BSE and NSE Fines for September 2026 Quarter - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNM1NhN00wYmpKY0tWVmlLYWdPLXo2dEdVTzFsVHAxbmpERTB5QjVtR1ZKaFNydjk5VHB6V2ZsSWJOWDlQUTQ1U3FIbFFkZzNEWXQwdzdlNDN5WTZLSGVyNEo1V3YzVmVTSlo0eTRXN3dfX0FLX01NbnJBVjBqRkpobU5Cdl9odHVybEhMaVBwTktOd0UtZXc0SjBkNHltajhBZXNPMVJlZ01JSFBXNnBSdGhQOEtQT05oRlJnNUZid2ZkUGxsUnI3OS1TcGZRdXozeThFUUFlQ0FpcWJ6RHc5S2dWVUZXbE0wdGZpQw?oc=5",
+      "published_at": "2026-12-01T11:33:33+05:30",
+      "tickers": [
+        "ONGC"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (ONGC)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "23cf8b1410ef",
+      "title": "FORCEMOT Forecast — Price Target — Prediction for 2027 - TradingView",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE94N3hrZlIySS1MSUs1Uk5BNEVkbWVJdXNNSmMtNlUxamp2dFpsMjhJT3Q2T2xFejlQV25EcmJvc0tqVk1GUmJLREE4U3NGSXFwdTA1QUtDZFVhbE1oVW1oT2NQUjdPcTBtZmlHN3FtNEI5SDY3Nnp1cFBpUQ?oc=5",
+      "published_at": "2026-12-01T06:06:11+05:30",
+      "tickers": [
+        "FORCEMOT"
+      ],
+      "event_type": "guidance",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (FORCEMOT)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "aa2c40106fbc",
+      "title": "Force Motors FORCEMOT November 2026 Sales Data - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNWlRkd1ItNnI3SjdmR0FOemdYNVdtVjF3V2JYT281aDdLLWJKa0xVa1dyZi1ZMXZnYUNtZm5GTTlmX0VISTBqNUtoeGNKVGwyejJuMkEtQkNyVUlkSWxuRXE0VU5VclNzWjBiVEdzQTlvSDg2STNBOVdtcXlaUktXaENhb2JsTFNHa3hZTnZldXZjUGhFWGU2am9BaHpLNjJFODhHTzI3TURVY3BIQk55VjZqNDRNdw?oc=5",
+      "published_at": "2026-12-01T01:30:27+05:30",
+      "tickers": [
+        "FORCEMOT"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (FORCEMOT)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "70e1def545bd",
+      "title": "Kotak Mahindra Bank RTA Address Change: KFin Technologies Moves - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPU2F4X05hV0Jnbk5ndllTM3VienpaRkxjWWxDaktaOHhfd2NPUDcyUGpyaVZRLUhoT1J2dzUyU2NJazZVUHhBSXU4elBIT3ZOSVpzNUZ6c2xFXzBFZUljZ3g5ckZMVjdoS3dRZjY4QVdaYWxNR1JaNGlZXzNlQndHOC11ZFVKblhMMENhbU9nSFllSk5DMVUyb1JjLTlpNXJKYi1oRTZVR3JRNGNTTHZwTGV2dkdwc1lUVFdtSnh4OGxHeDdv?oc=5",
+      "published_at": "2026-11-30T18:49:00+05:30",
+      "tickers": [
+        "KOTAKBANK"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (KOTAKBANK)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "3793c3bb1829",
+      "title": "NTPC (NSE: NTPC): New Thermal Capacity Plans and Project Development - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQeWM2NlNjTnhQa0tmU25LZ2hyaWFqRW5uaFFkLUw0T29LU290eGNlcHdGbDRPT1JWSDBDdlA0NnBoZHNCWTBpQzVldDRjTmRzcEdEZkdNa2RrZ28xU1dfcEptTnNLMW8tbnBMTnNmaUo5U2ZXOUt0dk1ZaHRBWEhHR19FOGI2VkN0d0tzQk8yYUNidFpWRm53aWF0UHBucFlqVU1HY0t2QTAtLXVk?oc=5",
+      "published_at": "2026-11-30T17:57:00+05:30",
+      "tickers": [
+        "NTPC"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (NTPC)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "f2189630c2f8",
+      "title": "State Bank of India (NSE: SBIN): Digital MSME Credit Expansion and Lending Capacity - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPY3NhSWJqRmtwTmNNaU40MXNwRGRqOS1fbFQ4cjBMdGFGRUNBa0Y0R3VtZUxoSDZRRkRaZHdLbDIyaWxJMWp5Y0NOMGtYQUZaVl9EQ0lnYjZZQzlPSlZDQU9CZ2ZlQklld2pmYXdmOURVX0k2ZUVodHJILUtJdU5XYVV2WkZ3c2xScjlLNkdwM09vVXZnWXA4SU8teWVIM0YtbHNia3VuNHdxLXdzOElkUy1XSC10Y0cyUVJYSWZYZ0M?oc=5",
+      "published_at": "2026-11-30T17:49:00+05:30",
+      "tickers": [
+        "SBIN"
+      ],
+      "event_type": "other",
+      "sentiment": 0.3,
+      "sentiment_method": "rules",
+      "sentiment_signals": [
+        "+expansion"
+      ],
+      "source": "Google News (SBIN)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "0653bfae594a",
+      "title": "ITC Hotels (NSE: ITCHOTELS): Proposed Block Sale and Shareholding Changes - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOQ2ZrZFpmaUVRWDdkNU9TeURHMEEycjNfLTZENkp3UFZEeGc0SC1OS0Z1ZkNZeHIxZzE4OHIwMnFkS0l5WWdfcXpOUlFtUV9CWi1lZTYyN1o1OExTeU9scHZCTXNtN1FNOWlldWE5TTc5eEs5TmYwTVU4Z1RzMjVRd05lbHhCTGpPU0ZGelktTUFLU0I4OWtxUlRmcFp3Y0dNbXJpWHFicnFYUXkzX0lIYQ?oc=5",
+      "published_at": "2026-11-30T17:42:00+05:30",
+      "tickers": [
+        "ITCHOTELS"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (ITCHOTELS)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "c1045a8499a0",
+      "title": "State Bank of India (NSE:SBIN) Announces Relocation of KFin Technologies' Corporate Office - Kalkine Media",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNX2g1eVBKSGtqOVpKT0dFaDFRenlid2VkaEczQWdUbm5lRm4tTllrSFFGWTFUN3lXYUlDLUZfenNRQVhxMnFBR1BJREZpcW9tZ3hJUktZWExpdWxDTjBfeDVaYWJCSnNDQVdab3VybnhxeUhnMi1falV4Y3lBb3U5akloWmJTd0Rmcm91bThWWGRnVWRCMFJ0ZWNsbTFyUFV6ckFVS0pZdlZyWXg2alFCblNxeWc1ZGhmVmZvTEx2Rmw0azV1TnRIN0UxMDBjUQ?oc=5",
+      "published_at": "2026-11-30T15:39:00+05:30",
+      "tickers": [
+        "SBIN"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (SBIN)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "5ca13906962c",
+      "title": "State Bank of India (NSE:SBIN): Has Its RTA KFin Technologies Changed Its Corporate Office? - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPMjlMaTFLc2NZT1U3MUNYdGM5S21JLW56ZXJHQjMwY2RBOV9LeVpwSHNpdXdTQXI4dy0xQ29aYzRhWjRsNEFzVmNXc2cwT2FBbzRqWkh1ZkRNUGU4Z0dRakhpZGRSRWJFZUpJdUxDdkl3YmhjRVVFaHdUSVNuODFqXzE2MlM4NmhtZnoxNXhNd3VsZGozTk0zdmF2bXdHUlpoVkVuQTBCUFVXSWVKS0lHZERGY19jTi1janRkODN3S3IzcVhUNEM0RXFXTkluUHc?oc=5",
+      "published_at": "2026-11-30T15:39:00+05:30",
+      "tickers": [
+        "SBIN"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (SBIN)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "33d1d5e768b0",
+      "title": "Lupin shares soar over 5% on securing US FDA approval for launch of Sitagliptin Tablets in USA - Upstox",
+      "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNTERWR2owbW1CWjJEUk9lVFVyR3NpbUtiTF9XS1hWY1VLTGJlUEhJV3dpN19fc0tZT1lFendMcFg1M01UR0hiekd6NVZ3SGZCUVhBUWIwNVhCek9aQmQzZVpJS2NweUtNY1p2ODQtYlhLT0FEVDl1XzR0NGdUaEl0NjNNaDIybEx2UjIwa0laVVJNNF8tbXNycFVhcXRiZ0RJY3F0Z3FzNkExSnpkUUJoXzhhWG4wSjlXTGoyZjg2bnBBbkk4THluZmF1eFdER0VUa2NQY19UYWt5d2NNNUw2X1ZvX09WdEE?oc=5",
+      "published_at": "2026-11-30T14:37:38+05:30",
+      "tickers": [
+        "LUPIN"
+      ],
+      "event_type": "USFDA",
+      "sentiment": 0.45,
+      "sentiment_method": "rules",
+      "sentiment_signals": [
+        "+approval"
+      ],
+      "source": "Google News (LUPIN)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "99733e9c0881",
+      "title": "Tata Power Pumped Hydro Storage - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPUUlnVWNCNkwtWFBGVW1hd0EzY0piU2pBd1h0SnFXRkV6dGRvaWtXa1lFcHA5SEIzNGNJMDA2aDRaeWI5c00wMlgxZGlfZ1hEcFh1amZOU0dKaFlJdWpqYVY0YUdiLWZEM09Ga2FOT0pxWUp1TXE4aVh5Wk0ybzluZ0l3TW9FaHdSYnF5NUR1QkVJaTFQMlBDdU1rTWVBallvdFM0ZHlKNmFqVlFmczYtQ1VhU1h2TS1mT0RCUA?oc=5",
+      "published_at": "2026-11-30T14:28:00+05:30",
+      "tickers": [
+        "TATAPOWER"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (TATAPOWER)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "75576c9c43e1",
+      "title": "ITC Hotels Block Deal And Ownership - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOdXhpbW95bHJJNU9NV0t2Z2VxTE5IUjlYd3BxM0tKeEhsd2JTV0M1U3lHTWJMN2phN3AwQzBIUWdUUTJIazFEVjVZeHhEcWNpRkc5VDgyM3VUOTNueG4wNzNWSlpIR2tXUlJERF9LUTlQLWZNU0h6VGdMQmc5VGM3ZlJTaldHVTJfd3JobHpMTldlVzAxZmlwMl9lYXk2NF80R0RhQUV6SzlTX2hibFFpeG9ydG5TNFhVZ3c?oc=5",
+      "published_at": "2026-11-30T13:41:00+05:30",
+      "tickers": [
+        "ITCHOTELS"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (ITCHOTELS)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "b1838f0fe245",
+      "title": "Coal India Subsidiary Listing And Dividends - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNRDQxb2ZiUkk4VWxhbnN1ZTZvZV9vM1hxcVJqR0lGSU43dUpkT0FUbWVDSlN2emIxbnFVWmZRRXpvaWxCSGRjUE56S1VjWUVIa0hKcFR5TFcxVjVCMXV5cEc5SGJ4al83WFcyY1NXbk5VOVhNUVBlWHpLVEVxUVQ0WGc3NUJNZlVhdUE2MlNWcFF1X3ZXTEh5bjR0UEZONnVHQVBnM0F1aHNTTU1yVXFzSjlILXdCUmdHR2c?oc=5",
+      "published_at": "2026-11-30T13:22:00+05:30",
+      "tickers": [
+        "COALINDIA"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (COALINDIA)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "e760f24f2bc6",
+      "title": "National Aluminium NATIONALUM: BSE NSE Fine for SEBI LODR Breach - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPS1g3UWJkQzFrZFlRdjN5c2VtVXN6cjl6OXA1T2IyMEhCUEtKVHM5cGZIeDczSW9RaHZHd2prM0JNNUZxc0JpYmEtRW9kZ21oTTdFZVFVeDVGWUxfYmVBMS1RNzZ0ZGpHUlVYNkcyam9YTWdmbHM5UUhCVTRsYWdmUlM2R2xTTi1QYUZlV0Vta1BLcGdhWDdMb1ZSdWR3a3FNcE1TZUxCS0lxdTZwRFlqNUVGMGwyVzhSdGpsbG5kNlZfb1MxcVJ2V1NfN2YwbGl5?oc=5",
+      "published_at": "2026-11-30T12:07:00+05:30",
+      "tickers": [
+        "NATIONALUM"
+      ],
+      "event_type": "regulatory",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (NATIONALUM)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "d526b71d22d5",
+      "title": "ONGC Names Director (Production) as Key Managerial Personnel - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxPTUZiWjNUb1N4azhxNy10QmpFU2FhSkdWR0l4NEM2N2J4a043N1JtYmFHdEJvMXdpTkg0SWE2eUJSWGk0VWsxeEthZTVIS2hqYlU4Q01rT1prTGpNeWlydFBTQVlXWmp2Tk1fNWhEWFBGQ3l5X1VleTRILXoxN0I3aGhMenF5MUtBdmhjalBzb3BzSGp3QnFKZU1OM01SclpLNWo1VUF3MGFjX0FQVGlBNE94U3FLQksxajBMYnFMcG9Idmo3MUlRTFBsSG9wYmZvT05COXpia1RPenc2TmFCYWVIajZ2cUlwUFJfX0UzUkUxTHdLbmV5Q3o1Y1JoRzIyWXRSSVRCSXptd2hpQm5nZmdn?oc=5",
+      "published_at": "2026-11-30T11:54:00+05:30",
+      "tickers": [
+        "ONGC"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (ONGC)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "77327ebfffa4",
+      "title": "HDFC Bank shares climbs 1.1% as Bank Nifty rebounds ahead of RBI policy - TradingView",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQLUt0bkh6LXhaM0RZVEZfQmlDcHBjQll5MlhMb1A2Y1ZTOXNERnZ6di1vZlEzSUZSanctcC1oNXNPR2hHN0VtZ0NQcHN0cGxueTdYVVk3TEFSRFFnYVhTNUZRSF9zQms3TFUtTVFLdkZoRFZBb1VUT19yd1owak82b2g2dEFaWDhQTG1RWmVGdHk2SXhOUkZtWmdmekV4Tm1VdW1BYTJVOGNIMEtSN3B4dG12cDlDUWpBb1o1cmpuUXpmX2x4ZlE?oc=5",
+      "published_at": "2026-11-30T11:04:00+05:30",
+      "tickers": [
+        "HDFCBANK"
+      ],
+      "event_type": "regulatory",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (HDFCBANK)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "fb4b9369ada1",
+      "title": "BHEL (NSE:BHEL) Fined Rs 14.47 Lakh by BSE and NSE - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPcDZQN3FsdEhxa0pVOVFuRUc2ZXllQzNzU1dtQWNXeWMySmlxa3FONnhhNVB5TXd1Q1c1dl9EYWp5VnZDRThVVHhQOV84b21uc1pPVE5fdHNjbVVOc0RtZDFZOUxlOU93TGRvUEZEd1BPNmlsRHRsVk9GOEU4TFg4QXBYTE94U3V1TmU5S2hSQ1NsalVYd3VpVzNldXVnTFQ4UDBWazJ1QU9Ydw?oc=5",
+      "published_at": "2026-11-30T10:42:00+05:30",
+      "tickers": [
+        "BHEL"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (BHEL)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "7ea9d6fd3a80",
+      "title": "BHEL Fined Rs 14.47 Lakh Each by BSE and NSE for Non-Compliance with SEBI LODR Rules - Kalkine Media",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPdlVOY0s3alM0cFpyd01pdktheE1GeU0tbXRzamN2N05pUXcxZ1l5SHhCdFZ3OVFfRnpzWS15YnNpSkJJeHN1a2ZNcDlDNmlEdllrbm1CTlhUWUJyWkJKX3hRYkNaSHQ5cm14UGJtN01tXzVRSEtUaDJKb0FMWG1vaUNDYkVBVVRpTW13Ukh0X3NDdU9qWGw0RFBBQ3RYMFAyeXZDWnJCZlJYMklmdEtXVHVQLXowWnNaWkVvV0xvZTBEakFheXBOZWxR?oc=5",
+      "published_at": "2026-11-30T10:42:00+05:30",
+      "tickers": [
+        "BHEL"
+      ],
+      "event_type": "regulatory",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (BHEL)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "d31fe3b034e6",
+      "title": "Stocks to Watch Today: ITC Hotels, RailTel Corporation, KEC International, Lupin, Finolex Industries, APL... - Moneycontrol.com",
+      "url": "https://news.google.com/rss/articles/CBMiwgJBVV95cUxPSnZ0R0ZNTTNFc0ZrZkVnZEpyeHdKRl9HZTBiaWJ1bnY4U2hrX2V6cDZOYWFtaWY0bFRvLTJCcHI1b3FVVlMzUmxrQklYdkxCaEw0UHUtLVNHUjdsWmJnb2tBQWFjLXhwSFNEWDZLZEdpajBBemkxSC1VX3pSa195LUdsWTBuOGdodHg3bVFndXJ3c3ZxblJNZWIyN3YwUlJOTjRKTlZaT3pBRHdvQmNpTWNJSXFVM1o2T1F6Q2tVbVFUYUR1NTVoNXFfOXo2Y1piVHdWWkFZc0RlYmlIQ1FTWk9LYlAwelNSTmx4V1o1Rmhnay1PQlVNOURmV01tYjV5QVdaTHBqakw1bWxmbm94eVM2WUVJUktWZW9EZGxhY3V4OV8zSE42QW9STFVzbHV2bWthMzJNNU9QTUVSQ1doTW5B0gHHAkFVX3lxTE9DdG13VGlpRmZIbkNzRVhwalIyQ3ExWXNfcXdJdG45VEtjMlltTHZmdlY2MUlJVHNFLVJpd2xZaURiMFhIRHNPWkMzV1M3cWRsUEh2bGxwd2hZdk1wd0ZzSzRFaFRNUWdPNVUwQ1NGOHdwNUJBRHY1b1A1bzdKOHgtcndfdUNZY2dNRUZFMHBSOWp5elZ0c0VFV20tbzRlcGw5VVJCdThIUVprLWpDeE00V2tkLVViaU12dV90aXAxUXRaenhBa2M0SExPUGgzZ0lmUzhzelhpRWs2M09TWk92M1dKX2N0cmVzV2MwdTQxQmN4Z2VoUTFWcC1xZ0lKNXVva0dDa2ZMUXNFRTJxdERlR18tYWRmMVRiWklwVV9qaFRnSllIX2lIWFB0WVVyVU5jX25majVza0N0b1NUUUVEeXVmNzBMdw?oc=5",
+      "published_at": "2026-11-30T07:07:28+05:30",
+      "tickers": [
+        "ITCHOTELS",
+        "LUPIN"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (LUPIN)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "11c9b48b2308",
+      "title": "ONGC fined ₹12.43 lakh by BSE and NSE for governance lapses - scanx.trade",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxORmRmbVlzQVU3REZSdDk5NktrdXZ5QnNiU3NwRnNGOGRiN0pXV21xTWpoNVhOMjBpMk43QlVOd21TODY5S2xBcHBBM0hleVdOMEt0WmNId281cWtHbUVVVUxYbjJrVUc0Y1NlLUZMZ2MwdnZVTGpaT1E5MURXblVFSDlSbnNIUHg1NzVySF9DWmF1bU0yYlNrQ2FELS1pd2tMQ3BOM1ZDTQ?oc=5",
+      "published_at": "2026-11-28T21:58:06+05:30",
+      "tickers": [
+        "ONGC"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (ONGC)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "9f5413aa7a24",
+      "title": "ONGC (NSE:ONGC) Appoints Director Production as KMP - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNZjUtQ3dRZFFDaGR4MmF1WENzWjRmX1NWdVVFcnpqekdxblF3MVlETmxkM29ldUd6VWpYaGI4X29weGkxN0VwODlDMkdjMERTN3p4bGNmMTQzYUNjeTJwLXp6QzlNZXEwaFpXM3RqYUJubG9YeGRpNDd6dzVpUmI4X3U5bDNjRFRoSHZWdlZTRG5uV1FsLUFLWWF1OVVwU3NDeWh0M1lpYWkzNFdRaDdsRA?oc=5",
+      "published_at": "2026-11-28T18:34:00+05:30",
+      "tickers": [
+        "ONGC"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (ONGC)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "53dc32bc7052",
+      "title": "Tata Motors TMCV Postal Ballot 2026: Key Resolutions Explained - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOOHpXNS0xRW1PNnVkbHdGdE1YaVo3eXVKRmdNc0l4V2UteFRmM2FqbG1zVkV2RWVuUGhXaHVBZWdhQlJEZzZSSThxNFdTM3l2U1puOWJMc2pvbmYzSEhEem1RQWhuVGh6T1JISVJhbmpPYzFNOXNMakZzUndqTm5VS0xfaU95YWVsXzl5NVJoWk5QQUhCSlFHM3VWWm9OdDZXM09GYldsRWdxRlpGZmtRbHhXLUdOallGRW9iLUxvd0FnalE?oc=5",
+      "published_at": "2026-11-28T18:01:00+05:30",
+      "tickers": [
+        "TMCV"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (TMCV)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "39aaaa6f5b31",
+      "title": "BHEL fined ₹14.47 lakh by BSE and NSE for director vacancies - scanx.trade",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQazdNNTBGNVlpenlJWnZqYlNkSl9kTEhJLW1ldlRzaWxDM2ZqdWZscktSc1R2MEJZaTZXenBlMWt4RHA3U2tkX0xOTmFSaEU1S2lPTzVFOXpKQ2FNZzh1alhkSVJHQUhPWTRNeXoxc1RRdjlRS1ZHbGRrRUtzZDVvWFhOTTh4dUYxamdVXzBJWUFUSmlDU3JiNjNYUlRtclphcHF4VFR1eVc?oc=5",
+      "published_at": "2026-11-28T15:14:54+05:30",
+      "tickers": [
+        "BHEL"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (BHEL)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "2d902e0b0700",
+      "title": "BHEL Penalized Rs 28.93 Lakh by BSE and NSE Over Board Composition Gaps; Maharatna PSU to Seek Waiver - PSU Connect",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPdUtsYXRxblFNTmdlSzJzYm4wdERRazlWNjhqWi0wRDZyYkc5dmJEUDNUN2tOYTJzMnpsTUlCSHlmZUc1VFdhUFloalNrenVsOURKYjFKVFM2MXIzMUVwMEdkeHF0Z0h0QmNHVlRYVERqVUhlVlh5dVpBVkcxZWY0SVVLVWpNdjRaZElLbXdCMkdxbEs4MTVNcjBSNEFrUWI4SVUtLWFjUUxPbEVsMTRGNkl6em5iTEN6M21SVjFmQkgyR29iVFRQNnRWMi02cE5C?oc=5",
+      "published_at": "2026-11-28T15:13:00+05:30",
+      "tickers": [
+        "BHEL"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (BHEL)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "d61b982c23a8",
+      "title": "Lupin Announces U.S. FDA Approval and Launch of Sitagliptin Tablets, USP in the United States - Yahoo! Finance Canada",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOM3drRlE0eUs4bTVTLWtoS3ZFNEVfTWNMYm90dkVZN3lfUHNBOXBUSGMxSXZQNjBKcHVEY2RLcUFzVHoyVm1SS2VtalNvaWZYWnFPR0Mzb0I5QzREMkdNc28xR3l4Y1gwMmQ3UUREakw4TzlyajFiWFY4M0p4MFcwcHQxU2NCZw?oc=5",
+      "published_at": "2026-11-27T22:04:00+05:30",
+      "tickers": [
+        "LUPIN"
+      ],
+      "event_type": "USFDA",
+      "sentiment": 0.45,
+      "sentiment_method": "rules",
+      "sentiment_signals": [
+        "+approval"
+      ],
+      "source": "Google News (LUPIN)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "658d0c8946a7",
+      "title": "Coal India (NSE:COALINDIA) Holding in Mahanadi Coalfields Falls to 90% After Listing - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPMTRnTTNLOFVEbmJDWkJLVXNrNjg1bW95OWIwRlBiaU9kbkk4RXpMOTlKWlhsMDN3MUEwSlpHd0VwMFhod19DbXJWVlhCR2xFeTZHMVhHSDNRam9jVkhmMDdZSkJ5emJMVnpaMTFtRC1GRktmbndUNkhVRUNqbjkwX2JtcG1OaGNqZUZIVjA2blZYMGMzeTJ1ZzZBMWtNREZKanF4Sk5UMEtoU3R6T09VTG81d1h2YmxITW1BWW1nUUh0bnVjRVpIQVU4QjhiSVBCRVktSlhEajRuU2V6cEdxVlVvWE1CQ0E?oc=5",
+      "published_at": "2026-11-27T20:43:00+05:30",
+      "tickers": [
+        "COALINDIA"
+      ],
+      "event_type": "other",
+      "sentiment": -0.25,
+      "sentiment_method": "rules",
+      "sentiment_signals": [
+        "-falls"
+      ],
+      "source": "Google News (COALINDIA)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "f3d3585fce93",
+      "title": "Tata Motors Stake in Goa Bus-Body Maker Rises to 50.17%, Becomes Subsidiary - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOVzVqRWlPNnhaaENEdFhoQ3lBdnpzVmhpVm52MFJodXhjMVZFTmRja0JEX09uRmlidzA5bTVVcFdDeWFiMWRHUmcwcWM1NHNpbE5neWV5Y0oyUWE3UTlvX1kydTVGQzI3clZEd3hRRFlmaXF5V1JTaVk4TFoyYVZVNzBoSHJiWnpZTGpqV3J4REo4cGpRSzJHU1dTYjhIb2xrMzQ3SzZpbTA3NEZxaW84b2FwaHN3Z3FaNVREVmdsWUtaRzRXQmRfUFpqOWlLUDRiZUt5c1ZwX1U?oc=5",
+      "published_at": "2026-11-27T19:40:00+05:30",
+      "tickers": [
+        "TMCV"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (TMCV)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "d383507c42a0",
+      "title": "Tata Motors ACGL Majority Holding and Consolidation - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPb003bVYtd2FkVWw4WUNiZzhHNG1KLVRCVVlqd1Y2aVlURHg1WXJYMVhDQmx6T3J2bTJoQ3EwTlRLcjZ1THhzTUs2Mmp5OUZzSHFnQU1hejFRSURCeTBsaHJLV2N5ODhKT1JqcXRCOE9jNnJzaWo1aEtiQXhWc2lITG5JTmN2YzJyeWQ4SzNTaG1PbFJHVmJJZm5EV2Q1UGJMMGVodm9fRGREZndUM1pYUVJZd0VVMlR0di03NkpsUTk2NHRaY3oyeQ?oc=5",
+      "published_at": "2026-11-27T16:28:00+05:30",
+      "tickers": [
+        "TMCV"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (TMCV)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "db48d952e405",
+      "title": "Tata Motors: Subsidiary Status - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNRVM4cVZZZng4akFUWW5kSV8wRkw5b1R2VVUweWd1TnVGZ2plNDdJaEstdkMycmt3RlRrcVA2SUVpak9GNWdyaFpfV2RKWDc2Rkhfei1UdEVraWtLRkZWbTlDaFFKbloyUHdHRkgtYTF4OERFY1huYWRLWGxNZHdTdTlWeDBVRm9OZmRwTlJFWTYxV1FhYXZIWnNXYTktMWN4Um82bGh4OTZIclN2T08zb0tSd1pERlZ3ajZhUA?oc=5",
+      "published_at": "2026-11-27T15:11:00+05:30",
+      "tickers": [
+        "TMCV"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (TMCV)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "f2708b1c0c2c",
+      "title": "Why Is SBI Share Price Falling? Key Reasons 2026 - Univest",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5nTE5UOGlwZXBvUF85Q0QzVFFueEI0Vl9VVHpIcXg3NVBmWDA2Wnp6Z2dqV0dyUkZIOTBSUVgzMEp3NVNnN2h0VVdFQkhfOC1xZVY1TTloZkZSRTFXazBMajROT3NXQQ?oc=5",
+      "published_at": "2026-11-27T13:30:00+05:30",
+      "tickers": [
+        "SBIN"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (SBIN)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "90e1706bf804",
+      "title": "Lemon Tree Hotels NSE:LEMONTREE Opens Keys Select Pali Hotel - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQQnNxOU1WRzdrYmdwZmp6cHA0STAweVF4Q3FuaGJoZTkxa2NDQ2E0Qm4zZThpSlpqNS16WGFzOWVXSVg1enJNWUJrVndfejgyQkhxOENLcnZRQWdRM0FEM242VW1kak85LUgyajVPOGhGVGU5WjQ5aHN2MFNfQTFCSGtrNHhfTEtMTmtNeUE5aVlNMlQyRFA4QkZWTlpFYndsc01veTVyaUNWSmNBTVJoRlAwSjhfZWpyMkQwUE5xWFA?oc=5",
+      "published_at": "2026-11-26T21:04:00+05:30",
+      "tickers": [
+        "LEMONTREE"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (LEMONTREE)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "054d9fd7d1b8",
+      "title": "Tata Motors TMCV: ACGL Turns Subsidiary After Buyback - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQVTlNU1VibDRzN1RZMTBjaDVjVVk1TXBFTG50bFpFT1JseTRQZ1JWN3NIRTJfdkcwSjRRZEFsQmV4NU80WEpoQ09LOWhBY0MzbVBhZ05LTmQxbHU0OHZhVjJNRE1pWEFmcFZSb3JPazBmZi1fQm5LYU5LZlA0TkhGaTFqdzducDB4YVIxSzlhazZEVkM0VlhEanp3a2ttMmtUaUE2VW85d0hZNWhzNUdiMVBZQ2RlRDlFd0NUOVdDWnVoaHpJc1BJ?oc=5",
+      "published_at": "2026-11-26T20:29:00+05:30",
+      "tickers": [
+        "TMCV"
+      ],
+      "event_type": "other",
+      "sentiment": 0.35,
+      "sentiment_method": "rules",
+      "sentiment_signals": [
+        "+buyback"
+      ],
+      "source": "Google News (TMCV)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "19e6978c95fb",
+      "title": "Is HDFC Bank (NSEI:HDFCBANK) Fully Priced After a 23% Jump? - Simply Wall St",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOeFVyUXd3dkJSbnZyalN6cGt0ck1ud1JiWHA2QlBlb0FHaTdONkhfUHVtQno3UU9TUDVaamszM0h5QWpMeXQ1TjN1eEZsQmo0WW13amJnTVA1UlRqM3V6OFFneFc0aVJRWWVPNWE2YWotejVTZWFmWUctZmFaSlBxOU5LRm44am8xTVI5WWh2S3hJMFdtdk5aRlVfSGx4am9Ja3RLUFBSSWUwaXRzRWhuOWlMZlFkTjNjaXUyNnpCNS1FM0RNRFHSAcsBQVVfeXFMT0dHU0dCTGdMLU5xQU45d056b3p0M2M2dU5FUWo1bnowdUZkdW8tVGxDZHRuZUpIVi04TG5kZkdkNUxYajhaUEFOV0JsU1U3TjFTZkdPMFJOZU9SOXplbDFxemR3YVNIQXNKMGtMS2VaWTVxRkpQZXFldXNUS1NDeEppU2s0XzJUUlo0VWFhaHliU0lJWW5uQ0tGSFJwd1pMU3FNS2YzVW1fMTBiajdGbDdVYnVZeUxIRzQ5ZS11WmR2RWJGVzFsd05wZmM?oc=5",
+      "published_at": "2026-11-26T16:39:20+05:30",
+      "tickers": [
+        "HDFCBANK"
+      ],
+      "event_type": "other",
+      "sentiment": 0.35,
+      "sentiment_method": "rules",
+      "sentiment_signals": [
+        "+jump"
+      ],
+      "source": "Google News (HDFCBANK)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "47abc857adb1",
+      "title": "Hindustan Unilever (NSEI:HINDUNILVR) Stock Forecast & Analyst Predictions - Simply Wall St",
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPal9WRkFrUHoxQWtBQjQzZTBBSlNXcWE1NndUZFVBSGVZNWlUb1U1bVZ2eGFkSUEtMlN1NWhMM3ptcnk2bm5iajJEME1QZUg5VDdVTjRnM0hVdTF0Qm5rWjhjZXU5dHJkdWhpOTAzTmZQd1UxUENsdTBUeWtuRzl1aE4zUklMZEh3VTMtcnhvdkZiLVU?oc=5",
+      "published_at": "2026-11-26T13:30:00+05:30",
+      "tickers": [
+        "HINDUNILVR"
+      ],
+      "event_type": "guidance",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (HINDUNILVR)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "42bef8708686",
+      "title": "HDFC Bank vaults 30% from Oct low; surpasses Airtel in market cap ranking - Business Standard",
+      "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNWEMyaE5fV1JHZmlCQUhhUW9xdW5EbGpfRnhTYkt3bW1xaEFaT1BxN1FtUmRLRU0wREs1Q1cwczlOMmxZaVQxZXdsUXQtb1JJRDZ0WjFFY0JwejJqWGlKeEMyTlpEV3dRdktwTFIwMS1sSGpmYmxId0YxVklhWFRxWUVqeGJkZ21sdFRJci1xNmYzb1gtLTBqWTN6SW40Mk12aVRWWmVtY2FWeGo1S3dLeVR4cHZfZFpLemFLa2QwQWttb0FJVGJyamVYYkZZYnJZWS0yTGdMbVBnZUhsSGVuZ3o5LUd4ZjdpdXdkRU1ua3luUdIB9wFBVV95cUxQeGh0Sk9XX25INGx5bHU2OVpzTmo0dnVjQTBCMm53bjVNQjhWTnZCZm5DWFpNMEdpSHdGbWJ0YU9YbEx1d0t3ZFRzVkl3QWhZMF9CekpmcWhiM1NkdWpWXzVrbF9oZjVta1k3Mk5UbmxRQnZ2SDRzTnNPdk5qT210QUVWTmdYSld4bFYtWFlBWTV4ZzJWOTlJOHhoeXRxb2JwZU1WTTFjRWVfZ2FPSlJtdzlvSkRNOHpfMXlsRmdVUUVJckcwT241UFhfTWtUZGpaM0x6LThIS0RqUU1qZW5raVhkbEgxeG1OSmFqX1ZqXzZUOWpSMER3?oc=5",
+      "published_at": "2026-11-26T11:48:34+05:30",
+      "tickers": [
+        "HDFCBANK"
+      ],
+      "event_type": "USFDA",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (HDFCBANK)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "3f247a341e64",
+      "title": "Tata Motors Passenger Vehicles (NSE:TMPV) Announces 0.5% Average Price Increase - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOYjQ2UTVSVm5DRmhyMFlYbmg4WTBjck1hWFFUcE9BYmt1Wl82WDByOWhpSHlJUGtqWmtVdjcxU29jM3JjUzkwZUVnNXJ6aTZ5dUs0TTlNRDAzZjVfc2lJaV9GcmF4dXRhenh4SV9BcTdNNjQwVGVyX290Z0xKeUNzb2NFLXh1UXBDbjFkSmJhdTFsWWRHcmx1VEpLRTlOeVVaT0U4cHRzVm8tWS1fV19tOFhnTmVIbUItM3k1RFFRZ1BYMG1zWlNXMmJJV0hIRUh3VkgtdUJIQkpkUEhaWFREVEtXaDFvT19Oa1pJ?oc=5",
+      "published_at": "2026-11-25T17:54:00+05:30",
+      "tickers": [
+        "TMCV",
+        "TMPV"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (TMPV)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "180893078d52",
+      "title": "Lemon Tree Hotels (NSE:LEMONTREE) Signs Kompally Hotel in Hyderabad - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOWmRuWmh3ZzBPNXBWUUZ3WlRieEJTNXMtbXZKVEdaaWFmSHRkM0hQVUJULXdnaUpQZmxSamFhaDZuMjZYeGNVeWdRVHFQdjJKVi1CWTk1T3NjNU5WeVYxTTFNSGc3cTFnVlBERGpjNUl0SXBkQ3g3YkZoQXdMLV9ONV9ab3IxZjQ0c3VfbzhoUHpDR3hGQXR6UFJLeVZpMVZpdndNZGFDS2hlTmFRc0NCLWJ3cFN3RXN2QVFUQ04xeTdDRm82eEhFclg5NnVYMHhsUk5weEc4bzBFa2VUUVQ0SnhDUW5mMWdTTWlVWXFVUGpndzk2blJJ?oc=5",
+      "published_at": "2026-11-25T17:52:00+05:30",
+      "tickers": [
+        "LEMONTREE"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (LEMONTREE)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "658a96ba962d",
+      "title": "Shriram Finance (NSE:SHRIRAMFIN): What Does Its Reg 74(5) Depository Certificate Confirm? - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNTGEyeUNrSjhyUHZaNWJkRllLVjJhNHdTZDNLYXRZV0RCQmQxalRYUXRRbzFWcTBZTjJmai1rU2F1cmlmZ3YzSHFBRlJlV0dsMDFuNjBTcEZFU3RPcTN0em1mTXlTenJuYnZ4cGtxMmtmWHRZS3VqSjFYZmFOVGd4VWoybnFzeC11MkRxdEt6UEZad3lHUEtKX1FOMVVqY3E4cDhKYk15ZXNTeUF2eUpsNkthMThTQ2FWaG83LTdXaDkzNzJiQk9Bd0x3?oc=5",
+      "published_at": "2026-11-25T15:45:00+05:30",
+      "tickers": [
+        "SHRIRAMFIN"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (SHRIRAMFIN)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "066c538f8769",
+      "title": "Hindustan Unilever Share Price Today and Valuation Check - Univest",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNNzlkTURpR2c5VlpKYjlzZkx3aXZwY281aUhZbFZvdThkS01jZWlpRmdoYWNZR3JQTzI0RzhlTkNIWDA2c3JEZUdQZEptdVo0NmoyUTlWUG43bm8wYXp6cmFwMVduWl9pNTFzWDNFMVV3M0YwaXhFQVp2ZUpZeEdnZ29tS1JUQQ?oc=5",
+      "published_at": "2026-11-25T13:30:00+05:30",
+      "tickers": [
+        "HINDUNILVR"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (HINDUNILVR)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "ae2915527083",
+      "title": "State Bank of India Market Reopening and Market Performance - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPWHJoSzdIZE9SSlJnblZzTWZpY3dxaVdoMExlalVEcHVrRC1HdlFwMkFVLXBzblNkSWFLNERVeFM5cERFX0pyNnItcGdPOUVOSkhHS0hxcmY5dktWeUxjZUwtaHFCYzNTTWlvUDh2S3otMEQzajE0RTVickl1c1JTSlpvWHFWNTBsQldjbWlaQ1I4MEwyc3g3dGRJNFRudW9NUjJpZjd5aVc1bzQ1XzlRYmVFMGdfalhzNnk0ZUNyN3JVZjg1T081Y2phUGtvX3c?oc=5",
+      "published_at": "2026-11-25T12:33:00+05:30",
+      "tickers": [
+        "SBIN"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (SBIN)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "b58298af0408",
+      "title": "BHEL NSE:BHEL Senior Management Change November 2026 - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPM1lFdXJicm12alZaRE1uYlRnN0x0UGMxY2Zpc1ViNjlUZ21zV1NmTlRDdmY0cGFpaHJBUEpfZ0JyRVF3U0ZnVGlSb1NoX0x0dzJSRm5XYlFORHdNWF80dm4xa08tVkVjNUJuVHFuZkNIQkwwRG9NQmpCYkd3eUdFcmJYSHF2LUh0NnFEMTVyZWJxQ2JiMVZYVFdaZTl6M25MeW15RVc0QTZlanlycTJaZHRMYWRyZlZGdEJzaWg3c2kzS0k?oc=5",
+      "published_at": "2026-11-25T09:58:00+05:30",
+      "tickers": [
+        "BHEL"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (BHEL)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "7738c001d7eb",
+      "title": "Tata Motors Stock: Price Action, Valuation and Momentum - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNRlFZQWZvZDdZbVgwaWR4ZWs5WE13bTloMVFWNTNXaGFFNDZxOGJRc0J3N1lyMThFTEwxMUgyQ3FtTjRmV29uczdpSk8xSnV0cml2Vko5TVJFUGdMMHYzSmFHR05oQURpbHFuc0JNYlZ5WG1RcnVIWE5iLW5mZ1U1LUUtUE1pSWdKY1JlLUJMUkFYV0ZvalFJamtVUk9PQW9xTkE1N0tZTnA5OE5LVXY5OG82VC1ITjNpOGNKWGNjaGF2Q3p0M2FsakMxSU9QWGEzbGJfc3BmUVFHUQ?oc=5",
+      "published_at": "2026-11-24T18:10:00+05:30",
+      "tickers": [
+        "TMCV"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (TMCV)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "9ab418961598",
+      "title": "Tata Motors Passenger Vehicles (NSE:TMPV) Announces 0.5% Price Hike on Cars and SUVs Starting December 2026 - Kalkine Media",
+      "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPQU9STXljNjY3M1FuUzF1dXpFWTlTYkRsRmM2LUp2eXZieHpZVjRtaHNzalYyV2VoZFgxT0F3T3pxTF9Ldm1yb3diTGpRSU83RjR0R29ZVk9CRTFPOHJ3ZDdybWJrR3BraEYzYUxlejBHVVFCMm15RC00anNCQWtVb0U3S1V6N0hXVElOTklLM3hteVJTY2REZ3RGTU42MV9EVy1IVHZEREVqNUR4YUtKbEpaTTRfN0tsTi1KNG9hUXNtY1ZVMXAwcmhLLUczT1prNjRsdnpva3FuTkJ0WUhKZFJGNA?oc=5",
+      "published_at": "2026-11-24T14:25:00+05:30",
+      "tickers": [
+        "TMCV",
+        "TMPV"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (TMPV)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "9a4a6dca4db6",
+      "title": "Cholamandalam Finance CHOLAFIN Director Demise Nov 2026 - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOblIwSmNIQUs2M1dxZFllQTFIZnllblJ2Nm44VGkwZlRGRWVQeFhlMmxzX0JwcTR6S2I3QzVPamZGdEN2S2VyUXdyVkNkLUdRVlcxNGZQOTliWEFucmFtUURfeUpGa0pqN240UkJCQTlDZDFvVE9ENTJnZmlPSlNSMkp1WFBkV0pRM1FZOVlFMURwMmp4V2ttZUFuY2lDTW9NeWsxazkxSDRJRGE4UHRTdE8xclRqNDlGbXo2a0tNN18zQVVHNEJuUXhHVEVYNmI3X0tRdzExaG1XVG5uX3JrNzYzV3p6YVo2TTh1U1lRaWFWRlppZ1lPNWJlSFBmMEk?oc=5",
+      "published_at": "2026-11-24T12:56:00+05:30",
+      "tickers": [
+        "CHOLAFIN"
+      ],
+      "event_type": "USFDA",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (CHOLAFIN)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "9b43baee9916",
+      "title": "Granules India (NSEI:GRANULES) Stock Forecast & Analyst Predictions - Simply Wall St",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOYVlrclFReGRaR29RNGVzdnA5cjZkR1BXZm55c0QtOENxbmxrbFlpbHBFZ3hvMEJLay15UlZ2RXd3RkdwQ1ZrSzFtUXhpRkNMa3pIbVRTZldla08yV2wyejlQaVQzZEpmZ0N4aVRMUl9CY0lSQmc2Uk5QYWFnVEs4ZlFudllqR2YzQjY4dkgtRHJiVC1SVnpDMmJHMUN1UQ?oc=5",
+      "published_at": "2026-11-23T13:30:00+05:30",
+      "tickers": [
+        "GRANULES"
+      ],
+      "event_type": "guidance",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (GRANULES)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "6f92114ef387",
+      "title": "State Bank of India Q4 Results 2026: Date, Revenue Estimates - Univest",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBVem9iVjdfVVFmN19kak9Jc3FwYjJVQ2c1R2dZUU9EMVkwMFBYOVlZWHBvdjZ0c21NRExDY2RoYkxWWWxBOXczdndnUUhVckhvTHJxazRNTG41VGlydlpnUGFNd05KRWJXZmdQNQ?oc=5",
+      "published_at": "2026-11-23T13:30:00+05:30",
+      "tickers": [
+        "SBIN"
+      ],
+      "event_type": "results",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (SBIN)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "f1bdefa7501f",
+      "title": "Hindustan Unilever Share Price Falls 2.65%: Price Action - Univest",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNU0VyMWViU1BmSjZ0V2d4Q2hNSTF4MjBDbHdiak12UEVkaXpEZ2RXZlI5OHhNdVFid2FZN2lvZE95MUNqOHc0VjV2cU50eWc0c0NRU18yUk82YW93aXI0aWZoaDIyckdKXzNwcXRVOFFlVzVxWjNtQ3lqdWFhWDdRMg?oc=5",
+      "published_at": "2026-11-23T13:30:00+05:30",
+      "tickers": [
+        "HINDUNILVR"
+      ],
+      "event_type": "other",
+      "sentiment": -0.25,
+      "sentiment_method": "rules",
+      "sentiment_signals": [
+        "-falls"
+      ],
+      "source": "Google News (HINDUNILVR)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "5347f3485236",
+      "title": "Kotak Mahindra Bank Share Price near 52-week high, valuation - Univest",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNcHBFanc3eUNUbC0yNHllSEFaeTJDTXVrM0wyXy1iVGJKX2V3ajhvX2FvcnFySXVJazhITHFaMmdNdkR3MVVIQ0cxNEotMHc0Z3lyLTQ5YmRzZExjMVBJWTJQNnhBYVlrSDNIYm5aQk84aGJVOU1WMzhITVdhZUhJam5Kb1Q1YUhBeXdkMExiU2E0eHBFQ2pabw?oc=5",
+      "published_at": "2026-11-23T13:30:00+05:30",
+      "tickers": [
+        "KOTAKBANK"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (KOTAKBANK)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "0f206fd26670",
+      "title": "Kotak Mahindra Bank Ltd (KOTAKBANK-NS) Share Price Today, Live Chart and News - TechGraph",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9oWlEyWEdldzVTNF91X0h2OUZUOUUtaWFXVU1oUDFId2pMeHdXUEl6eVFDM0YwLXJkLS1lR1hGM1VFRFZGc3pHajN1U1RSclhzZTdEcDQtajlVUUNwTC15Ni1NS21sVmM?oc=5",
+      "published_at": "2026-11-23T09:15:00+05:30",
+      "tickers": [
+        "KOTAKBANK"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (KOTAKBANK)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "16e1b66536d2",
+      "title": "Kotak Mahindra Bank Stock Prediction 2026: Analyst Target - Univest",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE8zVFBEZEdQVU1vUm9pRnNjUXFlQi1TM0lLYlBZUWNaeUdQZUR0SDE4cHRNNnVwOUNmalBjUzNDeFd4eDRhd3lnQkxvVHh4c3Npbld0bGI5NG9qSkpleHJvLTk1SmEtSEkzNkNJaHcwcmdSelF2?oc=5",
+      "published_at": "2026-11-22T13:30:00+05:30",
+      "tickers": [
+        "KOTAKBANK"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (KOTAKBANK)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "d608f625f7ac",
+      "title": "Does Bharat Electronics (NSE:BEL) Deserve A Spot On Your Watchlist? - Simply Wall St",
+      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNNm8zOGNYVTZjeGpCNVo3Nk9pMDRVbDFLWkNfNkxCaFRsVTVXdkRyZTN2YWtjTGlPdXFwWVJraUNpNGozbEVJTDQ3RjRObXpGRXVkUF90bDlaNTYxUTBvakVzNVUtcExWbDNLVEFSZ1FNWnZxbkpabDNac3ZBU1lSaDl0QU03VnVDMTd3RFJfN1d4ZllvXzgxbDBZM09EdWJtQ1FkNXM1aFdZQXJhQ0VEemRKQXN5bU52REJoR2NOYXJNTW9HamZmS3d0d1VSNE9WNVVCamJsbHJsM09BMUHSAeMBQVVfeXFMTnFjVGZqMndYZmZIZFo0WEVvQVJZY2MyenBtM2RkOE03c3l1ZHJjdkpiVGkyMnk0Q3RTaFVNakg5a0l6MHJROHBBRmpzdEJwQWhlbVhRaW9lckRjbnFNdl9nVFBNQnVoN3V6ZXZpUVozbENVTUk4cGZkTHdGanFKbmhwdUZQQkZ2d1JnRU5BakFQdU9XbFZYTXZMeXpRZ2xBRXlOWm5XekZLQkNVR0JBXzRMNVJkNmtfZEFtR05xYXQxdWg1cFpnM2VQMzR6dk9JUE5fajQ2WktBNncyUUpxeDR5Qjg?oc=5",
+      "published_at": "2026-11-21T13:30:00+05:30",
+      "tickers": [
+        "BEL"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (BEL)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "87cba8d5e52c",
+      "title": "State Bank of India Share - Univest",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBTcFRQVmN0em1TSGV6RG4zTkRVcnFjODF2VnE0TXg5TXBMRGtoTzNUcVpOU05MbkdMbWJ2eUpPdDFmenBsa0hmWFgwQk1fSnR1Q2RFVWJCMkFMbmoyZVkxbmI0Q20wWjd4Y3FhbmJ3TkEwVXc?oc=5",
+      "published_at": "2026-11-21T13:30:00+05:30",
+      "tickers": [
+        "SBIN"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (SBIN)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "7d5c2102fc34",
+      "title": "We Think You Should Be Aware Of Some Concerning Factors In Eicher Motors' (NSE:EICHERMOT) Earnings - Simply Wall St",
+      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNaXJNRGNUT21RZ3ZVLVh5UmszbEctaWtzSEVRV1FZX3IybXYzd2pfbm5XUFhTSFpwNEpDemZVTDg0NEFGRnhkRGxvUjB5ZmhHcHR2ZkFUSGgzTlZJS2pCZ0drdmZEOVNleHJFeHlZNU84T0V6U1dVcUJLWnFwbUhlRkJ6ZkszUURLdEtrWnUtdjNRUTA0V1FoWU1XZGpFamNCSER1cHBYZUZfYkR1M3BPQkVzVk9WUVJUdFVhYnVrNHhidTR4cDVWNkx6eE1FLTB0dk5XcG5WYU9jeVM2OHpxc9IB5gFBVV95cUxPZzdHRkR2WGpCSk9XYUlFRzFpeERRU3l1RzZ2TlNQQnd0NVF3TF9Dem54NzBPd2IxcEpqekRNek4wb2F5OGJDYkNLMXdJNno3TTF0UmotRGxBWVhMbVFIclJzMGVVZzFwcXgxWmt3REE2QjBGbDVfZl9yRTBNTkE1NWxJS0Nmbk51bWw5SUNmNTB1czJjbFhlRXhWTlZRTTlJTjB6QVNITkRyQno2N1V5YU9EZnFUNWhyc2RMNmFRZHJxZE1xbHA2RXpRVDBnc0NKU3ZCd094dDU3ZF9fcW50SnlfLTFWUQ?oc=5",
+      "published_at": "2026-11-21T13:30:00+05:30",
+      "tickers": [
+        "EICHERMOT"
+      ],
+      "event_type": "results",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (EICHERMOT)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "b20587efa49a",
+      "title": "Missed 50% rally in Samvardhana Motherson? Choice's Sumeet Bagadia spots another buying opportunity | Target, stop loss - Livemint",
+      "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxNcC05SFNCOTZCbVpLZUZMMDdlcjVoa1ZwQWk2QlItaUNrc01BSC00WVlMU2dSWGlKemNYNFQ2bGlmbXpIaXlyV3VWUVRPdnIyM2R2ZWo5R3ZIdzVOazBCY1p1d0RYTHpKZ2hJeGNWQzRfLWZDdzdWMTgtMnpaWkFTQWdMNkNqcE9nOTVMQ0xBamVoWUFZdTlhT3dKTEVPc2JkRXUxZHJOMUUwMV81UmFXaTVCeTlQSkpTZzh0YU1MTG1zWFZCbzFDWUtCbHZrY2ZidlM5X1hfLTJzNTQtTWIxNng4MTlHWWMwbGttUUJJT0daejk4U3k2OHY1NGFsQ0V0U1pTLUVZb1E3SUprdm4yONIBlgJBVV95cUxQcWZmbzczX185bUNvenFUWGN3OWZ3bnNJQ3pEZXhwTDZ6SDJFUEZud2I2a1R2c0tjeUdlamg2dndQTi0zTEFLYld6elVZZlNNY0Rfd1FxSVVaV01oVGx4R2lUWEdYV0Nod3Faa0Zxb2c5cXEyZG9JUXVlZXNUajRTUXFTMXJnaTRsOUJ2SGsydDFlb3RyQnVPUmpLMm1Xc01TbWlKSmh2ZkhTR3REeDFBaGg4SktvaHFyRUJpY25RdWNBSFZzZ0NGdmVGaThjZmJsYUdjUTZRS01XLWs3TFVGQlZnbm9XUFRVdGp5Vmp0TUE5LThzUktOY1NIc0NhTXJkMWkzWVZ1QlVJWUpVRzFuTEY0MUk2UQ?oc=5",
+      "published_at": "2026-11-21T13:30:00+05:30",
+      "tickers": [
+        "MOTHERSON"
+      ],
+      "event_type": "other",
+      "sentiment": -0.3,
+      "sentiment_method": "rules",
+      "sentiment_signals": [
+        "-loss"
+      ],
+      "source": "Google News (MOTHERSON)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "e9a69c08f61f",
+      "title": "Coal India NSE:COALINDIA Senior Management Promotions 2026 - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPSFk2Z0J6TlhiTU1mRGJEdEJlUU9GbENWenpycUJVZEc5OGVNZG5RbkJnVDJPN0xIRTBsNUJaQktMOXpOeU5PcU5fYXZsUlA4Zkk0R0U2dWJBSkFxUm5IY0NGOTJZRDJvXzVMb215UkFHTlNHR2F0NVpKdDVTVmlrb05VRU9wcWhLdWt0UnY4N0pvY0RheldYcE1CXzE5VUpDNUFlN1dhNS1jNHBMZ1hVM3NidENSaU92UkZwVHdNZnVQaU41?oc=5",
+      "published_at": "2026-11-21T12:49:00+05:30",
+      "tickers": [
+        "COALINDIA"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (COALINDIA)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "408888a8b83d",
+      "title": "NTPC Renewable Energy Awards BESS Contracts Over Rs 1,391 Crore - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNRlZnMUlQVHNhSXVwVXJEd0JndHdVa0k0Z2J2TmI5dFhxMTI1NlNaeVV2enpEOUZMTXlOQjl6cjZDa2NaSHlxRm5SRTFwaFptYTRRT2lCdlB1WHgzSGFTSmt5NU5mRExsSFdMUG1RQV9YaFlibmRNeERfTkpKZGd1V2llM0hlUGlmd0RvcUVYYUkxMHFkdGdqOEVxVExtbGI2cFQtSE1nN1pic1Z0aXZNbzItNUZpaDBzVGJwdEhaUU9kdGVnQV9jUEh4bjViOFhsRk10dmFiY1pqN1VvY3c?oc=5",
+      "published_at": "2026-11-20T17:31:00+05:30",
+      "tickers": [
+        "NTPC"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (NTPC)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "a4a326977cb2",
+      "title": "Coal India (NSE:COALINDIA) Gets LoI Under Rare Earth Magnet Scheme - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNLU1DRkpZaGMwYTgzRkpyXzd4VWhlM2RFUUxhLW9raU5jUTluNmJxUUhid1pZM3YyZHhWYWVDYjRpeVRMQkFfZWJiaVZ5U2czaFZXYTdhMkNYLXA3a1lRMF9jenZ1djFDTHJHZlBNekRyWWlMNm16YVlZczBTdlpGWFUxMzVMQ1VScU84SGJDTHpMQWJWR2ZrZXYwNVhrM3Mxc0ZTWEllbFBOY042VG1FRWlKeUJVUHNNOE1lZ0FzZkxaUUMxeDZnVEp2VXFjSUVMUDBlWlBfcktQcDV0dEpCVDV1M2hIU3M?oc=5",
+      "published_at": "2026-11-20T13:34:00+05:30",
+      "tickers": [
+        "COALINDIA"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (COALINDIA)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "d757db618b4b",
+      "title": "TMCV Share Price Up 7%: Tata Motors Commercial Vehicles - Univest",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOOEpNTXlZMmctMkdmbFBVaXc2UWdOc2lUREpjZ1lSb1JxcUgyaU1TaE5YdVBsTTV6RTNFWHpidUd3Wm9MRzM4UThJbGUzRVBPblAzTmhMMkVsZkxLRm8tSFdsXzl4VnpBbzhPY0tUMFpVbmFJODEyb0NNQkVvbUh5UnI4ODNQalFuUTJlUEY0UlY2WlJIaUZJWFBfVQ?oc=5",
+      "published_at": "2026-11-20T13:30:00+05:30",
+      "tickers": [
+        "TMCV"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (TMCV)",
+      "as_of": "2026-12-03T16:59:20+05:30",
+      "freshness": "fresh"
+    }
+  ]
 }

@@ -42,6 +42,13 @@ jobs:
           FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python -m pipeline.fetch_macro
 
+      - name: Fetch and score watchlist news
+        env:
+          ENABLE_FINBERT: ${{ vars.ENABLE_FINBERT || 'false' }}
+        run: |
+          python -m pipeline.fetch_news
+          python -m pipeline.score_news
+
       - name: Run pipeline tests
         run: pytest pipeline/tests
 
