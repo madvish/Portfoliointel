@@ -137,7 +137,7 @@ def test_fail_soft_when_llm_rejects_fabricated_numbers(
         }
 
     monkeypatch.setattr(build_brief, "_call_groq_json", fake_groq)
-    monkeypatch.delenv("APIFY_API_TOKEN", raising=False)
+    monkeypatch.delenv("FINCRUX_API_KEY", raising=False)
     res = build_brief.run_build_brief(data_dir=tmp_path, dry_run=False)
     assert res is not None
     assert res["meta"]["narrative_status"] == "unavailable"
@@ -146,46 +146,39 @@ def test_fail_soft_when_llm_rejects_fabricated_numbers(
     assert any("numeric traceability" in g.lower() for g in res["data_gaps"])
 
 
-def test_apify_fii_dii_and_breadth_adapters(
+def test_fincrux_fii_dii_adapter_and_3d_streak(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     hist_path = tmp_path / "fii_history.json"
-    hist_path.write_text(
-        json.dumps([
-            {"date": "2026-12-02", "fii_net_cr": -800.0},
-            {"date": "2026-12-01", "fii_net_cr": -650.0},
-        ]),
-        encoding="utf-8",
-    )
-    monkeypatch.setenv("APIFY_API_TOKEN", "test-apify-token")
+    monkeypatch.setenv("FINCRUX_API_KEY", "test-fincrux-key")
 
-    def fake_apify(actor_id: str, run_input: dict[str, Any], timeout: float = 60.0) -> list[dict[str, Any]]:
-        if actor_id == config.APIFY_NSE_FLOWS_ACTOR:
-            return [{
-                "type": "fiiDii",
-                "rawData": [
-                    {"category": "DII", "date": "03-Dec-2026", "netValue": "18.03"},
-                    {"category": "FII/FPI", "date": "03-Dec-2026", "netValue": "-1096.08"},
-                ],
-            }]
-        if run_input.get("action") == "index_constituents":
+    def fake_fincrux(route: str, params: dict[str, Any] | None = None) -> Any:
+        if route == "/api/market/fii":
+            return {
+                "cash": [
+                    {"date": "2026-12-03", "net": -1096.08},
+                    {"date": "2026-12-02", "buy": 1200.0, "sell": 2000.0},
+                    {"date": "2026-12-01", "net_value": "-650.0"},
+                ]
+            }
+        if route == "/api/market/dii":
             return [
-                {"direction": "1", "change": "10.0"},
-                {"direction": "1", "change": "4.0"},
-                {"direction": "-1", "change": "-5.5"},
+                {"date": "2026-12-03", "net": 18.03},
+                {"date": "2026-12-02", "net": 500.0},
             ]
-        return []
+        return None
 
-    monkeypatch.setattr(config, "_apify_run_sync", fake_apify)
+    monkeypatch.setattr(config, "_fincrux_get", fake_fincrux)
 
     fii = config.fetch_fii_dii_flows(hist_path)
     assert fii is not None
     assert fii["fii_net_cr"] == -1096.08
     assert fii["dii_net_cr"] == 18.03
+    assert fii["as_of"] == "2026-12-03"
     assert fii["label"] == "net_seller_3d"
+    assert fii["history_days"] == 3
 
-    breadth = config.fetch_advance_decline()
-    assert breadth is not None
-    assert breadth["advances"] == 2
-    assert breadth["declines"] == 1
-    assert breadth["ratio"] == 2.0
+    # Missing key returns None cleanly
+    monkeypatch.delenv("FINCRUX_API_KEY", raising=False)
+    assert config.fetch_fii_dii_flows(hist_path) is None
+    assert config.fetch_advance_decline() is None

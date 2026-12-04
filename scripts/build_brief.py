@@ -744,15 +744,14 @@ def run_build_brief(
         fii_dii = config.fetch_fii_dii_flows(data_dir / "fii_history.json")
         adv_dec = config.fetch_advance_decline()
 
-    has_apify = bool(os.environ.get("APIFY_API_TOKEN", "").strip())
+    has_fincrux = bool(os.environ.get("FINCRUX_API_KEY", "").strip())
     if india_10y is None:
         data_gaps.append("India 10Y G-Sec yield unavailable (pluggable adapter returned null)")
     if fii_dii is None:
-        reason = "APIFY_API_TOKEN not set" if not has_apify else "pluggable adapter returned null"
+        reason = "FINCRUX_API_KEY not set" if not has_fincrux else "Fincrux adapter returned null"
         data_gaps.append(f"FII/DII net cash flows unavailable ({reason})")
     if adv_dec is None:
-        reason = "APIFY_API_TOKEN not set" if not has_apify else "pluggable adapter returned null"
-        data_gaps.append(f"NSE advance/decline breadth unavailable ({reason})")
+        data_gaps.append("NSE advance/decline breadth unavailable (pluggable adapter returned null)")
 
     score_inputs = derive_score_inputs(
         markets_by_id,

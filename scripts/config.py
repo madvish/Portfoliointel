@@ -3,7 +3,7 @@ for the static Morning Analyst Brief generator.
 """
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, timedelta
 import json
 import os
 from pathlib import Path
@@ -25,11 +25,10 @@ GROQ_TEMPERATURE = 0.1
 GROQ_TIMEOUT_SEC = 25.0
 GROQ_MAX_RETRIES = 1
 
-# Apify API settings (token read exclusively from APIFY_API_TOKEN env var).
-APIFY_BASE_URL = "https://api.apify.com/v2"
-APIFY_NSE_FLOWS_ACTOR = "cspnair~Indian-algo-trading-data"
-APIFY_INDIA_MARKET_ACTOR = "apiguruu~india-stock-market-api"
-APIFY_TIMEOUT_SEC = 60.0
+# Fincrux REST API settings (key read exclusively from FINCRUX_API_KEY env var).
+# Uses at most 2 requests/day (1 FII + 1 DII) to fit well within free-tier daily quota.
+FINCRUX_BASE_URL = "https://api.fincrux.org"
+FINCRUX_TIMEOUT_SEC = 30.0
 
 # Signal arrow threshold: +/-0.1%
 SIGNAL_FLAT_BAND_PCT = 0.1
@@ -138,32 +137,30 @@ def score_regime_from_inputs(score_inputs: dict[str, Any]) -> dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
-# Pluggable Data Adapters (Apify-backed when APIFY_API_TOKEN env var is set)
-# Documented in README.md — token read strictly from os.environ.
+# Pluggable Data Adapters (Fincrux-backed for FII/DII when FINCRUX_API_KEY is set)
+# Documented in README.md — key read strictly from os.environ.
 # ---------------------------------------------------------------------------
 
-def _apify_run_sync(
-    actor_id: str,
-    run_input: dict[str, Any],
-    timeout: float = APIFY_TIMEOUT_SEC,
-) -> list[dict[str, Any]] | None:
-    """Execute an Apify actor synchronously and return dataset items, or None on missing key/error."""
-    token = os.environ.get("APIFY_API_TOKEN", "").strip()
-    if not token:
+def _fincrux_get(route: str, params: dict[str, Any] | None = None) -> Any | None:
+    """Query Fincrux API safely using FINCRUX_API_KEY; return payload['data'] or None."""
+    api_key = os.environ.get("FINCRUX_API_KEY", "").strip()
+    if not api_key:
         return None
-    url = f"{APIFY_BASE_URL}/acts/{actor_id}/run-sync-get-dataset-items"
+    query = {k: v for k, v in (params or {}).items() if v is not None}
+    query["api_key"] = api_key
+    url = f"{FINCRUX_BASE_URL}{route}"
     try:
-        resp = requests.post(
+        resp = requests.get(
             url,
-            headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
-            json=run_input,
-            timeout=timeout,
+            headers={"Accept": "application/json"},
+            params=query,
+            timeout=FINCRUX_TIMEOUT_SEC,
         )
         if not resp.ok:
             return None
         payload = resp.json()
-        if isinstance(payload, list):
-            return [row for row in payload if isinstance(row, dict)]
+        if isinstance(payload, dict) and str(payload.get("success", "")).lower() == "true":
+            return payload.get("data")
     except Exception:  # noqa: BLE001
         return None
     return None
@@ -185,7 +182,9 @@ def _normalize_indian_date(raw_date: Any) -> str | None:
     if not raw_date:
         return None
     text = str(raw_date).strip()
-    for fmt in ("%d-%b-%Y", "%Y-%m-%d", "%d/%m/%Y"):
+    if "T" in text:
+        text = text.split("T", 1)[0]
+    for fmt in ("%Y-%m-%d", "%d-%b-%Y", "%d-%m-%Y", "%d/%m/%Y"):
         try:
             return datetime.strptime(text, fmt).strftime("%Y-%m-%d")
         except ValueError:
@@ -193,12 +192,58 @@ def _normalize_indian_date(raw_date: Any) -> str | None:
     return None
 
 
-def _update_fii_history(
+def _extract_flow_row(row: dict[str, Any]) -> tuple[str, float] | None:
+    date_iso = _normalize_indian_date(
+        row.get("date") or row.get("trade_date") or row.get("Date") or row.get("timestamp")
+    )
+    if not date_iso:
+        return None
+
+    for key in (
+        "net",
+        "net_value",
+        "netValue",
+        "net_investment",
+        "net_investment_cr",
+        "net_purchase",
+        "fii_net",
+        "dii_net",
+        "net_cr",
+    ):
+        val = _parse_float(row.get(key))
+        if val is not None:
+            return date_iso, round(val, 2)
+
+    buy_val = None
+    sell_val = None
+    for bkey in ("gross_purchase", "gross_buy", "buy", "buy_value", "buyValue", "purchase"):
+        buy_val = _parse_float(row.get(bkey))
+        if buy_val is not None:
+            break
+    for skey in ("gross_sales", "gross_sell", "sell", "sell_value", "sellValue", "sales"):
+        sell_val = _parse_float(row.get(skey))
+        if sell_val is not None:
+            break
+    if buy_val is not None and sell_val is not None:
+        return date_iso, round(buy_val - sell_val, 2)
+    return None
+
+
+def _unwrap_flow_rows(data: Any, preferred_key: str) -> list[dict[str, Any]]:
+    if isinstance(data, list):
+        return [r for r in data if isinstance(r, dict)]
+    if isinstance(data, dict):
+        if isinstance(data.get(preferred_key), list):
+            return [r for r in data[preferred_key] if isinstance(r, dict)]
+        for val in data.values():
+            if isinstance(val, list):
+                return [r for r in val if isinstance(r, dict)]
+    return []
+
+
+def _merge_fii_history(
     history_path: Path,
-    as_of_date: str,
-    fii_net_cr: float,
-    dii_net_cr: float | None,
-    source: str,
+    entries: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:
     records: list[dict[str, Any]] = []
     if history_path.exists():
@@ -210,12 +255,9 @@ def _update_fii_history(
             records = []
 
     by_date = {str(r["date"]): r for r in records}
-    by_date[as_of_date] = {
-        "date": as_of_date,
-        "fii_net_cr": round(fii_net_cr, 2),
-        "dii_net_cr": round(dii_net_cr, 2) if dii_net_cr is not None else None,
-        "source": source,
-    }
+    for entry in entries:
+        by_date[str(entry["date"])] = entry
+
     ordered = sorted(by_date.values(), key=lambda r: str(r["date"]), reverse=True)[:30]
     try:
         history_path.parent.mkdir(parents=True, exist_ok=True)
@@ -244,100 +286,60 @@ def fetch_india_10y() -> dict[str, Any] | None:
 
 
 def fetch_fii_dii_flows(history_path: Path | None = None) -> dict[str, Any] | None:
-    """Fetch FII/DII net cash flows (INR Cr) via Apify and compute 3D regime label."""
-    if not os.environ.get("APIFY_API_TOKEN", "").strip():
+    """Fetch FII/DII net cash flows (INR Cr) via Fincrux API and compute 3D regime label."""
+    if not os.environ.get("FINCRUX_API_KEY", "").strip():
+        return None
+
+    from_str = (datetime.now() - timedelta(days=14)).strftime("%Y-%m-%d")
+    fii_payload = _fincrux_get(
+        "/api/market/fii",
+        {"data_type": "cash", "interval": "1D", "from": from_str, "force_update": "false"},
+    )
+    fii_raw_rows = _unwrap_flow_rows(fii_payload, "cash")
+    if not fii_raw_rows:
+        return None
+
+    dii_payload = _fincrux_get(
+        "/api/market/dii",
+        {"interval": "1D", "from": from_str, "force_update": "false"},
+    )
+    dii_by_date: dict[str, float] = {}
+    for row in _unwrap_flow_rows(dii_payload, "dii"):
+        parsed = _extract_flow_row(row)
+        if parsed:
+            dii_by_date[parsed[0]] = parsed[1]
+
+    merged_entries: list[dict[str, Any]] = []
+    for row in fii_raw_rows:
+        parsed = _extract_flow_row(row)
+        if parsed:
+            d_iso, fii_val = parsed
+            merged_entries.append({
+                "date": d_iso,
+                "fii_net_cr": fii_val,
+                "dii_net_cr": dii_by_date.get(d_iso),
+                "source": "fincrux:/api/market/fii+dii",
+            })
+
+    if not merged_entries:
         return None
 
     hist_file = history_path or (DATA_DIR / "fii_history.json")
-    fii_net: float | None = None
-    dii_net: float | None = None
-    as_of_iso: str | None = None
-    source_name: str | None = None
-
-    # Primary: NSE provisional FII + DII cash market flows
-    items = _apify_run_sync(APIFY_NSE_FLOWS_ACTOR, {"dataMode": "realtime", "dataTypes": "fiiDii"})
-    if items:
-        for row in items:
-            if row.get("type") == "fiiDii" and isinstance(row.get("rawData"), list):
-                for entry in row["rawData"]:
-                    if not isinstance(entry, dict):
-                        continue
-                    cat = str(entry.get("category", "")).upper()
-                    val = _parse_float(entry.get("netValue"))
-                    if "FII" in cat or "FPI" in cat:
-                        fii_net = val
-                        as_of_iso = _normalize_indian_date(entry.get("date")) or as_of_iso
-                    elif "DII" in cat:
-                        dii_net = val
-                        as_of_iso = as_of_iso or _normalize_indian_date(entry.get("date"))
-                if fii_net is not None:
-                    source_name = f"apify:{APIFY_NSE_FLOWS_ACTOR}"
-                    break
-
-    # Fallback: NSDL FII/FPI cash market flow via apiguruu
-    if fii_net is None:
-        nsdl_items = _apify_run_sync(APIFY_INDIA_MARKET_ACTOR, {"action": "fii_dii"})
-        if nsdl_items:
-            for entry in nsdl_items:
-                val = _parse_float(entry.get("equity_net_cr"))
-                if val is not None:
-                    fii_net = val
-                    as_of_iso = _normalize_indian_date(entry.get("date"))
-                    source_name = f"apify:{APIFY_INDIA_MARKET_ACTOR}"
-                    break
-
-    if fii_net is None:
-        return None
-
-    eff_date = as_of_iso or datetime.now().strftime("%Y-%m-%d")
-    history = _update_fii_history(hist_file, eff_date, fii_net, dii_net, source_name or "apify")
-    label = _classify_fii_streak(history, fii_net)
+    ordered = _merge_fii_history(hist_file, merged_entries)
+    latest = ordered[0]
+    latest_fii = float(latest["fii_net_cr"])
+    label = _classify_fii_streak(ordered, latest_fii)
 
     return {
         "label": label,
-        "fii_net_cr": round(fii_net, 2),
-        "dii_net_cr": round(dii_net, 2) if dii_net is not None else None,
-        "as_of": eff_date,
-        "source": source_name or "apify",
-        "history_days": len(history),
+        "fii_net_cr": latest_fii,
+        "dii_net_cr": latest.get("dii_net_cr"),
+        "as_of": latest["date"],
+        "source": "fincrux",
+        "history_days": len(ordered),
     }
 
 
 def fetch_advance_decline() -> dict[str, Any] | None:
-    """Fetch Nifty 50 advance/decline breadth via Apify (apiguruu~india-stock-market-api)."""
-    if not os.environ.get("APIFY_API_TOKEN", "").strip():
-        return None
-
-    items = _apify_run_sync(
-        APIFY_INDIA_MARKET_ACTOR,
-        {"action": "index_constituents", "indexId": "9", "limit": 50},
-    )
-    if not items:
-        return None
-
-    advances = 0
-    declines = 0
-    unchanged = 0
-    for row in items:
-        direction = str(row.get("direction", "")).strip()
-        chg = _parse_float(row.get("change"))
-        if direction == "1" or (direction == "" and chg is not None and chg > 0):
-            advances += 1
-        elif direction == "-1" or (direction == "" and chg is not None and chg < 0):
-            declines += 1
-        else:
-            unchanged += 1
-
-    if advances + declines == 0:
-        return None
-
-    ratio = round(advances / declines, 2) if declines > 0 else float(advances)
-    return {
-        "advances": advances,
-        "declines": declines,
-        "unchanged": unchanged,
-        "total": len(items),
-        "ratio": ratio,
-        "index": "NIFTY 50",
-        "source": f"apify:{APIFY_INDIA_MARKET_ACTOR}",
-    }
+    """Adapter for NSE advance/decline breadth ratio. Returns None by default."""
+    return None
