@@ -123,16 +123,24 @@ export function resolveMarketCapBucket(
   return fallbackBucket ?? "Unknown";
 }
 
-/** Prefer live sector from prices.json when known, else fallback to CSV/catalog sector. */
+function cleanSectorValue(raw: string | null | undefined): string | null {
+  const trimmed = raw?.trim() ?? "";
+  if (!trimmed || trimmed === "-" || trimmed.toLowerCase() === "n/a" || trimmed.toLowerCase() === "unclassified") {
+    return null;
+  }
+  return trimmed;
+}
+
+/** Prefer user/CSV sector when provided, else live sector from prices.json. */
 export function resolveSector(
   priceItem?: PriceItem | null,
-  fallbackSector?: string | null,
+  preferredSector?: string | null,
 ): string {
-  const live = priceItem?.sector?.trim();
-  if (live && live !== "n/a" && live !== "Unclassified") return live;
-  const fb = fallbackSector?.trim();
-  if (fb && fb !== "n/a") return fb;
-  return "Unclassified";
+  return (
+    cleanSectorValue(preferredSector) ??
+    cleanSectorValue(priceItem?.sector) ??
+    "Unclassified"
+  );
 }
 
 export interface HhiDescriptor {

@@ -58,6 +58,14 @@ function normalizeHeader(h: string): string {
   return h.toLowerCase().replace(/[^a-z0-9]/g, "");
 }
 
+function findHeaderIndex(headers: string[], priorityAliases: string[]): number {
+  for (const alias of priorityAliases) {
+    const idx = headers.indexOf(alias);
+    if (idx !== -1) return idx;
+  }
+  return -1;
+}
+
 function parseNumeric(raw: string | undefined): number | null {
   if (!raw) return null;
   const cleaned = raw.replace(/[₹,\s%]/g, "").trim();
@@ -129,8 +137,18 @@ export function parseHoldingsCsv(
   const buyDateIdx = headers.findIndex((h) =>
     ["buydate", "date", "purchasedate"].includes(h),
   );
-  const sectorIdx = headers.findIndex((h) => h === "sector");
-  const mcapIdx = headers.findIndex((h) => ["marketcap", "mcap", "cap"].includes(h));
+  const sectorIdx = findHeaderIndex(headers, [
+    "sector",
+    "sectorname",
+    "sectors",
+    "sectorgroup",
+    "sectorcategory",
+    "sectorindustry",
+    "industry",
+    "subsector",
+    "category",
+  ]);
+  const mcapIdx = findHeaderIndex(headers, ["marketcap", "mcap", "cap", "marketcapbucket"]);
 
   // Support broker exports like "Name,Avg. Price," where the 3rd header is blank and values have "%"
   if (qtyIdx === -1 && weightIdx === -1 && rawHeaders.length >= 3) {
@@ -174,12 +192,16 @@ export function parseHoldingsCsv(
 
   for (let i = 1; i < lines.length; i += 1) {
     const cols = splitCsvLine(lines[i] ?? "");
-    const rawTicker = (cols[tickerIdx] ?? "").trim().toUpperCase();
+    const rawTicker = (cols[tickerIdx] ?? "").trim().toUpperCase().replace(/\.(NS|BO)$/i, "");
     const avgCost = parseNumeric(cols[avgCostIdx]);
     const rawQty = qtyIdx !== -1 ? parseNumeric(cols[qtyIdx]) : null;
     const rawWeight = weightIdx !== -1 ? parseNumeric(cols[weightIdx]) : null;
     const rawBuyDate = buyDateIdx !== -1 ? (cols[buyDateIdx] ?? "").trim() : "";
-    const rawSector = sectorIdx !== -1 ? (cols[sectorIdx] ?? "").trim() : "";
+    const rawSectorCell = sectorIdx !== -1 ? (cols[sectorIdx] ?? "").trim() : "";
+    const rawSector =
+      rawSectorCell && rawSectorCell !== "-" && rawSectorCell.toLowerCase() !== "n/a"
+        ? rawSectorCell
+        : "";
     const rawMcap = mcapIdx !== -1 ? normalizeMcap(cols[mcapIdx]) : undefined;
 
     const errors: string[] = [];

@@ -48,4 +48,33 @@ describe("parseHoldingsCsv", () => {
     expect(reparsed.errorCount).toBe(0);
     expect(reparsed.validHoldings).toHaveLength(sample.length);
   });
+
+  it("preserves explicit CSV sectors (including Sector Name headers) over prices.json defaults", () => {
+    const csv = [
+      "Symbol,Qty,Avg Price,Sector Name",
+      "BEL.NS,10,400,Defence & Aerospace",
+      "NTPC,20,300,Power Generation",
+    ].join("\n");
+    const res = parseHoldingsCsv(csv, {
+      prices: {
+        BEL: {
+          ticker: "BEL",
+          symbol: "BEL.NS",
+          sector: "Industrials",
+          ltp: 420,
+          day_change_pct: 1,
+          high_52w: 450,
+          low_52w: 350,
+          history_1y: [],
+          source: "yfinance",
+          as_of: "2026-12-04T15:30:00+05:30",
+          freshness: "fresh",
+        },
+      },
+    });
+    expect(res.errorCount).toBe(0);
+    expect(res.validHoldings[0]?.ticker).toBe("BEL");
+    expect(res.validHoldings[0]?.sector).toBe("Defence & Aerospace");
+    expect(res.validHoldings[1]?.sector).toBe("Power Generation");
+  });
 });

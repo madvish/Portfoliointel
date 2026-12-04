@@ -93,4 +93,13 @@ describe("analyzePortfolio", () => {
     expect(rows[0]?.xirrReason).toBe("Buy date missing");
     expect(rows[0]?.priceReason).toContain("not in prices.json");
   });
+
+  it("prefers holding CSV sector over prices.json sector", () => {
+    const { rows, summary } = analyzePortfolio(
+      [{ ticker: "BEL", sector: "Defence", quantity: 10, avgCost: 300 }],
+      { BEL: { ...makePrice("BEL", 420, 1.0), sector: "Industrials" } },
+    );
+    expect(rows[0]?.sector).toBe("Defence");
+    expect(summary.sectorExposure[0]?.label).toBe("Defence");
+  });
 });
