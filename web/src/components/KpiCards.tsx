@@ -25,7 +25,6 @@ export function KpiCards({ summary, numberScale }: KpiCardsProps) {
 
   const dayTone = performanceTextClass(summary.dayChangePct);
   const pnlTone = performanceTextClass(summary.totalPnlPct ?? summary.totalPnl);
-  const xirrTone = performanceTextClass(summary.portfolioXirrPct);
 
   const cards: KpiCardDescriptor[] = [
     {
@@ -53,13 +52,6 @@ export function KpiCards({ summary, numberScale }: KpiCardsProps) {
       secondaryClass: `font-medium ${dayTone}`,
     },
     {
-      label: "Portfolio XIRR",
-      primaryText: summary.portfolioXirrPct !== null ? `${summary.portfolioXirrPct.toFixed(2)}%` : "n/a",
-      primaryClass: xirrTone,
-      secondaryText: summary.portfolioXirrReason ?? "Annualized p.a.",
-      secondaryTitle: summary.portfolioXirrReason ?? "Annualized return across holdings",
-    },
-    {
       label: "Concentration",
       primaryText:
         summary.top5ConcentrationPct !== null
@@ -75,7 +67,7 @@ export function KpiCards({ summary, numberScale }: KpiCardsProps) {
   return (
     <section
       aria-label="Portfolio key performance indicators"
-      className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"
+      className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5"
     >
       {cards.map((card) => (
         <div

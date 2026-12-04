@@ -193,7 +193,7 @@ export function DashboardPage({
             <Link to="/portfolio" className="font-medium text-[#8585F5] underline hover:text-[#9292FF]">
               Portfolio
             </Link>{" "}
-            page to unlock live KPI cards, sector donut, XIRR, and movers. Your holdings stay strictly in browser localStorage.
+            page to unlock live KPI cards, sector donut, concentration metrics, and movers. Your holdings stay strictly in browser localStorage.
           </p>
         </section>
       )}

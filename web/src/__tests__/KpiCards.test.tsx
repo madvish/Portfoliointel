@@ -27,8 +27,10 @@ function makeSummary(overrides: Partial<PortfolioSummary> = {}): PortfolioSummar
 }
 
 describe("KpiCards", () => {
-  it("renders uniform institutional Dark Navy cards with positive semantic metric text", () => {
+  it("renders 5 institutional Dark Navy cards without Portfolio XIRR", () => {
     render(<KpiCards summary={makeSummary({ dayChangeValue: 15_000, dayChangePct: 1.21 })} numberScale="crore" />);
+
+    expect(screen.queryByText("Portfolio XIRR")).not.toBeInTheDocument();
 
     const valueCard = screen.getByText("Portfolio Value").closest(".saas-card");
     const dayCard = screen.getByText("Day Change").closest(".saas-card");
