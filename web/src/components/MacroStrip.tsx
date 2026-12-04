@@ -71,7 +71,7 @@ export function MacroStrip({ macro, loading, error }: MacroStripProps) {
     <section aria-label="Global and Indian macro strip" className="space-y-2">
       <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#787164] dark:text-[#8c877c]">
         <div className="flex items-center gap-2 font-mono uppercase tracking-[0.14em]">
-          <span>Macro Tape</span>
+          <span>Macro Tape · 1Y Trend</span>
           {overallStale ? (
             <span className="rounded bg-red-600 px-1.5 py-0.5 text-[10px] font-semibold text-white">
               STALE
@@ -131,12 +131,17 @@ export function MacroStrip({ macro, loading, error }: MacroStripProps) {
                   ) : null}
                 </div>
 
-                <Sparkline
-                  values={macroSparklineValues(item)}
-                  width={64}
-                  height={20}
-                  label={`${item.label} 1y trend`}
-                />
+                <div className="flex shrink-0 flex-col items-end gap-0.5">
+                  <Sparkline
+                    values={macroSparklineValues(item)}
+                    width={64}
+                    height={20}
+                    label={`${item.label} 1Y trend`}
+                  />
+                  <span className="font-mono text-[9px] uppercase tracking-wider text-[#8c877c] dark:text-[#6e6a61]">
+                    1Y trend
+                  </span>
+                </div>
               </div>
             );
           })}

@@ -307,7 +307,7 @@ export function DashboardPage({
                             .map((p) => p.close)}
                           width={72}
                           height={20}
-                          label={`${item.ticker} 1y trend`}
+                          label={`${item.ticker} 1Y trend`}
                         />
                       </td>
                       <td className="px-4 py-2.5 font-mono text-[11px]">

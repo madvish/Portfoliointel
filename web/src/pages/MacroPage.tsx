@@ -150,7 +150,7 @@ export function MacroPage({ holdings, factorOverrides }: MacroPageProps) {
                           values={macroSparklineValues(item)}
                           width={84}
                           height={24}
-                          label={`${item.label} 1y trend`}
+                          label={`${item.label} 1Y trend`}
                         />
                       </td>
                       <td className="px-3 py-2.5 font-mono text-[11px] text-[#787164] dark:text-[#8c877c] num-tabular">
