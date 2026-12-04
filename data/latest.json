@@ -1,11 +1,11 @@
 {
   "meta": {
     "date": "2026-12-04",
-    "generated_at": "2026-12-04T18:16:29+05:30",
-    "data_cutoff": "2026-12-04 18:16 IST",
+    "generated_at": "2026-12-04T18:21:28+05:30",
+    "data_cutoff": "2026-12-04 18:21 IST",
     "version": "2.0.0",
-    "narrative_status": "unavailable",
-    "narrative_note": "Narrative rejected by numeric traceability check: ['25,000', '25,000', '25,000', '95', '26,500']",
+    "narrative_status": "available",
+    "narrative_note": null,
     "model": "openai/gpt-oss-120b"
   },
   "regime": {
@@ -24,8 +24,9 @@
     "changed": false
   },
   "bottom_line": [
-    "Quantitative snapshot published for 2026-12-04: Nifty 50 at 25698.9, regime Neutral/Transition (score 1).",
-    "Narrative generation unavailable; inspect market table, scorecard, and data gaps below."
+    "Nifty 50 edged up 0.2% to 25698.9 while Sensex rose 0.52% to 83796.94; India VIX slipped 1.63% to 15.06 as the dollar (DXY) climbed 1.11% to 105.17 and US 10Y yielded 22.8 bps higher to 5.08; Brent fell 2.47% to 90.64.",
+    "With a Neutral/Transition regime and a modest positive sentiment score of 0.14 in IT Services, we remain overweight IT and neutral on Chemicals, Healthcare and Energy.",
+    "Watch Nifty 50 closing relative to its 50‑day DMA of 23914.04 and 200‑day DMA of 24004.05; also watch for any RBI policy surprise that could shift sentiment."
   ],
   "markets": [
     {
@@ -113,11 +114,11 @@
       "label": "DXY",
       "group": "FX & Dollar",
       "unit": "%",
-      "level": 105.19,
-      "chg_1d": 0.14,
-      "chg_1w": 1.14,
-      "chg_1m": 3.63,
-      "z_1m": 0.36,
+      "level": 105.17,
+      "chg_1d": 0.12,
+      "chg_1w": 1.11,
+      "chg_1m": 3.6,
+      "z_1m": 0.29,
       "signal": "up",
       "note": null
     },
@@ -155,11 +156,11 @@
       "label": "Gold",
       "group": "Commodities",
       "unit": "%",
-      "level": 3670.9,
-      "chg_1d": -2.65,
-      "chg_1w": 0.86,
-      "chg_1m": -9.87,
-      "z_1m": -1.43,
+      "level": 3672.9,
+      "chg_1d": -2.6,
+      "chg_1w": 0.91,
+      "chg_1m": -9.82,
+      "z_1m": -1.4,
       "signal": "down",
       "note": null
     },
@@ -195,18 +196,82 @@
     "dii_net_cr": null,
     "fii_as_of": null
   },
-  "divergences": [],
-  "sectors": [],
+  "divergences": [
+    {
+      "title": "Equities Up vs Tightening Dollar/Rates",
+      "text": "Equities rose (Nifty 1D 0.2%, S&P 500 1D 0.06%) even while DXY (1W 1.11%) and US 10Y (1W 22.8 bps) both moved higher.",
+      "generated_by": "llm"
+    },
+    {
+      "title": "Sensex–Nifty 1M Dispersion",
+      "text": "Sensex (8.94% 1M) vs Nifty 50 (7.93% 1M) spread is 1.01 percentage points.",
+      "generated_by": "llm"
+    },
+    {
+      "title": "Muted VIX After >5% 1M Nifty Rally",
+      "text": "India VIX 1D move stayed flat (-1.63%) despite Nifty 50 gaining 7.93% over 1M.",
+      "generated_by": "llm"
+    },
+    {
+      "title": "USD/INR vs DXY 1M Gap",
+      "text": "USD/INR (-1.64% 1M) diverged from DXY (3.6% 1M) by -5.24 percentage points.",
+      "generated_by": "llm"
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "IT Services",
+      "driver": "Positive sentiment score of 0.14",
+      "impact": "positive",
+      "implication": "Consider overweight IT Services.",
+      "watch": "Close below Nifty 50 50DMA (23914.04) would invalidate the bullish view.",
+      "generated_by": "llm"
+    },
+    {
+      "sector": "Chemicals",
+      "driver": "Neutral sentiment score of 0.0",
+      "impact": "neutral",
+      "implication": "Maintain neutral positioning.",
+      "watch": "Close below Nifty 50 200DMA (24004.05) would signal downside risk.",
+      "generated_by": "llm"
+    },
+    {
+      "sector": "Healthcare",
+      "driver": "Neutral sentiment score of 0.0",
+      "impact": "neutral",
+      "implication": "Maintain neutral positioning.",
+      "watch": "Close below Nifty 50 200DMA (24004.05) would signal downside risk.",
+      "generated_by": "llm"
+    },
+    {
+      "sector": "Energy",
+      "driver": "Neutral sentiment score of 0.0",
+      "impact": "neutral",
+      "implication": "Maintain neutral positioning.",
+      "watch": "Close below Nifty 50 200DMA (24004.05) would signal downside risk.",
+      "generated_by": "llm"
+    }
+  ],
   "sentiment": {
-    "score": -0.0,
+    "score": -0.027,
     "n_headlines": 30,
     "by_sector": {
-      "it": 0.225,
-      "chemicals": null,
-      "healthcare": 0.5,
-      "energy": -0.133
+      "it": 0.14,
+      "chemicals": 0.0,
+      "healthcare": 0.0,
+      "energy": 0.0
     },
     "items": [
+      {
+        "id": "2f59f348",
+        "title": "Bitcoin tests $50,000: What's behind the crash, who is gaining and the road ahead",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/bitcoin-tests-50000-whats-behind-the-crash-who-is-gaining-and-the-road-ahead/slideshow/136453913.cms",
+        "published_at": "2026-12-04T17:34:23+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      },
       {
         "id": "ac658588",
         "title": "RBI hikes rates, opens corporate debt market to FPIs: 7 big takeaways from MPC",
@@ -214,7 +279,7 @@
         "sector": "macro",
         "url": "https://economictimes.indiatimes.com/markets/stocks/news/rbi-hikes-rates-opens-corporate-debt-market-to-fpis-7-big-takeaways-from-mpc/slideshow/136452982.cms",
         "published_at": "2026-12-04T17:22:24+05:30",
-        "score": -0.3,
+        "score": -0.6,
         "label": "negative"
       },
       {
@@ -224,8 +289,8 @@
         "sector": "macro",
         "url": "https://economictimes.indiatimes.com/markets/forex/forex-news/outsized-rbi-rate-hike-helps-indian-rupee-hold-ground-in-face-of-firmer-dollar/articleshow/136449679.cms",
         "published_at": "2026-12-04T16:01:45+05:30",
-        "score": -0.2,
-        "label": "negative"
+        "score": 0.2,
+        "label": "positive"
       },
       {
         "id": "cdc7946b",
@@ -244,7 +309,7 @@
         "sector": "it",
         "url": "https://economictimes.indiatimes.com/markets/stocks/news/goldman-sachs-jpmorgan-and-other-wall-street-banks-see-more-upside-in-jio-platforms-after-its-bumper-ipo/articleshow/136442012.cms",
         "published_at": "2026-12-04T11:15:31+05:30",
-        "score": 0.6,
+        "score": 0.7,
         "label": "positive"
       },
       {
@@ -274,12 +339,32 @@
         "sector": "macro",
         "url": "https://economictimes.indiatimes.com/markets/stocks/news/fiis-pare-stakes-in-19-midcap-stocks-for-4-straight-quarters-shares-crash-up-to-52-in-a-year/slideshow/136441655.cms",
         "published_at": "2026-12-04T10:47:16+05:30",
-        "score": -0.6,
+        "score": -0.7,
         "label": "negative"
       },
       {
-        "id": "c3c0c027",
-        "title": "Tech Mahindra Share Price Live Updates: Tech Mahindra Bonus Updates",
+        "id": "6e5c4768",
+        "title": "Dr Reddys Share Price Live Updates: Dr. Reddys Stock Price History",
+        "source": "ET Markets",
+        "sector": "healthcare",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/dr-reddys-share-price-today-live-04-dec-2026/liveblog/136440480.cms",
+        "published_at": "2026-12-04T10:04:05+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "b4294d5c",
+        "title": "Bajaj Finance Share Price Live Updates: Bajaj Finance Stock Price History",
+        "source": "ET Markets",
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/bajaj-finance-share-price-live-updates-04-dec-2026/liveblog/136440470.cms",
+        "published_at": "2026-12-04T10:03:52+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "7243011c",
+        "title": "Tech Mahindra Share Price Highlights: Tech Mahindra Stock Price History",
         "source": "ET Markets",
         "sector": "it",
         "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/tech-mahindra-share-price-live-04-dec-2026/liveblog/136440464.cms",
@@ -288,224 +373,194 @@
         "label": "neutral"
       },
       {
-        "id": "5535fa2d",
-        "title": "Wipro Share Price Live Updates: Wipro Bonus Updates",
+        "id": "f732e2d6",
+        "title": "Nestle India Share Price Live Updates: Nestle India Stock Price History",
         "source": "ET Markets",
-        "sector": "it",
-        "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/wipro-stock-price-livestock-price-today-live-updates-04-dec-2026/liveblog/136440365.cms",
-        "published_at": "2026-12-04T10:01:59+05:30",
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/nestle-india-share-price-live-04-dec-2026/liveblog/136440459.cms",
+        "published_at": "2026-12-04T10:03:39+05:30",
         "score": 0.0,
         "label": "neutral"
       },
       {
-        "id": "96bba9c4",
-        "title": "Kotak Mahindra Bank Share Price Live Updates: Intimation Under Regulation 30 Of SEBI (Listing Obligations And Disclosure Requirements) Regulations, 2015",
+        "id": "5bd8aa24",
+        "title": "Britannia Share Price Live Updates: Britannia Stock Price History",
         "source": "ET Markets",
         "sector": "other",
-        "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/kotak-bank-stock-price-today-live-04-dec-2026/liveblog/136440363.cms",
-        "published_at": "2026-12-04T10:01:58+05:30",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/britannia-share-price-today-live-04-dec-2026/liveblog/136440450.cms",
+        "published_at": "2026-12-04T10:03:28+05:30",
         "score": 0.0,
         "label": "neutral"
       },
       {
-        "id": "6a431866",
-        "title": "Hero MotoCorp Share Price Live Updates: Disclosure Under Regulation 30 Of The SEBI (Listing Obligations And Disclosure Requirements) Regulations, 2015",
+        "id": "92ed2146",
+        "title": "Asian Paints Share Price Live Updates: Asian Paints Stock Price History",
         "source": "ET Markets",
         "sector": "other",
-        "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/hero-motocorp-stock-price-livestock-price-today-live-updates-04-dec-2026/liveblog/136440346.cms",
-        "published_at": "2026-12-04T10:01:46+05:30",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/asian-paints-share-price-today-live-updates-04-dec-2026/liveblog/136440449.cms",
+        "published_at": "2026-12-04T10:03:27+05:30",
         "score": 0.0,
         "label": "neutral"
       },
       {
-        "id": "b4e51d32",
-        "title": "ICICI Bank Share Price Live Updates: Newspaper Advertisement - Special Window For Transfer And Dematerialisation Of Physical Securities",
+        "id": "3b4b3f4e",
+        "title": "Grasim Inds Share Price Live Updates: Grasim Inds. Stock Price History",
         "source": "ET Markets",
-        "sector": "other",
-        "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/icici-bank-share-price-today-live-updates-04-dec-2026/liveblog/136440345.cms",
-        "published_at": "2026-12-04T10:01:46+05:30",
+        "sector": "chemicals",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/grasim-inds-share-price-today-live-updates-04-dec-2026/liveblog/136440448.cms",
+        "published_at": "2026-12-04T10:03:26+05:30",
         "score": 0.0,
         "label": "neutral"
       },
       {
-        "id": "9b56e4a0",
-        "title": "Rupee jumps against dollar after RBI’s surprise 50 bps repo rate hike. What are experts saying?",
-        "source": "ET Markets",
-        "sector": "macro",
-        "url": "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-inches-higher-forward-premiums-dip-amid-competing-bets-on-rbi-rate-verdict/articleshow/136440120.cms",
-        "published_at": "2026-12-04T09:54:05+05:30",
-        "score": -0.2,
-        "label": "negative"
-      },
-      {
-        "id": "21bcc3dc",
-        "title": "Retail favourites! Reliance Industries, HDFC Bank among top 10 stocks with highest retail holdings by value in Q2",
+        "id": "2e1623fd",
+        "title": "Bajaj Auto Share Price Live Updates: Bajaj Auto Stock Price History",
         "source": "ET Markets",
         "sector": "other",
-        "url": "https://economictimes.indiatimes.com/markets/stocks/news/retail-favourites-reliance-industries-hdfc-bank-among-top-10-stocks-with-highest-retail-holdings-by-value-in-q2/slideshow/136440584.cms",
-        "published_at": "2026-12-04T09:49:52+05:30",
-        "score": 0.4,
-        "label": "positive"
+        "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/bajaj-auto-share-price-live-04-dec-2026/liveblog/136440442.cms",
+        "published_at": "2026-12-04T10:03:15+05:30",
+        "score": 0.0,
+        "label": "neutral"
       },
       {
-        "id": "fa7083a6",
-        "title": "India bonds slip as market braces for pivotal RBI verdict",
+        "id": "77ca6247",
+        "title": "Adani Ports SEZ Share Price Live Updates: Adani Ports SEZ Stock Price History",
         "source": "ET Markets",
-        "sector": "macro",
-        "url": "https://economictimes.indiatimes.com/markets/bonds/india-bonds-slip-as-market-braces-for-pivotal-rbi-verdict/articleshow/136440011.cms",
-        "published_at": "2026-12-04T09:49:17+05:30",
-        "score": -0.3,
-        "label": "negative"
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/adani-ports-sez-share-price-today-live-04-dec-2026/liveblog/136440440.cms",
+        "published_at": "2026-12-04T10:03:14+05:30",
+        "score": 0.0,
+        "label": "neutral"
       },
       {
-        "id": "80d8f83c",
-        "title": "Max Healthcare among 6 stocks showing White Marubozu Pattern",
+        "id": "66046093",
+        "title": "Axis Bank Share Price Live Updates: Axis Bank Stock Price History",
+        "source": "ET Markets",
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/axis-bank-share-price-live-updates-04-dec-2026/liveblog/136440439.cms",
+        "published_at": "2026-12-04T10:03:13+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "11667a83",
+        "title": "Tata Motors PV Share Price Live Updates: Tata Motors PV Stock Price History",
+        "source": "ET Markets",
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/tata-motors-pv-share-price-today-live-04-dec-2026/liveblog/136440433.cms",
+        "published_at": "2026-12-04T10:03:03+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "660faebf",
+        "title": "HUL Share Price Live Updates: HUL Stock Price History",
+        "source": "ET Markets",
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/hul-share-price-live-updates-04-dec-2026/liveblog/136440432.cms",
+        "published_at": "2026-12-04T10:03:02+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "04597560",
+        "title": "Sun Pharma Share Price Live Updates: Sun Pharma Stock Price History",
         "source": "ET Markets",
         "sector": "healthcare",
-        "url": "https://economictimes.indiatimes.com/markets/stocks/news/max-healthcare-among-6-stocks-showing-white-marubozu-pattern/slideshow/136439828.cms",
-        "published_at": "2026-12-04T09:30:41+05:30",
-        "score": 0.5,
-        "label": "positive"
+        "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/sun-pharma-share-price-live-updates-04-dec-2026/liveblog/136440431.cms",
+        "published_at": "2026-12-04T10:03:00+05:30",
+        "score": 0.0,
+        "label": "neutral"
       },
       {
-        "id": "2bc101a5",
-        "title": "Vedanta Aluminium Metal among 3 stocks closing below VWAP",
+        "id": "a0e7b2d4",
+        "title": "Maruti Suzuki Share Price Live Updates: Maruti Suzuki Stock Price History",
         "source": "ET Markets",
-        "sector": "energy",
-        "url": "https://economictimes.indiatimes.com/markets/stocks/news/vedanta-aluminium-metal-among-3-stocks-closing-below-vwap/slideshow/136439705.cms",
-        "published_at": "2026-12-04T09:26:17+05:30",
-        "score": -0.4,
-        "label": "negative"
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/maruti-suzuki-share-price-today-live-04-dec-2026/liveblog/136440425.cms",
+        "published_at": "2026-12-04T10:02:49+05:30",
+        "score": 0.0,
+        "label": "neutral"
       },
       {
-        "id": "2b5ffed7",
-        "title": "Brainbees Solutions among 5 stocks showing RSI Trending Up",
+        "id": "7d3c4aca",
+        "title": "Infosys Share Price Live Updates: Infosys Stock Price History",
         "source": "ET Markets",
         "sector": "it",
-        "url": "https://economictimes.indiatimes.com/markets/stocks/news/brainbees-solutions-among-5-stocks-showing-rsi-trending-up/slideshow/136439515.cms",
-        "published_at": "2026-12-04T09:17:11+05:30",
-        "score": 0.3,
-        "label": "positive"
-      },
-      {
-        "id": "00a77cd2",
-        "title": "India’s growth-stock trade roars back after a bruising 2025",
-        "source": "ET Markets",
-        "sector": "macro",
-        "url": "https://economictimes.indiatimes.com/markets/stocks/news/indias-growth-stock-trade-roars-back-after-a-bruising-2025/articleshow/136438958.cms",
-        "published_at": "2026-12-04T08:58:22+05:30",
-        "score": 0.5,
-        "label": "positive"
-      },
-      {
-        "id": "f7497e00",
-        "title": "HDFC Life among 4 stocks closing below 200-DMA",
-        "source": "ET Markets",
-        "sector": "other",
-        "url": "https://economictimes.indiatimes.com/markets/stocks/news/hdfc-life-among-4-stocks-closing-below-200-dma/slideshow/136438834.cms",
-        "published_at": "2026-12-04T08:41:46+05:30",
-        "score": -0.4,
-        "label": "negative"
-      },
-      {
-        "id": "b246fcfc",
-        "title": "Silver tumbles nearly 6%, gold slides 2.5% on MCX as dollar strengthens ahead of US jobs data: Gold Silver Rates Live Updates",
-        "source": "ET Markets",
-        "sector": "macro",
-        "url": "https://economictimes.indiatimes.com/markets/stocks/live-blog/live-updates-gold-rate-today-4th-december-24k-22k-20k-18-carat-mcx-gold-silver-price-in-delhi-hyderabad-chennai-bengaluru-citywise/liveblog/136441481.cms",
-        "published_at": "2026-12-04T08:26:47+05:30",
-        "score": -0.3,
-        "label": "negative"
-      },
-      {
-        "id": "54d472be",
-        "title": "KKR-backed InCred Holdings sets IPO price band, eyes $1 billion valuation",
-        "source": "ET Markets",
-        "sector": "other",
-        "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/kkr-backed-incred-holdings-seeks-1-billion-valuation-in-india-ipo/articleshow/136438222.cms",
-        "published_at": "2026-12-04T08:12:52+05:30",
-        "score": 0.2,
-        "label": "positive"
-      },
-      {
-        "id": "63f5bfd5",
-        "title": "Dollar heads for sixth weekly gain as bets on Fed tightening grow",
-        "source": "ET Markets",
-        "sector": "macro",
-        "url": "https://economictimes.indiatimes.com/markets/forex/forex-news/dollar-heads-for-sixth-weekly-gain-as-bets-on-fed-tightening-grow/articleshow/136437930.cms",
-        "published_at": "2026-12-04T07:49:13+05:30",
-        "score": -0.3,
-        "label": "negative"
-      },
-      {
-        "id": "39885acd",
-        "title": "Gold little changed ahead of US payrolls data",
-        "source": "ET Markets",
-        "sector": "macro",
-        "url": "https://economictimes.indiatimes.com/markets/commodities/news/gold-little-changed-ahead-of-us-payrolls-data/articleshow/136437703.cms",
-        "published_at": "2026-12-04T07:36:28+05:30",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/infosys-stock-price-today-live-04-dec-2026/liveblog/136440423.cms",
+        "published_at": "2026-12-04T10:02:49+05:30",
         "score": 0.0,
         "label": "neutral"
       },
       {
-        "id": "c8b9a294",
-        "title": "Oil inches up after more than 2% drop, investors eye Middle East disruptions",
+        "id": "fa18772d",
+        "title": "HCL Tech Share Price Live Updates: HCL Tech Stock Price History",
+        "source": "ET Markets",
+        "sector": "it",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/hcl-tech-stock-price-live-updates-04-dec-2026/liveblog/136440418.cms",
+        "published_at": "2026-12-04T10:02:48+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "ec1481ee",
+        "title": "HDFC Bank Share Price Live Updates: HDFC Bank Stock Price History",
+        "source": "ET Markets",
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/hdfc-bank-share-price-today-live-updates-04-dec-2026/liveblog/136440412.cms",
+        "published_at": "2026-12-04T10:02:37+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "bff655b6",
+        "title": "Bharti Airtel Share Price Live Updates: Bharti Airtel Stock Price History",
+        "source": "ET Markets",
+        "sector": "it",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/bharti-airtel-share-price-live-updates-04-dec-2026/liveblog/136440411.cms",
+        "published_at": "2026-12-04T10:02:36+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "007824f7",
+        "title": "Hindalco Share Price Live Updates: Hindalco Stock Price History",
+        "source": "ET Markets",
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/hindalco-stock-price-live-updates-04-dec-2026/liveblog/136440410.cms",
+        "published_at": "2026-12-04T10:02:35+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "d7004bf5",
+        "title": "Power Grid Share Price Live Updates: Power Grid Stock Price History",
         "source": "ET Markets",
         "sector": "energy",
-        "url": "https://economictimes.indiatimes.com/markets/commodities/news/oil-inches-up-after-more-than-2-drop-investors-eye-middle-east-disruptions/articleshow/136437692.cms",
-        "published_at": "2026-12-04T07:33:02+05:30",
-        "score": -0.2,
-        "label": "negative"
-      },
-      {
-        "id": "2c6331ed",
-        "title": "Stock Market Highlights: Sensex snaps 3-day losing run, ends 430 pts higher, Nifty near 25,700; HCL Tech jumps 4%, HUL 2%",
-        "source": "ET Markets",
-        "sector": "macro",
-        "url": "https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-tata-steel-tvs-motor-share-price-04-december-2026/liveblog/136437667.cms",
-        "published_at": "2026-12-04T07:18:23+05:30",
-        "score": 0.6,
-        "label": "positive"
-      },
-      {
-        "id": "27ccdeb4",
-        "title": "Global Market Today: Asian stocks rise as Korea rallies, Bitcoin sinks",
-        "source": "ET Markets",
-        "sector": "macro",
-        "url": "https://economictimes.indiatimes.com/markets/us-stocks/news/global-market-today-asian-stocks-to-track-us-chip-rally-bitcoin-sinks/articleshow/136437109.cms",
-        "published_at": "2026-12-04T06:33:49+05:30",
-        "score": 0.3,
-        "label": "positive"
-      },
-      {
-        "id": "9a00bbab",
-        "title": "Mapping the Market: Goldman shares ready to rebound",
-        "source": "ET Markets",
-        "sector": "other",
-        "url": "https://economictimes.indiatimes.com/markets/us-stocks/news/mapping-the-market-goldman-shares-ready-to-rebound/articleshow/136424728.cms",
-        "published_at": "2026-12-03T20:45:07+05:30",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/power-grid-stock-price-today-live-04-dec-2026/liveblog/136440402.cms",
+        "published_at": "2026-12-04T10:02:24+05:30",
         "score": 0.0,
         "label": "neutral"
       },
       {
-        "id": "fc96c5cf",
-        "title": "American Eagle falls as concerns around women's denim business linger",
+        "id": "bc81283e",
+        "title": "HDFC Life Share Price Live Updates: HDFC Life Stock Price History",
         "source": "ET Markets",
         "sector": "other",
-        "url": "https://economictimes.indiatimes.com/markets/us-stocks/news/american-eagle-falls-as-concerns-around-womens-denim-business-linger/articleshow/136424640.cms",
-        "published_at": "2026-12-03T20:42:59+05:30",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/hdfc-life-stock-price-livestock-price-today-live-updates-04-dec-2026/liveblog/136440401.cms",
+        "published_at": "2026-12-04T10:02:24+05:30",
         "score": 0.0,
         "label": "neutral"
       },
       {
-        "id": "5ad22e2a",
-        "title": "IEX incorporates wholly-owned subsidiary for mineral trading",
+        "id": "0c83c5de",
+        "title": "Adani Ent Share Price Live Updates: Adani Ent. Stock Price History",
         "source": "ET Markets",
-        "sector": "energy",
-        "url": "https://economictimes.indiatimes.com/markets/stocks/news/iex-incorporates-wholly-owned-subsidiary-for-mineral-trading/articleshow/136421938.cms",
-        "published_at": "2026-12-03T19:23:20+05:30",
-        "score": 0.2,
-        "label": "positive"
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/adani-ent-stock-price-today-live-04-dec-2026/liveblog/136440399.cms",
+        "published_at": "2026-12-04T10:02:24+05:30",
+        "score": 0.0,
+        "label": "neutral"
       }
     ]
   },
@@ -523,11 +578,23 @@
       "prior": "n/a"
     }
   ],
-  "risks": [],
+  "risks": [
+    {
+      "risk": "RBI unexpected policy move",
+      "level": "high",
+      "action": "Review exposure if RBI announces surprise rate change.",
+      "generated_by": "llm"
+    },
+    {
+      "risk": "Data gaps in India 10Y yield and FII/DII flows",
+      "level": "medium",
+      "action": "Monitor upcoming releases for hidden liquidity pressures.",
+      "generated_by": "llm"
+    }
+  ],
   "data_gaps": [
     "India 10Y G-Sec yield unavailable (pluggable adapter returned null)",
     "FII/DII net cash flows unavailable (HTTP 429: Request limit exceeded. Upgrade your subscription to increase your request limit.)",
-    "NSE advance/decline breadth unavailable (pluggable adapter returned null)",
-    "Narrative rejected by numeric traceability check: ['25,000', '25,000', '25,000', '95', '26,500']"
+    "NSE advance/decline breadth unavailable (pluggable adapter returned null)"
   ]
 }
