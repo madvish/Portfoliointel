@@ -73,6 +73,12 @@ function makeSampleBrief(overrides: Partial<MorningBriefPayload> = {}): MorningB
       gold_vs_equity: "gold_up_equity_down",
       nifty_50dma: 25100,
       nifty_200dma: 24200,
+      advance_decline: 0.61,
+      advances: 19,
+      declines: 31,
+      fii_net_cr: -1096.08,
+      dii_net_cr: 18.03,
+      fii_as_of: "2026-12-03",
     },
     divergences: [
       {
@@ -132,6 +138,9 @@ describe("DailyBriefCard", () => {
     expect(screen.getByText(/Shifted from Risk-Off/i)).toBeInTheDocument();
     expect(screen.getByText("+5.2 bps")).toBeInTheDocument();
     expect(screen.getByText("+1.85σ")).toBeInTheDocument();
+    expect(screen.getByText("19A / 31D (0.61x)")).toBeInTheDocument();
+    expect(screen.getByText("-₹1,096.08 Cr")).toBeInTheDocument();
+    expect(screen.getByText("+₹18.03 Cr")).toBeInTheDocument();
     expect(screen.getAllByText(/AI-drafted, verify before use/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/FII\/DII net cash flows unavailable/i)).toBeInTheDocument();
 

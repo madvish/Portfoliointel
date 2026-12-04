@@ -73,6 +73,15 @@ function formatSectorTag(sector: string | null | undefined): string {
   return raw.charAt(0).toUpperCase() + raw.slice(1);
 }
 
+function formatSignedCr(value: number | null | undefined, digits = 2): string {
+  if (value === null || value === undefined) return "n/a";
+  const sign = value > 0 ? "+" : value < 0 ? "-" : "";
+  return `${sign}₹${Math.abs(value).toLocaleString("en-IN", {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  })} Cr`;
+}
+
 function AiDraftedTag() {
   return (
     <span className="shrink-0 whitespace-nowrap rounded-md border border-[#8585F5]/30 bg-[#1B1A45]/10 px-1.5 py-0.5 text-[10px] font-medium text-[#5D5EE5] dark:bg-[#1B1A45] dark:text-[#8585F5]">
@@ -305,6 +314,10 @@ export function DailyBriefCard({
                 (brief.score_inputs as Record<string, unknown>)[factor.key] ?? "unknown",
               );
               const pts = jsRegime.scores[factor.key] ?? 0;
+              const fiiDetail =
+                factor.key === "fii" && brief.score_inputs.fii_net_cr != null
+                  ? ` · FII ${formatSignedCr(brief.score_inputs.fii_net_cr, 0)}`
+                  : "";
               return (
                 <div
                   key={factor.key}
@@ -314,7 +327,7 @@ export function DailyBriefCard({
                   <div className="min-w-0">
                     <div className="font-medium text-slate-800 dark:text-[#E8EDF5]">{factor.label}</div>
                     <div className="truncate text-[11px] font-normal text-slate-500 dark:text-[#A0AEC0]">
-                      {inputLabel}
+                      {inputLabel}{fiiDetail}
                     </div>
                   </div>
                   <span
@@ -331,6 +344,48 @@ export function DailyBriefCard({
                 </div>
               );
             })}
+          </div>
+          <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
+            <div className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 dark:border-[#263149] dark:bg-[#131E32]">
+              <div className="text-[10px] font-medium uppercase tracking-wider text-slate-400 dark:text-[#A0AEC0]">
+                FII Net Cash
+              </div>
+              <div className={`font-semibold num-tabular ${deltaTone(brief.score_inputs.fii_net_cr ?? null)}`}>
+                {formatSignedCr(brief.score_inputs.fii_net_cr)}
+              </div>
+            </div>
+            <div className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 dark:border-[#263149] dark:bg-[#131E32]">
+              <div className="text-[10px] font-medium uppercase tracking-wider text-slate-400 dark:text-[#A0AEC0]">
+                DII Net Cash
+              </div>
+              <div className={`font-semibold num-tabular ${deltaTone(brief.score_inputs.dii_net_cr ?? null)}`}>
+                {formatSignedCr(brief.score_inputs.dii_net_cr)}
+              </div>
+            </div>
+            <div className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 dark:border-[#263149] dark:bg-[#131E32]">
+              <div className="text-[10px] font-medium uppercase tracking-wider text-slate-400 dark:text-[#A0AEC0]">
+                Nifty 50 Breadth
+              </div>
+              <div className="font-semibold text-slate-800 dark:text-[#E8EDF5] num-tabular">
+                {brief.score_inputs.advance_decline != null &&
+                brief.score_inputs.advances != null &&
+                brief.score_inputs.declines != null
+                  ? `${brief.score_inputs.advances}A / ${brief.score_inputs.declines}D (${brief.score_inputs.advance_decline.toFixed(2)}x)`
+                  : brief.score_inputs.advance_decline != null
+                    ? `${brief.score_inputs.advance_decline.toFixed(2)}x`
+                    : "n/a"}
+              </div>
+            </div>
+            <div className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 dark:border-[#263149] dark:bg-[#131E32]">
+              <div className="text-[10px] font-medium uppercase tracking-wider text-slate-400 dark:text-[#A0AEC0]">
+                India 10Y G-Sec
+              </div>
+              <div className="font-semibold text-slate-800 dark:text-[#E8EDF5] num-tabular">
+                {brief.score_inputs.india_10y != null
+                  ? `${brief.score_inputs.india_10y.toFixed(2)}%`
+                  : "n/a"}
+              </div>
+            </div>
           </div>
           <p className="text-[11px] font-normal text-slate-500 dark:text-[#A0AEC0]">
             Rules: ≥ +4 Risk-On · ≤ -3 Risk-Off · otherwise Neutral/Transition. Sentiment is excluded from Regime Total.

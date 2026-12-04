@@ -273,6 +273,11 @@ def derive_score_inputs(
         "nifty_200dma": n200,
         "india_10y": india_10y_data.get("level") if isinstance(india_10y_data, dict) else None,
         "advance_decline": adv_dec_data.get("ratio") if isinstance(adv_dec_data, dict) else None,
+        "advances": adv_dec_data.get("advances") if isinstance(adv_dec_data, dict) else None,
+        "declines": adv_dec_data.get("declines") if isinstance(adv_dec_data, dict) else None,
+        "fii_net_cr": fii_data.get("fii_net_cr") if isinstance(fii_data, dict) else None,
+        "dii_net_cr": fii_data.get("dii_net_cr") if isinstance(fii_data, dict) else None,
+        "fii_as_of": fii_data.get("as_of") if isinstance(fii_data, dict) else None,
     }
 
 
@@ -729,16 +734,25 @@ def run_build_brief(
     markets = [compute_market_metrics(spec, raw_series.get(spec["id"], [])) for spec in config.MARKET_SYMBOLS]
     markets_by_id = {m["id"]: m for m in markets}
 
-    # Pluggable adapters (return None unless configured)
-    india_10y = config.fetch_india_10y()
-    fii_dii = config.fetch_fii_dii_flows()
-    adv_dec = config.fetch_advance_decline()
+    # Pluggable adapters (skipped during --dry-run to remain strictly offline)
+    if dry_run:
+        india_10y = None
+        fii_dii = None
+        adv_dec = None
+    else:
+        india_10y = config.fetch_india_10y()
+        fii_dii = config.fetch_fii_dii_flows(data_dir / "fii_history.json")
+        adv_dec = config.fetch_advance_decline()
+
+    has_apify = bool(os.environ.get("APIFY_API_TOKEN", "").strip())
     if india_10y is None:
         data_gaps.append("India 10Y G-Sec yield unavailable (pluggable adapter returned null)")
     if fii_dii is None:
-        data_gaps.append("FII/DII net cash flows unavailable (pluggable adapter returned null)")
+        reason = "APIFY_API_TOKEN not set" if not has_apify else "pluggable adapter returned null"
+        data_gaps.append(f"FII/DII net cash flows unavailable ({reason})")
     if adv_dec is None:
-        data_gaps.append("NSE advance/decline breadth unavailable (pluggable adapter returned null)")
+        reason = "APIFY_API_TOKEN not set" if not has_apify else "pluggable adapter returned null"
+        data_gaps.append(f"NSE advance/decline breadth unavailable ({reason})")
 
     score_inputs = derive_score_inputs(
         markets_by_id,

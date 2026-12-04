@@ -119,7 +119,12 @@
         "nifty_50dma": { "type": ["number", "null"] },
         "nifty_200dma": { "type": ["number", "null"] },
         "india_10y": { "type": ["number", "null"] },
-        "advance_decline": { "type": ["number", "null"] }
+        "advance_decline": { "type": ["number", "null"] },
+        "advances": { "type": ["integer", "null"] },
+        "declines": { "type": ["integer", "null"] },
+        "fii_net_cr": { "type": ["number", "null"] },
+        "dii_net_cr": { "type": ["number", "null"] },
+        "fii_as_of": { "type": ["string", "null"] }
       }
     },
     "divergences": {

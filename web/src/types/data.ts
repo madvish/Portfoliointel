@@ -243,6 +243,11 @@ export interface MorningBriefPayload {
     nifty_200dma?: number | null;
     india_10y?: number | null;
     advance_decline?: number | null;
+    advances?: number | null;
+    declines?: number | null;
+    fii_net_cr?: number | null;
+    dii_net_cr?: number | null;
+    fii_as_of?: string | null;
   };
   divergences: MorningBriefDivergence[];
   sectors: MorningBriefSectorCard[];
