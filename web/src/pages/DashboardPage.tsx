@@ -10,8 +10,8 @@ import { buildAlerts } from "../lib/analytics/alerts";
 import { analyzePortfolio } from "../lib/analytics/portfolio";
 import { fetchDataFile } from "../lib/dataClient";
 import { formatInr, formatIstTimestamp, formatSignedPct, isStale } from "../lib/format";
+import { useMorningBrief } from "../lib/useMorningBrief";
 import type {
-  BriefPayload,
   ForecastsPayload,
   MacroPayload,
   MetaPayload,
@@ -41,10 +41,8 @@ export function DashboardPage({
   const [pricesLoading, setPricesLoading] = useState(true);
   const [pricesError, setPricesError] = useState<string | null>(null);
   const [forecasts, setForecasts] = useState<ForecastsPayload | null>(null);
-  const [brief, setBrief] = useState<BriefPayload | null>(null);
-  const [briefLoading, setBriefLoading] = useState(true);
-  const [briefError, setBriefError] = useState<string | null>(null);
   const [news, setNews] = useState<NewsPayload | null>(null);
+  const morningBrief = useMorningBrief();
 
   useEffect(() => {
     let active = true;
@@ -63,12 +61,6 @@ export function DashboardPage({
     void fetchDataFile<ForecastsPayload>("forecasts.json").then((res) => {
       if (!active) return;
       setForecasts(res.data);
-    });
-    void fetchDataFile<BriefPayload>("brief.json").then((res) => {
-      if (!active) return;
-      setBrief(res.data);
-      setBriefError(res.error);
-      setBriefLoading(false);
     });
     void fetchDataFile<NewsPayload>("news.json").then((res) => {
       if (!active) return;
@@ -333,13 +325,16 @@ export function DashboardPage({
         )}
       </section>
 
-      <div className="grid gap-4 lg:grid-cols-[2fr_1fr]">
-        <DailyBriefCard
-          brief={brief}
-          articles={news?.articles ?? []}
-          loading={briefLoading}
-          error={briefError}
-        />
+      <DailyBriefCard
+        brief={morningBrief.brief}
+        archiveDates={morningBrief.archiveDates}
+        selectedDate={morningBrief.selectedDate}
+        onSelectDate={morningBrief.selectDate}
+        loading={morningBrief.loading}
+        error={morningBrief.error}
+      />
+
+      <div className="no-print">
         <AlertsPanel alerts={alerts} />
       </div>
     </div>

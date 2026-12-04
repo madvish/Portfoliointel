@@ -1,0 +1,60 @@
+name: Morning Analyst Brief
+
+on:
+  schedule:
+    # 08:00 IST (02:30 UTC) Monday through Friday
+    - cron: "30 2 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Skip Groq API calls and emit numbers-only stub brief"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+jobs:
+  build-brief:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: scripts/requirements.txt
+
+      - name: Install brief pipeline dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r scripts/requirements.txt
+
+      - name: Build Morning Analyst Brief JSON
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            python scripts/build_brief.py --dry-run
+          else
+            python scripts/build_brief.py --respect-holidays
+          fi
+
+      - name: Run brief unit tests
+        run: python -m pytest tests/test_brief.py
+
+      - name: Commit and push updated brief data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "No brief data changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(brief): refresh Morning Analyst Brief $(date -u +%Y-%m-%d)"
+          git pull --rebase origin main
+          git push origin main

@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MorningAnalystBrief",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "meta",
+    "regime",
+    "bottom_line",
+    "markets",
+    "score_inputs",
+    "divergences",
+    "sectors",
+    "sentiment",
+    "calendar",
+    "risks",
+    "data_gaps"
+  ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["date", "generated_at", "data_cutoff", "version", "narrative_status"],
+      "properties": {
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "generated_at": { "type": "string" },
+        "data_cutoff": { "type": "string" },
+        "version": { "type": "string" },
+        "narrative_status": { "type": "string", "enum": ["available", "stub", "unavailable"] },
+        "narrative_note": { "type": ["string", "null"] },
+        "model": { "type": ["string", "null"] }
+      }
+    },
+    "regime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tag", "total", "scores", "prev_tag", "changed"],
+      "properties": {
+        "tag": { "type": "string", "enum": ["Risk-On", "Neutral/Transition", "Risk-Off"] },
+        "total": { "type": "integer", "minimum": -7, "maximum": 7 },
+        "scores": {
+          "type": "object",
+          "required": [
+            "nifty_trend",
+            "vix",
+            "dxy_us10y",
+            "brent",
+            "inr",
+            "fii",
+            "gold_vs_equity"
+          ],
+          "additionalProperties": { "type": "integer", "enum": [-1, 0, 1] }
+        },
+        "prev_tag": { "type": ["string", "null"] },
+        "changed": { "type": "boolean" }
+      }
+    },
+    "bottom_line": {
+      "type": "array",
+      "maxItems": 3,
+      "items": { "type": "string" }
+    },
+    "markets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "group",
+          "unit",
+          "level",
+          "chg_1d",
+          "chg_1w",
+          "chg_1m",
+          "z_1m",
+          "signal",
+          "note"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "group": { "type": "string" },
+          "unit": { "type": "string", "enum": ["%", "bps"] },
+          "level": { "type": ["number", "null"] },
+          "chg_1d": { "type": ["number", "null"] },
+          "chg_1w": { "type": ["number", "null"] },
+          "chg_1m": { "type": ["number", "null"] },
+          "chg_1d_bps": { "type": ["number", "null"] },
+          "chg_1w_bps": { "type": ["number", "null"] },
+          "chg_1m_bps": { "type": ["number", "null"] },
+          "z_1m": { "type": ["number", "null"] },
+          "signal": { "type": "string", "enum": ["up", "down", "flat", "n/a"] },
+          "note": { "type": ["string", "null"] },
+          "dma_50": { "type": ["number", "null"] },
+          "dma_200": { "type": ["number", "null"] }
+        }
+      }
+    },
+    "score_inputs": {
+      "type": "object",
+      "required": [
+        "nifty_trend",
+        "vix",
+        "dxy_us10y",
+        "brent",
+        "inr",
+        "fii",
+        "gold_vs_equity"
+      ],
+      "properties": {
+        "nifty_trend": { "type": "string" },
+        "vix": { "type": "string" },
+        "dxy_us10y": { "type": "string" },
+        "brent": { "type": "string" },
+        "inr": { "type": "string" },
+        "fii": { "type": "string" },
+        "gold_vs_equity": { "type": "string" },
+        "nifty_50dma": { "type": ["number", "null"] },
+        "nifty_200dma": { "type": ["number", "null"] },
+        "india_10y": { "type": ["number", "null"] },
+        "advance_decline": { "type": ["number", "null"] }
+      }
+    },
+    "divergences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "text", "generated_by"],
+        "properties": {
+          "title": { "type": "string" },
+          "text": { "type": "string" },
+          "generated_by": { "type": "string", "enum": ["llm", "python"] }
+        }
+      }
+    },
+    "sectors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["sector", "driver", "impact", "implication", "watch", "generated_by"],
+        "properties": {
+          "sector": { "type": "string" },
+          "driver": { "type": "string" },
+          "impact": { "type": "string", "enum": ["positive", "negative", "neutral"] },
+          "implication": { "type": "string" },
+          "watch": { "type": "string" },
+          "generated_by": { "type": "string", "enum": ["llm", "python"] }
+        }
+      }
+    },
+    "sentiment": {
+      "type": "object",
+      "required": ["score", "n_headlines", "by_sector", "items"],
+      "properties": {
+        "score": { "type": ["number", "null"] },
+        "n_headlines": { "type": "integer", "minimum": 0 },
+        "by_sector": {
+          "type": "object",
+          "required": ["it", "chemicals", "healthcare", "energy"],
+          "properties": {
+            "it": { "type": ["number", "null"] },
+            "chemicals": { "type": ["number", "null"] },
+            "healthcare": { "type": ["number", "null"] },
+            "energy": { "type": ["number", "null"] }
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["title", "source", "score", "label"],
+            "properties": {
+              "id": { "type": "string" },
+              "title": { "type": "string" },
+              "source": { "type": "string" },
+              "sector": { "type": "string" },
+              "url": { "type": ["string", "null"] },
+              "published_at": { "type": ["string", "null"] },
+              "score": { "type": ["number", "null"] },
+              "label": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "calendar": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["time", "event", "consensus", "prior"],
+        "properties": {
+          "time": { "type": "string" },
+          "event": { "type": "string" },
+          "consensus": { "type": ["string", "null"] },
+          "prior": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["risk", "level", "action", "generated_by"],
+        "properties": {
+          "risk": { "type": "string" },
+          "level": { "type": "string" },
+          "action": { "type": "string" },
+          "generated_by": { "type": "string", "enum": ["llm", "python"] }
+        }
+      }
+    },
+    "data_gaps": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

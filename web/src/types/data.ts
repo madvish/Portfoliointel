@@ -139,6 +139,119 @@ export interface BriefPayload extends DataEnvelope {
   watchlist_actions: string[];
 }
 
+export type MorningBriefRegimeTag = "Risk-On" | "Neutral/Transition" | "Risk-Off";
+
+export interface MorningBriefMarketRow {
+  id: string;
+  label: string;
+  group: string;
+  unit: "%" | "bps";
+  level: number | null;
+  chg_1d: number | null;
+  chg_1w: number | null;
+  chg_1m: number | null;
+  chg_1d_bps?: number | null;
+  chg_1w_bps?: number | null;
+  chg_1m_bps?: number | null;
+  z_1m: number | null;
+  signal: "up" | "down" | "flat" | "n/a";
+  note: string | null;
+  dma_50?: number | null;
+  dma_200?: number | null;
+}
+
+export interface MorningBriefDivergence {
+  title: string;
+  text: string;
+  generated_by: "llm" | "python";
+}
+
+export interface MorningBriefSectorCard {
+  sector: string;
+  driver: string;
+  impact: "positive" | "negative" | "neutral";
+  implication: string;
+  watch: string;
+  generated_by: "llm" | "python";
+}
+
+export interface MorningBriefSentimentItem {
+  id?: string;
+  title: string;
+  source: string;
+  sector?: string;
+  url?: string | null;
+  published_at?: string | null;
+  score: number | null;
+  label: string;
+}
+
+export interface MorningBriefSentiment {
+  score: number | null;
+  n_headlines: number;
+  by_sector: {
+    it: number | null;
+    chemicals: number | null;
+    healthcare: number | null;
+    energy: number | null;
+  };
+  items: MorningBriefSentimentItem[];
+}
+
+export interface MorningBriefCalendarItem {
+  time: string;
+  event: string;
+  consensus: string | null;
+  prior: string | null;
+}
+
+export interface MorningBriefRiskItem {
+  risk: string;
+  level: string;
+  action: string;
+  generated_by: "llm" | "python";
+}
+
+export interface MorningBriefPayload {
+  meta: {
+    date: string;
+    generated_at: string;
+    data_cutoff: string;
+    version: string;
+    narrative_status: "available" | "stub" | "unavailable";
+    narrative_note?: string | null;
+    model?: string | null;
+  };
+  regime: {
+    tag: MorningBriefRegimeTag;
+    total: number;
+    scores: Record<string, -1 | 0 | 1>;
+    prev_tag: string | null;
+    changed: boolean;
+  };
+  bottom_line: string[];
+  markets: MorningBriefMarketRow[];
+  score_inputs: {
+    nifty_trend: string;
+    vix: string;
+    dxy_us10y: string;
+    brent: string;
+    inr: string;
+    fii: string;
+    gold_vs_equity: string;
+    nifty_50dma?: number | null;
+    nifty_200dma?: number | null;
+    india_10y?: number | null;
+    advance_decline?: number | null;
+  };
+  divergences: MorningBriefDivergence[];
+  sectors: MorningBriefSectorCard[];
+  sentiment: MorningBriefSentiment;
+  calendar: MorningBriefCalendarItem[];
+  risks: MorningBriefRiskItem[];
+  data_gaps: string[];
+}
+
 export interface FactorDescriptor {
   key: string;
   label: string;

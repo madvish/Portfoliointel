@@ -4,7 +4,7 @@ on:
   push:
     branches: ["main"]
   workflow_run:
-    workflows: ["Data Refresh"]
+    workflows: ["Data Refresh", "Morning Analyst Brief"]
     types: [completed]
   workflow_dispatch:
 

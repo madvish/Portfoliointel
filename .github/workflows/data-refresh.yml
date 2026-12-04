@@ -52,13 +52,6 @@ jobs:
       - name: Build tiered 3-year forecasts (T1/T2/T3)
         run: python -m pipeline.fetch_forecasts
 
-      - name: Build daily analyst brief (LLM + template fallback)
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-        run: python -m pipeline.build_brief
-
       - name: Run pipeline tests
         run: python -m pytest pipeline/tests
 

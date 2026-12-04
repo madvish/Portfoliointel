@@ -1,6 +1,6 @@
 {
   "source": "pipeline",
-  "as_of": "2026-12-04T13:42:29+05:30",
+  "as_of": "2026-12-04T17:31:57+05:30",
   "freshness": "fresh",
   "datasets": {
     "prices": {
@@ -28,11 +28,11 @@
       "count": 28
     },
     "brief": {
-      "source": "llm:groq",
-      "as_of": "2026-12-04T13:09:29+05:30",
+      "source": "morning-brief-quant",
+      "as_of": "2026-12-04T17:31:57+05:30",
       "freshness": "fresh",
-      "count": 13,
-      "reason": "generated_by=llm (openai/gpt-oss-120b)"
+      "count": 11,
+      "reason": "GROQ_API_KEY missing; published quantitative brief only"
     }
   }
 }

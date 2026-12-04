@@ -19,6 +19,7 @@ import {
 import { ConsolidationPage } from "./pages/ConsolidationPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { MacroPage } from "./pages/MacroPage";
+import { MorningBriefPage } from "./pages/MorningBriefPage";
 import { NewsPage } from "./pages/NewsPage";
 import { PortfolioPage } from "./pages/PortfolioPage";
 import { SettingsPage } from "./pages/SettingsPage";
@@ -112,6 +113,7 @@ export function App() {
                 />
               }
             />
+            <Route path="/brief" element={<MorningBriefPage />} />
             <Route
               path="/portfolio"
               element={

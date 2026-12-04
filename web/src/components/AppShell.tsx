@@ -17,6 +17,7 @@ interface AppShellProps {
 
 type NavIconId =
   | "dashboard"
+  | "brief"
   | "portfolio"
   | "stock"
   | "macro"
@@ -31,6 +32,7 @@ const NAV_ITEMS: Array<{
   icon: NavIconId;
 }> = [
   { to: "/", label: "Dashboard", end: true, icon: "dashboard" },
+  { to: "/brief", label: "Morning Brief", icon: "brief" },
   { to: "/portfolio", label: "Portfolio", icon: "portfolio" },
   { to: "/stock/BEL", label: "Stock Research", icon: "stock" },
   { to: "/macro", label: "Macro & Factors", icon: "macro" },
@@ -48,6 +50,13 @@ function NavIcon({ name, className = "h-4 w-4 shrink-0" }: { name: NavIconId; cl
           <rect x="14" y="3" width="7" height="5" rx="1.5" />
           <rect x="14" y="12" width="7" height="9" rx="1.5" />
           <rect x="3" y="16" width="7" height="5" rx="1.5" />
+        </svg>
+      );
+    case "brief":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" />
         </svg>
       );
     case "portfolio":

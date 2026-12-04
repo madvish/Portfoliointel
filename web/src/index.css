@@ -57,3 +57,38 @@
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(133, 133, 245, 0.55);
 }
+
+@media print {
+  aside,
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body,
+  html {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 10px !important;
+  }
+
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .saas-card,
+  .saas-card-subtle {
+    background: #ffffff !important;
+    border-color: #cbd5e1 !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .print-brief-grid {
+    gap: 8px !important;
+  }
+}

@@ -1,0 +1,145 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+import jsonschema
+import pytest
+
+from scripts import build_brief, config
+
+
+def test_compute_z_1m_and_yield_bps() -> None:
+    # 25 prior +1% moves with variance, final +5% spike -> strong positive z-score
+    moves = [1.0 if i % 2 == 0 else -0.5 for i in range(25)] + [5.0]
+    z = build_brief.compute_z_1m(moves)
+    assert z is not None and z > 4.0
+
+    # Constant moves -> stdev == 0 -> None
+    assert build_brief.compute_z_1m([0.5] * 25) is None
+    # Insufficient observations -> None
+    assert build_brief.compute_z_1m([1.0] * 10) is None
+
+    # Yield spec reports level + change in bps, NOT percentage change
+    tnx_spec = {"id": "^TNX", "label": "US 10Y", "group": "Rates", "unit": "bps"}
+    closes = [4.00] * 21 + [4.10]  # +10 bps move
+    row = build_brief.compute_market_metrics(tnx_spec, closes)
+    assert row["unit"] == "bps"
+    assert row["level"] == 4.10
+    assert row["chg_1d"] == 10.0
+    assert row["chg_1d_bps"] == 10.0
+    assert row["signal"] == "up"
+
+
+def test_signal_flat_band() -> None:
+    assert build_brief.compute_signal(0.05) == "flat"
+    assert build_brief.compute_signal(-0.10) == "flat"
+    assert build_brief.compute_signal(0.11) == "up"
+    assert build_brief.compute_signal(-0.15) == "down"
+    assert build_brief.compute_signal(None) == "n/a"
+
+
+def test_regime_scoring_thresholds_and_unknown() -> None:
+    risk_on = config.score_regime_from_inputs({
+        "nifty_trend": "above_200dma",
+        "vix": "falling",
+        "dxy_us10y": "both_falling",
+        "brent": "falling",
+        "inr": "stable",
+        "fii": "unknown",
+        "gold_vs_equity": "flat",
+    })
+    assert risk_on["total"] == 4
+    assert risk_on["scores"]["fii"] == 0
+    assert risk_on["tag"] == "Risk-On"
+
+    risk_off = config.score_regime_from_inputs({
+        "nifty_trend": "below_200dma",
+        "vix": "rising",
+        "dxy_us10y": "both_rising",
+        "brent": "flat",
+        "inr": "stable",
+        "fii": "unknown",
+        "gold_vs_equity": "flat",
+    })
+    assert risk_off["total"] == -3
+    assert risk_off["tag"] == "Risk-Off"
+
+    neutral = config.score_regime_from_inputs({
+        "nifty_trend": "mixed",
+        "vix": "flat",
+        "dxy_us10y": "mixed",
+        "brent": "flat",
+        "inr": "stable",
+        "fii": "unknown",
+        "gold_vs_equity": "flat",
+    })
+    assert neutral["total"] == 0
+    assert neutral["tag"] == "Neutral/Transition"
+
+
+def test_numeric_traceability_check() -> None:
+    facts = {
+        "markets": [{"id": "^NSEI", "level": 25708.05, "chg_1d": 0.23}],
+        "regime": {"total": 2},
+    }
+    valid_narrative = {
+        "bottom_line": ["In 2026 (as of 2026-12-04), Nifty 50 held 25,708.1 (+0.2% 1D) above 200DMA with regime score 2."],
+    }
+    assert build_brief.find_untraceable_numbers(valid_narrative, facts) == []
+
+    fabricated_narrative = {
+        "bottom_line": ["Nifty jumped to 29,999.0 on Rs 4,500 Cr inflows."],
+    }
+    bad = build_brief.find_untraceable_numbers(fabricated_narrative, facts)
+    assert "29,999.0" in bad or "4,500" in bad
+
+
+def test_dry_run_schema_validation_and_archive(tmp_path: Path) -> None:
+    (tmp_path / "calendar.json").write_text(
+        json.dumps([{"time": "10:00 IST", "event": "RBI Watch", "consensus": "6.50%", "prior": "6.50%"}]),
+        encoding="utf-8",
+    )
+    res = build_brief.run_build_brief(data_dir=tmp_path, dry_run=True)
+    assert res is not None
+    assert res["meta"]["narrative_status"] == "stub"
+
+    schema = json.loads((config.SCRIPTS_DIR / "schema.json").read_text(encoding="utf-8"))
+    jsonschema.validate(instance=res, schema=schema)
+
+    latest = json.loads((tmp_path / "latest.json").read_text(encoding="utf-8"))
+    idx = json.loads((tmp_path / "index.json").read_text(encoding="utf-8"))
+    assert latest["meta"]["date"] in idx
+    assert (tmp_path / f"{latest['meta']['date']}.json").exists()
+    assert len(latest["data_gaps"]) >= 3  # India 10Y, FII/DII, Adv/Dec adapters default to None
+
+
+def test_fail_soft_when_llm_rejects_fabricated_numbers(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    series, headlines = build_brief.get_dry_run_markets_and_news()
+    monkeypatch.setattr(build_brief, "fetch_live_markets", lambda: (series, []))
+    monkeypatch.setattr(build_brief, "fetch_rss_headlines", lambda: (headlines, []))
+    monkeypatch.setenv("GROQ_API_KEY", "test-groq-key")
+
+    call_n = {"i": 0}
+
+    def fake_groq(_sys: str, _usr: str, _key: str) -> dict[str, Any]:
+        call_n["i"] += 1
+        if call_n["i"] == 1:
+            return {"items": [{"id": h["id"], "score": 0.2, "label": "positive", "sector": "it"} for h in headlines]}
+        return {
+            "bottom_line": ["Fabricated index level 99999.0 surged 42.5%."],
+            "divergences": [],
+            "sectors": [],
+            "risks": [],
+        }
+
+    monkeypatch.setattr(build_brief, "_call_groq_json", fake_groq)
+    res = build_brief.run_build_brief(data_dir=tmp_path, dry_run=False)
+    assert res is not None
+    assert res["meta"]["narrative_status"] == "unavailable"
+    assert res["divergences"] == []
+    assert res["sentiment"]["n_headlines"] == len(headlines)
+    assert any("numeric traceability" in g.lower() for g in res["data_gaps"])

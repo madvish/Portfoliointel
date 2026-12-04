@@ -1,53 +1,171 @@
-import { render, screen } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 import { DailyBriefCard } from "../components/DailyBriefCard";
-import type { BriefPayload, NewsArticle } from "../types/data";
+import type { MorningBriefPayload } from "../types/data";
 
-describe("DailyBriefCard", () => {
-  it("renders LLM brief, cited news link, risks, and watchlist actions", () => {
-    const brief: BriefPayload = {
-      source: "llm:gemini-free",
-      as_of: new Date().toISOString(),
-      freshness: "fresh",
-      generated_by: "llm",
-      provider: "gemini-free",
-      model: "gemini-2.5-flash",
-      macro_summary: "Nifty 50 held steady while Brent eased 4.43%.",
-      holdings_impact: [
+function makeSampleBrief(overrides: Partial<MorningBriefPayload> = {}): MorningBriefPayload {
+  return {
+    meta: {
+      date: "2026-12-04",
+      generated_at: new Date().toISOString(),
+      data_cutoff: "2026-12-04 08:00 IST",
+      version: "2.0.0",
+      narrative_status: "available",
+      narrative_note: null,
+      model: "llama-3.3-70b-versatile",
+    },
+    regime: {
+      tag: "Neutral/Transition",
+      total: 1,
+      scores: {
+        nifty_trend: 1,
+        vix: 0,
+        dxy_us10y: 0,
+        brent: 1,
+        inr: 0,
+        fii: 0,
+        gold_vs_equity: -1,
+      },
+      prev_tag: "Risk-Off",
+      changed: true,
+    },
+    bottom_line: ["Nifty 50 held 25,708.05 while Brent dropped 3.83% 1D."],
+    markets: [
+      {
+        id: "^NSEI",
+        label: "Nifty 50",
+        group: "India Equities",
+        unit: "%",
+        level: 25708.05,
+        chg_1d: 0.23,
+        chg_1w: 1.1,
+        chg_1m: 3.4,
+        z_1m: 0.45,
+        signal: "up",
+        note: null,
+        dma_50: 25100,
+        dma_200: 24200,
+      },
+      {
+        id: "^TNX",
+        label: "US 10Y",
+        group: "Rates",
+        unit: "bps",
+        level: 4.38,
+        chg_1d: 5.2,
+        chg_1w: 8.0,
+        chg_1m: 12.0,
+        chg_1d_bps: 5.2,
+        chg_1w_bps: 8.0,
+        chg_1m_bps: 12.0,
+        z_1m: 1.85,
+        signal: "up",
+        note: null,
+      },
+    ],
+    score_inputs: {
+      nifty_trend: "above_200dma",
+      vix: "flat",
+      dxy_us10y: "mixed",
+      brent: "falling",
+      inr: "stable",
+      fii: "unknown",
+      gold_vs_equity: "gold_up_equity_down",
+      nifty_50dma: 25100,
+      nifty_200dma: 24200,
+    },
+    divergences: [
+      {
+        title: "Rates Pressure Divergence",
+        text: "Nifty rose despite US 10Y moving +5.2 bps.",
+        generated_by: "llm",
+      },
+    ],
+    sectors: [
+      {
+        sector: "Energy",
+        driver: "Lower Brent crude",
+        impact: "positive",
+        implication: "Marketing margins expand.",
+        watch: "Invalidated above 95 USD Brent.",
+        generated_by: "llm",
+      },
+    ],
+    sentiment: {
+      score: 0.35,
+      n_headlines: 1,
+      by_sector: { it: 0.35, chemicals: null, healthcare: null, energy: null },
+      items: [
         {
-          ticker: "BEL",
-          note: "Known: order_win headline cited. Inference: supports FY27E visibility.",
-          news_ids: ["art123456789"],
+          id: "h1",
+          title: "IT exporters see steady BFSI deal pipeline",
+          source: "ET Markets",
+          sector: "it",
+          url: "https://example.com/it",
+          score: 0.35,
+          label: "positive",
         },
       ],
-      risks: ["KOTAKBANK: general counsel resignation."],
-      watchlist_actions: ["BEL: validate order execution margin."],
-    };
+    },
+    calendar: [{ time: "10:00 IST", event: "RBI Watch", consensus: "6.50%", prior: "6.50%" }],
+    risks: [{ risk: "US yield spike", level: "High", action: "Monitor 200DMA", generated_by: "llm" }],
+    data_gaps: ["FII/DII net cash flows unavailable"],
+    ...overrides,
+  };
+}
 
-    const articles: NewsArticle[] = [
-      {
-        id: "art123456789",
-        title: "BEL wins defence order",
-        url: "https://example.com/bel",
-        published_at: new Date().toISOString(),
-        tickers: ["BEL"],
-        event_type: "order_win",
-        sentiment: 0.5,
-        source: "ET",
-        as_of: new Date().toISOString(),
-        freshness: "fresh",
-      },
-    ];
-
+describe("DailyBriefCard", () => {
+  it("renders regime badge, bps yield, z-score highlight, AI tags, archive dropdown, and expandable headlines", () => {
+    const onSelectDate = vi.fn();
     render(
-      <MemoryRouter>
-        <DailyBriefCard brief={brief} articles={articles} loading={false} error={null} />
-      </MemoryRouter>,
+      <DailyBriefCard
+        brief={makeSampleBrief()}
+        archiveDates={["2026-12-04", "2026-12-03"]}
+        selectedDate="latest"
+        onSelectDate={onSelectDate}
+        loading={false}
+        error={null}
+      />,
     );
 
-    expect(screen.getByText(/LLM · gemini-free/i)).toBeInTheDocument();
-    expect(screen.getByText(/Nifty 50 held steady/i)).toBeInTheDocument();
-    expect(screen.getByText("#art123")).toHaveAttribute("href", "https://example.com/bel");
+    expect(screen.getByText(/Neutral\/Transition \(\+1\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/Shifted from Risk-Off/i)).toBeInTheDocument();
+    expect(screen.getByText("+5.2 bps")).toBeInTheDocument();
+    expect(screen.getByText("+1.85σ")).toBeInTheDocument();
+    expect(screen.getAllByText(/AI-drafted, verify before use/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/FII\/DII net cash flows unavailable/i)).toBeInTheDocument();
+
+    // Headlines are collapsed initially and expand on click
+    expect(screen.queryByText(/IT exporters see steady BFSI/i)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Show Underlying Headlines/i }));
+    expect(screen.getByText(/IT exporters see steady BFSI/i)).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText("Select brief date"), { target: { value: "2026-12-03" } });
+    expect(onSelectDate).toHaveBeenCalledWith("2026-12-03");
+  });
+
+  it("renders quantitative brief cleanly when narrative is unavailable", () => {
+    render(
+      <DailyBriefCard
+        brief={makeSampleBrief({
+          meta: {
+            date: "2026-12-04",
+            generated_at: new Date().toISOString(),
+            data_cutoff: "2026-12-04 08:00 IST",
+            version: "2.0.0",
+            narrative_status: "unavailable",
+            narrative_note: "GROQ_API_KEY missing",
+          },
+          divergences: [],
+          sectors: [],
+          risks: [],
+        })}
+        loading={false}
+        error={null}
+      />,
+    );
+
+    expect(screen.getByText(/GROQ_API_KEY missing/i)).toBeInTheDocument();
+    expect(screen.getByText("Nifty 50")).toBeInTheDocument();
   });
 });
