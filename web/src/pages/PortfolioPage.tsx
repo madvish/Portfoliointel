@@ -7,7 +7,7 @@ import {
   generateSampleHoldingsCsv,
   parseHoldingsCsv,
 } from "../lib/csv/holdingsCsv";
-import { fetchDataFile } from "../lib/dataClient";
+import { fetchDataFile, useAutoRefreshTick } from "../lib/dataClient";
 import { formatInr, formatSignedPct, resolveMarketCapBucket, resolveSector } from "../lib/format";
 import { lookupNseMeta } from "../lib/metadata/nseCatalog";
 import { loadCapitalHint, saveCapitalHint } from "../lib/storage/holdings";
@@ -94,6 +94,7 @@ export function PortfolioPage({
   const [manualCost, setManualCost] = useState("");
   const [manualDate, setManualDate] = useState("");
   const [copiedWatchlist, setCopiedWatchlist] = useState(false);
+  const refreshTick = useAutoRefreshTick();
 
   useEffect(() => {
     let active = true;
@@ -103,7 +104,7 @@ export function PortfolioPage({
     return () => {
       active = false;
     };
-  }, []);
+  }, [refreshTick]);
 
   useEffect(() => {
     saveCapitalHint(capitalHint);

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { HashRouter, Route, Routes } from "react-router-dom";
 import { AppShell } from "./components/AppShell";
 import { ErrorBoundary } from "./components/ErrorBoundary";
-import { fetchDataFile } from "./lib/dataClient";
+import { fetchDataFile, useAutoRefreshTick } from "./lib/dataClient";
 import { loadHoldings, saveHoldings } from "./lib/storage/holdings";
 import {
   loadNumberScale,
@@ -45,6 +45,7 @@ export function App() {
   const [meta, setMeta] = useState<MetaPayload | null>(null);
   const [metaLoading, setMetaLoading] = useState<boolean>(true);
   const [metaError, setMetaError] = useState<string | null>(null);
+  const refreshTick = useAutoRefreshTick();
 
   useEffect(() => {
     const root = document.documentElement;
@@ -83,7 +84,7 @@ export function App() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [refreshTick]);
 
   const handleToggleTheme = () => {
     setTheme((prev) => (prev === "dark" ? "light" : "dark"));

@@ -1,6 +1,47 @@
+import { useEffect, useRef, useState } from "react";
+
 export interface FetchResult<T> {
   data: T | null;
   error: string | null;
+}
+
+/**
+ * Triggers a background refresh tick periodically and when returning to a tab
+ * (throttled to minIntervalMs so focus switches don't spam requests).
+ */
+export function useAutoRefreshTick(intervalMs = 300_000, minFocusGapMs = 60_000): number {
+  const [tick, setTick] = useState(0);
+  const lastTickAtRef = useRef(Date.now());
+
+  useEffect(() => {
+    const bumpIfDue = (minGap: number) => {
+      const now = Date.now();
+      if (now - lastTickAtRef.current < minGap) return;
+      lastTickAtRef.current = now;
+      setTick((prev) => prev + 1);
+    };
+
+    const timer = window.setInterval(() => {
+      if (typeof document === "undefined" || document.visibilityState === "visible") {
+        bumpIfDue(intervalMs);
+      }
+    }, intervalMs);
+
+    const onFocus = () => bumpIfDue(minFocusGapMs);
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") bumpIfDue(minFocusGapMs);
+    };
+
+    window.addEventListener("focus", onFocus);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("focus", onFocus);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [intervalMs, minFocusGapMs]);
+
+  return tick;
 }
 
 export async function fetchDataFile<T>(filename: string): Promise<FetchResult<T>> {

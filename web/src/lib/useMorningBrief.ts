@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { fetchDataFile } from "./dataClient";
+import { fetchDataFile, useAutoRefreshTick } from "./dataClient";
 import type { MorningBriefPayload } from "../types/data";
 
 export interface MorningBriefState {
@@ -17,6 +17,7 @@ export function useMorningBrief(): MorningBriefState {
   const [selectedDate, setSelectedDate] = useState<string>("latest");
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+  const refreshTick = useAutoRefreshTick();
 
   useEffect(() => {
     let active = true;
@@ -27,11 +28,11 @@ export function useMorningBrief(): MorningBriefState {
     return () => {
       active = false;
     };
-  }, []);
+  }, [refreshTick]);
 
   useEffect(() => {
     let active = true;
-    setLoading(true);
+    setLoading((prev) => prev);
     const filename = selectedDate === "latest" ? "latest.json" : `${selectedDate}.json`;
     void fetchDataFile<MorningBriefPayload>(filename).then((res) => {
       if (!active) return;
@@ -42,7 +43,7 @@ export function useMorningBrief(): MorningBriefState {
     return () => {
       active = false;
     };
-  }, [selectedDate]);
+  }, [selectedDate, refreshTick]);
 
   return {
     brief,

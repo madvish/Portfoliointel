@@ -8,7 +8,7 @@ import { SectorDonut } from "../components/SectorDonut";
 import { Sparkline } from "../components/Sparkline";
 import { buildAlerts } from "../lib/analytics/alerts";
 import { analyzePortfolio } from "../lib/analytics/portfolio";
-import { fetchDataFile } from "../lib/dataClient";
+import { fetchDataFile, useAutoRefreshTick } from "../lib/dataClient";
 import { formatInr, formatIstTimestamp, formatSignedPct, isStale } from "../lib/format";
 import { useMorningBrief } from "../lib/useMorningBrief";
 import type {
@@ -43,6 +43,7 @@ export function DashboardPage({
   const [forecasts, setForecasts] = useState<ForecastsPayload | null>(null);
   const [news, setNews] = useState<NewsPayload | null>(null);
   const morningBrief = useMorningBrief();
+  const refreshTick = useAutoRefreshTick();
 
   useEffect(() => {
     let active = true;
@@ -69,7 +70,7 @@ export function DashboardPage({
     return () => {
       active = false;
     };
-  }, []);
+  }, [refreshTick]);
 
   const priceItemsMap = prices?.items ?? {};
   const priceItems = Object.values(priceItemsMap);

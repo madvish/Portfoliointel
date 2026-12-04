@@ -4,7 +4,7 @@ import { Sparkline } from "../components/Sparkline";
 import { computePortfolioFactorExposure } from "../lib/analytics/factors";
 import { analyzePortfolio } from "../lib/analytics/portfolio";
 import { computeCorrelationMatrix } from "../lib/analytics/risk";
-import { fetchDataFile } from "../lib/dataClient";
+import { fetchDataFile, useAutoRefreshTick } from "../lib/dataClient";
 import {
   formatIstTimestamp,
   formatNumber,
@@ -31,6 +31,7 @@ export function MacroPage({ holdings, factorOverrides }: MacroPageProps) {
   const [factorMap, setFactorMap] = useState<FactorMapPayload | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const refreshTick = useAutoRefreshTick();
 
   useEffect(() => {
     let active = true;
@@ -49,7 +50,7 @@ export function MacroPage({ holdings, factorOverrides }: MacroPageProps) {
     return () => {
       active = false;
     };
-  }, []);
+  }, [refreshTick]);
 
   const seriesList = macro?.series ? Object.values(macro.series) : [];
   const priceMap = prices?.items ?? {};
