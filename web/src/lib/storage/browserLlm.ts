@@ -1,4 +1,4 @@
-export type BrowserLlmProviderId = "gemini" | "openrouter" | "groq";
+export type BrowserLlmProviderId = "groq" | "openrouter" | "ollama" | "gemini";
 
 export interface BrowserLlmConfig {
   provider: BrowserLlmProviderId;
@@ -13,48 +13,76 @@ export const BROWSER_LLM_PRESETS: Record<
     baseUrl: string;
     defaultModel: string;
     fallbackModels: string[];
+    requiresKey: boolean;
+    note: string;
   }
 > = {
+  groq: {
+    label: "Groq (Free · ~1,000 req/day)",
+    baseUrl: "https://api.groq.com/openai/v1",
+    defaultModel: "llama-3.3-70b-versatile",
+    fallbackModels: ["llama-3.1-8b-instant", "openai/gpt-oss-120b"],
+    requiresKey: true,
+    note: "Free key at console.groq.com (no card required). Fast LPU inference; ~30 RPM / 1,000 req/day cap.",
+  },
+  openrouter: {
+    label: "OpenRouter Free Router (Auto)",
+    baseUrl: "https://openrouter.ai/api/v1",
+    defaultModel: "openrouter/free",
+    fallbackModels: [
+      "deepseek/deepseek-r1-0528:free",
+      "meta-llama/llama-3.3-70b-instruct:free",
+    ],
+    requiresKey: true,
+    note: "Free key at openrouter.ai (no card). 'openrouter/free' auto-rotates across active free models (~20 RPM / 50 req/day).",
+  },
+  ollama: {
+    label: "Local Ollama (Unlimited · No Key)",
+    baseUrl: "http://localhost:11434/v1",
+    defaultModel: "llama3.2",
+    fallbackModels: ["qwen2.5:7b", "mistral"],
+    requiresKey: false,
+    note: "Truly unlimited local inference on your PC (run 'OLLAMA_ORIGINS=* ollama serve'). Leave API Key blank.",
+  },
   gemini: {
-    label: "Gemini Free Tier",
+    label: "Google Gemini (Free Backup)",
     baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai",
     defaultModel: "gemini-2.5-flash",
     fallbackModels: [
       "gemini-2.5-flash-lite",
-      "gemini-2.5-flash",
       "gemini-2.0-flash",
       "gemini-flash-latest",
     ],
-  },
-  openrouter: {
-    label: "OpenRouter Free DeepSeek",
-    baseUrl: "https://openrouter.ai/api/v1",
-    defaultModel: "deepseek/deepseek-r1-0528:free",
-    fallbackModels: [],
-  },
-  groq: {
-    label: "Groq",
-    baseUrl: "https://api.groq.com/openai/v1",
-    defaultModel: "llama-3.3-70b-versatile",
-    fallbackModels: ["llama-3.1-8b-instant"],
+    requiresKey: true,
+    note: "Google AI Studio free tier (~15 RPM). Can occasionally return 503 during peak demand.",
   },
 };
 
 const BROWSER_LLM_KEY = "portfoliointel.browserLlm.v1";
+
+function isValidProvider(val: unknown): val is BrowserLlmProviderId {
+  return val === "groq" || val === "openrouter" || val === "ollama" || val === "gemini";
+}
+
+export function isBrowserLlmConfigured(cfg: BrowserLlmConfig): boolean {
+  const preset = BROWSER_LLM_PRESETS[cfg.provider];
+  return !preset.requiresKey || cfg.apiKey.trim().length > 0;
+}
 
 export function loadBrowserLlmConfig(): BrowserLlmConfig {
   try {
     const raw = window.localStorage.getItem(BROWSER_LLM_KEY);
     if (!raw) {
       return {
-        provider: "gemini",
-        model: BROWSER_LLM_PRESETS.gemini.defaultModel,
+        provider: "groq",
+        model: BROWSER_LLM_PRESETS.groq.defaultModel,
         apiKey: "",
       };
     }
     const parsed = JSON.parse(raw) as Partial<BrowserLlmConfig>;
-    const provider: BrowserLlmProviderId =
-      parsed.provider === "openrouter" || parsed.provider === "groq" ? parsed.provider : "gemini";
+    const provider: BrowserLlmProviderId = isValidProvider(parsed.provider)
+      ? parsed.provider
+      : "groq";
     return {
       provider,
       model: parsed.model?.trim() || BROWSER_LLM_PRESETS[provider].defaultModel,
@@ -62,8 +90,8 @@ export function loadBrowserLlmConfig(): BrowserLlmConfig {
     };
   } catch {
     return {
-      provider: "gemini",
-      model: BROWSER_LLM_PRESETS.gemini.defaultModel,
+      provider: "groq",
+      model: BROWSER_LLM_PRESETS.groq.defaultModel,
       apiKey: "",
     };
   }
@@ -131,12 +159,16 @@ async function postChatCompletion(
     payload.reasoning_effort = "low";
   }
 
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+  };
+  if (apiKey) {
+    headers.Authorization = `Bearer ${apiKey}`;
+  }
+
   let resp = await fetch(endpoint, {
     method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
+    headers,
     body: JSON.stringify(payload),
   });
 
@@ -144,10 +176,7 @@ async function postChatCompletion(
     delete payload.reasoning_effort;
     resp = await fetch(endpoint, {
       method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
+      headers,
       body: JSON.stringify(payload),
     });
   }
@@ -160,11 +189,11 @@ export async function askStockWithBrowserKey(
   publicContext: Record<string, unknown>,
   question: string,
 ): Promise<string> {
+  const preset = BROWSER_LLM_PRESETS[cfg.provider];
   const apiKey = cfg.apiKey.trim();
-  if (!apiKey) {
+  if (preset.requiresKey && !apiKey) {
     throw new Error("No browser API key configured in Settings.");
   }
-  const preset = BROWSER_LLM_PRESETS[cfg.provider];
   const endpoint = `${preset.baseUrl}/chat/completions`;
   const primary = cfg.model.trim() || preset.defaultModel;
   const candidateModels = Array.from(new Set([primary, ...preset.fallbackModels]));

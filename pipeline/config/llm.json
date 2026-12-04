@@ -4,24 +4,22 @@
   "max_per_stock_calls": 5,
   "providers": [
     {
-      "name": "gemini-free",
-      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
-      "model": "gemini-2.5-flash",
-      "api_key_env": "GEMINI_API_KEY",
-      "reasoning_effort": "low"
+      "name": "groq",
+      "base_url": "https://api.groq.com/openai/v1",
+      "model": "llama-3.3-70b-versatile",
+      "api_key_env": "GROQ_API_KEY"
     },
     {
-      "name": "gemini-flash-lite",
-      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
-      "model": "gemini-2.5-flash-lite",
-      "api_key_env": "GEMINI_API_KEY",
-      "reasoning_effort": "low"
+      "name": "groq-fast",
+      "base_url": "https://api.groq.com/openai/v1",
+      "model": "llama-3.1-8b-instant",
+      "api_key_env": "GROQ_API_KEY"
     },
     {
-      "name": "gemini-2.0-flash",
-      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
-      "model": "gemini-2.0-flash",
-      "api_key_env": "GEMINI_API_KEY"
+      "name": "openrouter-free",
+      "base_url": "https://openrouter.ai/api/v1",
+      "model": "openrouter/free",
+      "api_key_env": "OPENROUTER_API_KEY"
     },
     {
       "name": "openrouter-free-deepseek",
@@ -30,10 +28,11 @@
       "api_key_env": "OPENROUTER_API_KEY"
     },
     {
-      "name": "groq",
-      "base_url": "https://api.groq.com/openai/v1",
-      "model": "llama-3.3-70b-versatile",
-      "api_key_env": "GROQ_API_KEY"
+      "name": "gemini-flash-lite",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "model": "gemini-2.5-flash-lite",
+      "api_key_env": "GEMINI_API_KEY",
+      "reasoning_effort": "low"
     }
   ]
 }

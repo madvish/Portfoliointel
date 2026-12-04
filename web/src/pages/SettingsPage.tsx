@@ -303,11 +303,18 @@ export function SettingsPage({
                 setBrowserLlm({ ...browserLlm, apiKey: e.target.value });
                 setKeySavedMsg(false);
               }}
-              placeholder="Paste key (stays in browser)"
+              placeholder={
+                BROWSER_LLM_PRESETS[browserLlm.provider].requiresKey
+                  ? "Paste key (stays in browser)"
+                  : "Optional for Local Ollama"
+              }
               className="lux-input w-full font-mono text-xs"
             />
           </label>
         </div>
+        <p className="mt-2.5 text-[11px] text-[#787164] dark:text-[#8c877c]">
+          {BROWSER_LLM_PRESETS[browserLlm.provider].note}
+        </p>
       </section>
 
       <section className="lux-panel p-5">

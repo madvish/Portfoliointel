@@ -1,5 +1,9 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { askStockWithBrowserKey } from "../lib/storage/browserLlm";
+import {
+  askStockWithBrowserKey,
+  isBrowserLlmConfigured,
+  loadBrowserLlmConfig,
+} from "../lib/storage/browserLlm";
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -48,5 +52,27 @@ describe("askStockWithBrowserKey", () => {
       "gemini-2.5-flash-lite",
     ]);
     expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+
+  it("defaults to groq and allows keyless local ollama inference", async () => {
+    window.localStorage.clear();
+    expect(loadBrowserLlmConfig().provider).toBe("groq");
+
+    const ollamaCfg = { provider: "ollama" as const, model: "llama3.2", apiKey: "" };
+    expect(isBrowserLlmConfigured(ollamaCfg)).toBe(true);
+
+    let sentAuthHeader: string | undefined;
+    vi.spyOn(globalThis, "fetch").mockImplementation(async (_input, init) => {
+      const headers = init?.headers as Record<string, string> | undefined;
+      sentAuthHeader = headers?.Authorization;
+      return new Response(
+        JSON.stringify({ choices: [{ message: { content: "Known: Local reply." } }] }),
+        { status: 200, headers: { "Content-Type": "application/json" } },
+      );
+    });
+
+    const reply = await askStockWithBrowserKey(ollamaCfg, { ticker: "TCS" }, "Status?");
+    expect(reply).toBe("Known: Local reply.");
+    expect(sentAuthHeader).toBeUndefined();
   });
 });

@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import {
   askStockWithBrowserKey,
+  isBrowserLlmConfigured,
   loadBrowserLlmConfig,
 } from "../lib/storage/browserLlm";
 
@@ -23,7 +24,7 @@ export function AskStockPanel({ ticker, publicContext }: AskStockPanelProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const hasKey = cfg.apiKey.trim().length > 0;
+  const hasKey = isBrowserLlmConfigured(cfg);
 
   const submitQuestion = async (q: string) => {
     const trimmed = q.trim();
@@ -65,7 +66,7 @@ export function AskStockPanel({ ticker, publicContext }: AskStockPanelProps) {
 
       {!hasKey ? (
         <div className="lux-panel-soft p-3 text-xs text-[#5c5549] dark:text-[#9c968a]">
-          Paste a free Gemini / OpenRouter / Groq API key in{" "}
+          Paste a free Groq / OpenRouter / Gemini API key (or pick Local Ollama for unlimited offline inference) in{" "}
           <Link to="/settings" className="font-semibold text-champagne-700 underline dark:text-champagne-300">
             Settings
           </Link>{" "}
