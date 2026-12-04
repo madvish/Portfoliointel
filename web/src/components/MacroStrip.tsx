@@ -127,7 +127,6 @@ export function MacroStrip({ macro, loading, error }: MacroStripProps) {
 
                 <Sparkline
                   values={item.sparkline}
-                  changePct={change}
                   width={56}
                   height={20}
                   label={`${item.label} 30d sparkline`}

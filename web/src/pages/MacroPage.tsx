@@ -142,10 +142,9 @@ export function MacroPage({ holdings, factorOverrides }: MacroPageProps) {
                       <td className="px-3 py-2.5">
                         <Sparkline
                           values={item.sparkline}
-                          changePct={item.change_1d_pct}
                           width={84}
                           height={24}
-                          label={`${item.label} sparkline`}
+                          label={`${item.label} 30d sparkline`}
                         />
                       </td>
                       <td className="px-3 py-2.5 font-mono text-[11px] text-[#787164] dark:text-[#8c877c] num-tabular">

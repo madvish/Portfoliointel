@@ -302,11 +302,12 @@ export function DashboardPage({
                       </td>
                       <td className="px-3 py-2.5">
                         <Sparkline
-                          values={item.history_1y.slice(-30).map((p) => p.close)}
-                          changePct={chg}
+                          values={[...item.history_1y]
+                            .sort((a, b) => a.date.localeCompare(b.date))
+                            .map((p) => p.close)}
                           width={72}
                           height={20}
-                          label={`${item.ticker} 30d trend`}
+                          label={`${item.ticker} 1y trend`}
                         />
                       </td>
                       <td className="px-4 py-2.5 font-mono text-[11px]">
