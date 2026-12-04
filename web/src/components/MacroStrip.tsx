@@ -1,4 +1,10 @@
-import { formatIstTimestamp, formatNumber, formatSignedPct, isStale } from "../lib/format";
+import {
+  formatIstTimestamp,
+  formatNumber,
+  formatSignedPct,
+  isStale,
+  macroSparklineValues,
+} from "../lib/format";
 import type { MacroPayload, MacroSeriesItem } from "../types/data";
 import { Sparkline } from "./Sparkline";
 
@@ -126,10 +132,10 @@ export function MacroStrip({ macro, loading, error }: MacroStripProps) {
                 </div>
 
                 <Sparkline
-                  values={item.sparkline}
-                  width={56}
+                  values={macroSparklineValues(item)}
+                  width={64}
                   height={20}
-                  label={`${item.label} 30d sparkline`}
+                  label={`${item.label} 1y trend`}
                 />
               </div>
             );

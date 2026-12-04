@@ -121,6 +121,7 @@ def test_fetch_macro_handles_optional_fred_and_failures(
     assert nsei["last"] == 22340.0
     assert nsei["freshness"] == "fresh"
     assert len(nsei["sparkline"]) == 30
+    assert len(nsei["sparkline_1y"]) == 35
     assert nsei["change_1d_pct"] is not None
     assert nsei["change_1m_pct"] is not None
     assert nsei["change_1y_pct"] is not None

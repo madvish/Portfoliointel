@@ -47,6 +47,7 @@ export interface MacroSeriesItem {
   change_1m_pct: number | null;
   change_1y_pct: number | null;
   sparkline: number[];
+  sparkline_1y?: number[];
   history_1y?: DailyClosePoint[];
   source: string;
   as_of: string | null;

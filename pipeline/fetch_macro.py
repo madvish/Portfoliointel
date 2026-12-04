@@ -49,6 +49,7 @@ def _empty_macro_item(symbol: str, label: str, source: str, as_of: str, reason: 
         "change_1m_pct": None,
         "change_1y_pct": None,
         "sparkline": [],
+        "sparkline_1y": [],
         "source": source,
         "as_of": as_of,
         "freshness": "error",
@@ -63,7 +64,7 @@ def build_macro_series_item(
     as_of: str,
     source: str,
 ) -> dict[str, Any]:
-    """Build a MacroSeriesItem with 1d/1m/1y percentage changes and 30-point sparkline."""
+    """Build a MacroSeriesItem with 1d/1m/1y percentage changes, 30-point sparkline, and 1y series."""
     valid = [round(float(x), 2) for x in closes if x is not None and not math.isnan(float(x))]
     if not valid:
         return _empty_macro_item(
@@ -83,6 +84,7 @@ def build_macro_series_item(
         "change_1m_pct": pct_change(last, prev_1m),
         "change_1y_pct": pct_change(last, prev_1y),
         "sparkline": valid[-30:],
+        "sparkline_1y": valid,
         "source": source,
         "as_of": as_of,
         "freshness": "fresh",

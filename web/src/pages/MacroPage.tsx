@@ -5,7 +5,13 @@ import { computePortfolioFactorExposure } from "../lib/analytics/factors";
 import { analyzePortfolio } from "../lib/analytics/portfolio";
 import { computeCorrelationMatrix } from "../lib/analytics/risk";
 import { fetchDataFile } from "../lib/dataClient";
-import { formatIstTimestamp, formatNumber, formatSignedPct, isStale } from "../lib/format";
+import {
+  formatIstTimestamp,
+  formatNumber,
+  formatSignedPct,
+  isStale,
+  macroSparklineValues,
+} from "../lib/format";
 import type { FactorMapPayload, MacroPayload, PricesPayload } from "../types/data";
 import type { Holding } from "../types/portfolio";
 
@@ -111,7 +117,7 @@ export function MacroPage({ holdings, factorOverrides }: MacroPageProps) {
                   <th className="px-3 py-3 text-right">1D %</th>
                   <th className="px-3 py-3 text-right">1M %</th>
                   <th className="px-3 py-3 text-right">1Y %</th>
-                  <th className="px-3 py-3">30D Trend</th>
+                  <th className="px-3 py-3">1Y Trend</th>
                   <th className="px-3 py-3">Source / IST as_of</th>
                   <th className="px-4 py-3">Status</th>
                 </tr>
@@ -141,10 +147,10 @@ export function MacroPage({ holdings, factorOverrides }: MacroPageProps) {
                       </td>
                       <td className="px-3 py-2.5">
                         <Sparkline
-                          values={item.sparkline}
+                          values={macroSparklineValues(item)}
                           width={84}
                           height={24}
-                          label={`${item.label} 30d sparkline`}
+                          label={`${item.label} 1y trend`}
                         />
                       </td>
                       <td className="px-3 py-2.5 font-mono text-[11px] text-[#787164] dark:text-[#8c877c] num-tabular">

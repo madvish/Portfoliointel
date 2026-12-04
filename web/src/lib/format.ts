@@ -1,4 +1,4 @@
-import type { FreshnessStatus } from "../types/data";
+import type { FreshnessStatus, MacroSeriesItem } from "../types/data";
 import type { NumberScale } from "../types/portfolio";
 
 export const STALE_THRESHOLD_MS = 24 * 60 * 60 * 1000;
@@ -100,4 +100,15 @@ export function canRenderCanvas(): boolean {
   } catch {
     return false;
   }
+}
+
+/** Return full 1Y close series for a macro item, falling back to 30D sparkline if missing. */
+export function macroSparklineValues(item: MacroSeriesItem): number[] {
+  if (item.sparkline_1y && item.sparkline_1y.length >= 2) {
+    return item.sparkline_1y;
+  }
+  if (item.history_1y && item.history_1y.length >= 2) {
+    return item.history_1y.map((p) => p.close);
+  }
+  return item.sparkline;
 }
