@@ -166,24 +166,24 @@ export function StockDetailPage({
   const dayPct = priceItem?.day_change_pct ?? null;
   const dayTone =
     dayPct === null
-      ? "text-[#787164] dark:text-[#8f897d]"
+      ? "text-slate-500 dark:text-[#94A3B8]"
       : dayPct >= 0
         ? "text-emerald-600 dark:text-emerald-400"
         : "text-red-600 dark:text-red-400";
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#111111] pb-3.5 dark:border-[#32323f]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4 dark:border-[#202B40]">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="font-display text-2xl font-bold uppercase tracking-tight text-[#111111] dark:text-[#f4f4ef]">
+            <h1 className="font-mono text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
               {ticker}
             </h1>
-            <span className="border-2 border-[#111111] bg-neopop-500 px-2.5 py-0.5 font-mono text-xs font-bold uppercase tracking-wider text-white shadow-neo-light-sm dark:border-[#32323f] dark:shadow-neo-sm num-tabular">
+            <span className="rounded-lg bg-[#7778F5]/15 px-2.5 py-0.5 font-mono text-xs font-medium text-[#5D5EE5] ring-1 ring-[#7778F5]/30 dark:text-[#A5A6FA] num-tabular">
               Conviction {conviction.totalScore}/100
             </span>
             {displayName || mcapCr !== null || sector !== "Unclassified" ? (
-              <span className="text-sm text-[#4b4b55] dark:text-[#a2a2ae]">
+              <span className="text-sm text-slate-500 dark:text-[#94A3B8]">
                 {displayName ? `${displayName} · ` : ""}
                 {sector} ({resolvedMcap}
                 {mcapCr !== null
@@ -193,22 +193,22 @@ export function StockDetailPage({
               </span>
             ) : null}
           </div>
-          <div className="mt-1.5 flex flex-wrap items-center gap-4 font-mono text-xs num-tabular">
-            <span>
+          <div className="mt-2 flex flex-wrap items-center gap-4 font-mono text-xs num-tabular">
+            <span className="text-slate-600 dark:text-[#94A3B8]">
               LTP:{" "}
-              <strong className="text-[#111111] dark:text-[#f4f4ef]">
+              <strong className="text-slate-900 dark:text-white">
                 {formatInr(priceItem?.ltp, "exact", priceItem?.reason ?? "no snapshot")}
               </strong>
             </span>
-            <span className={`font-semibold ${dayTone}`}>1D: {formatSignedPct(dayPct)}</span>
-            <span className="text-[#5b5b66] dark:text-[#9898a6]">
+            <span className={`font-medium ${dayTone}`}>1D: {formatSignedPct(dayPct)}</span>
+            <span className="text-slate-500 dark:text-[#94A3B8]">
               52W: {formatInr(priceItem?.low_52w, "exact")} – {formatInr(priceItem?.high_52w, "exact")}
             </span>
-            <span title={betaInfo.reason ?? `${betaInfo.points} aligned days`} className="text-[#5b5b66] dark:text-[#9898a6]">
-              Beta (1Y): <strong className="text-[#111111] dark:text-[#f4f4ef]">{betaInfo.beta ?? "n/a"}</strong>
+            <span title={betaInfo.reason ?? `${betaInfo.points} aligned days`} className="text-slate-500 dark:text-[#94A3B8]">
+              Beta (1Y): <strong className="text-slate-800 dark:text-slate-200">{betaInfo.beta ?? "n/a"}</strong>
             </span>
-            <span className="text-[#5b5b66] dark:text-[#9898a6]">
-              6M Mom: <strong className="text-[#111111] dark:text-[#f4f4ef]">{formatSignedPct(mom6m)}</strong>
+            <span className="text-slate-500 dark:text-[#94A3B8]">
+              6M Mom: <strong className="text-slate-800 dark:text-slate-200">{formatSignedPct(mom6m)}</strong>
             </span>
           </div>
         </div>
@@ -220,7 +220,7 @@ export function StockDetailPage({
             onChange={(e) => {
               if (e.target.value) navigate(`/stock/${e.target.value}`);
             }}
-            className="neo-input font-mono text-xs"
+            className="saas-input font-mono text-xs"
           >
             {!allTickers.includes(ticker) ? <option value="">{ticker}</option> : null}
             {allTickers.map((t) => (
@@ -233,9 +233,9 @@ export function StockDetailPage({
       </div>
 
       {loading ? (
-        <div className="text-xs text-[#5b5b66] dark:text-[#9898a6]">Loading stock intelligence...</div>
+        <div className="text-xs text-slate-500 dark:text-[#94A3B8]">Loading stock intelligence...</div>
       ) : loadError ? (
-        <div className="border-2 border-red-600 bg-red-500/10 p-3.5 text-xs font-medium text-red-700 dark:border-red-500 dark:text-red-400">
+        <div className="rounded-xl border border-red-500/40 bg-red-500/10 p-3.5 text-xs font-medium text-red-600 dark:text-red-400">
           Price snapshot error: {loadError}
         </div>
       ) : (
@@ -245,9 +245,9 @@ export function StockDetailPage({
           <div className="grid gap-4 lg:grid-cols-2">
             <ConvictionCard conviction={conviction} />
 
-            <section className="neo-panel space-y-4 p-5">
+            <section className="saas-card space-y-4 p-5">
               <div>
-                <h2 className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#111111] dark:text-[#f4f4ef]">
+                <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
                   Factor Sensitivities ({sector})
                 </h2>
                 <div className="mt-3 grid grid-cols-2 gap-2.5 text-xs sm:grid-cols-3">
@@ -256,12 +256,12 @@ export function StockDetailPage({
                     return (
                       <div
                         key={f.key}
-                        className="neo-panel-soft px-3 py-2 font-mono num-tabular"
+                        className="saas-card-subtle px-3 py-2 font-mono num-tabular"
                       >
-                        <div className="truncate text-[10px] font-bold uppercase text-[#5b5b66] dark:text-[#9898a6]">
+                        <div className="truncate text-[10px] font-medium uppercase text-slate-500 dark:text-[#94A3B8]">
                           {f.label}
                         </div>
-                        <div className="mt-0.5 text-xs font-bold text-[#111111] dark:text-[#f4f4ef]">
+                        <div className="mt-0.5 text-xs font-semibold text-slate-900 dark:text-white">
                           {weight >= 0 ? `+${weight.toFixed(2)}` : weight.toFixed(2)}
                         </div>
                       </div>
@@ -270,12 +270,12 @@ export function StockDetailPage({
                 </div>
               </div>
 
-              <div className="border-t-2 border-[#111111] pt-3.5 dark:border-[#32323f]">
-                <h3 className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#111111] dark:text-[#f4f4ef]">
+              <div className="border-t border-slate-200 pt-3.5 dark:border-[#202B40]">
+                <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
                   1Y Return Correlations (Peers)
                 </h3>
                 {peerCorr.length === 0 ? (
-                  <div className="mt-2 text-xs text-[#5b5b66] dark:text-[#9898a6]">
+                  <div className="mt-2 text-xs text-slate-500 dark:text-[#94A3B8]">
                     n/a (insufficient aligned daily history)
                   </div>
                 ) : (
@@ -284,10 +284,10 @@ export function StockDetailPage({
                       <Link
                         key={p.peer}
                         to={`/stock/${p.peer}`}
-                        className={`border-2 px-2.5 py-1 font-mono font-bold transition num-tabular ${
+                        className={`rounded-lg border px-2.5 py-1 font-mono font-medium transition num-tabular ${
                           p.corr > 0.8
-                            ? "border-neopop-500 bg-neopop-500/15 text-neopop-700 dark:border-neopop-400 dark:text-neopop-300"
-                            : "border-[#111111] bg-chalk-100 text-[#111111] hover:border-neopop-500 hover:text-neopop-600 dark:border-[#32323f] dark:bg-neoblack-950 dark:text-[#d4d4de] dark:hover:border-neopop-400 dark:hover:text-neopop-300"
+                            ? "border-[#7778F5]/40 bg-[#7778F5]/15 text-[#5D5EE5] dark:text-[#A5A6FA]"
+                            : "border-slate-200 bg-slate-50 text-slate-700 hover:border-[#7778F5] hover:text-[#7778F5] dark:border-[#202B40] dark:bg-[#0B1122] dark:text-slate-300 dark:hover:border-[#7778F5] dark:hover:text-white"
                         }`}
                       >
                         {p.peer}: {p.corr.toFixed(2)}
@@ -302,28 +302,28 @@ export function StockDetailPage({
 
           <ForecastPanel forecast={forecast} ltp={priceItem?.ltp ?? null} />
 
-          <section className="neo-panel p-5">
+          <section className="saas-card p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#111111] dark:text-[#f4f4ef]">
+                <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
                   Research Thesis &amp; Catalyst Checklist (GAMMA PI · localStorage)
                 </h2>
-                <p className="mt-1 text-[11px] text-[#5b5b66] dark:text-[#9898a6]">
+                <p className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8]">
                   Record your variant view vs consensus, ≥5% EBIT materiality driver, timed catalyst, and exit guardrail.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={handleSaveNote}
-                className="neo-btn-primary font-mono"
+                className="saas-btn-primary"
               >
                 {savedNotice ? "Saved ✓" : "Save Note"}
               </button>
             </div>
 
-            <div className="mt-3.5 grid gap-3 sm:grid-cols-2">
-              <label className="space-y-1 text-xs">
-                <span className="font-mono text-[11px] font-bold uppercase text-[#4b4b55] dark:text-[#a2a2ae]">
+            <div className="mt-4 grid gap-3.5 sm:grid-cols-2">
+              <label className="space-y-1.5 text-xs">
+                <span className="font-medium text-slate-600 dark:text-[#94A3B8]">
                   1. Variant View vs Consensus (FaVeS)
                 </span>
                 <textarea
@@ -331,11 +331,11 @@ export function StockDetailPage({
                   value={note.variantView}
                   onChange={(e) => setNote({ ...note, variantView: e.target.value })}
                   placeholder="Where is consensus wrong, and why?"
-                  className="neo-input w-full p-2.5 text-xs"
+                  className="saas-input w-full p-2.5 text-xs"
                 />
               </label>
-              <label className="space-y-1 text-xs">
-                <span className="font-mono text-[11px] font-bold uppercase text-[#4b4b55] dark:text-[#a2a2ae]">
+              <label className="space-y-1.5 text-xs">
+                <span className="font-medium text-slate-600 dark:text-[#94A3B8]">
                   2. Critical Factor Materiality (EPIC ≥5% EBIT)
                 </span>
                 <textarea
@@ -343,11 +343,11 @@ export function StockDetailPage({
                   value={note.materiality}
                   onChange={(e) => setNote({ ...note, materiality: e.target.value })}
                   placeholder="Pricing / Cost / Volume driver & quantified EPS impact"
-                  className="neo-input w-full p-2.5 text-xs"
+                  className="saas-input w-full p-2.5 text-xs"
                 />
               </label>
-              <label className="space-y-1 text-xs">
-                <span className="font-mono text-[11px] font-bold uppercase text-[#4b4b55] dark:text-[#a2a2ae]">
+              <label className="space-y-1.5 text-xs">
+                <span className="font-medium text-slate-600 dark:text-[#94A3B8]">
                   3. Timed Catalyst (6–18M Window)
                 </span>
                 <textarea
@@ -355,11 +355,11 @@ export function StockDetailPage({
                   value={note.catalyst}
                   onChange={(e) => setNote({ ...note, catalyst: e.target.value })}
                   placeholder="Exact quarter/event when the market recognizes the variance"
-                  className="neo-input w-full p-2.5 text-xs"
+                  className="saas-input w-full p-2.5 text-xs"
                 />
               </label>
-              <label className="space-y-1 text-xs">
-                <span className="font-mono text-[11px] font-bold uppercase text-[#4b4b55] dark:text-[#a2a2ae]">
+              <label className="space-y-1.5 text-xs">
+                <span className="font-medium text-slate-600 dark:text-[#94A3B8]">
                   4. Valuation Sanity &amp; Exit Trigger
                 </span>
                 <textarea
@@ -367,38 +367,38 @@ export function StockDetailPage({
                   value={note.valuationSanity}
                   onChange={(e) => setNote({ ...note, valuationSanity: e.target.value })}
                   placeholder="Base/Upside/Downside range & what invalidates the thesis"
-                  className="neo-input w-full p-2.5 text-xs"
+                  className="saas-input w-full p-2.5 text-xs"
                 />
               </label>
             </div>
           </section>
 
-          <section className="neo-panel p-5">
+          <section className="saas-card p-5">
             <div className="flex items-center justify-between">
-              <h2 className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#111111] dark:text-[#f4f4ef]">
+              <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
                 Recent Tagged News ({stockNews.length})
               </h2>
-              <Link to="/news" className="font-mono text-xs font-bold text-neopop-600 underline-offset-4 hover:underline dark:text-neopop-300">
+              <Link to="/news" className="text-xs font-medium text-[#7778F5] hover:text-[#8F90F7] hover:underline">
                 Open News Feed →
               </Link>
             </div>
             {stockNews.length === 0 ? (
-              <div className="mt-2.5 text-xs text-[#5b5b66] dark:text-[#9898a6]">
+              <div className="mt-2.5 text-xs text-slate-500 dark:text-[#94A3B8]">
                 No recent 14-day articles tagged to {ticker}.
               </div>
             ) : (
-              <ul className="mt-3 divide-y divide-[#d4d2c7] text-xs dark:divide-[#262630]">
+              <ul className="mt-3 divide-y divide-slate-200 text-xs dark:divide-[#202B40]">
                 {stockNews.map((art) => (
                   <li key={art.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
                     <a
                       href={art.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-medium text-[#111111] transition-colors hover:text-neopop-600 hover:underline dark:text-[#f4f4ef] dark:hover:text-neopop-300"
+                      className="font-medium text-slate-900 transition-colors hover:text-[#7778F5] hover:underline dark:text-white dark:hover:text-[#A5A6FA]"
                     >
                       {art.title}
                     </a>
-                    <span className="font-mono text-[11px] text-[#5b5b66] dark:text-[#9898a6]">
+                    <span className="font-mono text-[11px] text-slate-500 dark:text-[#94A3B8]">
                       {art.event_type} · {formatIstTimestamp(art.published_at)}
                     </span>
                   </li>

@@ -5,39 +5,32 @@
 @layer base {
   body {
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    background-image: radial-gradient(rgba(17, 17, 17, 0.07) 1px, transparent 0);
-    background-size: 20px 20px;
-  }
-
-  .dark body {
-    background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 0);
-    background-size: 20px 20px;
   }
 }
 
 @layer components {
-  .neo-panel {
-    @apply rounded-none border-2 border-[#111111] bg-white shadow-neo-light transition-transform dark:border-[#32323f] dark:bg-[#16161b] dark:shadow-neo;
+  .saas-card {
+    @apply rounded-xl border border-slate-200 bg-white shadow-sm transition-colors duration-150 dark:border-[#202B40] dark:bg-[#10182B] dark:shadow-[0_1px_2px_rgba(2,6,23,0.35)];
   }
 
-  .neo-panel-soft {
-    @apply rounded-none border-2 border-[#111111]/85 bg-[#f4f3ee] dark:border-[#2a2a36] dark:bg-[#101014];
+  .saas-card-subtle {
+    @apply rounded-lg border border-slate-200/90 bg-slate-50 dark:border-[#202B40] dark:bg-[#0B1122];
   }
 
-  .neo-eyebrow {
-    @apply text-[10px] font-bold uppercase tracking-[0.16em] text-[#45454f] dark:text-[#9c9cac];
+  .saas-eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-[0.08em] text-slate-500 dark:text-[#94A3B8];
   }
 
-  .neo-input {
-    @apply rounded-none border-2 border-[#111111] bg-white px-3 py-1.5 text-sm text-[#111111] placeholder-[#6b6b76] outline-none transition focus:border-neopop-500 focus:shadow-neo-light-sm dark:border-[#393947] dark:bg-[#0d0d0d] dark:text-[#f4f4ef] dark:placeholder-[#717182] dark:focus:border-neopop-400 dark:focus:shadow-neo-sm;
+  .saas-input {
+    @apply rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 placeholder-slate-400 outline-none transition duration-150 focus:border-[#7778F5] focus:ring-2 focus:ring-[#7778F5]/20 dark:border-[#202B40] dark:bg-[#080D1B] dark:text-white dark:placeholder-[#64748B] dark:focus:border-[#7778F5] dark:focus:ring-[#7778F5]/25;
   }
 
-  .neo-btn-primary {
-    @apply inline-flex items-center justify-center rounded-none border-2 border-[#111111] bg-neopop-500 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-neo-light-sm transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-neopop-600 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neopop-400 disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#e6e6e0] dark:bg-neopop-500 dark:text-white dark:shadow-neo-sm dark:hover:bg-neopop-400;
+  .saas-btn-primary {
+    @apply inline-flex items-center justify-center rounded-lg bg-[#7778F5] px-3.5 py-1.5 text-xs font-medium text-white shadow-sm transition duration-150 hover:bg-[#6667E8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7778F5]/50 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
-  .neo-btn-secondary {
-    @apply inline-flex items-center justify-center rounded-none border-2 border-[#111111] bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-[#111111] shadow-neo-light-sm transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#f4f3ee] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neopop-400 disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#393947] dark:bg-[#1e1e26] dark:text-[#f4f4ef] dark:shadow-neo-sm dark:hover:border-neopop-400 dark:hover:text-neopop-300;
+  .saas-btn-secondary {
+    @apply inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition duration-150 hover:border-slate-400 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7778F5]/40 disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#202B40] dark:bg-[#141E36] dark:text-slate-200 dark:hover:border-[#2D3C59] dark:hover:bg-[#1A2642] dark:hover:text-white;
   }
 }
 
@@ -46,8 +39,8 @@
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
@@ -55,9 +48,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(113, 113, 130, 0.45);
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.25);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(41, 98, 255, 0.75);
+  background: rgba(119, 120, 245, 0.55);
 }

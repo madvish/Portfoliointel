@@ -22,25 +22,25 @@ export function PriceChart({ ticker, history, theme }: PriceChartProps) {
       width: el.clientWidth || 640,
       height: 250,
       layout: {
-        background: { type: ColorType.Solid, color: isDark ? "#16161b" : "#ffffff" },
-        textColor: isDark ? "#a2a2b2" : "#111111",
+        background: { type: ColorType.Solid, color: isDark ? "#10182B" : "#ffffff" },
+        textColor: isDark ? "#94A3B8" : "#475569",
       },
       grid: {
-        vertLines: { color: isDark ? "#262632" : "#e6e4dc" },
-        horzLines: { color: isDark ? "#262632" : "#e6e4dc" },
+        vertLines: { color: isDark ? "#1B253B" : "#e2e8f0" },
+        horzLines: { color: isDark ? "#1B253B" : "#e2e8f0" },
       },
       rightPriceScale: {
-        borderColor: isDark ? "#393947" : "#111111",
+        borderColor: isDark ? "#202B40" : "#cbd5e1",
       },
       timeScale: {
-        borderColor: isDark ? "#393947" : "#111111",
+        borderColor: isDark ? "#202B40" : "#cbd5e1",
       },
     });
 
     const series = chart.addSeries(AreaSeries, {
-      lineColor: isDark ? "#5989ff" : "#2962ff",
-      topColor: isDark ? "rgba(89, 137, 255, 0.30)" : "rgba(41, 98, 255, 0.22)",
-      bottomColor: isDark ? "rgba(89, 137, 255, 0.02)" : "rgba(41, 98, 255, 0.02)",
+      lineColor: "#7778F5",
+      topColor: isDark ? "rgba(119, 120, 245, 0.25)" : "rgba(119, 120, 245, 0.20)",
+      bottomColor: isDark ? "rgba(119, 120, 245, 0.01)" : "rgba(119, 120, 245, 0.01)",
       lineWidth: 2,
     });
 
@@ -66,19 +66,19 @@ export function PriceChart({ ticker, history, theme }: PriceChartProps) {
 
   if (history.length < 2) {
     return (
-      <div className="neo-panel p-5 text-xs text-[#45454f] dark:text-[#9c9cac]">
+      <div className="saas-card p-5 text-xs text-slate-500 dark:text-[#94A3B8]">
         1Y Price Chart ({ticker}): n/a (insufficient daily close history)
       </div>
     );
   }
 
   return (
-    <section className="neo-panel p-4">
-      <div className="mb-2.5 flex items-center justify-between text-xs">
-        <span className="neo-eyebrow font-mono">
+    <section className="saas-card p-5">
+      <div className="mb-3 flex items-center justify-between text-xs">
+        <span className="saas-eyebrow">
           {ticker} · 1Y Daily Close (TradingView Lightweight Charts)
         </span>
-        <span className="font-mono text-[11px] font-semibold text-[#555562] dark:text-[#9c9cac] num-tabular">
+        <span className="font-mono text-[11px] text-slate-500 dark:text-[#94A3B8] num-tabular">
           {history.length} sessions
         </span>
       </div>

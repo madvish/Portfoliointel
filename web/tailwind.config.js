@@ -5,31 +5,25 @@ export default {
   theme: {
     extend: {
       colors: {
-        neoblack: {
-          950: "#0d0d0d",
-          900: "#16161b",
-          850: "#1e1e26",
-          800: "#282832",
-          700: "#393947",
+        midnight: {
+          950: "#080D1B",
+          925: "#0B1122",
+          900: "#10182B",
+          850: "#141E36",
+          800: "#202B40",
+          700: "#2D3C59",
         },
-        chalk: {
-          50: "#ffffff",
-          100: "#f4f3ee",
-          200: "#e6e4dc",
-          300: "#d2cfc4",
-        },
-        neopop: {
-          200: "#dbe6ff",
-          300: "#8cb0ff",
-          400: "#5989ff",
-          500: "#2962ff",
-          600: "#1c4ee0",
-          700: "#133ab3",
+        indigoaccent: {
+          300: "#A5A6FA",
+          400: "#8F90F7",
+          500: "#7778F5",
+          600: "#6263DB",
+          700: "#4F50BA",
         },
       },
       fontFamily: {
         sans: [
-          '"Plus Jakarta Sans"',
+          '"Inter"',
           "ui-sans-serif",
           "system-ui",
           "-apple-system",
@@ -37,7 +31,13 @@ export default {
           '"Segoe UI"',
           "sans-serif",
         ],
-        display: ['"Space Grotesk"', '"Plus Jakarta Sans"', "sans-serif"],
+        display: [
+          '"Inter"',
+          "ui-sans-serif",
+          "system-ui",
+          "-apple-system",
+          "sans-serif",
+        ],
         mono: [
           '"JetBrains Mono"',
           "ui-monospace",
@@ -49,12 +49,6 @@ export default {
           "Courier New",
           "monospace",
         ],
-      },
-      boxShadow: {
-        neo: "4px 4px 0px #000000",
-        "neo-sm": "2px 2px 0px #000000",
-        "neo-light": "4px 4px 0px #111111",
-        "neo-light-sm": "2px 2px 0px #111111",
       },
     },
   },

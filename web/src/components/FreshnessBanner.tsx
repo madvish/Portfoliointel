@@ -10,7 +10,7 @@ interface FreshnessBannerProps {
 export function FreshnessBanner({ meta, loading, error }: FreshnessBannerProps) {
   if (loading) {
     return (
-      <div className="border-t-2 border-[#111111]/20 bg-chalk-100 px-4 py-1.5 text-xs font-mono text-[#45454f] sm:px-6 dark:border-[#262632] dark:bg-neoblack-950 dark:text-[#9c9cac]">
+      <div className="border-t border-slate-200 bg-slate-50 px-4 py-1.5 font-mono text-[11px] text-slate-500 sm:px-6 dark:border-[#202B40] dark:bg-[#0B1122] dark:text-[#94A3B8]">
         Checking data freshness...
       </div>
     );
@@ -24,39 +24,39 @@ export function FreshnessBanner({ meta, loading, error }: FreshnessBannerProps) 
     <div
       role="status"
       aria-label="Data freshness status"
-      className="flex flex-wrap items-center justify-between gap-2 border-t-2 border-[#111111]/15 bg-chalk-100 px-4 py-1.5 text-[11px] sm:px-6 dark:border-[#262632] dark:bg-neoblack-950"
+      className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-slate-50 px-4 py-1.5 text-[11px] sm:px-6 dark:border-[#202B40] dark:bg-[#0B1122]"
     >
       <div className="flex flex-wrap items-center gap-2.5">
         {stale ? (
-          <span className="inline-flex items-center border-2 border-[#111111] bg-red-600 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest text-white dark:border-white/80">
+          <span className="inline-flex items-center rounded-md bg-red-600 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-white">
             STALE
           </span>
         ) : (
-          <span className="inline-flex items-center border-2 border-[#111111] bg-neopop-500 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest text-white dark:border-[#e6e6e0]">
+          <span className="inline-flex items-center rounded-md bg-[#7778F5]/20 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#5D5EE5] ring-1 ring-[#7778F5]/30 dark:text-[#A5A6FA]">
             FRESH
           </span>
         )}
-        <span className="font-mono font-semibold text-[#111111] dark:text-[#e6e6e0] num-tabular">
+        <span className="font-mono text-slate-700 dark:text-slate-200 num-tabular">
           as_of: {asOfLabel}
         </span>
-        <span className="text-[#45454f] dark:text-[#8f8fa0]">
-          source: <span className="font-mono font-semibold text-[#111111] dark:text-[#c7c7d6]">{sourceLabel}</span>
+        <span className="text-slate-500 dark:text-[#94A3B8]">
+          source: <span className="font-mono text-slate-700 dark:text-slate-300">{sourceLabel}</span>
         </span>
-        {error ? <span className="font-semibold text-red-600 dark:text-red-400">{error}</span> : null}
+        {error ? <span className="font-medium text-red-600 dark:text-red-400">{error}</span> : null}
       </div>
 
       {meta?.datasets ? (
-        <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px] text-[#45454f] dark:text-[#9c9cac]">
+        <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px] text-slate-500 dark:text-[#94A3B8]">
           {Object.entries(meta.datasets).map(([name, info]) => {
             const dsStale = isStale(info.as_of, info.freshness);
             return (
               <span
                 key={name}
                 title={info.reason ?? `${name}: ${formatIstTimestamp(info.as_of)}`}
-                className={`border px-1.5 py-0.5 font-semibold ${
+                className={`rounded-md border px-1.5 py-0.5 font-medium ${
                   dsStale
-                    ? "border-red-600 bg-red-500/15 text-red-600 dark:text-red-400"
-                    : "border-[#111111]/40 bg-white text-[#111111] dark:border-[#343442] dark:bg-neoblack-900 dark:text-[#c7c7d6]"
+                    ? "border-red-500/40 bg-red-500/10 text-red-600 dark:text-red-400"
+                    : "border-slate-200 bg-white text-slate-600 dark:border-[#202B40] dark:bg-[#10182B] dark:text-[#94A3B8]"
                 }`}
               >
                 {name}:{dsStale ? "stale" : "ok"}

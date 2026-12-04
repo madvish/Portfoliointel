@@ -28,24 +28,24 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
       return (
         <div
           role="alert"
-          className="neo-panel mx-auto my-8 max-w-xl border-red-600 p-6 text-xs"
+          className="saas-card mx-auto my-8 max-w-xl border-red-500/40 p-6 text-xs"
         >
-          <h2 className="font-display text-sm font-bold uppercase tracking-wider text-red-600 dark:text-red-400">
+          <h2 className="text-sm font-semibold text-red-600 dark:text-red-400">
             Dashboard View Error
           </h2>
-          <p className="mt-2 text-[#2b2b35] dark:text-[#d0d0dc]">{this.state.message}</p>
+          <p className="mt-2 text-slate-600 dark:text-[#94A3B8]">{this.state.message}</p>
           <div className="mt-4 flex gap-2">
             <button
               type="button"
               onClick={() => this.setState({ hasError: false, message: "" })}
-              className="neo-btn-primary font-mono"
+              className="saas-btn-primary"
             >
               Retry View
             </button>
             <button
               type="button"
               onClick={() => window.location.assign("#/")}
-              className="neo-btn-secondary font-mono"
+              className="saas-btn-secondary"
             >
               Back to Dashboard
             </button>

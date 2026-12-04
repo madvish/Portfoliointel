@@ -47,27 +47,27 @@ export function AskStockPanel({ ticker, publicContext }: AskStockPanelProps) {
   };
 
   return (
-    <section className="neo-panel space-y-3 p-5">
+    <section className="saas-card space-y-3.5 p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="font-display text-sm font-bold uppercase tracking-wider text-[#111111] dark:text-white">
+          <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
             Ask About {ticker} (Browser-Side · Optional Key)
           </h2>
-          <p className="mt-1 text-[11px] text-[#45454f] dark:text-[#9c9cac]">
+          <p className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8]">
             Sends only public ticker, price, forecast, factor, and news data — never your portfolio quantities or costs.
           </p>
         </div>
         {hasKey ? (
-          <span className="border-2 border-[#111111] bg-neopop-500 px-2 py-0.5 font-mono text-[10px] font-bold text-white dark:border-white/80">
+          <span className="rounded-md bg-[#7778F5]/15 px-2 py-0.5 font-mono text-[10px] font-medium text-[#5D5EE5] ring-1 ring-[#7778F5]/30 dark:text-[#A5A6FA]">
             {cfg.provider} · {cfg.model}
           </span>
         ) : null}
       </div>
 
       {!hasKey ? (
-        <div className="neo-panel-soft p-3 text-xs text-[#2b2b35] dark:text-[#b4b4c4]">
+        <div className="saas-card-subtle p-3.5 text-xs text-slate-600 dark:text-[#94A3B8]">
           Paste a free Groq / OpenRouter / Gemini API key (or pick Local Ollama for unlimited offline inference) in{" "}
-          <Link to="/settings" className="font-bold text-neopop-600 underline dark:text-neopop-300">
+          <Link to="/settings" className="font-medium text-[#7778F5] hover:text-[#8F90F7] hover:underline">
             Settings
           </Link>{" "}
           (stored strictly in browser localStorage) to enable on-demand stock Q&amp;A.
@@ -84,7 +84,7 @@ export function AskStockPanel({ ticker, publicContext }: AskStockPanelProps) {
                   setQuestion(qp);
                   void submitQuestion(qp);
                 }}
-                className="neo-btn-secondary py-1 text-[11px]"
+                className="saas-btn-secondary py-1 text-[11px]"
               >
                 {qp}
               </button>
@@ -97,23 +97,23 @@ export function AskStockPanel({ ticker, publicContext }: AskStockPanelProps) {
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
               placeholder={`Ask about ${ticker}...`}
-              className="neo-input flex-1 text-xs"
+              className="saas-input flex-1 text-xs"
             />
             <button
               type="submit"
               disabled={loading || !question.trim()}
-              className="neo-btn-primary font-mono"
+              className="saas-btn-primary"
             >
               {loading ? "Asking..." : "Ask"}
             </button>
           </form>
 
           {error ? (
-            <div className="text-xs font-semibold text-red-600 dark:text-red-400">{error}</div>
+            <div className="text-xs font-medium text-red-600 dark:text-red-400">{error}</div>
           ) : null}
 
           {answer ? (
-            <div className="neo-panel-soft whitespace-pre-wrap p-3.5 text-xs leading-relaxed text-[#111111] dark:text-[#e8e8f0]">
+            <div className="saas-card-subtle whitespace-pre-wrap p-3.5 text-xs leading-relaxed text-slate-700 dark:text-slate-200">
               {answer}
             </div>
           ) : null}

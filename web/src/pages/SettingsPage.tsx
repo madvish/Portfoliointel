@@ -94,38 +94,38 @@ export function SettingsPage({
 
   return (
     <div className="space-y-5">
-      <div className="border-b-2 border-[#111111] pb-3.5 dark:border-[#32323f]">
-        <h1 className="font-display text-2xl font-bold uppercase tracking-tight text-[#111111] dark:text-[#f4f4ef]">
+      <div className="border-b border-slate-200 pb-3.5 dark:border-[#202B40]">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
           Settings &amp; Diagnostics
         </h1>
-        <p className="mt-1 text-xs text-[#4b4b55] dark:text-[#a2a2ae]">
+        <p className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8]">
           Conviction score weights, factor map overrides (localStorage), Tier-1 manual forecast template, and dataset freshness.
         </p>
       </div>
 
-      <section className="neo-panel p-5">
+      <section className="saas-card p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#111111] dark:text-[#f4f4ef]">
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
               Conviction Score Weights (Normalized to 100%)
             </h2>
-            <p className="mt-1 text-xs text-[#4b4b55] dark:text-[#a2a2ae]">
-              Current sum: <strong className="font-mono text-[#111111] dark:text-[#f4f4ef]">{totalWeight}</strong> (auto-normalized during scoring).
+            <p className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8]">
+              Current sum: <strong className="font-mono text-slate-900 dark:text-white">{totalWeight}</strong> (auto-normalized during scoring).
             </p>
           </div>
           <button
             type="button"
             onClick={() => onChangeConvictionWeights(DEFAULT_CONVICTION_WEIGHTS)}
-            className="neo-btn-secondary font-mono"
+            className="saas-btn-secondary"
           >
             Reset Defaults
           </button>
         </div>
 
-        <div className="mt-3.5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {WEIGHT_FIELDS.map(({ key, label }) => (
-            <label key={key} className="neo-panel-soft flex items-center justify-between gap-2 px-3 py-2.5 text-xs">
-              <span className="font-medium">{label}</span>
+            <label key={key} className="saas-card-subtle flex items-center justify-between gap-2 px-3.5 py-2.5 text-xs">
+              <span className="font-medium text-slate-700 dark:text-slate-200">{label}</span>
               <input
                 type="number"
                 min={0}
@@ -137,20 +137,20 @@ export function SettingsPage({
                     [key]: Math.max(0, Number(e.target.value) || 0),
                   })
                 }
-                className="neo-input w-16 py-1 text-right font-mono text-xs"
+                className="saas-input w-16 py-1 text-right font-mono text-xs"
               />
             </label>
           ))}
         </div>
       </section>
 
-      <section className="neo-panel p-5">
+      <section className="saas-card p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#111111] dark:text-[#f4f4ef]">
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
               Factor Sensitivity Map Overrides (localStorage)
             </h2>
-            <p className="mt-1 text-xs text-[#4b4b55] dark:text-[#a2a2ae]">
+            <p className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8]">
               Defaults loaded from <code>pipeline/config/factor_map.json</code>. Override signed betas per ticker locally.
             </p>
           </div>
@@ -160,7 +160,7 @@ export function SettingsPage({
                 aria-label="Select ticker factor map"
                 value={selectedTicker}
                 onChange={(e) => setSelectedTicker(e.target.value)}
-                className="neo-input py-1 font-mono text-xs"
+                className="saas-input py-1 font-mono text-xs"
               >
                 {Object.keys(factorMap.tickers)
                   .sort()
@@ -174,7 +174,7 @@ export function SettingsPage({
             <button
               type="button"
               onClick={() => onChangeFactorOverrides({})}
-              className="neo-btn-secondary font-mono"
+              className="saas-btn-secondary"
             >
               Clear Overrides
             </button>
@@ -182,10 +182,10 @@ export function SettingsPage({
         </div>
 
         {factorMap ? (
-          <div className="mt-3.5 grid gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="mt-4 grid gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
             {factorMap.factors.map((f) => (
-              <label key={f.key} className="neo-panel-soft flex items-center justify-between gap-2 px-3 py-2 text-xs">
-                <span className="truncate font-medium">{f.label}</span>
+              <label key={f.key} className="saas-card-subtle flex items-center justify-between gap-2 px-3 py-2 text-xs">
+                <span className="truncate font-medium text-slate-700 dark:text-slate-200">{f.label}</span>
                 <input
                   type="number"
                   step="0.05"
@@ -193,7 +193,7 @@ export function SettingsPage({
                   max={2}
                   value={mergedFactors[f.key] ?? 0}
                   onChange={(e) => handleFactorEdit(f.key, Number(e.target.value) || 0)}
-                  className="neo-input w-16 px-1.5 py-1 text-right font-mono text-xs"
+                  className="saas-input w-16 px-1.5 py-1 text-right font-mono text-xs"
                 />
               </label>
             ))}
@@ -201,36 +201,36 @@ export function SettingsPage({
         ) : null}
       </section>
 
-      <section className="neo-panel p-5">
+      <section className="saas-card p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#111111] dark:text-[#f4f4ef]">
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
               Tier 1 Manual Forecast CSV Template
             </h2>
-            <p className="mt-1 text-xs text-[#4b4b55] dark:text-[#a2a2ae]">
+            <p className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8]">
               Place model files at <code>data/forecasts/manual/&lt;TICKER&gt;.csv</code> to override consensus (T2) and sector mean-reversion (T3).
             </p>
           </div>
           <button
             type="button"
             onClick={downloadTemplate}
-            className="neo-btn-primary font-mono"
+            className="saas-btn-primary"
           >
             Download _TEMPLATE.csv
           </button>
         </div>
-        <pre className="neo-panel-soft mt-3 overflow-x-auto p-3.5 font-mono text-[11px] text-[#111111] dark:text-[#d4d4de]">
+        <pre className="saas-card-subtle mt-3.5 overflow-x-auto p-3.5 font-mono text-[11px] text-slate-700 dark:text-slate-300">
           {MANUAL_FORECAST_TEMPLATE}
         </pre>
       </section>
 
-      <section className="neo-panel p-5">
+      <section className="saas-card p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#111111] dark:text-[#f4f4ef]">
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
               Optional Browser LLM API Key (localStorage Only)
             </h2>
-            <p className="mt-1 text-xs text-[#4b4b55] dark:text-[#a2a2ae]">
+            <p className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8]">
               Powers on-demand &ldquo;Ask about this stock&rdquo; Q&amp;A in Stock Detail. Never committed or sent to any backend.
             </p>
           </div>
@@ -241,7 +241,7 @@ export function SettingsPage({
                 saveBrowserLlmConfig(browserLlm);
                 setKeySavedMsg(true);
               }}
-              className="neo-btn-primary font-mono"
+              className="saas-btn-primary"
             >
               {keySavedMsg ? "Saved ✓" : "Save Key"}
             </button>
@@ -252,16 +252,16 @@ export function SettingsPage({
                 setBrowserLlm(loadBrowserLlmConfig());
                 setKeySavedMsg(false);
               }}
-              className="neo-btn-secondary font-mono"
+              className="saas-btn-secondary"
             >
               Clear
             </button>
           </div>
         </div>
 
-        <div className="mt-3.5 grid gap-3 sm:grid-cols-3 text-xs">
-          <label className="space-y-1">
-            <span className="font-mono text-[11px] font-bold uppercase text-[#4b4b55] dark:text-[#a2a2ae]">Provider</span>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3 text-xs">
+          <label className="space-y-1.5">
+            <span className="font-medium text-slate-600 dark:text-[#94A3B8]">Provider</span>
             <select
               value={browserLlm.provider}
               onChange={(e) => {
@@ -273,7 +273,7 @@ export function SettingsPage({
                 });
                 setKeySavedMsg(false);
               }}
-              className="neo-input w-full font-mono text-xs"
+              className="saas-input w-full font-mono text-xs"
             >
               {Object.entries(BROWSER_LLM_PRESETS).map(([id, info]) => (
                 <option key={id} value={id}>
@@ -282,8 +282,8 @@ export function SettingsPage({
               ))}
             </select>
           </label>
-          <label className="space-y-1">
-            <span className="font-mono text-[11px] font-bold uppercase text-[#4b4b55] dark:text-[#a2a2ae]">Model</span>
+          <label className="space-y-1.5">
+            <span className="font-medium text-slate-600 dark:text-[#94A3B8]">Model</span>
             <input
               type="text"
               value={browserLlm.model}
@@ -291,11 +291,11 @@ export function SettingsPage({
                 setBrowserLlm({ ...browserLlm, model: e.target.value });
                 setKeySavedMsg(false);
               }}
-              className="neo-input w-full font-mono text-xs"
+              className="saas-input w-full font-mono text-xs"
             />
           </label>
-          <label className="space-y-1">
-            <span className="font-mono text-[11px] font-bold uppercase text-[#4b4b55] dark:text-[#a2a2ae]">API Key</span>
+          <label className="space-y-1.5">
+            <span className="font-medium text-slate-600 dark:text-[#94A3B8]">API Key</span>
             <input
               type="password"
               value={browserLlm.apiKey}
@@ -308,55 +308,55 @@ export function SettingsPage({
                   ? "Paste key (stays in browser)"
                   : "Optional for Local Ollama"
               }
-              className="neo-input w-full font-mono text-xs"
+              className="saas-input w-full font-mono text-xs"
             />
           </label>
         </div>
-        <p className="mt-2.5 text-[11px] text-[#5b5b66] dark:text-[#9898a6]">
+        <p className="mt-2.5 text-[11px] text-slate-500 dark:text-[#94A3B8]">
           {BROWSER_LLM_PRESETS[browserLlm.provider].note}
         </p>
       </section>
 
-      <section className="neo-panel p-5">
-        <h2 className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#111111] dark:text-[#f4f4ef]">
+      <section className="saas-card p-5">
+        <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
           Dataset Freshness (meta.json)
         </h2>
         {!meta ? (
-          <div className="mt-2.5 text-xs text-[#5b5b66] dark:text-[#9898a6]">Loading meta.json...</div>
+          <div className="mt-2.5 text-xs text-slate-500 dark:text-[#94A3B8]">Loading meta.json...</div>
         ) : (
           <div className="mt-3 overflow-x-auto">
             <table className="w-full border-collapse text-left font-mono text-xs">
               <thead>
-                <tr className="border-b-2 border-[#111111] bg-chalk-100 text-[11px] font-bold uppercase tracking-wider text-[#4b4b55] dark:border-[#32323f] dark:bg-neoblack-950 dark:text-[#a2a2ae]">
-                  <th className="py-2 pl-2 pr-3">Dataset</th>
+                <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:border-[#202B40] dark:bg-[#0B1122] dark:text-[#94A3B8]">
+                  <th className="py-2 pl-3 pr-3">Dataset</th>
                   <th className="py-2 pr-3">Source</th>
                   <th className="py-2 pr-3">as_of (IST)</th>
                   <th className="py-2 pr-3 text-right">Count</th>
                   <th className="py-2 pr-3">Status</th>
-                  <th className="py-2 pr-2">Note</th>
+                  <th className="py-2 pr-3">Note</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#d4d2c7] dark:divide-[#262630]">
+              <tbody className="divide-y divide-slate-200 dark:divide-[#202B40]">
                 {Object.entries(meta.datasets).map(([name, info]) => {
                   const stale = isStale(info.as_of, info.freshness);
                   return (
-                    <tr key={name}>
-                      <td className="py-2.5 pl-2 pr-3 font-bold">{name}</td>
-                      <td className="py-2.5 pr-3 text-[#4b4b55] dark:text-[#a2a2ae]">{info.source}</td>
-                      <td className="py-2.5 pr-3 num-tabular">{formatIstTimestamp(info.as_of)}</td>
-                      <td className="py-2.5 pr-3 text-right num-tabular">{info.count}</td>
+                    <tr key={name} className="transition-colors hover:bg-slate-50 dark:hover:bg-[#141E36]">
+                      <td className="py-2.5 pl-3 pr-3 font-semibold text-slate-900 dark:text-white">{name}</td>
+                      <td className="py-2.5 pr-3 text-slate-600 dark:text-[#94A3B8]">{info.source}</td>
+                      <td className="py-2.5 pr-3 text-slate-700 dark:text-slate-200 num-tabular">{formatIstTimestamp(info.as_of)}</td>
+                      <td className="py-2.5 pr-3 text-right text-slate-700 dark:text-slate-200 num-tabular">{info.count}</td>
                       <td className="py-2.5 pr-3">
                         {stale ? (
-                          <span className="border border-[#111111] bg-red-600 px-1.5 py-0.5 text-[10px] font-bold uppercase text-white">
+                          <span className="rounded-md bg-red-600 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-white">
                             stale
                           </span>
                         ) : (
-                          <span className="border border-neopop-500 bg-neopop-500/15 px-1.5 py-0.5 text-[10px] font-bold uppercase text-neopop-700 dark:border-neopop-400 dark:text-neopop-300">
+                          <span className="rounded-md bg-[#7778F5]/15 px-1.5 py-0.5 text-[10px] font-medium uppercase text-[#5D5EE5] ring-1 ring-[#7778F5]/30 dark:text-[#A5A6FA]">
                             fresh
                           </span>
                         )}
                       </td>
-                      <td className="py-2.5 pr-2 text-[#5b5b66] dark:text-[#9898a6]">{info.reason ?? "—"}</td>
+                      <td className="py-2.5 pr-3 text-slate-500 dark:text-[#94A3B8]">{info.reason ?? "—"}</td>
                     </tr>
                   );
                 })}

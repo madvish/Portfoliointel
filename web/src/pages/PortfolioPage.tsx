@@ -61,7 +61,7 @@ function sortValue(row: EnrichedHolding, key: SortKey): number | string {
 }
 
 function pnlTone(val: number | null): string {
-  if (val === null) return "text-[#787164] dark:text-[#8f897d]";
+  if (val === null) return "text-slate-500 dark:text-[#94A3B8]";
   return val >= 0 ? "text-emerald-600 dark:text-emerald-400" : "text-red-600 dark:text-red-400";
 }
 
@@ -208,7 +208,7 @@ export function PortfolioPage({
       <button
         type="button"
         onClick={() => handleSort(key)}
-        className="inline-flex items-center gap-1 font-mono text-[11px] font-bold uppercase tracking-wider hover:text-neopop-600 dark:hover:text-neopop-300"
+        className="inline-flex items-center gap-1 text-[11px] font-medium uppercase tracking-wider hover:text-[#7778F5]"
       >
         <span>{label}</span>
         {sortKey === key ? <span>{sortAsc ? "▲" : "▼"}</span> : null}
@@ -218,12 +218,12 @@ export function PortfolioPage({
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#111111] pb-3 dark:border-[#32323f]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3.5 dark:border-[#202B40]">
         <div>
-          <h1 className="font-display text-2xl font-bold uppercase tracking-tight text-[#111111] dark:text-[#f4f4ef]">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
             Portfolio Holdings
           </h1>
-          <p className="text-xs text-[#4b4b55] dark:text-[#a2a2ae]">
+          <p className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8]">
             Stored strictly in browser localStorage. Never uploaded or committed to GitHub.
           </p>
         </div>
@@ -232,14 +232,14 @@ export function PortfolioPage({
           <button
             type="button"
             onClick={() => setShowImport((v) => !v)}
-            className="neo-btn-primary font-mono"
+            className="saas-btn-primary"
           >
             {showImport ? "Hide CSV Import" : "Import CSV"}
           </button>
           <button
             type="button"
             onClick={() => downloadTextFile("sample_holdings.csv", generateSampleHoldingsCsv())}
-            className="neo-btn-secondary font-mono"
+            className="saas-btn-secondary"
           >
             Sample CSV
           </button>
@@ -247,7 +247,7 @@ export function PortfolioPage({
             type="button"
             disabled={holdings.length === 0}
             onClick={() => downloadTextFile("portfolio_export.csv", exportHoldingsCsv(holdings))}
-            className="neo-btn-secondary font-mono"
+            className="saas-btn-secondary"
           >
             Export CSV
           </button>
@@ -255,7 +255,7 @@ export function PortfolioPage({
             <button
               type="button"
               onClick={() => onChangeHoldings([])}
-              className="border-2 border-red-600 bg-red-500/10 px-2.5 py-1.5 font-mono text-xs font-bold uppercase tracking-wider text-red-700 transition hover:bg-red-600 hover:text-white dark:border-red-500 dark:text-red-400 dark:hover:bg-red-500 dark:hover:text-white"
+              className="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-1.5 text-xs font-medium text-red-600 transition hover:bg-red-600 hover:text-white dark:text-red-400 dark:hover:text-white"
             >
               Clear Local
             </button>
@@ -266,16 +266,16 @@ export function PortfolioPage({
       {holdings.length > 0 ? <KpiCards summary={summary} numberScale={numberScale} /> : null}
 
       {summary.unpricedTickers.length > 0 && prices ? (
-        <section className="neo-panel border-neopop-500 px-4 py-3 text-xs dark:border-neopop-400">
+        <section className="saas-card border-[#7778F5]/35 px-4 py-3 text-xs">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span className="font-mono font-bold uppercase tracking-wider text-neopop-600 dark:text-neopop-300">
+              <span className="font-mono font-semibold text-[#7778F5]">
                 Unlisted Tickers ({summary.unpricedTickers.length}):{" "}
               </span>
-              <span className="font-mono font-bold text-[#111111] dark:text-[#f4f4ef]">
+              <span className="font-mono font-medium text-slate-900 dark:text-white">
                 {summary.unpricedTickers.join(", ")}
               </span>
-              <p className="mt-0.5 text-[11px] text-[#4b4b55] dark:text-[#a2a2ae]">
+              <p className="mt-0.5 text-[11px] text-slate-500 dark:text-[#94A3B8]">
                 Add only the ticker symbol(s) to{" "}
                 <code>pipeline/config/watchlist.json</code> and run Data Refresh to auto-fetch live price, sector, ₹ Cr market cap &amp; AMFI category.
               </p>
@@ -289,7 +289,7 @@ export function PortfolioPage({
                 void navigator.clipboard?.writeText(snippet);
                 setCopiedWatchlist(true);
               }}
-              className="neo-btn-secondary font-mono text-[11px]"
+              className="saas-btn-secondary font-mono text-[11px]"
             >
               {copiedWatchlist ? "Copied JSON ✓" : "Copy Watchlist Entries"}
             </button>
@@ -298,17 +298,17 @@ export function PortfolioPage({
       ) : null}
 
       {showImport ? (
-        <section className="neo-panel space-y-3.5 p-5">
+        <section className="saas-card space-y-3.5 p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#111111] dark:text-[#f4f4ef]">
+              <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
                 CSV Import &amp; Preview
               </h2>
-              <p className="mt-1 text-xs text-[#4b4b55] dark:text-[#a2a2ae]">
+              <p className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8]">
                 Supports standard holdings CSV (<code>ticker,quantity,avg_cost,buy_date</code>) and allocation CSV (<code>Name,Avg. Price,%</code>).
               </p>
             </div>
-            <label className="neo-btn-secondary cursor-pointer font-mono">
+            <label className="saas-btn-secondary cursor-pointer">
               Choose .CSV File
               <input type="file" accept=".csv,text/csv" onChange={handleFileChange} className="hidden" />
             </label>
@@ -319,42 +319,42 @@ export function PortfolioPage({
             value={csvText}
             onChange={(e) => setCsvText(e.target.value)}
             placeholder={"Name,Avg. Price,\nTCS,3650.00,12.50%\nINFY,1480.00,10.00%"}
-            className="neo-input w-full p-3 font-mono text-xs"
+            className="saas-input w-full p-3 font-mono text-xs"
           />
 
           {preview ? (
             <div className="space-y-3">
-              <div className="neo-panel-soft flex flex-wrap items-center justify-between gap-3 px-3.5 py-2.5 text-xs">
+              <div className="saas-card-subtle flex flex-wrap items-center justify-between gap-3 px-3.5 py-2.5 text-xs">
                 <div className="flex flex-wrap items-center gap-3 font-mono">
-                  <span>
-                    Detected: <strong className="text-neopop-600 dark:text-neopop-300">{preview.mode}</strong>
+                  <span className="text-slate-600 dark:text-[#94A3B8]">
+                    Detected: <strong className="text-[#7778F5]">{preview.mode}</strong>
                   </span>
-                  <span>Valid rows: {preview.validHoldings.length}</span>
+                  <span className="text-slate-700 dark:text-slate-200">Valid rows: {preview.validHoldings.length}</span>
                   {preview.errorCount > 0 ? (
-                    <span className="font-bold text-red-600 dark:text-red-400">Errors: {preview.errorCount}</span>
+                    <span className="font-medium text-red-600 dark:text-red-400">Errors: {preview.errorCount}</span>
                   ) : null}
                   {preview.warningCount > 0 ? (
-                    <span className="font-bold text-amber-600 dark:text-amber-400">Warnings: {preview.warningCount}</span>
+                    <span className="font-medium text-amber-600 dark:text-amber-400">Warnings: {preview.warningCount}</span>
                   ) : null}
                 </div>
 
                 {preview.mode === "allocation" ? (
                   <label className="flex items-center gap-2 font-mono text-xs">
-                    <span className="text-[#4b4b55] dark:text-[#a2a2ae]">Total Capital (₹):</span>
+                    <span className="text-slate-500 dark:text-[#94A3B8]">Total Capital (₹):</span>
                     <input
                       type="number"
                       min={1000}
                       step={10000}
                       value={capitalHint}
                       onChange={(e) => setCapitalHint(Number(e.target.value) || 1_000_000)}
-                      className="neo-input w-32 py-1 text-right text-xs"
+                      className="saas-input w-32 py-1 text-right text-xs"
                     />
                   </label>
                 ) : null}
               </div>
 
               {preview.fileErrors.length > 0 ? (
-                <div className="border-2 border-red-600 bg-red-500/10 p-3 text-xs font-medium text-red-700 dark:border-red-500 dark:text-red-400">
+                <div className="rounded-lg border border-red-500/40 bg-red-500/10 p-3 text-xs font-medium text-red-600 dark:text-red-400">
                   {preview.fileErrors.map((err) => (
                     <div key={err}>{err}</div>
                   ))}
@@ -362,37 +362,37 @@ export function PortfolioPage({
               ) : null}
 
               {preview.rows.length > 0 ? (
-                <div className="max-h-56 overflow-auto border-2 border-[#111111] dark:border-[#32323f]">
+                <div className="max-h-56 overflow-auto rounded-lg border border-slate-200 dark:border-[#202B40]">
                   <table className="w-full border-collapse text-left font-mono text-[11px]">
-                    <thead className="border-b-2 border-[#111111] bg-chalk-100 text-[#4b4b55] dark:border-[#32323f] dark:bg-neoblack-950 dark:text-[#a2a2ae]">
+                    <thead className="border-b border-slate-200 bg-slate-50 text-slate-500 dark:border-[#202B40] dark:bg-[#0B1122] dark:text-[#94A3B8]">
                       <tr>
-                        <th className="px-2.5 py-2 font-bold uppercase">Line</th>
-                        <th className="px-2.5 py-2 font-bold uppercase">Ticker</th>
-                        <th className="px-2.5 py-2 text-right font-bold uppercase">Qty</th>
-                        <th className="px-2.5 py-2 text-right font-bold uppercase">Avg Cost</th>
-                        <th className="px-2.5 py-2 font-bold uppercase">Sector</th>
-                        <th className="px-2.5 py-2 font-bold uppercase">Validation</th>
+                        <th className="px-2.5 py-2 font-medium uppercase">Line</th>
+                        <th className="px-2.5 py-2 font-medium uppercase">Ticker</th>
+                        <th className="px-2.5 py-2 text-right font-medium uppercase">Qty</th>
+                        <th className="px-2.5 py-2 text-right font-medium uppercase">Avg Cost</th>
+                        <th className="px-2.5 py-2 font-medium uppercase">Sector</th>
+                        <th className="px-2.5 py-2 font-medium uppercase">Validation</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#d4d2c7] dark:divide-[#262630]">
+                    <tbody className="divide-y divide-slate-200 dark:divide-[#202B40]">
                       {preview.rows.map((row) => (
                         <tr key={`${row.lineNumber}-${row.ticker}`}>
-                          <td className="px-2.5 py-1.5 text-[#5b5b66] dark:text-[#9898a6]">{row.lineNumber}</td>
-                          <td className="px-2.5 py-1.5 font-bold text-[#111111] dark:text-[#f4f4ef]">{row.ticker || "n/a"}</td>
+                          <td className="px-2.5 py-1.5 text-slate-400 dark:text-[#64748B]">{row.lineNumber}</td>
+                          <td className="px-2.5 py-1.5 font-semibold text-slate-900 dark:text-white">{row.ticker || "n/a"}</td>
                           <td className="px-2.5 py-1.5 text-right num-tabular">
                             {row.quantity !== null ? row.quantity.toFixed(2) : "n/a"}
                           </td>
                           <td className="px-2.5 py-1.5 text-right num-tabular">
                             {row.avgCost.toFixed(2)}
                           </td>
-                          <td className="px-2.5 py-1.5">{row.sector}</td>
+                          <td className="px-2.5 py-1.5 text-slate-600 dark:text-slate-300">{row.sector}</td>
                           <td className="px-2.5 py-1.5">
                             {row.errors.length > 0 ? (
-                              <span className="font-bold text-red-600 dark:text-red-400">{row.errors.join("; ")}</span>
+                              <span className="font-medium text-red-600 dark:text-red-400">{row.errors.join("; ")}</span>
                             ) : row.warnings.length > 0 ? (
-                              <span className="font-bold text-amber-600 dark:text-amber-400">{row.warnings.join("; ")}</span>
+                              <span className="font-medium text-amber-600 dark:text-amber-400">{row.warnings.join("; ")}</span>
                             ) : (
-                              <span className="font-bold text-neopop-600 dark:text-neopop-300">ok</span>
+                              <span className="font-medium text-[#7778F5]">ok</span>
                             )}
                           </td>
                         </tr>
@@ -407,7 +407,7 @@ export function PortfolioPage({
                   type="button"
                   disabled={preview.validHoldings.length === 0}
                   onClick={() => handleApplyImport("replace")}
-                  className="neo-btn-primary font-mono"
+                  className="saas-btn-primary"
                 >
                   Replace Portfolio ({preview.validHoldings.length})
                 </button>
@@ -415,7 +415,7 @@ export function PortfolioPage({
                   type="button"
                   disabled={preview.validHoldings.length === 0}
                   onClick={() => handleApplyImport("merge")}
-                  className="neo-btn-secondary font-mono"
+                  className="saas-btn-secondary"
                 >
                   Merge / Update Existing
                 </button>
@@ -425,10 +425,10 @@ export function PortfolioPage({
         </section>
       ) : null}
 
-      <section className="neo-panel overflow-hidden">
-        <div className="border-b-2 border-[#111111] px-5 py-3 dark:border-[#32323f]">
+      <section className="saas-card overflow-hidden">
+        <div className="border-b border-slate-200 px-5 py-3.5 dark:border-[#202B40]">
           <form onSubmit={handleManualAdd} className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="neo-eyebrow font-mono">
+            <span className="saas-eyebrow mr-1">
               Quick Add:
             </span>
             <input
@@ -436,7 +436,7 @@ export function PortfolioPage({
               placeholder="Ticker (e.g. TCS)"
               value={manualTicker}
               onChange={(e) => setManualTicker(e.target.value)}
-              className="neo-input w-32 py-1 font-mono text-xs uppercase"
+              className="saas-input w-32 py-1 font-mono text-xs uppercase"
             />
             <input
               type="number"
@@ -445,7 +445,7 @@ export function PortfolioPage({
               placeholder="Qty"
               value={manualQty}
               onChange={(e) => setManualQty(e.target.value)}
-              className="neo-input w-24 py-1 font-mono text-xs"
+              className="saas-input w-24 py-1 font-mono text-xs"
             />
             <input
               type="number"
@@ -454,17 +454,17 @@ export function PortfolioPage({
               placeholder="Avg Cost"
               value={manualCost}
               onChange={(e) => setManualCost(e.target.value)}
-              className="neo-input w-28 py-1 font-mono text-xs"
+              className="saas-input w-28 py-1 font-mono text-xs"
             />
             <input
               type="date"
               value={manualDate}
               onChange={(e) => setManualDate(e.target.value)}
-              className="neo-input py-1 font-mono text-xs"
+              className="saas-input py-1 font-mono text-xs"
             />
             <button
               type="submit"
-              className="neo-btn-primary py-1 font-mono text-xs"
+              className="saas-btn-primary py-1 text-xs"
             >
               Add / Update
             </button>
@@ -472,14 +472,14 @@ export function PortfolioPage({
         </div>
 
         {sortedRows.length === 0 ? (
-          <div className="px-5 py-10 text-center text-xs text-[#5b5b66] dark:text-[#9898a6]">
+          <div className="px-5 py-10 text-center text-xs text-slate-500 dark:text-[#94A3B8]">
             No holdings in localStorage yet. Import a CSV above, download the sample CSV, or add a ticker manually.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b-2 border-[#111111] bg-chalk-100 text-[#4b4b55] dark:border-[#32323f] dark:bg-neoblack-950 dark:text-[#a2a2ae]">
+                <tr className="border-b border-slate-200 bg-slate-50 text-slate-500 dark:border-[#202B40] dark:bg-[#0B1122] dark:text-[#94A3B8]">
                   {sortHeader("Ticker", "ticker")}
                   {sortHeader("Sector", "sector")}
                   {sortHeader("Qty", "quantity", true)}
@@ -494,48 +494,48 @@ export function PortfolioPage({
                   <th className="px-3 py-2.5" />
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#d4d2c7] dark:divide-[#262630]">
+              <tbody className="divide-y divide-slate-200 dark:divide-[#202B40]">
                 {sortedRows.map((row) => (
-                  <tr key={row.ticker} className="transition-colors hover:bg-chalk-100 dark:hover:bg-neoblack-850">
-                    <td className="px-3 py-2.5 font-mono font-bold">
+                  <tr key={row.ticker} className="transition-colors hover:bg-slate-50 dark:hover:bg-[#141E36]">
+                    <td className="px-3 py-2.5 font-mono font-semibold">
                       <Link
                         to={`/stock/${row.ticker}`}
-                        className="text-neopop-600 underline-offset-4 hover:underline dark:text-neopop-300"
+                        className="text-[#7778F5] hover:text-[#8F90F7] hover:underline"
                       >
                         {row.ticker}
                       </Link>
                     </td>
-                    <td className="px-3 py-2.5 text-[#4b4b55] dark:text-[#a2a2ae]">{row.sector}</td>
-                    <td className="px-3 py-2.5 text-right font-mono num-tabular">
+                    <td className="px-3 py-2.5 text-slate-600 dark:text-[#94A3B8]">{row.sector}</td>
+                    <td className="px-3 py-2.5 text-right font-mono text-slate-700 dark:text-slate-200 num-tabular">
                       {row.holding.quantity.toLocaleString("en-IN", { maximumFractionDigits: 2 })}
                     </td>
-                    <td className="px-3 py-2.5 text-right font-mono num-tabular">
+                    <td className="px-3 py-2.5 text-right font-mono text-slate-700 dark:text-slate-200 num-tabular">
                       {formatInr(row.holding.avgCost, "exact")}
                     </td>
                     <td
                       title={row.priceReason ?? undefined}
-                      className="px-3 py-2.5 text-right font-mono num-tabular"
+                      className="px-3 py-2.5 text-right font-mono text-slate-900 dark:text-white num-tabular"
                     >
                       {formatInr(row.ltp, "exact", row.priceReason ? "no LTP" : undefined)}
                     </td>
-                    <td className="px-3 py-2.5 text-right font-mono num-tabular">
+                    <td className="px-3 py-2.5 text-right font-mono font-medium text-slate-900 dark:text-white num-tabular">
                       {formatInr(row.currentValue, numberScale, row.priceReason ? "no LTP" : undefined)}
                     </td>
-                    <td className="px-3 py-2.5 text-right font-mono num-tabular">
+                    <td className="px-3 py-2.5 text-right font-mono text-slate-700 dark:text-slate-200 num-tabular">
                       {row.weightPct !== null ? `${row.weightPct.toFixed(2)}%` : "n/a"}
                     </td>
-                    <td className={`px-3 py-2.5 text-right font-mono font-semibold num-tabular ${pnlTone(row.dayChangePct)}`}>
+                    <td className={`px-3 py-2.5 text-right font-mono font-medium num-tabular ${pnlTone(row.dayChangePct)}`}>
                       {formatSignedPct(row.dayChangePct)}
                     </td>
-                    <td className={`px-3 py-2.5 text-right font-mono font-semibold num-tabular ${pnlTone(row.pnl)}`}>
+                    <td className={`px-3 py-2.5 text-right font-mono font-medium num-tabular ${pnlTone(row.pnl)}`}>
                       {formatInr(row.pnl, numberScale)}
                     </td>
-                    <td className={`px-3 py-2.5 text-right font-mono font-semibold num-tabular ${pnlTone(row.pnlPct)}`}>
+                    <td className={`px-3 py-2.5 text-right font-mono font-medium num-tabular ${pnlTone(row.pnlPct)}`}>
                       {formatSignedPct(row.pnlPct)}
                     </td>
                     <td
                       title={row.xirrReason ?? undefined}
-                      className={`px-3 py-2.5 text-right font-mono font-semibold num-tabular ${pnlTone(row.xirrPct)}`}
+                      className={`px-3 py-2.5 text-right font-mono font-medium num-tabular ${pnlTone(row.xirrPct)}`}
                     >
                       {row.xirrPct !== null ? `${row.xirrPct.toFixed(1)}%` : "n/a"}
                     </td>
@@ -544,7 +544,7 @@ export function PortfolioPage({
                         type="button"
                         onClick={() => handleDelete(row.ticker)}
                         aria-label={`Remove ${row.ticker}`}
-                        className="font-mono text-[11px] font-bold text-[#5b5b66] transition hover:text-red-600 dark:text-[#9898a6] dark:hover:text-red-400"
+                        className="font-mono text-[11px] text-slate-400 transition hover:text-red-600 dark:text-[#64748B] dark:hover:text-red-400"
                       >
                         ✕
                       </button>
