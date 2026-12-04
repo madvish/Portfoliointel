@@ -2,12 +2,12 @@ name: Data Refresh
 
 on:
   schedule:
-    # NSE market hours: 09:15-15:30 IST (Mon-Fri) -> 03:45-10:00 UTC
-    - cron: "45 3 * * 1-5"       # 09:15 IST
-    - cron: "15,45 4-9 * * 1-5"  # 09:45 - 15:15 IST every 30 min
-    - cron: "0 10 * * 1-5"       # 15:30 IST (market close)
-    # Post-close run after NSE closing adjustments settle
-    - cron: "45 10 * * 1-5"      # 16:15 IST
+    # Every 1 hour during NSE market hours (09:20-15:20 IST, Mon-Fri) -> 03:50-09:50 UTC
+    # Off-minute (:50) reduces GitHub Actions top/quarter-hour queue drops.
+    - cron: "50 3-9 * * 1-5"       # 09:20, 10:20, 11:20, 12:20, 13:20, 14:20, 15:20 IST
+    # Market close & post-settlement runs
+    - cron: "15 10 * * 1-5"      # 15:45 IST (after 15:30 close)
+    - cron: "45 10 * * 1-5"      # 16:15 IST (closing adjustments settled)
   workflow_dispatch:
 
 permissions:
