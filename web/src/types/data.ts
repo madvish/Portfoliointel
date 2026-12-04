@@ -25,6 +25,8 @@ export interface DailyClosePoint {
 export interface PriceItem {
   ticker: string;
   symbol: string;
+  name?: string | null;
+  sector?: string | null;
   ltp: number | null;
   day_change_pct: number | null;
   high_52w: number | null;

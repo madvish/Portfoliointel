@@ -21,7 +21,10 @@
     "Auto & Ancillaries": { "nifty": 1.0, "crude": -0.5, "usdinr": 0.2, "us10y": -0.3, "nasdaq": 0.1, "china_demand": 0.3, "pharma_pricing": 0.0 },
     "Metals": { "nifty": 1.1, "crude": 0.2, "usdinr": 0.3, "us10y": -0.3, "nasdaq": 0.0, "china_demand": 0.9, "pharma_pricing": 0.0 },
     "Consumer Staples": { "nifty": 0.6, "crude": -0.4, "usdinr": -0.1, "us10y": -0.1, "nasdaq": 0.0, "china_demand": 0.0, "pharma_pricing": 0.0 },
-    "Hospitality": { "nifty": 1.0, "crude": -0.3, "usdinr": 0.1, "us10y": -0.2, "nasdaq": 0.0, "china_demand": 0.0, "pharma_pricing": 0.0 }
+    "Consumer Discretionary": { "nifty": 1.0, "crude": -0.35, "usdinr": 0.0, "us10y": -0.3, "nasdaq": 0.05, "china_demand": 0.0, "pharma_pricing": 0.0 },
+    "Hospitality": { "nifty": 1.0, "crude": -0.3, "usdinr": 0.1, "us10y": -0.2, "nasdaq": 0.0, "china_demand": 0.0, "pharma_pricing": 0.0 },
+    "Telecom": { "nifty": 0.85, "crude": -0.1, "usdinr": -0.15, "us10y": -0.35, "nasdaq": 0.1, "china_demand": 0.0, "pharma_pricing": 0.0 },
+    "Real Estate": { "nifty": 1.15, "crude": -0.2, "usdinr": -0.1, "us10y": -0.65, "nasdaq": 0.0, "china_demand": 0.1, "pharma_pricing": 0.0 }
   },
   "tickers": {
     "HCLTECH": { "nifty": 0.8, "crude": 0.0, "usdinr": 0.85, "us10y": -0.5, "nasdaq": 0.9, "china_demand": 0.1, "pharma_pricing": 0.0 },

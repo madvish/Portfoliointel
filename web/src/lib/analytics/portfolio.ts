@@ -1,6 +1,6 @@
 import type { PriceItem } from "../../types/data";
 import type { Holding, MarketCapBucket } from "../../types/portfolio";
-import { resolveMarketCapBucket } from "../format";
+import { resolveMarketCapBucket, resolveSector } from "../format";
 import { computeXirr, type Cashflow } from "./xirr";
 
 export interface EnrichedHolding {
@@ -146,8 +146,8 @@ export function analyzePortfolio(
     return {
       holding,
       ticker,
-      name: holding.name?.trim() || ticker,
-      sector: holding.sector?.trim() || "Unclassified",
+      name: holding.name?.trim() || priceItem?.name?.trim() || ticker,
+      sector: resolveSector(priceItem, holding.sector),
       marketCapBucket: resolveMarketCapBucket(priceItem, holding.marketCapBucket),
       ltp,
       dayChangePct,

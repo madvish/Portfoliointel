@@ -122,3 +122,15 @@ export function resolveMarketCapBucket(
   if (live && live !== "Unknown") return live;
   return fallbackBucket ?? "Unknown";
 }
+
+/** Prefer live sector from prices.json when known, else fallback to CSV/catalog sector. */
+export function resolveSector(
+  priceItem?: PriceItem | null,
+  fallbackSector?: string | null,
+): string {
+  const live = priceItem?.sector?.trim();
+  if (live && live !== "n/a" && live !== "Unclassified") return live;
+  const fb = fallbackSector?.trim();
+  if (fb && fb !== "n/a") return fb;
+  return "Unclassified";
+}

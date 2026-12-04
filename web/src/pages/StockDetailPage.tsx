@@ -17,6 +17,7 @@ import {
   formatIstTimestamp,
   formatSignedPct,
   resolveMarketCapBucket,
+  resolveSector,
 } from "../lib/format";
 import { lookupNseMeta } from "../lib/metadata/nseCatalog";
 import {
@@ -107,7 +108,8 @@ export function StockDetailPage({
   );
   const meta = lookupNseMeta(ticker);
   const holding = holdings.find((h) => h.ticker.trim().toUpperCase() === ticker);
-  const sector = holding?.sector || meta?.sector || "Unclassified";
+  const sector = resolveSector(priceItem, holding?.sector || meta?.sector);
+  const displayName = meta?.name ?? priceItem?.name ?? null;
   const resolvedMcap = resolveMarketCapBucket(
     priceItem,
     holding?.marketCapBucket ?? meta?.marketCapBucket,
@@ -180,9 +182,9 @@ export function StockDetailPage({
             <span className="rounded-md border border-champagne-600/35 bg-champagne-500/12 px-2.5 py-0.5 font-mono text-xs font-semibold text-champagne-700 dark:border-champagne-500/35 dark:text-champagne-300 num-tabular">
               Conviction {conviction.totalScore}/100
             </span>
-            {meta || mcapCr !== null ? (
+            {displayName || mcapCr !== null || sector !== "Unclassified" ? (
               <span className="text-sm text-[#645d52] dark:text-[#9c968a]">
-                {meta ? `${meta.name} · ` : ""}
+                {displayName ? `${displayName} · ` : ""}
                 {sector} ({resolvedMcap}
                 {mcapCr !== null
                   ? ` · ₹${Math.round(mcapCr).toLocaleString("en-IN")} Cr`

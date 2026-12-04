@@ -104,22 +104,54 @@ def fetch_yf_history(symbol: str, *, period: str = "1y", interval: str = "1d") -
     return with_retries(_call, retries=2, delay_sec=1.0, timeout_sec=20.0)
 
 
-def fetch_yf_market_cap_cr(symbol: str) -> float | None:
-    """Fetch market capitalization in INR Crores from yfinance fast_info, or None on failure."""
-    def _call() -> float | None:
-        fast = yf.Ticker(symbol).fast_info
-        raw = getattr(fast, "market_cap", None)
-        if raw is None and isinstance(fast, dict):
-            raw = fast.get("marketCap") or fast.get("market_cap")
-        val = safe_float(raw)
-        if val is None or val <= 0:
-            return None
-        return round(val / 1e7, 2)
+def fetch_yf_metadata(symbol: str) -> dict[str, Any]:
+    """Fetch market cap (INR Cr), name, and sector/industry from yfinance with bounded timeout."""
+    empty = {"market_cap_cr": None, "name": None, "raw_sector": None, "raw_industry": None}
+
+    def _call() -> dict[str, Any]:
+        ticker_obj = yf.Ticker(symbol)
+        fast = ticker_obj.fast_info
+        raw_mcap = getattr(fast, "market_cap", None)
+        if raw_mcap is None and isinstance(fast, dict):
+            raw_mcap = fast.get("marketCap") or fast.get("market_cap")
+        val = safe_float(raw_mcap)
+        mcap_cr = round(val / 1e7, 2) if (val is not None and val > 0) else None
+
+        name = None
+        raw_sector = None
+        raw_industry = None
+        try:
+            info = ticker_obj.info
+            if isinstance(info, dict):
+                raw_name = info.get("shortName") or info.get("longName")
+                name = str(raw_name).strip() if raw_name else None
+                raw_sec = info.get("sector")
+                raw_sector = str(raw_sec).strip() if raw_sec else None
+                raw_ind = info.get("industry")
+                raw_industry = str(raw_ind).strip() if raw_ind else None
+                if mcap_cr is None:
+                    info_mcap = safe_float(info.get("marketCap"))
+                    if info_mcap is not None and info_mcap > 0:
+                        mcap_cr = round(info_mcap / 1e7, 2)
+        except Exception:  # noqa: BLE001
+            pass
+
+        return {
+            "market_cap_cr": mcap_cr,
+            "name": name,
+            "raw_sector": raw_sector,
+            "raw_industry": raw_industry,
+        }
 
     try:
-        return run_with_timeout(_call, timeout_sec=10.0)
+        return run_with_timeout(_call, timeout_sec=12.0)
     except Exception:  # noqa: BLE001
-        return None
+        return empty
+
+
+def fetch_yf_market_cap_cr(symbol: str) -> float | None:
+    """Fetch market capitalization in INR Crores from yfinance, or None on failure."""
+    return fetch_yf_metadata(symbol).get("market_cap_cr")
 
 
 def fallback_entry(

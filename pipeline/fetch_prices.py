@@ -12,6 +12,7 @@ from pipeline.common import (
     fallback_entry,
     fetch_yf_history,
     fetch_yf_market_cap_cr,
+    fetch_yf_metadata,
     load_json_safe,
     now_ist_iso,
     pct_change,
@@ -38,6 +39,45 @@ def classify_market_cap_bucket(market_cap_cr: float | None) -> str:
     if market_cap_cr >= SMALL_CAP_MIN_CR:
         return "Small"
     return "Micro"
+
+
+_YFINANCE_SECTOR_MAP: dict[str, str] = {
+    "Technology": "IT Services",
+    "Financial Services": "Financials",
+    "Healthcare": "Healthcare",
+    "Energy": "Energy",
+    "Utilities": "Energy",
+    "Consumer Defensive": "Consumer Staples",
+    "Consumer Cyclical": "Consumer Discretionary",
+    "Industrials": "Industrials",
+    "Basic Materials": "Metals",
+    "Communication Services": "Telecom",
+    "Real Estate": "Real Estate",
+}
+
+
+def normalize_sector(
+    raw_sector: str | None,
+    raw_industry: str | None,
+    fallback_sector: str = "Unclassified",
+) -> str:
+    """Map Yahoo Finance sector/industry labels into canonical portfolio sector buckets."""
+    ind = (raw_industry or "").lower()
+    sec = (raw_sector or "").strip()
+
+    if any(k in ind for k in ("auto", "vehicle", "tire", "motor")):
+        return "Auto & Ancillaries"
+    if any(k in ind for k in ("lodging", "resort", "hotel", "restaurant", "hospitality")):
+        return "Hospitality"
+    if any(k in ind for k in ("chemical", "fertilizer", "agricultural input", "agro")):
+        return "Chemicals"
+    if any(k in ind for k in ("steel", "aluminum", "aluminium", "copper", "metal", "mining")):
+        return "Metals"
+    if sec in _YFINANCE_SECTOR_MAP:
+        return _YFINANCE_SECTOR_MAP[sec]
+    if sec:
+        return sec
+    return fallback_sector if fallback_sector not in ("", "n/a") else "Unclassified"
 
 
 def load_watchlist_tickers(config_path: Path | None = None) -> list[dict[str, str]]:
@@ -68,10 +108,19 @@ def load_watchlist_tickers(config_path: Path | None = None) -> list[dict[str, st
     return normalized
 
 
-def _empty_price_item(ticker: str, as_of: str, reason: str) -> dict[str, Any]:
+def _empty_price_item(
+    ticker: str,
+    as_of: str,
+    reason: str,
+    *,
+    name: str | None = None,
+    sector: str = "Unclassified",
+) -> dict[str, Any]:
     return {
         "ticker": ticker,
         "symbol": f"{ticker}.NS",
+        "name": name or ticker,
+        "sector": sector,
         "ltp": None,
         "day_change_pct": None,
         "high_52w": None,
@@ -92,14 +141,28 @@ def build_price_item(
     as_of: str,
     *,
     market_cap_cr: float | None = None,
+    name: str | None = None,
+    sector: str = "Unclassified",
 ) -> dict[str, Any]:
     """Convert 1y OHLCV DataFrame into a typed PriceItem payload."""
     if hist is None or hist.empty or "Close" not in hist.columns:
-        return _empty_price_item(ticker, as_of, "Empty price history returned by yfinance")
+        return _empty_price_item(
+            ticker,
+            as_of,
+            "Empty price history returned by yfinance",
+            name=name,
+            sector=sector,
+        )
 
     clean = hist.dropna(subset=["Close"]).copy()
     if clean.empty:
-        return _empty_price_item(ticker, as_of, "No valid close prices in 1y window")
+        return _empty_price_item(
+            ticker,
+            as_of,
+            "No valid close prices in 1y window",
+            name=name,
+            sector=sector,
+        )
 
     closes = clean["Close"].tolist()
     ltp = safe_float(closes[-1])
@@ -133,6 +196,8 @@ def build_price_item(
     return {
         "ticker": ticker,
         "symbol": f"{ticker}.NS",
+        "name": name or ticker,
+        "sector": sector,
         "ltp": ltp,
         "day_change_pct": day_change_pct,
         "high_52w": high_52w,
@@ -167,14 +232,37 @@ def run_fetch_prices(
     for entry in watchlist:
         ticker = entry["ticker"]
         symbol = f"{ticker}.NS"
+        cfg_name = entry.get("name") or ticker
+        cfg_sector = entry.get("sector") or "n/a"
         try:
             hist = fetch_yf_history(symbol)
-            mcap_cr = fetch_yf_market_cap_cr(symbol)
+            meta = fetch_yf_metadata(symbol)
+            mcap_cr = safe_float(meta.get("market_cap_cr"))
+            if mcap_cr is None:
+                mcap_cr = fetch_yf_market_cap_cr(symbol)
             if mcap_cr is None and isinstance(previous_items.get(ticker), dict):
                 prev_mcap = safe_float(previous_items[ticker].get("market_cap_cr"))
                 if prev_mcap and prev_mcap > 0:
                     mcap_cr = prev_mcap
-            item = build_price_item(ticker, hist, as_of, market_cap_cr=mcap_cr)
+
+            resolved_name = (
+                str(meta.get("name")).strip()
+                if meta.get("name")
+                else (cfg_name if cfg_name != ticker else ticker)
+            )
+            resolved_sector = (
+                cfg_sector
+                if cfg_sector not in ("", "n/a", "Unclassified")
+                else normalize_sector(meta.get("raw_sector"), meta.get("raw_industry"), cfg_sector)
+            )
+            item = build_price_item(
+                ticker,
+                hist,
+                as_of,
+                market_cap_cr=mcap_cr,
+                name=resolved_name,
+                sector=resolved_sector,
+            )
             if item["freshness"] == "fresh":
                 fresh_count += 1
             elif item.get("reason"):

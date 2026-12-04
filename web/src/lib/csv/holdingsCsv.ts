@@ -1,6 +1,6 @@
 import type { PriceItem } from "../../types/data";
 import type { Holding, MarketCapBucket } from "../../types/portfolio";
-import { resolveMarketCapBucket } from "../format";
+import { resolveMarketCapBucket, resolveSector } from "../format";
 import { lookupNseMeta } from "../metadata/nseCatalog";
 
 export type CsvImportMode = "quantity" | "allocation";
@@ -222,9 +222,11 @@ export function parseHoldingsCsv(
     }
 
     const catalog = lookupNseMeta(rawTicker);
-    const sector = rawSector || catalog?.sector || "Unclassified";
+    const livePrice = prices[rawTicker];
+    const sector =
+      rawSector || resolveSector(livePrice, catalog?.sector);
     const marketCapBucket: MarketCapBucket =
-      rawMcap ?? resolveMarketCapBucket(prices[rawTicker], catalog?.marketCapBucket);
+      rawMcap ?? resolveMarketCapBucket(livePrice, catalog?.marketCapBucket);
 
     if (!prices[rawTicker]) {
       warnings.push("Ticker not in prices.json yet (prices will show n/a)");
@@ -251,7 +253,7 @@ export function parseHoldingsCsv(
       const existingIndex = validHoldings.findIndex((h) => h.ticker === rawTicker);
       const holding: Holding = {
         ticker: rawTicker,
-        name: catalog?.name,
+        name: catalog?.name ?? livePrice?.name ?? undefined,
         sector,
         marketCapBucket,
         quantity: derivedQty,

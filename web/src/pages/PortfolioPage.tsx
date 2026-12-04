@@ -8,7 +8,7 @@ import {
   parseHoldingsCsv,
 } from "../lib/csv/holdingsCsv";
 import { fetchDataFile } from "../lib/dataClient";
-import { formatInr, formatSignedPct, resolveMarketCapBucket } from "../lib/format";
+import { formatInr, formatSignedPct, resolveMarketCapBucket, resolveSector } from "../lib/format";
 import { lookupNseMeta } from "../lib/metadata/nseCatalog";
 import { loadCapitalHint, saveCapitalHint } from "../lib/storage/holdings";
 import type { PricesPayload } from "../types/data";
@@ -93,6 +93,7 @@ export function PortfolioPage({
   const [manualQty, setManualQty] = useState("");
   const [manualCost, setManualCost] = useState("");
   const [manualDate, setManualDate] = useState("");
+  const [copiedWatchlist, setCopiedWatchlist] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -183,8 +184,8 @@ export function PortfolioPage({
     const meta = lookupNseMeta(ticker);
     const nextHolding: Holding = {
       ticker,
-      name: meta?.name,
-      sector: meta?.sector ?? "Unclassified",
+      name: meta?.name ?? priceItems[ticker]?.name ?? undefined,
+      sector: resolveSector(priceItems[ticker], meta?.sector),
       marketCapBucket: resolveMarketCapBucket(priceItems[ticker], meta?.marketCapBucket),
       quantity,
       avgCost,
@@ -263,6 +264,38 @@ export function PortfolioPage({
       </div>
 
       {holdings.length > 0 ? <KpiCards summary={summary} numberScale={numberScale} /> : null}
+
+      {summary.unpricedTickers.length > 0 && prices ? (
+        <section className="lux-panel border-champagne-600/35 px-4 py-3 text-xs dark:border-champagne-500/30">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span className="font-mono font-semibold text-champagne-700 dark:text-champagne-300">
+                Unlisted Tickers ({summary.unpricedTickers.length}):{" "}
+              </span>
+              <span className="font-mono text-[#2c2821] dark:text-[#e2ddd2]">
+                {summary.unpricedTickers.join(", ")}
+              </span>
+              <p className="mt-0.5 text-[11px] text-[#645d52] dark:text-[#9c968a]">
+                Add only the ticker symbol(s) to{" "}
+                <code>pipeline/config/watchlist.json</code> and run Data Refresh to auto-fetch live price, sector, ₹ Cr market cap &amp; AMFI category.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                const snippet = summary.unpricedTickers
+                  .map((t) => `    { "ticker": "${t}" }`)
+                  .join(",\n");
+                void navigator.clipboard?.writeText(snippet);
+                setCopiedWatchlist(true);
+              }}
+              className="lux-btn-secondary font-mono text-[11px]"
+            >
+              {copiedWatchlist ? "Copied JSON ✓" : "Copy Watchlist Entries"}
+            </button>
+          </div>
+        </section>
+      ) : null}
 
       {showImport ? (
         <section className="lux-panel space-y-3.5 p-5">

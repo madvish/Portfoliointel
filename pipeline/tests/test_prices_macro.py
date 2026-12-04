@@ -78,6 +78,20 @@ def test_fetch_prices_writes_data_and_isolates_failures(
         "fetch_yf_market_cap_cr",
         lambda sym: 620000.0 if sym == "INFY.NS" else None,
     )
+    monkeypatch.setattr(
+        fetch_prices,
+        "fetch_yf_metadata",
+        lambda sym: (
+            {
+                "market_cap_cr": 620000.0,
+                "name": "Infosys Ltd",
+                "raw_sector": "Technology",
+                "raw_industry": "Information Technology Services",
+            }
+            if sym == "INFY.NS"
+            else {"market_cap_cr": None, "name": None, "raw_sector": None, "raw_industry": None}
+        ),
+    )
 
     payload = fetch_prices.run_fetch_prices(config_path=config_path, data_dir=data_dir)
     assert payload["freshness"] == "fresh"
@@ -90,8 +104,13 @@ def test_fetch_prices_writes_data_and_isolates_failures(
     assert infy["low_52w"] == 1490.0
     assert infy["market_cap_cr"] == 620000.0
     assert infy["market_cap_bucket"] == "Large"
+    assert infy["name"] == "Infosys Ltd"
+    assert infy["sector"] == "IT Services"
     assert infy["freshness"] == "fresh"
 
+    assert fetch_prices.normalize_sector("Consumer Cyclical", "Apparel Retail") == "Consumer Discretionary"
+    assert fetch_prices.normalize_sector("Basic Materials", "Specialty Chemicals") == "Chemicals"
+    assert fetch_prices.normalize_sector("Basic Materials", "Aluminum") == "Metals"
     assert fetch_prices.classify_market_cap_bucket(55000.0) == "Mid"
     assert fetch_prices.classify_market_cap_bucket(20000.0) == "Small"
     assert fetch_prices.classify_market_cap_bucket(1500.0) == "Micro"
