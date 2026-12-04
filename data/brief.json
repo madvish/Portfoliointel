@@ -1,24 +1,15 @@
 {
-  "source": "deterministic-template",
-  "as_of": "2026-12-04T13:01:50+05:30",
+  "source": "llm:groq",
+  "as_of": "2026-12-04T13:09:29+05:30",
   "freshness": "fresh",
-  "generated_by": "template",
-  "provider": "none",
-  "model": "deterministic-template",
-  "macro_summary": "Known market backdrop: Nifty 50 at 25697.2 (+0.19% 1D); India VIX at 15.31 (+0.00% 1D); US 10Y at 5.08 (+0.00% 1D); Brent at 89.57 (-3.63% 1D); USD/INR at 92.97 (-0.02% 1D). Inference: near-term positioning should stay anchored to earnings-revising stocks rather than macro beta alone, given limited cross-asset visibility.",
+  "generated_by": "llm",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "macro_summary": "Nifty 50 up 0.15% today (7.88% m/m) and Sensex up 0.49% (8.92% m/m). India VIX flat. US Dollar Index rose 0.14% (3.63% m/m) and 10Y yield up 2.63% m/m. Brent fell 3.78% (5.49% m/m), gold down 2.8% (10.01% m/m). USD/INR slipped 0.01% (1.63% m/m).",
   "holdings_impact": [
     {
-      "ticker": "HDFCBANK",
-      "note": "Known: results headline (sentiment +0.00). Inference: Potentially material to forward estimates pending unit-economics check.",
-      "news_ids": [
-        "80540d956ce0",
-        "02d366fdc84d",
-        "0607230b64ab"
-      ]
-    },
-    {
       "ticker": "PIIND",
-      "note": "Known: regulatory headline (sentiment +0.00). Inference: Potentially material to forward estimates pending unit-economics check.",
+      "note": "PIIND trades at ₹1623.1, down 1.42% today. FIIs trimmed 19 midcap holdings; company opens physical share re‑lodgement window. Implied upside 36.45%.",
       "news_ids": [
         "f1b106a93b4e",
         "42585f3a0656",
@@ -26,59 +17,103 @@
       ]
     },
     {
-      "ticker": "BHEL",
-      "note": "Known: guidance headline (sentiment +0.00). Inference: Potentially material to forward estimates pending unit-economics check.",
+      "ticker": "HDFCBANK",
+      "note": "Retail holdings strong; CFO transition; Rs 280 cr loan win; shares up 0.22% (day +0.63%); 11.1% upside (ids: 80540d956ce0, 02d366fdc84d, 0607230b64ab, 4de3272ff7a6)",
       "news_ids": [
-        "5b52dff9d229",
-        "a2a1053ccadb"
-      ]
-    },
-    {
-      "ticker": "NTPC",
-      "note": "Known: guidance headline (sentiment +0.00). Inference: Potentially material to forward estimates pending unit-economics check.",
-      "news_ids": [
-        "05f69df5b788",
-        "4f8c5fb7c299"
-      ]
-    },
-    {
-      "ticker": "EICHERMOT",
-      "note": "Known: results headline (sentiment +0.00). Inference: Potentially material to forward estimates pending unit-economics check.",
-      "news_ids": [
-        "a83ab3ae742c"
+        "80540d956ce0",
+        "02d366fdc84d",
+        "0607230b64ab",
+        "4de3272ff7a6"
       ]
     },
     {
       "ticker": "KOTAKBANK",
-      "note": "Known: management headline (sentiment -0.40). Inference: Low immediate earnings materiality; monitor for follow-through.",
+      "note": "Kotak Bank up 2.4% to 529.95; Group General Counsel resignation noted (negative sentiment). Implied upside -5.1% suggests valuation pressure.",
       "news_ids": [
         "f87394b91719"
       ]
     },
     {
       "ticker": "COALINDIA",
-      "note": "Known: guidance headline (sentiment +0.25). Inference: Potentially material to forward estimates pending unit-economics check.",
+      "note": "COALINDIA shares at ₹388.2, down 0.59% intraday. Guidance indicates modest power sector supply growth into FY27 (sentiment +0.25). Implied upside 17.3% suggests valuation headroom; guidance impact modest. Uncertainty remains on execution.",
       "news_ids": [
         "d2b5d34f0b0a"
       ]
     },
     {
+      "ticker": "NTPC",
+      "note": "Analyst forecasts and Eskom services agreement indicate growth potential – positive valuation impact, moderate uncertainty.",
+      "news_ids": [
+        "05f69df5b788",
+        "4f8c5fb7c299"
+      ]
+    },
+    {
+      "ticker": "BHEL",
+      "note": "Analyst forecasts neutral; special share‑transfer window may affect share structure – limited earnings impact, moderate uncertainty.",
+      "news_ids": [
+        "5b52dff9d229",
+        "a2a1053ccadb"
+      ]
+    },
+    {
+      "ticker": "LT",
+      "note": "Analyst predictions released; no clear guidance – neutral to valuation, high uncertainty.",
+      "news_ids": [
+        "66a19150db47"
+      ]
+    },
+    {
+      "ticker": "FORCEMOT",
+      "note": "2027 price‑target forecast published; no immediate earnings change – neutral, uncertainty on accuracy.",
+      "news_ids": [
+        "23cf8b1410ef"
+      ]
+    },
+    {
+      "ticker": "SUNPHARMA",
+      "note": "Postal ballot notice issued; regulatory timing risk – minor impact, uncertainty on outcome.",
+      "news_ids": [
+        "8e17a8734903"
+      ]
+    },
+    {
+      "ticker": "LUPIN",
+      "note": "US FDA approval for Sitagliptin launch could lift sales – positive earnings impact, low uncertainty.",
+      "news_ids": [
+        "33d1d5e768b0"
+      ]
+    },
+    {
       "ticker": "BANKBARODA",
-      "note": "Known: regulatory headline (sentiment +0.00). Inference: Potentially material to forward estimates pending unit-economics check.",
+      "note": "December strike notice may disrupt branch services – operational risk, moderate uncertainty.",
       "news_ids": [
         "f30d881e3a3a"
+      ]
+    },
+    {
+      "ticker": "EICHERMOT",
+      "note": "Eicher Motors shares flat (+0.06%) at 8,105; Q4 2026 earnings call released, neutral sentiment. Forecast tier T2 implies 5.4% upside, modest material impact pending detailed results.",
+      "news_ids": [
+        "a83ab3ae742c"
+      ]
+    },
+    {
+      "ticker": "BEL",
+      "note": "Share‑price snapshot posted; no substantive news – no material impact, low uncertainty.",
+      "news_ids": [
+        "0eb3997dfa5e"
       ]
     }
   ],
   "risks": [
-    "PIIND: regulatory risk flagged in [f1b106a93b4e] (sentiment 0.0).",
-    "KOTAKBANK: management risk flagged in [f87394b91719] (sentiment -0.4).",
-    "HDFCBANK: regulatory risk flagged in [0607230b64ab] (sentiment 0.0).",
-    "BANKBARODA: regulatory risk flagged in [f30d881e3a3a] (sentiment 0.0)."
+    "Rising US 10Y yields may pressure Indian equity valuations.",
+    "Falling oil and gold prices could affect energy and commodity‑linked stocks.",
+    "Domestic regulatory actions (e.g., strikes, ballot notices) pose operational risks."
   ],
   "watchlist_actions": [
-    "PIIND: T2 implied upside +36.78% vs LTP 1619.1; validate variant view and catalyst before sizing.",
-    "NATIONALUM: T2 implied upside +32.14% vs LTP 293.85; validate variant view and catalyst before sizing.",
-    "ONGC: T2 implied upside +29.60% vs LTP 221.5; validate variant view and catalyst before sizing."
+    "Add LUPIN to watchlist after FDA approval.",
+    "Monitor PIIND for liquidity and FII sentiment shifts.",
+    "Observe KOTAKBANK governance after counsel resignation."
   ]
 }

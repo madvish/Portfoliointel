@@ -1,6 +1,62 @@
 {
-  "source": "deterministic-template",
-  "as_of": "2026-12-04T13:01:50+05:30",
+  "source": "llm:groq",
+  "as_of": "2026-12-04T13:09:29+05:30",
   "freshness": "fresh",
-  "entries": {}
+  "entries": {
+    "PIIND": {
+      "news_hash": "f28da82a08e8828a",
+      "note": "PIIND trades at ₹1623.1, down 1.42% today. FIIs trimmed 19 midcap holdings; company opens physical share re‑lodgement window. Implied upside 36.45%.",
+      "news_ids": [
+        "f1b106a93b4e",
+        "42585f3a0656",
+        "a3f5b64371fa"
+      ],
+      "as_of": "2026-12-04T13:09:29+05:30",
+      "provider": "groq-fast",
+      "model": "openai/gpt-oss-20b"
+    },
+    "HDFCBANK": {
+      "news_hash": "36838ee1792f791d",
+      "note": "Retail holdings strong; CFO transition; Rs 280 cr loan win; shares up 0.22% (day +0.63%); 11.1% upside (ids: 80540d956ce0, 02d366fdc84d, 0607230b64ab, 4de3272ff7a6)",
+      "news_ids": [
+        "80540d956ce0",
+        "02d366fdc84d",
+        "0607230b64ab",
+        "4de3272ff7a6"
+      ],
+      "as_of": "2026-12-04T13:09:29+05:30",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b"
+    },
+    "EICHERMOT": {
+      "news_hash": "27ad9cbdd4aaf3c6",
+      "note": "Eicher Motors shares flat (+0.06%) at 8,105; Q4 2026 earnings call released, neutral sentiment. Forecast tier T2 implies 5.4% upside, modest material impact pending detailed results.",
+      "news_ids": [
+        "a83ab3ae742c"
+      ],
+      "as_of": "2026-12-04T13:09:29+05:30",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b"
+    },
+    "KOTAKBANK": {
+      "news_hash": "e246693a9971b83b",
+      "note": "Kotak Bank up 2.4% to 529.95; Group General Counsel resignation noted (negative sentiment). Implied upside -5.1% suggests valuation pressure.",
+      "news_ids": [
+        "f87394b91719"
+      ],
+      "as_of": "2026-12-04T13:09:29+05:30",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b"
+    },
+    "COALINDIA": {
+      "news_hash": "5067bf4bd99d0dd3",
+      "note": "COALINDIA shares at ₹388.2, down 0.59% intraday. Guidance indicates modest power sector supply growth into FY27 (sentiment +0.25). Implied upside 17.3% suggests valuation headroom; guidance impact modest. Uncertainty remains on execution.",
+      "news_ids": [
+        "d2b5d34f0b0a"
+      ],
+      "as_of": "2026-12-04T13:09:29+05:30",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b"
+    }
+  }
 }
