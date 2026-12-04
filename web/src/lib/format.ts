@@ -134,3 +134,36 @@ export function resolveSector(
   if (fb && fb !== "n/a") return fb;
   return "Unclassified";
 }
+
+export interface HhiDescriptor {
+  effectiveStocks: number | null;
+  bandLabel: string | null;
+  rangesText: string;
+}
+
+export const HHI_RANGES_TEXT = "<1k diverse · 1k–1.8k balanced · >2.5k conc.";
+
+/** Derive effective number of stocks (10,000 / HHI) and institutional concentration band. */
+export function describeHhi(hhi: number | null | undefined): HhiDescriptor {
+  if (hhi === null || hhi === undefined || !Number.isFinite(hhi) || hhi <= 0) {
+    return {
+      effectiveStocks: null,
+      bandLabel: null,
+      rangesText: HHI_RANGES_TEXT,
+    };
+  }
+  const effectiveStocks = Number((10_000 / hhi).toFixed(1));
+  let bandLabel = "Concentrated";
+  if (hhi < 1000) {
+    bandLabel = "Diversified";
+  } else if (hhi <= 1800) {
+    bandLabel = "Balanced";
+  } else if (hhi <= 2500) {
+    bandLabel = "Moderate conc.";
+  }
+  return {
+    effectiveStocks,
+    bandLabel,
+    rangesText: HHI_RANGES_TEXT,
+  };
+}

@@ -16,7 +16,7 @@ import {
 } from "../lib/analytics/consolidation";
 import { analyzePortfolio } from "../lib/analytics/portfolio";
 import { fetchDataFile } from "../lib/dataClient";
-import { canRenderCanvas, formatSignedPct } from "../lib/format";
+import { canRenderCanvas, describeHhi, formatSignedPct } from "../lib/format";
 import {
   loadConsolidationDecisions,
   loadTargetCount,
@@ -308,6 +308,22 @@ export function ConsolidationPage({
                   {analysis.after.hhi !== null ? Math.round(analysis.after.hhi) : "n/a"}
                 </span>
               </div>
+              {(() => {
+                const beforeHhi = describeHhi(analysis.before.hhi);
+                const afterHhi = describeHhi(analysis.after.hhi);
+                return (
+                  <>
+                    <div className="mt-1 text-[11px] font-normal text-slate-500 dark:text-[#A0AEC0] num-tabular">
+                      {beforeHhi.effectiveStocks !== null && afterHhi.effectiveStocks !== null
+                        ? `~${beforeHhi.effectiveStocks} → ~${afterHhi.effectiveStocks} eff. stocks`
+                        : "Effective stocks: n/a"}
+                    </div>
+                    <div className="mt-0.5 text-[10px] font-normal leading-tight text-slate-400 dark:text-[#A0AEC0]/75">
+                      {afterHhi.rangesText}
+                    </div>
+                  </>
+                );
+              })()}
             </div>
 
             <div className="saas-card p-4">

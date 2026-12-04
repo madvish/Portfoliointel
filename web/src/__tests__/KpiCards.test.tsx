@@ -41,6 +41,8 @@ describe("KpiCards", () => {
     expect(dayCard?.className).not.toContain("#10251F");
     expect(screen.getByText("+1.21%").className).toContain("dark:text-[#20C997]");
     expect(screen.getByText("+25.00%").className).toContain("dark:text-[#20C997]");
+    expect(screen.getByText(/HHI: 2,200 · ~4\.5 eff\. stocks/i)).toBeInTheDocument();
+    expect(screen.getByText(/<1k diverse · 1k–1\.8k balanced · >2\.5k conc\./i)).toBeInTheDocument();
   });
 
   it("does not tint portfolio card backgrounds red when day change is negative", () => {

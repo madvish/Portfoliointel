@@ -1,5 +1,5 @@
 import type { PortfolioSummary } from "../lib/analytics/portfolio";
-import { formatInr, formatSignedPct } from "../lib/format";
+import { describeHhi, formatInr, formatSignedPct } from "../lib/format";
 import { performanceTextClass } from "../lib/sentimentTheme";
 import type { NumberScale } from "../types/portfolio";
 
@@ -15,6 +15,7 @@ interface KpiCardDescriptor {
   secondaryText: string;
   secondaryClass?: string;
   secondaryTitle?: string;
+  captionText?: string;
 }
 
 export function KpiCards({ summary, numberScale }: KpiCardsProps) {
@@ -25,6 +26,7 @@ export function KpiCards({ summary, numberScale }: KpiCardsProps) {
 
   const dayTone = performanceTextClass(summary.dayChangePct);
   const pnlTone = performanceTextClass(summary.totalPnlPct ?? summary.totalPnl);
+  const hhiInfo = describeHhi(summary.hhi);
 
   const cards: KpiCardDescriptor[] = [
     {
@@ -58,9 +60,14 @@ export function KpiCards({ summary, numberScale }: KpiCardsProps) {
           ? `Top 5: ${summary.top5ConcentrationPct.toFixed(1)}%`
           : "n/a",
       secondaryText:
-        summary.hhi !== null
-          ? `HHI: ${Math.round(summary.hhi).toLocaleString("en-IN")}`
+        summary.hhi !== null && hhiInfo.effectiveStocks !== null
+          ? `HHI: ${Math.round(summary.hhi).toLocaleString("en-IN")} · ~${hhiInfo.effectiveStocks} eff. stocks`
           : "HHI: n/a",
+      secondaryTitle:
+        hhiInfo.bandLabel
+          ? `${hhiInfo.bandLabel} · Effective bets = 10,000 / HHI · ${hhiInfo.rangesText}`
+          : hhiInfo.rangesText,
+      captionText: hhiInfo.rangesText,
     },
   ];
 
@@ -92,6 +99,11 @@ export function KpiCards({ summary, numberScale }: KpiCardsProps) {
           >
             {card.secondaryText}
           </div>
+          {card.captionText ? (
+            <div className="mt-1 text-[10px] font-normal leading-tight text-slate-400 dark:text-[#A0AEC0]/75 num-tabular">
+              {card.captionText}
+            </div>
+          ) : null}
         </div>
       ))}
     </section>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatInr, formatIstTimestamp, isStale } from "../lib/format";
+import { describeHhi, formatInr, formatIstTimestamp, isStale } from "../lib/format";
 
 describe("isStale", () => {
   const now = Date.parse("2026-12-03T16:00:00+05:30");
@@ -42,5 +42,18 @@ describe("formatIstTimestamp", () => {
 
   it("handles missing timestamp gracefully", () => {
     expect(formatIstTimestamp(null)).toBe("n/a (missing timestamp)");
+  });
+});
+
+describe("describeHhi", () => {
+  it("computes effective stock count and concentration band", () => {
+    expect(describeHhi(500)).toEqual({
+      effectiveStocks: 20,
+      bandLabel: "Diversified",
+      rangesText: "<1k diverse · 1k–1.8k balanced · >2.5k conc.",
+    });
+    expect(describeHhi(2000).effectiveStocks).toBe(5);
+    expect(describeHhi(2000).bandLabel).toBe("Moderate conc.");
+    expect(describeHhi(null).effectiveStocks).toBeNull();
   });
 });
