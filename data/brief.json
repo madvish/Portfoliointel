@@ -1,11 +1,11 @@
 {
   "source": "deterministic-template",
-  "as_of": "2026-12-04T12:55:38+05:30",
+  "as_of": "2026-12-04T13:01:50+05:30",
   "freshness": "fresh",
   "generated_by": "template",
   "provider": "none",
   "model": "deterministic-template",
-  "macro_summary": "Known market backdrop: Nifty 50 at 25690.3 (+0.16% 1D); India VIX at 15.3 (-0.07% 1D); US 10Y at 5.08 (+0.00% 1D); Brent at 89.83 (-3.35% 1D); USD/INR at 92.98 (-0.01% 1D). Inference: near-term positioning should stay anchored to earnings-revising stocks rather than macro beta alone, given limited cross-asset visibility.",
+  "macro_summary": "Known market backdrop: Nifty 50 at 25697.2 (+0.19% 1D); India VIX at 15.31 (+0.00% 1D); US 10Y at 5.08 (+0.00% 1D); Brent at 89.57 (-3.63% 1D); USD/INR at 92.97 (-0.02% 1D). Inference: near-term positioning should stay anchored to earnings-revising stocks rather than macro beta alone, given limited cross-asset visibility.",
   "holdings_impact": [
     {
       "ticker": "HDFCBANK",
@@ -77,8 +77,8 @@
     "BANKBARODA: regulatory risk flagged in [f30d881e3a3a] (sentiment 0.0)."
   ],
   "watchlist_actions": [
-    "TMPV: T3 implied upside +1616.95% vs LTP 256.45; validate variant view and catalyst before sizing.",
-    "FORCEMOT: T3 implied upside +146.04% vs LTP 23000.0; validate variant view and catalyst before sizing.",
-    "MOTHERSON: T3 implied upside +144.78% vs LTP 164.17; validate variant view and catalyst before sizing."
+    "PIIND: T2 implied upside +36.78% vs LTP 1619.1; validate variant view and catalyst before sizing.",
+    "NATIONALUM: T2 implied upside +32.14% vs LTP 293.85; validate variant view and catalyst before sizing.",
+    "ONGC: T2 implied upside +29.60% vs LTP 221.5; validate variant view and catalyst before sizing."
   ]
 }

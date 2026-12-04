@@ -1,38 +1,38 @@
 {
   "source": "pipeline",
-  "as_of": "2026-12-04T12:55:38+05:30",
+  "as_of": "2026-12-04T13:01:53+05:30",
   "freshness": "fresh",
   "datasets": {
     "prices": {
       "source": "yfinance",
-      "as_of": "2026-12-04T12:55:05+05:30",
+      "as_of": "2026-12-04T13:01:17+05:30",
       "freshness": "fresh",
       "count": 28
     },
     "macro": {
       "source": "yfinance",
-      "as_of": "2026-12-04T12:55:10+05:30",
+      "as_of": "2026-12-04T13:01:23+05:30",
       "freshness": "fresh",
       "count": 10
     },
     "news": {
       "source": "rss-aggregator",
-      "as_of": "2026-12-04T12:55:12+05:30",
+      "as_of": "2026-12-04T13:01:25+05:30",
       "freshness": "fresh",
       "count": 191
     },
     "forecasts": {
       "source": "forecast-engine-t1-t2-t3",
-      "as_of": "2026-12-04T12:55:24+05:30",
+      "as_of": "2026-12-04T13:01:46+05:30",
       "freshness": "fresh",
       "count": 28
     },
     "brief": {
       "source": "deterministic-template",
-      "as_of": "2026-12-04T12:55:38+05:30",
+      "as_of": "2026-12-04T13:01:50+05:30",
       "freshness": "fresh",
       "count": 8,
-      "reason": "generated_by=template (deterministic-template) | groq: GROQ_API_KEY unset; groq-fast: GROQ_API_KEY unset; openrouter-free: OPENROUTER_API_KEY unset"
+      "reason": "generated_by=template (deterministic-template) | groq: HTTP 404 The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.; groq-fast: HTTP 404 The model `llama-3.1-8b-instant` does not exist or you do not have access to it.; openrouter-free: OPENROUTER_API_KEY unset"
     }
   }
 }

@@ -1,16 +1,16 @@
 {
   "source": "yfinance",
-  "as_of": "2026-12-04T12:55:05+05:30",
+  "as_of": "2026-12-04T13:01:17+05:30",
   "freshness": "fresh",
   "items": {
     "BEL": {
       "ticker": "BEL",
       "symbol": "BEL.NS",
-      "ltp": 419.0,
-      "day_change_pct": -1.23,
+      "ltp": 419.4,
+      "day_change_pct": -1.13,
       "high_52w": 473.45,
       "low_52w": 354.55,
-      "avg_turnover_cr_20d": 447.93,
+      "avg_turnover_cr_20d": 448.03,
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -998,11 +998,11 @@
         },
         {
           "date": "2026-12-04",
-          "close": 419.0
+          "close": 419.4
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T12:55:05+05:30",
+      "as_of": "2026-12-04T13:01:17+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -1013,7 +1013,7 @@
       "day_change_pct": 1.21,
       "high_52w": 26450.0,
       "low_52w": 16184.0,
-      "avg_turnover_cr_20d": 208.6,
+      "avg_turnover_cr_20d": 208.64,
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -2001,15 +2001,15 @@
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T12:55:05+05:30",
+      "as_of": "2026-12-04T13:01:17+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "GRANULES": {
       "ticker": "GRANULES",
       "symbol": "GRANULES.NS",
-      "ltp": 823.65,
-      "day_change_pct": -0.63,
+      "ltp": 823.15,
+      "day_change_pct": -0.69,
       "high_52w": 923.65,
       "low_52w": 531.8,
       "avg_turnover_cr_20d": 144.91,
@@ -2996,22 +2996,22 @@
         },
         {
           "date": "2026-12-04",
-          "close": 823.65
+          "close": 823.15
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T12:55:05+05:30",
+      "as_of": "2026-12-04T13:01:17+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "CHOLAFIN": {
       "ticker": "CHOLAFIN",
       "symbol": "CHOLAFIN.NS",
-      "ltp": 1742.4,
-      "day_change_pct": -1.84,
+      "ltp": 1747.2,
+      "day_change_pct": -1.57,
       "high_52w": 1952.5,
       "low_52w": 1299.4,
-      "avg_turnover_cr_20d": 298.85,
+      "avg_turnover_cr_20d": 299.04,
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -3999,22 +3999,22 @@
         },
         {
           "date": "2026-12-04",
-          "close": 1742.4
+          "close": 1747.2
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T12:55:05+05:30",
+      "as_of": "2026-12-04T13:01:17+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "BHEL": {
       "ticker": "BHEL",
       "symbol": "BHEL.NS",
-      "ltp": 431.9,
-      "day_change_pct": -3.12,
+      "ltp": 431.7,
+      "day_change_pct": -3.16,
       "high_52w": 464.0,
       "low_52w": 239.17,
-      "avg_turnover_cr_20d": 359.72,
+      "avg_turnover_cr_20d": 359.79,
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -5002,22 +5002,22 @@
         },
         {
           "date": "2026-12-04",
-          "close": 431.9
+          "close": 431.7
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T12:55:05+05:30",
+      "as_of": "2026-12-04T13:01:17+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "SBIN": {
       "ticker": "SBIN",
       "symbol": "SBIN.NS",
-      "ltp": 1125.6,
-      "day_change_pct": 0.86,
+      "ltp": 1124.7,
+      "day_change_pct": 0.78,
       "high_52w": 1234.7,
       "low_52w": 933.9,
-      "avg_turnover_cr_20d": 1870.39,
+      "avg_turnover_cr_20d": 1870.76,
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -6005,22 +6005,22 @@
         },
         {
           "date": "2026-12-04",
-          "close": 1125.6
+          "close": 1124.7
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T12:55:05+05:30",
+      "as_of": "2026-12-04T13:01:17+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "EICHERMOT": {
       "ticker": "EICHERMOT",
       "symbol": "EICHERMOT.NS",
-      "ltp": 8102.0,
-      "day_change_pct": 0.02,
+      "ltp": 8095.5,
+      "day_change_pct": -0.06,
       "high_52w": 8360.0,
       "low_52w": 6442.0,
-      "avg_turnover_cr_20d": 566.8,
+      "avg_turnover_cr_20d": 566.89,
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -7004,22 +7004,22 @@
         },
         {
           "date": "2026-12-04",
-          "close": 8102.0
+          "close": 8095.5
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T12:55:05+05:30",
+      "as_of": "2026-12-04T13:01:17+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "ICICIBANK": {
       "ticker": "ICICIBANK",
       "symbol": "ICICIBANK.NS",
-      "ltp": 1660.0,
-      "day_change_pct": 1.03,
+      "ltp": 1661.3,
+      "day_change_pct": 1.11,
       "high_52w": 1685.1,
       "low_52w": 1187.6,
-      "avg_turnover_cr_20d": 2962.04,
+      "avg_turnover_cr_20d": 2963.24,
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -8007,22 +8007,22 @@
         },
         {
           "date": "2026-12-04",
-          "close": 1660.0
+          "close": 1661.3
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T12:55:05+05:30",
+      "as_of": "2026-12-04T13:01:17+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "LT": {
       "ticker": "LT",
       "symbol": "LT.NS",
-      "ltp": 4120.7,
-      "day_change_pct": -0.23,
+      "ltp": 4120.0,
+      "day_change_pct": -0.24,
       "high_52w": 4440.0,
       "low_52w": 3288.1,
-      "avg_turnover_cr_20d": 811.82,
+      "avg_turnover_cr_20d": 811.95,
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -9010,22 +9010,22 @@
         },
         {
           "date": "2026-12-04",
-          "close": 4120.7
+          "close": 4120.0
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T12:55:05+05:30",
+      "as_of": "2026-12-04T13:01:17+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "BANKBARODA": {
       "ticker": "BANKBARODA",
       "symbol": "BANKBARODA.NS",
-      "ltp": 284.15,
-      "day_change_pct": 2.23,
+      "ltp": 283.85,
+      "day_change_pct": 2.12,
       "high_52w": 325.5,
       "low_52w": 223.82,
-      "avg_turnover_cr_20d": 415.89,
+      "avg_turnover_cr_20d": 415.98,
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -10009,11 +10009,11 @@
         },
         {
           "date": "2026-12-04",
-          "close": 284.15
+          "close": 283.85
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T12:55:05+05:30",
+      "as_of": "2026-12-04T13:01:17+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -10024,7 +10024,7 @@
       "day_change_pct": -0.48,
       "high_52w": 2046.9,
       "low_52w": 1583.7,
-      "avg_turnover_cr_20d": 415.71,
+      "avg_turnover_cr_20d": 415.8,
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -11016,18 +11016,18 @@
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T12:55:05+05:30",
+      "as_of": "2026-12-04T13:01:17+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "ONGC": {
       "ticker": "ONGC",
       "symbol": "ONGC.NS",
-      "ltp": 221.13,
-      "day_change_pct": -1.03,
+      "ltp": 221.5,
+      "day_change_pct": -0.87,
       "high_52w": 307.5,
       "low_52w": 218.53,
-      "avg_turnover_cr_20d": 320.28,
+      "avg_turnover_cr_20d": 320.41,
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -12015,22 +12015,22 @@
         },
         {
           "date": "2026-12-04",
-          "close": 221.13
+          "close": 221.5
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T12:55:05+05:30",
+      "as_of": "2026-12-04T13:01:17+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "HDFCBANK": {
       "ticker": "HDFCBANK",
       "symbol": "HDFCBANK.NS",
-      "ltp": 867.0,
-      "day_change_pct": 0.58,
+      "ltp": 867.85,
+      "day_change_pct": 0.68,
       "high_52w": 1008.0,
       "low_52w": 669.2,
-      "avg_turnover_cr_20d": 3531.6,
+      "avg_turnover_cr_20d": 3533.04,
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -13018,22 +13018,22 @@
         },
         {
           "date": "2026-12-04",
-          "close": 867.0
+          "close": 867.85
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T12:55:05+05:30",
+      "as_of": "2026-12-04T13:01:17+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "TMCV": {
       "ticker": "TMCV",
       "symbol": "TMCV.NS",
-      "ltp": 419.7,
-      "day_change_pct": 1.63,
+      "ltp": 419.65,
+      "day_change_pct": 1.62,
       "high_52w": 509.0,
       "low_52w": 349.35,
-      "avg_turnover_cr_20d": 379.43,
+      "avg_turnover_cr_20d": 379.56,
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -14021,22 +14021,22 @@
         },
         {
           "date": "2026-12-04",
-          "close": 419.7
+          "close": 419.65
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T12:55:05+05:30",
+      "as_of": "2026-12-04T13:01:17+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "MOTHERSON": {
       "ticker": "MOTHERSON",
       "symbol": "MOTHERSON.NS",
-      "ltp": 164.17,
-      "day_change_pct": -1.81,
+      "ltp": 164.22,
+      "day_change_pct": -1.78,
       "high_52w": 173.27,
       "low_52w": 102.82,
-      "avg_turnover_cr_20d": 360.66,
+      "avg_turnover_cr_20d": 360.82,
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -15024,22 +15024,22 @@
         },
         {
           "date": "2026-12-04",
-          "close": 164.17
+          "close": 164.22
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T12:55:05+05:30",
+      "as_of": "2026-12-04T13:01:17+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "NATIONALUM": {
       "ticker": "NATIONALUM",
       "symbol": "NATIONALUM.NS",
-      "ltp": 294.25,
-      "day_change_pct": -2.81,
+      "ltp": 293.85,
+      "day_change_pct": -2.94,
       "high_52w": 445.15,
       "low_52w": 259.3,
-      "avg_turnover_cr_20d": 215.66,
+      "avg_turnover_cr_20d": 215.7,
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -16027,22 +16027,22 @@
         },
         {
           "date": "2026-12-04",
-          "close": 294.25
+          "close": 293.85
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T12:55:05+05:30",
+      "as_of": "2026-12-04T13:01:17+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "NTPC": {
       "ticker": "NTPC",
       "symbol": "NTPC.NS",
-      "ltp": 322.75,
-      "day_change_pct": -1.09,
+      "ltp": 322.85,
+      "day_change_pct": -1.06,
       "high_52w": 414.4,
       "low_52w": 292.05,
-      "avg_turnover_cr_20d": 324.25,
+      "avg_turnover_cr_20d": 324.46,
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -17030,22 +17030,22 @@
         },
         {
           "date": "2026-12-04",
-          "close": 322.75
+          "close": 322.85
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T12:55:05+05:30",
+      "as_of": "2026-12-04T13:01:17+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "COALINDIA": {
       "ticker": "COALINDIA",
       "symbol": "COALINDIA.NS",
-      "ltp": 388.2,
-      "day_change_pct": -0.59,
+      "ltp": 388.45,
+      "day_change_pct": -0.52,
       "high_52w": 491.25,
       "low_52w": 373.35,
-      "avg_turnover_cr_20d": 371.86,
+      "avg_turnover_cr_20d": 371.92,
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -18033,22 +18033,22 @@
         },
         {
           "date": "2026-12-04",
-          "close": 388.2
+          "close": 388.45
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T12:55:05+05:30",
+      "as_of": "2026-12-04T13:01:17+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "TATAPOWER": {
       "ticker": "TATAPOWER",
       "symbol": "TATAPOWER.NS",
-      "ltp": 322.25,
-      "day_change_pct": -1.45,
+      "ltp": 322.6,
+      "day_change_pct": -1.35,
       "high_52w": 464.9,
       "low_52w": 319.1,
-      "avg_turnover_cr_20d": 290.05,
+      "avg_turnover_cr_20d": 290.09,
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -19036,22 +19036,22 @@
         },
         {
           "date": "2026-12-04",
-          "close": 322.25
+          "close": 322.6
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T12:55:05+05:30",
+      "as_of": "2026-12-04T13:01:17+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "TMPV": {
       "ticker": "TMPV",
       "symbol": "TMPV.NS",
-      "ltp": 256.45,
-      "day_change_pct": -1.4,
+      "ltp": 256.8,
+      "day_change_pct": -1.27,
       "high_52w": 408.0,
       "low_52w": 251.5,
-      "avg_turnover_cr_20d": 359.49,
+      "avg_turnover_cr_20d": 359.54,
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -20039,22 +20039,22 @@
         },
         {
           "date": "2026-12-04",
-          "close": 256.45
+          "close": 256.8
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T12:55:05+05:30",
+      "as_of": "2026-12-04T13:01:17+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "HCLTECH": {
       "ticker": "HCLTECH",
       "symbol": "HCLTECH.NS",
-      "ltp": 1421.8,
-      "day_change_pct": 3.14,
+      "ltp": 1419.9,
+      "day_change_pct": 3.0,
       "high_52w": 1780.1,
       "low_52w": 1030.0,
-      "avg_turnover_cr_20d": 451.08,
+      "avg_turnover_cr_20d": 451.35,
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -21042,22 +21042,22 @@
         },
         {
           "date": "2026-12-04",
-          "close": 1421.8
+          "close": 1419.9
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T12:55:05+05:30",
+      "as_of": "2026-12-04T13:01:17+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "LUPIN": {
       "ticker": "LUPIN",
       "symbol": "LUPIN.NS",
-      "ltp": 2092.0,
-      "day_change_pct": -1.12,
+      "ltp": 2091.3,
+      "day_change_pct": -1.16,
       "high_52w": 2529.5,
       "low_52w": 1892.9,
-      "avg_turnover_cr_20d": 175.54,
+      "avg_turnover_cr_20d": 175.58,
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -22045,22 +22045,22 @@
         },
         {
           "date": "2026-12-04",
-          "close": 2092.0
+          "close": 2091.3
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T12:55:05+05:30",
+      "as_of": "2026-12-04T13:01:17+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "HINDUNILVR": {
       "ticker": "HINDUNILVR",
       "symbol": "HINDUNILVR.NS",
-      "ltp": 2207.9,
-      "day_change_pct": 1.87,
+      "ltp": 2209.1,
+      "day_change_pct": 1.92,
       "high_52w": 2483.0,
       "low_52w": 1758.2,
-      "avg_turnover_cr_20d": 423.47,
+      "avg_turnover_cr_20d": 423.63,
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -23048,22 +23048,22 @@
         },
         {
           "date": "2026-12-04",
-          "close": 2207.9
+          "close": 2209.1
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T12:55:05+05:30",
+      "as_of": "2026-12-04T13:01:17+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "KOTAKBANK": {
       "ticker": "KOTAKBANK",
       "symbol": "KOTAKBANK.NS",
-      "ltp": 530.5,
-      "day_change_pct": 2.54,
+      "ltp": 530.75,
+      "day_change_pct": 2.59,
       "high_52w": 537.05,
       "low_52w": 345.5,
-      "avg_turnover_cr_20d": 915.45,
+      "avg_turnover_cr_20d": 916.24,
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -24051,22 +24051,22 @@
         },
         {
           "date": "2026-12-04",
-          "close": 530.5
+          "close": 530.75
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T12:55:05+05:30",
+      "as_of": "2026-12-04T13:01:17+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "PIIND": {
       "ticker": "PIIND",
       "symbol": "PIIND.NS",
-      "ltp": 1620.4,
-      "day_change_pct": -1.58,
+      "ltp": 1619.1,
+      "day_change_pct": -1.66,
       "high_52w": 3432.1,
       "low_52w": 1568.4,
-      "avg_turnover_cr_20d": 306.13,
+      "avg_turnover_cr_20d": 306.22,
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -25054,22 +25054,22 @@
         },
         {
           "date": "2026-12-04",
-          "close": 1620.4
+          "close": 1619.1
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T12:55:05+05:30",
+      "as_of": "2026-12-04T13:01:17+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "LEMONTREE": {
       "ticker": "LEMONTREE",
       "symbol": "LEMONTREE.NS",
-      "ltp": 123.56,
-      "day_change_pct": -2.42,
+      "ltp": 123.6,
+      "day_change_pct": -2.39,
       "high_52w": 167.87,
       "low_52w": 99.61,
-      "avg_turnover_cr_20d": 59.31,
+      "avg_turnover_cr_20d": 59.32,
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -26053,22 +26053,22 @@
         },
         {
           "date": "2026-12-04",
-          "close": 123.56
+          "close": 123.6
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T12:55:05+05:30",
+      "as_of": "2026-12-04T13:01:17+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "SHRIRAMFIN": {
       "ticker": "SHRIRAMFIN",
       "symbol": "SHRIRAMFIN.NS",
-      "ltp": 899.15,
-      "day_change_pct": -1.88,
+      "ltp": 900.0,
+      "day_change_pct": -1.78,
       "high_52w": 1153.7,
       "low_52w": 810.1,
-      "avg_turnover_cr_20d": 701.82,
+      "avg_turnover_cr_20d": 702.14,
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -27056,22 +27056,22 @@
         },
         {
           "date": "2026-12-04",
-          "close": 899.15
+          "close": 900.0
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T12:55:05+05:30",
+      "as_of": "2026-12-04T13:01:17+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "ITCHOTELS": {
       "ticker": "ITCHOTELS",
       "symbol": "ITCHOTELS.NS",
-      "ltp": 197.0,
-      "day_change_pct": -0.88,
+      "ltp": 197.28,
+      "day_change_pct": -0.73,
       "high_52w": 211.99,
       "low_52w": 137.3,
-      "avg_turnover_cr_20d": 209.11,
+      "avg_turnover_cr_20d": 209.14,
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -28059,11 +28059,11 @@
         },
         {
           "date": "2026-12-04",
-          "close": 197.0
+          "close": 197.28
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T12:55:05+05:30",
+      "as_of": "2026-12-04T13:01:17+05:30",
       "freshness": "fresh",
       "reason": null
     }
