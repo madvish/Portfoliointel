@@ -932,14 +932,27 @@ def run_build_brief(
     elif groq_key:
         sys_narr = (
             "You are a senior Indian equity strategist writing a concise Morning Analyst Brief. Use ONLY the supplied JSON facts. "
-            "If a field is null, explicitly state it is unavailable. NEVER invent numbers, targets, flows, or events. "
+            "If a field is null, explicitly state it is unavailable. "
+            "STRICT NUMERIC GROUNDING RULE: NEVER invent or round numbers, price targets, thresholds, support/resistance levels "
+            "(for example, do NOT write rounded levels like 25,000, 26,500, or 95 unless that EXACT number is inside the JSON). "
+            "Every numeric figure in your text MUST match an exact number present in the supplied JSON. "
             "Cover ONLY these sectors in `sectors`: IT Services, Chemicals, Healthcare, Energy. Every view MUST state an invalidation "
-            "level or event in `watch`. `impact` must be one of positive|negative|neutral. Output strict JSON with keys: "
+            "trigger in `watch` using ONLY exact supplied levels (such as Nifty 50DMA/200DMA) or qualitative events (e.g., 'close below 200DMA' or 'RBI policy surprise'). "
+            "`impact` must be one of positive|negative|neutral. Output strict JSON with keys: "
             "bottom_line (max 3 strings: what happened, positioning implication, what to watch today), "
             "divergences ([{title, text}]), sectors ([{sector, driver, impact, implication, watch}]), risks ([{risk, level, action}])."
         )
+        facts_json = json.dumps(facts_payload, ensure_ascii=False)
         try:
-            raw_narrative = _call_groq_json(sys_narr, json.dumps(facts_payload, ensure_ascii=False), groq_key)
+            raw_narrative = _call_groq_json(sys_narr, facts_json, groq_key)
+            bad_nums = find_untraceable_numbers(raw_narrative, facts_payload)
+            if bad_nums:
+                retry_prompt = (
+                    f"{facts_json}\n\n"
+                    f"CORRECTION REQUIRED: Your previous draft was rejected because these numbers are NOT in the facts above: {bad_nums[:8]}. "
+                    "Rewrite strictly using ONLY numbers literally present in the facts JSON above, or describe triggers qualitatively without invented round numbers."
+                )
+                raw_narrative = _call_groq_json(sys_narr, retry_prompt, groq_key)
             narrative_status = "available"
             model_used = _LAST_GROQ_MODEL
         except Exception as exc:  # noqa: BLE001

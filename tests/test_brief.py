@@ -212,3 +212,42 @@ def test_groq_model_fallback_on_404(monkeypatch: pytest.MonkeyPatch) -> None:
     assert out == {"items": [{"id": "h1"}]}
     assert calls == [config.GROQ_MODEL, "openai/gpt-oss-120b"]
     assert build_brief._LAST_GROQ_MODEL == "openai/gpt-oss-120b"
+
+
+def test_narrative_retries_once_on_traceability_rejection(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    series, headlines = build_brief.get_dry_run_markets_and_news()
+    monkeypatch.setattr(build_brief, "fetch_live_markets", lambda: (series, []))
+    monkeypatch.setattr(build_brief, "fetch_rss_headlines", lambda: (headlines, []))
+    monkeypatch.delenv("FINCRUX_API_KEY", raising=False)
+    monkeypatch.setenv("GROQ_API_KEY", "test-groq-key")
+
+    step = {"i": 0}
+
+    def fake_groq(_sys: str, _usr: str, _key: str) -> dict[str, Any]:
+        step["i"] += 1
+        if step["i"] == 1:
+            return {"items": [{"id": h["id"], "score": 0.1, "label": "positive", "sector": "it"} for h in headlines]}
+        if step["i"] == 2:
+            # First draft contains untraceable round level 25,000 -> triggers 1 retry
+            return {
+                "bottom_line": ["Support sits near 25,000."],
+                "divergences": [],
+                "sectors": [],
+                "risks": [],
+            }
+        # Retry corrects it to grounded qualitative trigger
+        return {
+            "bottom_line": ["Watch Nifty trend relative to 200DMA."],
+            "divergences": [],
+            "sectors": [],
+            "risks": [{"risk": "Global rate pressure", "level": "Medium", "action": "Trim on close below 200DMA."}],
+        }
+
+    monkeypatch.setattr(build_brief, "_call_groq_json", fake_groq)
+    res = build_brief.run_build_brief(data_dir=tmp_path, dry_run=False)
+    assert res is not None
+    assert res["meta"]["narrative_status"] == "available"
+    assert step["i"] == 3
+    assert res["bottom_line"] == ["Watch Nifty trend relative to 200DMA."]
