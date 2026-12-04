@@ -105,11 +105,11 @@ If serving `web/dist/` directly with Python (`python -m http.server 4173 --direc
    - `GROQ_API_KEY` — used solely by `scripts/build_brief.py` in GitHub Actions to generate headline sentiment scores and narrative synthesis (never exposed to browser JS). If omitted or rate-limited, `build_brief.py` fails soft and publishes a validated numbers-only brief with `narrative: null`.
    - `FRED_API_KEY` — optional key for `pipeline/fetch_macro.py` US Treasury/Fed Funds series.
 4. **Customizing the Morning Analyst Brief**:
-   - **Symbols & RSS Feeds**: Edit `BENCHMARKS` and `RSS_FEEDS` in `scripts/config.py`.
+   - **Symbols & RSS Feeds**: Edit `MARKET_SYMBOLS` and `RSS_FEEDS` in `scripts/config.py`.
    - **Groq Model**: Default is `llama-3.3-70b-versatile` (`GROQ_MODEL` in `scripts/config.py`). Verify active model availability in the Groq console before changing.
    - **Catalyst Calendar**: Edit `data/calendar.json` (upcoming central bank meetings, macro prints, earnings dates). Past entries are automatically filtered out.
-   - **Pluggable Adapters (`India 10Y`, `FII/DII Flows`, `Advance/Decline`)**: Implement `fetch_india_10y()`, `fetch_fii_dii_flows()`, and `fetch_advance_decline()` in `scripts/build_brief.py` using an authorized API or official feed (avoid scraping sites that block automated bots). While returning `None`, they appear as `n/a` and are listed in `data_gaps`.
-   - **Holiday Calendar**: `NSE_HOLIDAYS` in `scripts/config.py` is a simplified list checked when `--respect-holidays` is passed in `morning_brief.yml`. Update annually; US vs. India holiday differences can temporarily cause prior-session carry-over in US/commodity series.
+   - **Pluggable Adapters (`India 10Y`, `FII/DII Flows`, `Advance/Decline`)**: Implement `fetch_india_10y()`, `fetch_fii_dii_flows()`, and `fetch_advance_decline()` in `scripts/config.py` using an authorized API or official feed (avoid scraping sites that block automated bots). While returning `None`, they appear as `n/a` and are listed in `data_gaps`.
+   - **Holiday Calendar**: `INDIA_HOLIDAYS` in `scripts/config.py` is a simplified list checked when `--respect-holidays` is passed in `morning_brief.yml`. Update annually; US vs. India holiday differences can temporarily cause prior-session carry-over in US/commodity series.
    - **Verification & AI Limitations**: All arithmetic (1D/1W/1M changes, 1Y z-scores, moving averages, 7-factor regime score, sentiment averages) runs deterministically in Python (`scripts/build_brief.py`, mirrored in `web/src/lib/analytics/morningBriefRegime.ts`). Narrative cards carry `"AI-drafted, verify before use"` and are rejected cleanly if numeric traceability against the computed payload fails.
 5. **Optional Portfolio Customization**:
    - **FinBERT Sentiment (Phase 3b)**: Add Repository Variable `ENABLE_FINBERT=true` and uncomment `transformers`/`torch` in `pipeline/requirements.txt`.
