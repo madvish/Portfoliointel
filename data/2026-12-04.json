@@ -1,8 +1,8 @@
 {
   "meta": {
     "date": "2026-12-04",
-    "generated_at": "2026-12-04T17:40:40+05:30",
-    "data_cutoff": "2026-12-04 17:40 IST",
+    "generated_at": "2026-12-04T17:57:38+05:30",
+    "data_cutoff": "2026-12-04 17:57 IST",
     "version": "2.0.0",
     "narrative_status": "unavailable",
     "narrative_note": "Groq narrative failed: HTTPError",
@@ -113,11 +113,11 @@
       "label": "DXY",
       "group": "FX & Dollar",
       "unit": "%",
-      "level": 105.18,
-      "chg_1d": 0.13,
-      "chg_1w": 1.12,
-      "chg_1m": 3.61,
-      "z_1m": 0.32,
+      "level": 105.2,
+      "chg_1d": 0.15,
+      "chg_1w": 1.14,
+      "chg_1m": 3.64,
+      "z_1m": 0.39,
       "signal": "up",
       "note": null
     },
@@ -142,11 +142,11 @@
       "label": "Brent Crude",
       "group": "Commodities",
       "unit": "%",
-      "level": 90.51,
-      "chg_1d": -2.61,
-      "chg_1w": -5.17,
-      "chg_1m": -4.34,
-      "z_1m": -0.79,
+      "level": 90.62,
+      "chg_1d": -2.5,
+      "chg_1w": -5.05,
+      "chg_1m": -4.23,
+      "z_1m": -0.76,
       "signal": "down",
       "note": null
     },
@@ -155,11 +155,11 @@
       "label": "Gold",
       "group": "Commodities",
       "unit": "%",
-      "level": 3679.9,
-      "chg_1d": -2.41,
-      "chg_1w": 1.11,
-      "chg_1m": -9.65,
-      "z_1m": -1.3,
+      "level": 3673.7,
+      "chg_1d": -2.58,
+      "chg_1w": 0.94,
+      "chg_1m": -9.8,
+      "z_1m": -1.39,
       "signal": "down",
       "note": null
     },
@@ -183,12 +183,17 @@
     "dxy_us10y": "both_rising",
     "brent": "flat",
     "inr": "appreciating",
-    "fii": "unknown",
+    "fii": "mixed",
     "gold_vs_equity": "gold_down_equity_up",
     "nifty_50dma": 23914.04,
     "nifty_200dma": 24004.05,
     "india_10y": null,
-    "advance_decline": null
+    "advance_decline": 0.61,
+    "advances": 19,
+    "declines": 31,
+    "fii_net_cr": -1096.08,
+    "dii_net_cr": 18.03,
+    "fii_as_of": "2026-12-03"
   },
   "divergences": [],
   "sectors": [],
@@ -202,6 +207,16 @@
       "energy": null
     },
     "items": [
+      {
+        "id": "ac658588",
+        "title": "RBI hikes rates, opens corporate debt market to FPIs: 7 big takeaways from MPC",
+        "source": "ET Markets",
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/rbi-hikes-rates-opens-corporate-debt-market-to-fpis-7-big-takeaways-from-mpc/slideshow/136452982.cms",
+        "published_at": "2026-12-04T17:22:24+05:30",
+        "score": null,
+        "label": "n/a"
+      },
       {
         "id": "789952b5",
         "title": "Outsized RBI rate hike helps Indian rupee hold ground in face of firmer dollar",
@@ -491,16 +506,6 @@
         "published_at": "2026-12-03T19:23:20+05:30",
         "score": null,
         "label": "n/a"
-      },
-      {
-        "id": "deddb32d",
-        "title": "Morgan Stanley raises NSE target price by 20% to Rs 2,785; raises FY27-FY29 EPS estimates",
-        "source": "ET Markets",
-        "sector": "other",
-        "url": "https://economictimes.indiatimes.com/markets/stocks/news/morgan-stanley-raises-nse-target-price-by-20-to-rs-2785-raises-fy27-fy29-eps-estimates/articleshow/136421834.cms",
-        "published_at": "2026-12-03T19:21:42+05:30",
-        "score": null,
-        "label": "n/a"
       }
     ]
   },
@@ -521,8 +526,6 @@
   "risks": [],
   "data_gaps": [
     "India 10Y G-Sec yield unavailable (pluggable adapter returned null)",
-    "FII/DII net cash flows unavailable (pluggable adapter returned null)",
-    "NSE advance/decline breadth unavailable (pluggable adapter returned null)",
     "Headline sentiment LLM call unavailable (HTTPError)",
     "Groq narrative failed: HTTPError"
   ]
