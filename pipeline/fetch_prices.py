@@ -11,6 +11,7 @@ from pipeline.common import (
     DATA_DIR,
     fallback_entry,
     fetch_yf_history,
+    fetch_yf_market_cap_cr,
     load_json_safe,
     now_ist_iso,
     pct_change,
@@ -18,6 +19,25 @@ from pipeline.common import (
     update_meta,
     write_json_atomic,
 )
+
+# AMFI-style semi-annual Indian equity market-cap cutoffs in INR Crores
+# (approx 100th stock ~₹1,05,000 Cr; 250th stock ~₹33,500 Cr).
+AMFI_LARGE_CAP_MIN_CR = 105_000.0
+AMFI_MID_CAP_MIN_CR = 33_500.0
+SMALL_CAP_MIN_CR = 2_500.0
+
+
+def classify_market_cap_bucket(market_cap_cr: float | None) -> str:
+    """Classify INR crore market capitalization into Large/Mid/Small/Micro/Unknown."""
+    if market_cap_cr is None or market_cap_cr <= 0:
+        return "Unknown"
+    if market_cap_cr >= AMFI_LARGE_CAP_MIN_CR:
+        return "Large"
+    if market_cap_cr >= AMFI_MID_CAP_MIN_CR:
+        return "Mid"
+    if market_cap_cr >= SMALL_CAP_MIN_CR:
+        return "Small"
+    return "Micro"
 
 
 def load_watchlist_tickers(config_path: Path | None = None) -> list[dict[str, str]]:
@@ -56,6 +76,8 @@ def _empty_price_item(ticker: str, as_of: str, reason: str) -> dict[str, Any]:
         "day_change_pct": None,
         "high_52w": None,
         "low_52w": None,
+        "market_cap_cr": None,
+        "market_cap_bucket": "Unknown",
         "history_1y": [],
         "source": "yfinance",
         "as_of": as_of,
@@ -64,7 +86,13 @@ def _empty_price_item(ticker: str, as_of: str, reason: str) -> dict[str, Any]:
     }
 
 
-def build_price_item(ticker: str, hist: pd.DataFrame, as_of: str) -> dict[str, Any]:
+def build_price_item(
+    ticker: str,
+    hist: pd.DataFrame,
+    as_of: str,
+    *,
+    market_cap_cr: float | None = None,
+) -> dict[str, Any]:
     """Convert 1y OHLCV DataFrame into a typed PriceItem payload."""
     if hist is None or hist.empty or "Close" not in hist.columns:
         return _empty_price_item(ticker, as_of, "Empty price history returned by yfinance")
@@ -110,6 +138,8 @@ def build_price_item(ticker: str, hist: pd.DataFrame, as_of: str) -> dict[str, A
         "high_52w": high_52w,
         "low_52w": low_52w,
         "avg_turnover_cr_20d": avg_turnover_cr_20d,
+        "market_cap_cr": market_cap_cr,
+        "market_cap_bucket": classify_market_cap_bucket(market_cap_cr),
         "history_1y": history_1y,
         "source": "yfinance",
         "as_of": as_of,
@@ -139,7 +169,12 @@ def run_fetch_prices(
         symbol = f"{ticker}.NS"
         try:
             hist = fetch_yf_history(symbol)
-            item = build_price_item(ticker, hist, as_of)
+            mcap_cr = fetch_yf_market_cap_cr(symbol)
+            if mcap_cr is None and isinstance(previous_items.get(ticker), dict):
+                prev_mcap = safe_float(previous_items[ticker].get("market_cap_cr"))
+                if prev_mcap and prev_mcap > 0:
+                    mcap_cr = prev_mcap
+            item = build_price_item(ticker, hist, as_of, market_cap_cr=mcap_cr)
             if item["freshness"] == "fresh":
                 fresh_count += 1
             elif item.get("reason"):

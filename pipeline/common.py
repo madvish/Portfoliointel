@@ -104,6 +104,24 @@ def fetch_yf_history(symbol: str, *, period: str = "1y", interval: str = "1d") -
     return with_retries(_call, retries=2, delay_sec=1.0, timeout_sec=20.0)
 
 
+def fetch_yf_market_cap_cr(symbol: str) -> float | None:
+    """Fetch market capitalization in INR Crores from yfinance fast_info, or None on failure."""
+    def _call() -> float | None:
+        fast = yf.Ticker(symbol).fast_info
+        raw = getattr(fast, "market_cap", None)
+        if raw is None and isinstance(fast, dict):
+            raw = fast.get("marketCap") or fast.get("market_cap")
+        val = safe_float(raw)
+        if val is None or val <= 0:
+            return None
+        return round(val / 1e7, 2)
+
+    try:
+        return run_with_timeout(_call, timeout_sec=10.0)
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def fallback_entry(
     key: str,
     previous_map: dict[str, Any],

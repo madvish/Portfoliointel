@@ -1,11 +1,11 @@
 {
   "source": "pipeline",
-  "as_of": "2026-12-04T13:30:46+05:30",
+  "as_of": "2026-12-04T13:42:29+05:30",
   "freshness": "fresh",
   "datasets": {
     "prices": {
       "source": "yfinance",
-      "as_of": "2026-12-04T13:08:51+05:30",
+      "as_of": "2026-12-04T13:42:10+05:30",
       "freshness": "fresh",
       "count": 28
     },

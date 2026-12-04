@@ -1,16 +1,18 @@
 {
   "source": "yfinance",
-  "as_of": "2026-12-04T13:08:51+05:30",
+  "as_of": "2026-12-04T13:42:10+05:30",
   "freshness": "fresh",
   "items": {
     "BEL": {
       "ticker": "BEL",
       "symbol": "BEL.NS",
-      "ltp": 419.7,
-      "day_change_pct": -1.06,
+      "ltp": 419.8,
+      "day_change_pct": -1.04,
       "high_52w": 473.45,
       "low_52w": 354.55,
-      "avg_turnover_cr_20d": 448.46,
+      "avg_turnover_cr_20d": 449.08,
+      "market_cap_cr": 306864.51,
+      "market_cap_bucket": "Large",
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -998,22 +1000,24 @@
         },
         {
           "date": "2026-12-04",
-          "close": 419.7
+          "close": 419.8
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:08:51+05:30",
+      "as_of": "2026-12-04T13:42:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "FORCEMOT": {
       "ticker": "FORCEMOT",
       "symbol": "FORCEMOT.NS",
-      "ltp": 23010.0,
-      "day_change_pct": 1.25,
+      "ltp": 23035.0,
+      "day_change_pct": 1.36,
       "high_52w": 26450.0,
       "low_52w": 16184.0,
-      "avg_turnover_cr_20d": 208.71,
+      "avg_turnover_cr_20d": 209.18,
+      "market_cap_cr": 30351.52,
+      "market_cap_bucket": "Small",
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -1997,22 +2001,24 @@
         },
         {
           "date": "2026-12-04",
-          "close": 23010.0
+          "close": 23035.0
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:08:51+05:30",
+      "as_of": "2026-12-04T13:42:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "GRANULES": {
       "ticker": "GRANULES",
       "symbol": "GRANULES.NS",
-      "ltp": 823.5,
-      "day_change_pct": -0.65,
+      "ltp": 823.65,
+      "day_change_pct": -0.63,
       "high_52w": 923.65,
       "low_52w": 531.8,
-      "avg_turnover_cr_20d": 144.92,
+      "avg_turnover_cr_20d": 144.95,
+      "market_cap_cr": 22467.51,
+      "market_cap_bucket": "Small",
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -2996,22 +3002,24 @@
         },
         {
           "date": "2026-12-04",
-          "close": 823.5
+          "close": 823.65
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:08:51+05:30",
+      "as_of": "2026-12-04T13:42:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "CHOLAFIN": {
       "ticker": "CHOLAFIN",
       "symbol": "CHOLAFIN.NS",
-      "ltp": 1748.6,
-      "day_change_pct": -1.49,
+      "ltp": 1749.9,
+      "day_change_pct": -1.41,
       "high_52w": 1952.5,
       "low_52w": 1299.4,
-      "avg_turnover_cr_20d": 299.21,
+      "avg_turnover_cr_20d": 301.95,
+      "market_cap_cr": 150099.83,
+      "market_cap_bucket": "Large",
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -3999,22 +4007,24 @@
         },
         {
           "date": "2026-12-04",
-          "close": 1748.6
+          "close": 1749.9
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:08:51+05:30",
+      "as_of": "2026-12-04T13:42:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "BHEL": {
       "ticker": "BHEL",
       "symbol": "BHEL.NS",
-      "ltp": 431.9,
-      "day_change_pct": -3.12,
+      "ltp": 435.75,
+      "day_change_pct": -2.25,
       "high_52w": 464.0,
       "low_52w": 239.17,
-      "avg_turnover_cr_20d": 359.9,
+      "avg_turnover_cr_20d": 361.11,
+      "market_cap_cr": 151730.91,
+      "market_cap_bucket": "Large",
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -5002,22 +5012,24 @@
         },
         {
           "date": "2026-12-04",
-          "close": 431.9
+          "close": 435.75
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:08:51+05:30",
+      "as_of": "2026-12-04T13:42:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "SBIN": {
       "ticker": "SBIN",
       "symbol": "SBIN.NS",
-      "ltp": 1124.7,
-      "day_change_pct": 0.78,
+      "ltp": 1127.6,
+      "day_change_pct": 1.04,
       "high_52w": 1234.7,
       "low_52w": 933.9,
-      "avg_turnover_cr_20d": 1871.34,
+      "avg_turnover_cr_20d": 1876.31,
+      "market_cap_cr": 1040844.42,
+      "market_cap_bucket": "Large",
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -6005,22 +6017,24 @@
         },
         {
           "date": "2026-12-04",
-          "close": 1124.7
+          "close": 1127.6
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:08:51+05:30",
+      "as_of": "2026-12-04T13:42:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "EICHERMOT": {
       "ticker": "EICHERMOT",
       "symbol": "EICHERMOT.NS",
-      "ltp": 8105.0,
-      "day_change_pct": 0.06,
+      "ltp": 8106.0,
+      "day_change_pct": 0.07,
       "high_52w": 8360.0,
       "low_52w": 6442.0,
-      "avg_turnover_cr_20d": 567.26,
+      "avg_turnover_cr_20d": 567.8,
+      "market_cap_cr": 222548.3,
+      "market_cap_bucket": "Large",
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -7004,22 +7018,24 @@
         },
         {
           "date": "2026-12-04",
-          "close": 8105.0
+          "close": 8106.0
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:08:51+05:30",
+      "as_of": "2026-12-04T13:42:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "ICICIBANK": {
       "ticker": "ICICIBANK",
       "symbol": "ICICIBANK.NS",
-      "ltp": 1660.5,
-      "day_change_pct": 1.07,
+      "ltp": 1662.8,
+      "day_change_pct": 1.21,
       "high_52w": 1685.1,
       "low_52w": 1187.6,
-      "avg_turnover_cr_20d": 2964.86,
+      "avg_turnover_cr_20d": 2973.14,
+      "market_cap_cr": 1194905.7,
+      "market_cap_bucket": "Large",
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -8007,11 +8023,11 @@
         },
         {
           "date": "2026-12-04",
-          "close": 1660.5
+          "close": 1662.8
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:08:51+05:30",
+      "as_of": "2026-12-04T13:42:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -8022,7 +8038,9 @@
       "day_change_pct": -0.22,
       "high_52w": 4440.0,
       "low_52w": 3288.1,
-      "avg_turnover_cr_20d": 812.29,
+      "avg_turnover_cr_20d": 813.41,
+      "market_cap_cr": 567003.11,
+      "market_cap_bucket": "Large",
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -9014,18 +9032,20 @@
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:08:51+05:30",
+      "as_of": "2026-12-04T13:42:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "BANKBARODA": {
       "ticker": "BANKBARODA",
       "symbol": "BANKBARODA.NS",
-      "ltp": 284.1,
-      "day_change_pct": 2.21,
+      "ltp": 285.2,
+      "day_change_pct": 2.61,
       "high_52w": 325.5,
       "low_52w": 223.82,
-      "avg_turnover_cr_20d": 416.34,
+      "avg_turnover_cr_20d": 419.73,
+      "market_cap_cr": 147487.26,
+      "market_cap_bucket": "Large",
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -10009,22 +10029,24 @@
         },
         {
           "date": "2026-12-04",
-          "close": 284.1
+          "close": 285.2
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:08:51+05:30",
+      "as_of": "2026-12-04T13:42:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "SUNPHARMA": {
       "ticker": "SUNPHARMA",
       "symbol": "SUNPHARMA.NS",
-      "ltp": 1892.1,
-      "day_change_pct": -0.44,
+      "ltp": 1892.3,
+      "day_change_pct": -0.43,
       "high_52w": 2046.9,
       "low_52w": 1583.7,
-      "avg_turnover_cr_20d": 415.86,
+      "avg_turnover_cr_20d": 416.45,
+      "market_cap_cr": 454002.15,
+      "market_cap_bucket": "Large",
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -11012,22 +11034,24 @@
         },
         {
           "date": "2026-12-04",
-          "close": 1892.1
+          "close": 1892.3
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:08:51+05:30",
+      "as_of": "2026-12-04T13:42:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "ONGC": {
       "ticker": "ONGC",
       "symbol": "ONGC.NS",
-      "ltp": 221.39,
-      "day_change_pct": -0.92,
+      "ltp": 221.63,
+      "day_change_pct": -0.81,
       "high_52w": 307.5,
       "low_52w": 218.53,
-      "avg_turnover_cr_20d": 320.45,
+      "avg_turnover_cr_20d": 320.66,
+      "market_cap_cr": 278816.73,
+      "market_cap_bucket": "Large",
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -12015,22 +12039,24 @@
         },
         {
           "date": "2026-12-04",
-          "close": 221.39
+          "close": 221.63
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:08:51+05:30",
+      "as_of": "2026-12-04T13:42:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "HDFCBANK": {
       "ticker": "HDFCBANK",
       "symbol": "HDFCBANK.NS",
-      "ltp": 867.45,
-      "day_change_pct": 0.63,
+      "ltp": 868.55,
+      "day_change_pct": 0.76,
       "high_52w": 1008.0,
       "low_52w": 669.2,
-      "avg_turnover_cr_20d": 3534.26,
+      "avg_turnover_cr_20d": 3540.62,
+      "market_cap_cr": 1340598.25,
+      "market_cap_bucket": "Large",
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -13018,22 +13044,24 @@
         },
         {
           "date": "2026-12-04",
-          "close": 867.45
+          "close": 868.55
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:08:51+05:30",
+      "as_of": "2026-12-04T13:42:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "TMCV": {
       "ticker": "TMCV",
       "symbol": "TMCV.NS",
-      "ltp": 419.3,
-      "day_change_pct": 1.54,
+      "ltp": 419.7,
+      "day_change_pct": 1.63,
       "high_52w": 509.0,
       "low_52w": 349.35,
-      "avg_turnover_cr_20d": 379.71,
+      "avg_turnover_cr_20d": 380.77,
+      "market_cap_cr": 154568.44,
+      "market_cap_bucket": "Large",
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -14021,22 +14049,24 @@
         },
         {
           "date": "2026-12-04",
-          "close": 419.3
+          "close": 419.7
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:08:51+05:30",
+      "as_of": "2026-12-04T13:42:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "MOTHERSON": {
       "ticker": "MOTHERSON",
       "symbol": "MOTHERSON.NS",
-      "ltp": 164.19,
-      "day_change_pct": -1.8,
+      "ltp": 164.61,
+      "day_change_pct": -1.55,
       "high_52w": 173.27,
       "low_52w": 102.82,
-      "avg_turnover_cr_20d": 361.03,
+      "avg_turnover_cr_20d": 361.95,
+      "market_cap_cr": 174990.99,
+      "market_cap_bucket": "Large",
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -15024,22 +15054,24 @@
         },
         {
           "date": "2026-12-04",
-          "close": 164.19
+          "close": 164.61
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:08:51+05:30",
+      "as_of": "2026-12-04T13:42:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "NATIONALUM": {
       "ticker": "NATIONALUM",
       "symbol": "NATIONALUM.NS",
-      "ltp": 294.5,
-      "day_change_pct": -2.73,
+      "ltp": 295.55,
+      "day_change_pct": -2.38,
       "high_52w": 445.15,
       "low_52w": 259.3,
-      "avg_turnover_cr_20d": 215.83,
+      "avg_turnover_cr_20d": 216.21,
+      "market_cap_cr": 54281.65,
+      "market_cap_bucket": "Mid",
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -16027,22 +16059,24 @@
         },
         {
           "date": "2026-12-04",
-          "close": 294.5
+          "close": 295.55
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:08:51+05:30",
+      "as_of": "2026-12-04T13:42:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "NTPC": {
       "ticker": "NTPC",
       "symbol": "NTPC.NS",
-      "ltp": 322.6,
-      "day_change_pct": -1.13,
+      "ltp": 323.7,
+      "day_change_pct": -0.8,
       "high_52w": 414.4,
       "low_52w": 292.05,
-      "avg_turnover_cr_20d": 324.58,
+      "avg_turnover_cr_20d": 325.48,
+      "market_cap_cr": 313881.09,
+      "market_cap_bucket": "Large",
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -17030,22 +17064,24 @@
         },
         {
           "date": "2026-12-04",
-          "close": 322.6
+          "close": 323.7
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:08:51+05:30",
+      "as_of": "2026-12-04T13:42:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "COALINDIA": {
       "ticker": "COALINDIA",
       "symbol": "COALINDIA.NS",
-      "ltp": 388.2,
-      "day_change_pct": -0.59,
+      "ltp": 389.0,
+      "day_change_pct": -0.38,
       "high_52w": 491.25,
       "low_52w": 373.35,
-      "avg_turnover_cr_20d": 372.05,
+      "avg_turnover_cr_20d": 372.66,
+      "market_cap_cr": 239730.13,
+      "market_cap_bucket": "Large",
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -18033,22 +18069,24 @@
         },
         {
           "date": "2026-12-04",
-          "close": 388.2
+          "close": 389.0
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:08:51+05:30",
+      "as_of": "2026-12-04T13:42:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "TATAPOWER": {
       "ticker": "TATAPOWER",
       "symbol": "TATAPOWER.NS",
-      "ltp": 322.5,
-      "day_change_pct": -1.38,
+      "ltp": 323.9,
+      "day_change_pct": -0.95,
       "high_52w": 464.9,
       "low_52w": 319.1,
-      "avg_turnover_cr_20d": 290.15,
+      "avg_turnover_cr_20d": 290.45,
+      "market_cap_cr": 103497.05,
+      "market_cap_bucket": "Mid",
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -19036,22 +19074,24 @@
         },
         {
           "date": "2026-12-04",
-          "close": 322.5
+          "close": 323.9
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:08:51+05:30",
+      "as_of": "2026-12-04T13:42:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "TMPV": {
       "ticker": "TMPV",
       "symbol": "TMPV.NS",
-      "ltp": 256.8,
-      "day_change_pct": -1.27,
+      "ltp": 257.45,
+      "day_change_pct": -1.02,
       "high_52w": 408.0,
       "low_52w": 251.5,
-      "avg_turnover_cr_20d": 359.6,
+      "avg_turnover_cr_20d": 360.01,
+      "market_cap_cr": 94820.0,
+      "market_cap_bucket": "Mid",
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -20039,22 +20079,24 @@
         },
         {
           "date": "2026-12-04",
-          "close": 256.8
+          "close": 257.45
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:08:51+05:30",
+      "as_of": "2026-12-04T13:42:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "HCLTECH": {
       "ticker": "HCLTECH",
       "symbol": "HCLTECH.NS",
-      "ltp": 1420.0,
-      "day_change_pct": 3.01,
+      "ltp": 1429.4,
+      "day_change_pct": 3.69,
       "high_52w": 1780.1,
       "low_52w": 1030.0,
-      "avg_turnover_cr_20d": 451.58,
+      "avg_turnover_cr_20d": 454.19,
+      "market_cap_cr": 386885.05,
+      "market_cap_bucket": "Large",
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -21042,22 +21084,24 @@
         },
         {
           "date": "2026-12-04",
-          "close": 1420.0
+          "close": 1429.4
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:08:51+05:30",
+      "as_of": "2026-12-04T13:42:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "LUPIN": {
       "ticker": "LUPIN",
       "symbol": "LUPIN.NS",
-      "ltp": 2091.0,
-      "day_change_pct": -1.17,
+      "ltp": 2096.3,
+      "day_change_pct": -0.92,
       "high_52w": 2529.5,
       "low_52w": 1892.9,
-      "avg_turnover_cr_20d": 175.62,
+      "avg_turnover_cr_20d": 176.52,
+      "market_cap_cr": 95862.33,
+      "market_cap_bucket": "Mid",
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -22045,22 +22089,24 @@
         },
         {
           "date": "2026-12-04",
-          "close": 2091.0
+          "close": 2096.3
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:08:51+05:30",
+      "as_of": "2026-12-04T13:42:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "HINDUNILVR": {
       "ticker": "HINDUNILVR",
       "symbol": "HINDUNILVR.NS",
-      "ltp": 2207.6,
-      "day_change_pct": 1.85,
+      "ltp": 2213.1,
+      "day_change_pct": 2.11,
       "high_52w": 2483.0,
       "low_52w": 1758.2,
-      "avg_turnover_cr_20d": 423.75,
+      "avg_turnover_cr_20d": 424.87,
+      "market_cap_cr": 519988.07,
+      "market_cap_bucket": "Large",
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -23048,22 +23094,24 @@
         },
         {
           "date": "2026-12-04",
-          "close": 2207.6
+          "close": 2213.1
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:08:51+05:30",
+      "as_of": "2026-12-04T13:42:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "KOTAKBANK": {
       "ticker": "KOTAKBANK",
       "symbol": "KOTAKBANK.NS",
-      "ltp": 529.95,
-      "day_change_pct": 2.44,
+      "ltp": 529.85,
+      "day_change_pct": 2.42,
       "high_52w": 537.05,
       "low_52w": 345.5,
-      "avg_turnover_cr_20d": 916.75,
+      "avg_turnover_cr_20d": 919.09,
+      "market_cap_cr": 527142.74,
+      "market_cap_bucket": "Large",
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -24051,22 +24099,24 @@
         },
         {
           "date": "2026-12-04",
-          "close": 529.95
+          "close": 529.85
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:08:51+05:30",
+      "as_of": "2026-12-04T13:42:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "PIIND": {
       "ticker": "PIIND",
       "symbol": "PIIND.NS",
-      "ltp": 1623.1,
+      "ltp": 1623.0,
       "day_change_pct": -1.42,
       "high_52w": 3432.1,
       "low_52w": 1568.4,
-      "avg_turnover_cr_20d": 306.36,
+      "avg_turnover_cr_20d": 306.83,
+      "market_cap_cr": 24621.91,
+      "market_cap_bucket": "Small",
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -25054,22 +25104,24 @@
         },
         {
           "date": "2026-12-04",
-          "close": 1623.1
+          "close": 1623.0
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:08:51+05:30",
+      "as_of": "2026-12-04T13:42:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "LEMONTREE": {
       "ticker": "LEMONTREE",
       "symbol": "LEMONTREE.NS",
-      "ltp": 123.67,
-      "day_change_pct": -2.33,
+      "ltp": 123.77,
+      "day_change_pct": -2.25,
       "high_52w": 167.87,
       "low_52w": 99.61,
-      "avg_turnover_cr_20d": 59.33,
+      "avg_turnover_cr_20d": 59.39,
+      "market_cap_cr": 9800.7,
+      "market_cap_bucket": "Small",
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -26053,22 +26105,24 @@
         },
         {
           "date": "2026-12-04",
-          "close": 123.67
+          "close": 123.77
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:08:51+05:30",
+      "as_of": "2026-12-04T13:42:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "SHRIRAMFIN": {
       "ticker": "SHRIRAMFIN",
       "symbol": "SHRIRAMFIN.NS",
-      "ltp": 900.0,
-      "day_change_pct": -1.78,
+      "ltp": 902.8,
+      "day_change_pct": -1.48,
       "high_52w": 1153.7,
       "low_52w": 810.1,
-      "avg_turnover_cr_20d": 702.58,
+      "avg_turnover_cr_20d": 704.98,
+      "market_cap_cr": 212441.68,
+      "market_cap_bucket": "Large",
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -27056,22 +27110,24 @@
         },
         {
           "date": "2026-12-04",
-          "close": 900.0
+          "close": 902.8
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:08:51+05:30",
+      "as_of": "2026-12-04T13:42:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "ITCHOTELS": {
       "ticker": "ITCHOTELS",
       "symbol": "ITCHOTELS.NS",
-      "ltp": 197.23,
-      "day_change_pct": -0.76,
+      "ltp": 197.27,
+      "day_change_pct": -0.74,
       "high_52w": 211.99,
       "low_52w": 137.3,
-      "avg_turnover_cr_20d": 209.16,
+      "avg_turnover_cr_20d": 209.22,
+      "market_cap_cr": 41097.38,
+      "market_cap_bucket": "Mid",
       "history_1y": [
         {
           "date": "2025-12-04",
@@ -28059,11 +28115,11 @@
         },
         {
           "date": "2026-12-04",
-          "close": 197.23
+          "close": 197.27
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:08:51+05:30",
+      "as_of": "2026-12-04T13:42:10+05:30",
       "freshness": "fresh",
       "reason": null
     }

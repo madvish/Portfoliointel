@@ -73,6 +73,11 @@ def test_fetch_prices_writes_data_and_isolates_failures(
         raise RuntimeError("upstream timeout")
 
     monkeypatch.setattr(fetch_prices, "fetch_yf_history", fake_hist)
+    monkeypatch.setattr(
+        fetch_prices,
+        "fetch_yf_market_cap_cr",
+        lambda sym: 620000.0 if sym == "INFY.NS" else None,
+    )
 
     payload = fetch_prices.run_fetch_prices(config_path=config_path, data_dir=data_dir)
     assert payload["freshness"] == "fresh"
@@ -83,7 +88,14 @@ def test_fetch_prices_writes_data_and_isolates_failures(
     assert infy["day_change_pct"] == 2.0
     assert infy["high_52w"] == 1540.0
     assert infy["low_52w"] == 1490.0
+    assert infy["market_cap_cr"] == 620000.0
+    assert infy["market_cap_bucket"] == "Large"
     assert infy["freshness"] == "fresh"
+
+    assert fetch_prices.classify_market_cap_bucket(55000.0) == "Mid"
+    assert fetch_prices.classify_market_cap_bucket(20000.0) == "Small"
+    assert fetch_prices.classify_market_cap_bucket(1500.0) == "Micro"
+    assert fetch_prices.classify_market_cap_bucket(None) == "Unknown"
 
     tcs = payload["items"]["TCS"]
     assert tcs["ltp"] == 4000.0

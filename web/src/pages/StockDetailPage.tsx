@@ -12,7 +12,12 @@ import {
   computeMomentum6m,
 } from "../lib/analytics/risk";
 import { fetchDataFile } from "../lib/dataClient";
-import { formatInr, formatIstTimestamp, formatSignedPct } from "../lib/format";
+import {
+  formatInr,
+  formatIstTimestamp,
+  formatSignedPct,
+  resolveMarketCapBucket,
+} from "../lib/format";
 import { lookupNseMeta } from "../lib/metadata/nseCatalog";
 import {
   loadStockNote,
@@ -103,6 +108,11 @@ export function StockDetailPage({
   const meta = lookupNseMeta(ticker);
   const holding = holdings.find((h) => h.ticker.trim().toUpperCase() === ticker);
   const sector = holding?.sector || meta?.sector || "Unclassified";
+  const resolvedMcap = resolveMarketCapBucket(
+    priceItem,
+    holding?.marketCapBucket ?? meta?.marketCapBucket,
+  );
+  const mcapCr = priceItem?.market_cap_cr ?? null;
 
   const niftyHistory = macro?.series?.["^NSEI"]?.history_1y;
   const betaInfo = useMemo(
@@ -118,10 +128,10 @@ export function StockDetailPage({
         priceItem,
         forecast,
         articles: stockNews,
-        marketCapBucket: holding?.marketCapBucket ?? meta?.marketCapBucket ?? "Unknown",
+        marketCapBucket: resolvedMcap,
         weights: convictionWeights,
       }),
-    [ticker, priceItem, forecast, stockNews, holding, meta, convictionWeights],
+    [ticker, priceItem, forecast, stockNews, resolvedMcap, convictionWeights],
   );
 
   const tickerFactors = useMemo(
@@ -170,9 +180,14 @@ export function StockDetailPage({
             <span className="rounded-md border border-champagne-600/35 bg-champagne-500/12 px-2.5 py-0.5 font-mono text-xs font-semibold text-champagne-700 dark:border-champagne-500/35 dark:text-champagne-300 num-tabular">
               Conviction {conviction.totalScore}/100
             </span>
-            {meta ? (
+            {meta || mcapCr !== null ? (
               <span className="text-sm text-[#645d52] dark:text-[#9c968a]">
-                {meta.name} · {sector} ({meta.marketCapBucket})
+                {meta ? `${meta.name} · ` : ""}
+                {sector} ({resolvedMcap}
+                {mcapCr !== null
+                  ? ` · ₹${Math.round(mcapCr).toLocaleString("en-IN")} Cr`
+                  : ""}
+                )
               </span>
             ) : null}
           </div>

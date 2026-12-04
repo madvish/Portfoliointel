@@ -1,3 +1,5 @@
+import type { MarketCapBucket } from "./portfolio";
+
 export type FreshnessStatus = "fresh" | "stale" | "error";
 
 export interface DataEnvelope {
@@ -28,6 +30,8 @@ export interface PriceItem {
   high_52w: number | null;
   low_52w: number | null;
   avg_turnover_cr_20d?: number | null;
+  market_cap_cr?: number | null;
+  market_cap_bucket?: MarketCapBucket;
   history_1y: DailyClosePoint[];
   source: string;
   as_of: string | null;

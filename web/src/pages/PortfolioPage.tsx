@@ -8,7 +8,7 @@ import {
   parseHoldingsCsv,
 } from "../lib/csv/holdingsCsv";
 import { fetchDataFile } from "../lib/dataClient";
-import { formatInr, formatSignedPct } from "../lib/format";
+import { formatInr, formatSignedPct, resolveMarketCapBucket } from "../lib/format";
 import { lookupNseMeta } from "../lib/metadata/nseCatalog";
 import { loadCapitalHint, saveCapitalHint } from "../lib/storage/holdings";
 import type { PricesPayload } from "../types/data";
@@ -185,7 +185,7 @@ export function PortfolioPage({
       ticker,
       name: meta?.name,
       sector: meta?.sector ?? "Unclassified",
-      marketCapBucket: meta?.marketCapBucket ?? "Unknown",
+      marketCapBucket: resolveMarketCapBucket(priceItems[ticker], meta?.marketCapBucket),
       quantity,
       avgCost,
       ...(manualDate.trim() ? { buyDate: manualDate.trim() } : {}),

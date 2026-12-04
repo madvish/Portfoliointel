@@ -1,5 +1,5 @@
-import type { FreshnessStatus, MacroSeriesItem } from "../types/data";
-import type { NumberScale } from "../types/portfolio";
+import type { FreshnessStatus, MacroSeriesItem, PriceItem } from "../types/data";
+import type { MarketCapBucket, NumberScale } from "../types/portfolio";
 
 export const STALE_THRESHOLD_MS = 24 * 60 * 60 * 1000;
 
@@ -111,4 +111,14 @@ export function macroSparklineValues(item: MacroSeriesItem): number[] {
     return item.history_1y.map((p) => p.close);
   }
   return item.sparkline;
+}
+
+/** Prefer live AMFI bucket from prices.json when known, else fallback to holding/catalog bucket. */
+export function resolveMarketCapBucket(
+  priceItem?: PriceItem | null,
+  fallbackBucket?: MarketCapBucket,
+): MarketCapBucket {
+  const live = priceItem?.market_cap_bucket;
+  if (live && live !== "Unknown") return live;
+  return fallbackBucket ?? "Unknown";
 }
