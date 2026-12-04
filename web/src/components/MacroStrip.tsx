@@ -55,7 +55,7 @@ function orderedSeries(seriesMap: Record<string, MacroSeriesItem> | undefined): 
 export function MacroStrip({ macro, loading, error }: MacroStripProps) {
   if (loading) {
     return (
-      <div className="saas-card px-4 py-3 text-xs text-slate-500 dark:text-[#94A3B8]">
+      <div className="saas-card px-4 py-3 text-xs text-slate-500 dark:text-[#A0AEC0]">
         Loading macro cues...
       </div>
     );
@@ -63,7 +63,7 @@ export function MacroStrip({ macro, loading, error }: MacroStripProps) {
 
   if (error || !macro) {
     return (
-      <div className="rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-xs font-medium text-red-600 dark:text-red-400">
+      <div className="rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-xs font-medium text-red-600 dark:text-[#F06575]">
         Macro cues unavailable: {error ?? "n/a"}
       </div>
     );
@@ -74,22 +74,22 @@ export function MacroStrip({ macro, loading, error }: MacroStripProps) {
 
   return (
     <section aria-label="Global and Indian macro strip" className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-[#94A3B8]">
-        <div className="flex items-center gap-2 font-semibold tracking-tight text-slate-900 dark:text-white">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-[#A0AEC0]">
+        <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-[#E8EDF5]">
           <span>Macro Tape · 1Y Trend</span>
           {overallStale ? (
-            <span className="rounded-md bg-red-600 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white">
+            <span className="rounded-md bg-red-600 px-1.5 py-0.5 text-[10px] font-semibold text-white">
               STALE
             </span>
           ) : null}
         </div>
-        <span className="font-mono text-[11px] num-tabular">
+        <span className="text-[11px] num-tabular">
           as_of: {formatIstTimestamp(macro.as_of)} · {macro.source}
         </span>
       </div>
 
       {items.length === 0 ? (
-        <div className="saas-card px-4 py-3 text-xs text-slate-500 dark:text-[#94A3B8]">
+        <div className="saas-card px-4 py-3 text-xs text-slate-500 dark:text-[#A0AEC0]">
           n/a (no macro series populated yet)
         </div>
       ) : (
@@ -109,25 +109,25 @@ export function MacroStrip({ macro, loading, error }: MacroStripProps) {
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
-                    <span className="truncate text-[11px] font-medium text-slate-700 dark:text-slate-200">
+                    <span className="truncate text-[11px] font-medium text-slate-700 dark:text-[#E8EDF5]">
                       {item.label}
                     </span>
                     {itemStale ? (
-                      <span className="rounded bg-red-600 px-1 font-mono text-[9px] font-semibold uppercase text-white">
+                      <span className="rounded bg-red-600 px-1 text-[9px] font-semibold uppercase text-white">
                         stale
                       </span>
                     ) : null}
                   </div>
-                  <div className="mt-1 flex items-baseline gap-2 font-mono num-tabular">
-                    <span className="text-xs font-semibold text-slate-900 dark:text-white">
+                  <div className="mt-1 flex items-baseline gap-2 num-tabular">
+                    <span className="text-xs font-semibold text-slate-900 dark:text-[#E8EDF5]">
                       {formatNumber(item.last)}
                     </span>
-                    <span className={`text-[11px] font-medium ${changeColor}`}>
+                    <span className={`text-[11px] font-semibold ${changeColor}`}>
                       {formatSignedPct(change)}
                     </span>
                   </div>
                   {item.last === null && item.reason ? (
-                    <div className="truncate text-[10px] font-medium text-red-600 dark:text-red-400">
+                    <div className="truncate text-[10px] font-medium text-red-600 dark:text-[#F06575]">
                       n/a: {item.reason}
                     </div>
                   ) : null}
@@ -140,7 +140,7 @@ export function MacroStrip({ macro, loading, error }: MacroStripProps) {
                     height={20}
                     label={`${item.label} 1Y trend`}
                   />
-                  <span className="font-mono text-[9px] uppercase tracking-wider text-slate-400 dark:text-[#64748B]">
+                  <span className="text-[9px] uppercase tracking-wider text-slate-400 dark:text-[#A0AEC0]">
                     1Y trend
                   </span>
                 </div>

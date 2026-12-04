@@ -1,10 +1,6 @@
 import type { PortfolioSummary } from "../lib/analytics/portfolio";
 import { formatInr, formatSignedPct } from "../lib/format";
-import {
-  getDailySentiment,
-  performanceCardClasses,
-  performanceTextClass,
-} from "../lib/sentimentTheme";
+import { performanceTextClass } from "../lib/sentimentTheme";
 import type { NumberScale } from "../types/portfolio";
 
 interface KpiCardsProps {
@@ -19,8 +15,6 @@ interface KpiCardDescriptor {
   secondaryText: string;
   secondaryClass?: string;
   secondaryTitle?: string;
-  /** Daily percentage change governing card surface styling (null keeps neutral Midnight Indigo). */
-  dailyPct: number | null;
 }
 
 export function KpiCards({ summary, numberScale }: KpiCardsProps) {
@@ -29,9 +23,8 @@ export function KpiCards({ summary, numberScale }: KpiCardsProps) {
       ? `${summary.unpricedTickers.length} unpriced (${summary.unpricedTickers.slice(0, 3).join(", ")})`
       : undefined;
 
-  const dailyPct = summary.dayChangePct;
-  const dailyIndicatorTone = performanceTextClass(dailyPct);
-  const cumulativePnlTone = performanceTextClass(summary.totalPnlPct);
+  const dayTone = performanceTextClass(summary.dayChangePct);
+  const pnlTone = performanceTextClass(summary.totalPnlPct ?? summary.totalPnl);
   const xirrTone = performanceTextClass(summary.portfolioXirrPct);
 
   const cards: KpiCardDescriptor[] = [
@@ -39,29 +32,25 @@ export function KpiCards({ summary, numberScale }: KpiCardsProps) {
       label: "Portfolio Value",
       primaryText: formatInr(summary.totalValue, numberScale, unpricedNote),
       secondaryText: `${summary.pricedCount}/${summary.holdingsCount} priced`,
-      dailyPct,
     },
     {
       label: "Invested Capital",
       primaryText: formatInr(summary.totalInvested, numberScale),
       secondaryText: `${summary.holdingsCount} holdings`,
-      dailyPct: null,
     },
     {
       label: "Total P&L",
       primaryText: formatInr(summary.totalPnl, numberScale, unpricedNote ? "missing LTP" : undefined),
-      primaryClass: cumulativePnlTone,
+      primaryClass: pnlTone,
       secondaryText: formatSignedPct(summary.totalPnlPct),
-      secondaryClass: `font-medium ${cumulativePnlTone}`,
-      dailyPct: null,
+      secondaryClass: `font-medium ${pnlTone}`,
     },
     {
       label: "Day Change",
       primaryText: formatInr(summary.dayChangeValue, numberScale, unpricedNote ? "missing LTP" : undefined),
-      primaryClass: dailyIndicatorTone,
-      secondaryText: formatSignedPct(dailyPct),
-      secondaryClass: `font-medium ${dailyIndicatorTone}`,
-      dailyPct,
+      primaryClass: dayTone,
+      secondaryText: formatSignedPct(summary.dayChangePct),
+      secondaryClass: `font-medium ${dayTone}`,
     },
     {
       label: "Portfolio XIRR",
@@ -69,7 +58,6 @@ export function KpiCards({ summary, numberScale }: KpiCardsProps) {
       primaryClass: xirrTone,
       secondaryText: summary.portfolioXirrReason ?? "Annualized p.a.",
       secondaryTitle: summary.portfolioXirrReason ?? "Annualized return across holdings",
-      dailyPct: null,
     },
     {
       label: "Concentration",
@@ -81,7 +69,6 @@ export function KpiCards({ summary, numberScale }: KpiCardsProps) {
         summary.hhi !== null
           ? `HHI: ${Math.round(summary.hhi).toLocaleString("en-IN")}`
           : "HHI: n/a",
-      dailyPct: null,
     },
   ];
 
@@ -93,23 +80,22 @@ export function KpiCards({ summary, numberScale }: KpiCardsProps) {
       {cards.map((card) => (
         <div
           key={card.label}
-          data-sentiment={getDailySentiment(card.dailyPct)}
-          className={`${performanceCardClasses(card.dailyPct)} p-4`}
+          className="saas-card p-4"
         >
           <div className="saas-eyebrow">
             {card.label}
           </div>
           <div
-            className={`mt-1.5 font-mono text-base font-semibold num-tabular ${
-              card.primaryClass ?? "text-slate-900 dark:text-white"
+            className={`mt-1.5 text-base font-semibold num-tabular ${
+              card.primaryClass ?? "text-slate-900 dark:text-[#E8EDF5]"
             }`}
           >
             {card.primaryText}
           </div>
           <div
             title={card.secondaryTitle}
-            className={`mt-1 truncate font-mono text-[11px] num-tabular ${
-              card.secondaryClass ?? "text-slate-500 dark:text-[#94A3B8]"
+            className={`mt-1 truncate text-[11px] font-normal num-tabular ${
+              card.secondaryClass ?? "text-slate-500 dark:text-[#A0AEC0]"
             }`}
           >
             {card.secondaryText}

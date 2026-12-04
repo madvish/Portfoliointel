@@ -21,11 +21,11 @@ export function performanceCardClasses(changePct: number | null | undefined): st
 
   switch (sentiment) {
     case "positive":
-      return `${base} border-emerald-500/40 bg-emerald-50/70 shadow-sm hover:border-emerald-500/60 dark:border-[#176B50] dark:bg-[#10251F] dark:shadow-[0_0_20px_-6px_rgba(32,201,151,0.18)] dark:hover:border-[#20C997]/60`;
+      return `${base} border-emerald-500/40 bg-emerald-50/70 hover:border-emerald-500/60 dark:border-[#176B50] dark:bg-[#10251F] dark:shadow-[0_0_20px_-6px_rgba(32,201,151,0.16)] dark:hover:border-[#20C997]/60`;
     case "negative":
-      return `${base} border-rose-500/40 bg-rose-50/70 shadow-sm hover:border-rose-500/60 dark:border-[#713047] dark:bg-[#29151E] dark:shadow-[0_0_20px_-6px_rgba(240,101,117,0.18)] dark:hover:border-[#F06575]/60`;
+      return `${base} border-rose-500/40 bg-rose-50/70 hover:border-rose-500/60 dark:border-[#713047] dark:bg-[#29151E] dark:shadow-[0_0_20px_-6px_rgba(240,101,117,0.16)] dark:hover:border-[#F06575]/60`;
     default:
-      return `${base} border-slate-200 bg-white shadow-sm hover:border-[#7778F5]/50 dark:border-[#202B40] dark:bg-[#10182B] dark:shadow-[0_1px_2px_rgba(2,6,23,0.35)]`;
+      return `${base} border-slate-200 bg-white hover:border-[#8585F5]/40 dark:border-[#263149] dark:bg-[#131E32]`;
   }
 }
 
@@ -41,6 +41,6 @@ export function performanceTextClass(changePct: number | null | undefined): stri
     case "negative":
       return "text-rose-600 dark:text-[#F06575]";
     default:
-      return "text-slate-500 dark:text-[#94A3B8]";
+      return "text-slate-500 dark:text-[#A0AEC0]";
   }
 }

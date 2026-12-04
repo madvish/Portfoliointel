@@ -94,11 +94,11 @@ export function SettingsPage({
 
   return (
     <div className="space-y-5">
-      <div className="border-b border-slate-200 pb-3.5 dark:border-[#202B40]">
-        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+      <div className="border-b border-slate-200 pb-3.5 dark:border-[#263149]">
+        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-[#E8EDF5]">
           Settings &amp; Diagnostics
         </h1>
-        <p className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8]">
+        <p className="mt-1 text-xs font-normal text-slate-500 dark:text-[#A0AEC0]">
           Conviction score weights, factor map overrides (localStorage), Tier-1 manual forecast template, and dataset freshness.
         </p>
       </div>
@@ -106,11 +106,11 @@ export function SettingsPage({
       <section className="saas-card p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-[#E8EDF5]">
               Conviction Score Weights (Normalized to 100%)
             </h2>
-            <p className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8]">
-              Current sum: <strong className="font-mono text-slate-900 dark:text-white">{totalWeight}</strong> (auto-normalized during scoring).
+            <p className="mt-1 text-xs font-normal text-slate-500 dark:text-[#A0AEC0]">
+              Current sum: <strong className="font-semibold text-slate-900 dark:text-[#E8EDF5] num-tabular">{totalWeight}</strong> (auto-normalized during scoring).
             </p>
           </div>
           <button
@@ -125,7 +125,7 @@ export function SettingsPage({
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {WEIGHT_FIELDS.map(({ key, label }) => (
             <label key={key} className="saas-card-subtle flex items-center justify-between gap-2 px-3.5 py-2.5 text-xs">
-              <span className="font-medium text-slate-700 dark:text-slate-200">{label}</span>
+              <span className="font-medium text-slate-700 dark:text-[#E8EDF5]">{label}</span>
               <input
                 type="number"
                 min={0}
@@ -137,7 +137,7 @@ export function SettingsPage({
                     [key]: Math.max(0, Number(e.target.value) || 0),
                   })
                 }
-                className="saas-input w-16 py-1 text-right font-mono text-xs"
+                className="saas-input w-16 py-1 text-right text-xs font-semibold num-tabular"
               />
             </label>
           ))}
@@ -147,10 +147,10 @@ export function SettingsPage({
       <section className="saas-card p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-[#E8EDF5]">
               Factor Sensitivity Map Overrides (localStorage)
             </h2>
-            <p className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8]">
+            <p className="mt-1 text-xs font-normal text-slate-500 dark:text-[#A0AEC0]">
               Defaults loaded from <code>pipeline/config/factor_map.json</code>. Override signed betas per ticker locally.
             </p>
           </div>
@@ -160,7 +160,7 @@ export function SettingsPage({
                 aria-label="Select ticker factor map"
                 value={selectedTicker}
                 onChange={(e) => setSelectedTicker(e.target.value)}
-                className="saas-input py-1 font-mono text-xs"
+                className="saas-input py-1 text-xs font-medium"
               >
                 {Object.keys(factorMap.tickers)
                   .sort()
@@ -185,7 +185,7 @@ export function SettingsPage({
           <div className="mt-4 grid gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
             {factorMap.factors.map((f) => (
               <label key={f.key} className="saas-card-subtle flex items-center justify-between gap-2 px-3 py-2 text-xs">
-                <span className="truncate font-medium text-slate-700 dark:text-slate-200">{f.label}</span>
+                <span className="truncate font-medium text-slate-700 dark:text-[#E8EDF5]">{f.label}</span>
                 <input
                   type="number"
                   step="0.05"
@@ -193,7 +193,7 @@ export function SettingsPage({
                   max={2}
                   value={mergedFactors[f.key] ?? 0}
                   onChange={(e) => handleFactorEdit(f.key, Number(e.target.value) || 0)}
-                  className="saas-input w-16 px-1.5 py-1 text-right font-mono text-xs"
+                  className="saas-input w-16 px-1.5 py-1 text-right text-xs font-semibold num-tabular"
                 />
               </label>
             ))}
@@ -204,10 +204,10 @@ export function SettingsPage({
       <section className="saas-card p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-[#E8EDF5]">
               Tier 1 Manual Forecast CSV Template
             </h2>
-            <p className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8]">
+            <p className="mt-1 text-xs font-normal text-slate-500 dark:text-[#A0AEC0]">
               Place model files at <code>data/forecasts/manual/&lt;TICKER&gt;.csv</code> to override consensus (T2) and sector mean-reversion (T3).
             </p>
           </div>
@@ -219,7 +219,7 @@ export function SettingsPage({
             Download _TEMPLATE.csv
           </button>
         </div>
-        <pre className="saas-card-subtle mt-3.5 overflow-x-auto p-3.5 font-mono text-[11px] text-slate-700 dark:text-slate-300">
+        <pre className="saas-card-subtle mt-3.5 overflow-x-auto p-3.5 font-mono text-[11px] font-normal text-slate-700 dark:text-[#A0AEC0]">
           {MANUAL_FORECAST_TEMPLATE}
         </pre>
       </section>
@@ -227,10 +227,10 @@ export function SettingsPage({
       <section className="saas-card p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-[#E8EDF5]">
               Optional Browser LLM API Key (localStorage Only)
             </h2>
-            <p className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8]">
+            <p className="mt-1 text-xs font-normal text-slate-500 dark:text-[#A0AEC0]">
               Powers on-demand &ldquo;Ask about this stock&rdquo; Q&amp;A in Stock Detail. Never committed or sent to any backend.
             </p>
           </div>
@@ -261,7 +261,7 @@ export function SettingsPage({
 
         <div className="mt-4 grid gap-3 sm:grid-cols-3 text-xs">
           <label className="space-y-1.5">
-            <span className="font-medium text-slate-600 dark:text-[#94A3B8]">Provider</span>
+            <span className="font-medium text-slate-600 dark:text-[#A0AEC0]">Provider</span>
             <select
               value={browserLlm.provider}
               onChange={(e) => {
@@ -273,7 +273,7 @@ export function SettingsPage({
                 });
                 setKeySavedMsg(false);
               }}
-              className="saas-input w-full font-mono text-xs"
+              className="saas-input w-full text-xs font-medium"
             >
               {Object.entries(BROWSER_LLM_PRESETS).map(([id, info]) => (
                 <option key={id} value={id}>
@@ -283,7 +283,7 @@ export function SettingsPage({
             </select>
           </label>
           <label className="space-y-1.5">
-            <span className="font-medium text-slate-600 dark:text-[#94A3B8]">Model</span>
+            <span className="font-medium text-slate-600 dark:text-[#A0AEC0]">Model</span>
             <input
               type="text"
               value={browserLlm.model}
@@ -291,11 +291,11 @@ export function SettingsPage({
                 setBrowserLlm({ ...browserLlm, model: e.target.value });
                 setKeySavedMsg(false);
               }}
-              className="saas-input w-full font-mono text-xs"
+              className="saas-input w-full text-xs"
             />
           </label>
           <label className="space-y-1.5">
-            <span className="font-medium text-slate-600 dark:text-[#94A3B8]">API Key</span>
+            <span className="font-medium text-slate-600 dark:text-[#A0AEC0]">API Key</span>
             <input
               type="password"
               value={browserLlm.apiKey}
@@ -308,26 +308,26 @@ export function SettingsPage({
                   ? "Paste key (stays in browser)"
                   : "Optional for Local Ollama"
               }
-              className="saas-input w-full font-mono text-xs"
+              className="saas-input w-full text-xs"
             />
           </label>
         </div>
-        <p className="mt-2.5 text-[11px] text-slate-500 dark:text-[#94A3B8]">
+        <p className="mt-2.5 text-[11px] font-normal text-slate-500 dark:text-[#A0AEC0]">
           {BROWSER_LLM_PRESETS[browserLlm.provider].note}
         </p>
       </section>
 
       <section className="saas-card p-5">
-        <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
+        <h2 className="text-sm font-semibold text-slate-900 dark:text-[#E8EDF5]">
           Dataset Freshness (meta.json)
         </h2>
         {!meta ? (
-          <div className="mt-2.5 text-xs text-slate-500 dark:text-[#94A3B8]">Loading meta.json...</div>
+          <div className="mt-2.5 text-xs font-normal text-slate-500 dark:text-[#A0AEC0]">Loading meta.json...</div>
         ) : (
           <div className="mt-3 overflow-x-auto">
-            <table className="w-full border-collapse text-left font-mono text-xs">
+            <table className="w-full border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:border-[#202B40] dark:bg-[#0B1122] dark:text-[#94A3B8]">
+                <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:border-[#263149] dark:bg-[#182238] dark:text-[#A0AEC0]">
                   <th className="py-2 pl-3 pr-3">Dataset</th>
                   <th className="py-2 pr-3">Source</th>
                   <th className="py-2 pr-3">as_of (IST)</th>
@@ -336,27 +336,27 @@ export function SettingsPage({
                   <th className="py-2 pr-3">Note</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-[#202B40]">
+              <tbody className="divide-y divide-slate-200 dark:divide-[#263149]">
                 {Object.entries(meta.datasets).map(([name, info]) => {
                   const stale = isStale(info.as_of, info.freshness);
                   return (
-                    <tr key={name} className="transition-colors hover:bg-slate-50 dark:hover:bg-[#141E36]">
-                      <td className="py-2.5 pl-3 pr-3 font-semibold text-slate-900 dark:text-white">{name}</td>
-                      <td className="py-2.5 pr-3 text-slate-600 dark:text-[#94A3B8]">{info.source}</td>
-                      <td className="py-2.5 pr-3 text-slate-700 dark:text-slate-200 num-tabular">{formatIstTimestamp(info.as_of)}</td>
-                      <td className="py-2.5 pr-3 text-right text-slate-700 dark:text-slate-200 num-tabular">{info.count}</td>
+                    <tr key={name} className="transition-colors hover:bg-slate-50 dark:hover:bg-[#182238]/60">
+                      <td className="py-2.5 pl-3 pr-3 font-semibold text-slate-900 dark:text-[#E8EDF5]">{name}</td>
+                      <td className="py-2.5 pr-3 font-normal text-slate-600 dark:text-[#A0AEC0]">{info.source}</td>
+                      <td className="py-2.5 pr-3 font-normal text-slate-700 dark:text-[#E8EDF5] num-tabular">{formatIstTimestamp(info.as_of)}</td>
+                      <td className="py-2.5 pr-3 text-right font-semibold text-slate-700 dark:text-[#E8EDF5] num-tabular">{info.count}</td>
                       <td className="py-2.5 pr-3">
                         {stale ? (
                           <span className="rounded-md bg-red-600 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-white">
                             stale
                           </span>
                         ) : (
-                          <span className="rounded-md bg-[#7778F5]/15 px-1.5 py-0.5 text-[10px] font-medium uppercase text-[#5D5EE5] ring-1 ring-[#7778F5]/30 dark:text-[#A5A6FA]">
+                          <span className="rounded-md bg-[#1B1A45] px-1.5 py-0.5 text-[10px] font-medium uppercase text-[#8585F5] ring-1 ring-[#8585F5]/30">
                             fresh
                           </span>
                         )}
                       </td>
-                      <td className="py-2.5 pr-3 text-slate-500 dark:text-[#94A3B8]">{info.reason ?? "—"}</td>
+                      <td className="py-2.5 pr-3 font-normal text-slate-500 dark:text-[#A0AEC0]">{info.reason ?? "—"}</td>
                     </tr>
                   );
                 })}

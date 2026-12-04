@@ -61,8 +61,8 @@ function sortValue(row: EnrichedHolding, key: SortKey): number | string {
 }
 
 function pnlTone(val: number | null): string {
-  if (val === null) return "text-slate-500 dark:text-[#94A3B8]";
-  return val >= 0 ? "text-emerald-600 dark:text-emerald-400" : "text-red-600 dark:text-red-400";
+  if (val === null) return "text-slate-500 dark:text-[#A0AEC0]";
+  return val >= 0 ? "text-emerald-600 dark:text-[#20C997]" : "text-red-600 dark:text-[#F06575]";
 }
 
 function downloadTextFile(filename: string, content: string): void {
@@ -208,7 +208,7 @@ export function PortfolioPage({
       <button
         type="button"
         onClick={() => handleSort(key)}
-        className="inline-flex items-center gap-1 text-[11px] font-medium uppercase tracking-wider hover:text-[#7778F5]"
+        className="inline-flex items-center gap-1 text-[11px] font-medium uppercase tracking-wider hover:text-[#8585F5]"
       >
         <span>{label}</span>
         {sortKey === key ? <span>{sortAsc ? "▲" : "▼"}</span> : null}
@@ -218,12 +218,12 @@ export function PortfolioPage({
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3.5 dark:border-[#202B40]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3.5 dark:border-[#263149]">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-[#E8EDF5]">
             Portfolio Holdings
           </h1>
-          <p className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8]">
+          <p className="mt-1 text-xs font-normal text-slate-500 dark:text-[#A0AEC0]">
             Stored strictly in browser localStorage. Never uploaded or committed to GitHub.
           </p>
         </div>
@@ -255,7 +255,7 @@ export function PortfolioPage({
             <button
               type="button"
               onClick={() => onChangeHoldings([])}
-              className="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-1.5 text-xs font-medium text-red-600 transition hover:bg-red-600 hover:text-white dark:text-red-400 dark:hover:text-white"
+              className="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-1.5 text-xs font-medium text-red-600 transition hover:bg-red-600 hover:text-white dark:text-[#F06575] dark:hover:text-white"
             >
               Clear Local
             </button>
@@ -266,16 +266,16 @@ export function PortfolioPage({
       {holdings.length > 0 ? <KpiCards summary={summary} numberScale={numberScale} /> : null}
 
       {summary.unpricedTickers.length > 0 && prices ? (
-        <section className="saas-card border-[#7778F5]/35 px-4 py-3 text-xs">
+        <section className="saas-card border-[#8585F5]/30 px-4 py-3 text-xs">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span className="font-mono font-semibold text-[#7778F5]">
+              <span className="font-semibold text-[#8585F5]">
                 Unlisted Tickers ({summary.unpricedTickers.length}):{" "}
               </span>
-              <span className="font-mono font-medium text-slate-900 dark:text-white">
+              <span className="font-semibold text-slate-900 dark:text-[#E8EDF5]">
                 {summary.unpricedTickers.join(", ")}
               </span>
-              <p className="mt-0.5 text-[11px] text-slate-500 dark:text-[#94A3B8]">
+              <p className="mt-0.5 text-[11px] font-normal text-slate-500 dark:text-[#A0AEC0]">
                 Add only the ticker symbol(s) to{" "}
                 <code>pipeline/config/watchlist.json</code> and run Data Refresh to auto-fetch live price, sector, ₹ Cr market cap &amp; AMFI category.
               </p>
@@ -289,7 +289,7 @@ export function PortfolioPage({
                 void navigator.clipboard?.writeText(snippet);
                 setCopiedWatchlist(true);
               }}
-              className="saas-btn-secondary font-mono text-[11px]"
+              className="saas-btn-secondary text-[11px]"
             >
               {copiedWatchlist ? "Copied JSON ✓" : "Copy Watchlist Entries"}
             </button>
@@ -301,10 +301,10 @@ export function PortfolioPage({
         <section className="saas-card space-y-3.5 p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
+              <h2 className="text-sm font-semibold text-slate-900 dark:text-[#E8EDF5]">
                 CSV Import &amp; Preview
               </h2>
-              <p className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8]">
+              <p className="mt-1 text-xs font-normal text-slate-500 dark:text-[#A0AEC0]">
                 Supports standard holdings CSV (<code>ticker,quantity,avg_cost,buy_date</code>) and allocation CSV (<code>Name,Avg. Price,%</code>).
               </p>
             </div>
@@ -319,19 +319,19 @@ export function PortfolioPage({
             value={csvText}
             onChange={(e) => setCsvText(e.target.value)}
             placeholder={"Name,Avg. Price,\nTCS,3650.00,12.50%\nINFY,1480.00,10.00%"}
-            className="saas-input w-full p-3 font-mono text-xs"
+            className="saas-input w-full p-3 text-xs"
           />
 
           {preview ? (
             <div className="space-y-3">
               <div className="saas-card-subtle flex flex-wrap items-center justify-between gap-3 px-3.5 py-2.5 text-xs">
-                <div className="flex flex-wrap items-center gap-3 font-mono">
-                  <span className="text-slate-600 dark:text-[#94A3B8]">
-                    Detected: <strong className="text-[#7778F5]">{preview.mode}</strong>
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="text-slate-600 dark:text-[#A0AEC0]">
+                    Detected: <strong className="font-semibold text-[#8585F5]">{preview.mode}</strong>
                   </span>
-                  <span className="text-slate-700 dark:text-slate-200">Valid rows: {preview.validHoldings.length}</span>
+                  <span className="text-slate-700 dark:text-[#E8EDF5]">Valid rows: {preview.validHoldings.length}</span>
                   {preview.errorCount > 0 ? (
-                    <span className="font-medium text-red-600 dark:text-red-400">Errors: {preview.errorCount}</span>
+                    <span className="font-medium text-red-600 dark:text-[#F06575]">Errors: {preview.errorCount}</span>
                   ) : null}
                   {preview.warningCount > 0 ? (
                     <span className="font-medium text-amber-600 dark:text-amber-400">Warnings: {preview.warningCount}</span>
@@ -339,8 +339,8 @@ export function PortfolioPage({
                 </div>
 
                 {preview.mode === "allocation" ? (
-                  <label className="flex items-center gap-2 font-mono text-xs">
-                    <span className="text-slate-500 dark:text-[#94A3B8]">Total Capital (₹):</span>
+                  <label className="flex items-center gap-2 text-xs">
+                    <span className="font-medium text-slate-500 dark:text-[#A0AEC0]">Total Capital (₹):</span>
                     <input
                       type="number"
                       min={1000}
@@ -354,7 +354,7 @@ export function PortfolioPage({
               </div>
 
               {preview.fileErrors.length > 0 ? (
-                <div className="rounded-lg border border-red-500/40 bg-red-500/10 p-3 text-xs font-medium text-red-600 dark:text-red-400">
+                <div className="rounded-lg border border-red-500/40 bg-red-500/10 p-3 text-xs font-medium text-red-600 dark:text-[#F06575]">
                   {preview.fileErrors.map((err) => (
                     <div key={err}>{err}</div>
                   ))}
@@ -362,9 +362,9 @@ export function PortfolioPage({
               ) : null}
 
               {preview.rows.length > 0 ? (
-                <div className="max-h-56 overflow-auto rounded-lg border border-slate-200 dark:border-[#202B40]">
-                  <table className="w-full border-collapse text-left font-mono text-[11px]">
-                    <thead className="border-b border-slate-200 bg-slate-50 text-slate-500 dark:border-[#202B40] dark:bg-[#0B1122] dark:text-[#94A3B8]">
+                <div className="max-h-56 overflow-auto rounded-lg border border-slate-200 dark:border-[#263149]">
+                  <table className="w-full border-collapse text-left text-[11px]">
+                    <thead className="border-b border-slate-200 bg-slate-50 text-slate-500 dark:border-[#263149] dark:bg-[#182238] dark:text-[#A0AEC0]">
                       <tr>
                         <th className="px-2.5 py-2 font-medium uppercase">Line</th>
                         <th className="px-2.5 py-2 font-medium uppercase">Ticker</th>
@@ -374,25 +374,25 @@ export function PortfolioPage({
                         <th className="px-2.5 py-2 font-medium uppercase">Validation</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-200 dark:divide-[#202B40]">
+                    <tbody className="divide-y divide-slate-200 dark:divide-[#263149]">
                       {preview.rows.map((row) => (
                         <tr key={`${row.lineNumber}-${row.ticker}`}>
-                          <td className="px-2.5 py-1.5 text-slate-400 dark:text-[#64748B]">{row.lineNumber}</td>
-                          <td className="px-2.5 py-1.5 font-semibold text-slate-900 dark:text-white">{row.ticker || "n/a"}</td>
-                          <td className="px-2.5 py-1.5 text-right num-tabular">
+                          <td className="px-2.5 py-1.5 text-slate-400 dark:text-[#A0AEC0]">{row.lineNumber}</td>
+                          <td className="px-2.5 py-1.5 font-semibold text-slate-900 dark:text-[#E8EDF5]">{row.ticker || "n/a"}</td>
+                          <td className="px-2.5 py-1.5 text-right font-semibold num-tabular">
                             {row.quantity !== null ? row.quantity.toFixed(2) : "n/a"}
                           </td>
-                          <td className="px-2.5 py-1.5 text-right num-tabular">
+                          <td className="px-2.5 py-1.5 text-right font-semibold num-tabular">
                             {row.avgCost.toFixed(2)}
                           </td>
-                          <td className="px-2.5 py-1.5 text-slate-600 dark:text-slate-300">{row.sector}</td>
+                          <td className="px-2.5 py-1.5 font-normal text-slate-600 dark:text-[#A0AEC0]">{row.sector}</td>
                           <td className="px-2.5 py-1.5">
                             {row.errors.length > 0 ? (
-                              <span className="font-medium text-red-600 dark:text-red-400">{row.errors.join("; ")}</span>
+                              <span className="font-medium text-red-600 dark:text-[#F06575]">{row.errors.join("; ")}</span>
                             ) : row.warnings.length > 0 ? (
                               <span className="font-medium text-amber-600 dark:text-amber-400">{row.warnings.join("; ")}</span>
                             ) : (
-                              <span className="font-medium text-[#7778F5]">ok</span>
+                              <span className="font-medium text-[#8585F5]">ok</span>
                             )}
                           </td>
                         </tr>
@@ -426,7 +426,7 @@ export function PortfolioPage({
       ) : null}
 
       <section className="saas-card overflow-hidden">
-        <div className="border-b border-slate-200 px-5 py-3.5 dark:border-[#202B40]">
+        <div className="border-b border-slate-200 px-5 py-3.5 dark:border-[#263149]">
           <form onSubmit={handleManualAdd} className="flex flex-wrap items-center gap-2 text-xs">
             <span className="saas-eyebrow mr-1">
               Quick Add:
@@ -436,7 +436,7 @@ export function PortfolioPage({
               placeholder="Ticker (e.g. TCS)"
               value={manualTicker}
               onChange={(e) => setManualTicker(e.target.value)}
-              className="saas-input w-32 py-1 font-mono text-xs uppercase"
+              className="saas-input w-32 py-1 text-xs uppercase"
             />
             <input
               type="number"
@@ -445,7 +445,7 @@ export function PortfolioPage({
               placeholder="Qty"
               value={manualQty}
               onChange={(e) => setManualQty(e.target.value)}
-              className="saas-input w-24 py-1 font-mono text-xs"
+              className="saas-input w-24 py-1 text-xs"
             />
             <input
               type="number"
@@ -454,13 +454,13 @@ export function PortfolioPage({
               placeholder="Avg Cost"
               value={manualCost}
               onChange={(e) => setManualCost(e.target.value)}
-              className="saas-input w-28 py-1 font-mono text-xs"
+              className="saas-input w-28 py-1 text-xs"
             />
             <input
               type="date"
               value={manualDate}
               onChange={(e) => setManualDate(e.target.value)}
-              className="saas-input py-1 font-mono text-xs"
+              className="saas-input py-1 text-xs"
             />
             <button
               type="submit"
@@ -472,14 +472,14 @@ export function PortfolioPage({
         </div>
 
         {sortedRows.length === 0 ? (
-          <div className="px-5 py-10 text-center text-xs text-slate-500 dark:text-[#94A3B8]">
+          <div className="px-5 py-10 text-center text-xs font-normal text-slate-500 dark:text-[#A0AEC0]">
             No holdings in localStorage yet. Import a CSV above, download the sample CSV, or add a ticker manually.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50 text-slate-500 dark:border-[#202B40] dark:bg-[#0B1122] dark:text-[#94A3B8]">
+                <tr className="border-b border-slate-200 bg-slate-50 text-slate-500 dark:border-[#263149] dark:bg-[#182238] dark:text-[#A0AEC0]">
                   {sortHeader("Ticker", "ticker")}
                   {sortHeader("Sector", "sector")}
                   {sortHeader("Qty", "quantity", true)}
@@ -494,48 +494,48 @@ export function PortfolioPage({
                   <th className="px-3 py-2.5" />
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-[#202B40]">
+              <tbody className="divide-y divide-slate-200 dark:divide-[#263149]">
                 {sortedRows.map((row) => (
-                  <tr key={row.ticker} className="transition-colors hover:bg-slate-50 dark:hover:bg-[#141E36]">
-                    <td className="px-3 py-2.5 font-mono font-semibold">
+                  <tr key={row.ticker} className="transition-colors hover:bg-slate-50 dark:hover:bg-[#182238]/60">
+                    <td className="px-3 py-2.5 font-semibold">
                       <Link
                         to={`/stock/${row.ticker}`}
-                        className="text-[#7778F5] hover:text-[#8F90F7] hover:underline"
+                        className="text-[#8585F5] hover:text-[#9292FF] hover:underline"
                       >
                         {row.ticker}
                       </Link>
                     </td>
-                    <td className="px-3 py-2.5 text-slate-600 dark:text-[#94A3B8]">{row.sector}</td>
-                    <td className="px-3 py-2.5 text-right font-mono text-slate-700 dark:text-slate-200 num-tabular">
+                    <td className="px-3 py-2.5 font-normal text-slate-600 dark:text-[#A0AEC0]">{row.sector}</td>
+                    <td className="px-3 py-2.5 text-right font-semibold text-slate-700 dark:text-[#E8EDF5] num-tabular">
                       {row.holding.quantity.toLocaleString("en-IN", { maximumFractionDigits: 2 })}
                     </td>
-                    <td className="px-3 py-2.5 text-right font-mono text-slate-700 dark:text-slate-200 num-tabular">
+                    <td className="px-3 py-2.5 text-right font-semibold text-slate-700 dark:text-[#E8EDF5] num-tabular">
                       {formatInr(row.holding.avgCost, "exact")}
                     </td>
                     <td
                       title={row.priceReason ?? undefined}
-                      className="px-3 py-2.5 text-right font-mono text-slate-900 dark:text-white num-tabular"
+                      className="px-3 py-2.5 text-right font-semibold text-slate-900 dark:text-[#E8EDF5] num-tabular"
                     >
                       {formatInr(row.ltp, "exact", row.priceReason ? "no LTP" : undefined)}
                     </td>
-                    <td className="px-3 py-2.5 text-right font-mono font-medium text-slate-900 dark:text-white num-tabular">
+                    <td className="px-3 py-2.5 text-right font-semibold text-slate-900 dark:text-[#E8EDF5] num-tabular">
                       {formatInr(row.currentValue, numberScale, row.priceReason ? "no LTP" : undefined)}
                     </td>
-                    <td className="px-3 py-2.5 text-right font-mono text-slate-700 dark:text-slate-200 num-tabular">
+                    <td className="px-3 py-2.5 text-right font-semibold text-slate-700 dark:text-[#E8EDF5] num-tabular">
                       {row.weightPct !== null ? `${row.weightPct.toFixed(2)}%` : "n/a"}
                     </td>
-                    <td className={`px-3 py-2.5 text-right font-mono font-medium num-tabular ${pnlTone(row.dayChangePct)}`}>
+                    <td className={`px-3 py-2.5 text-right font-semibold num-tabular ${pnlTone(row.dayChangePct)}`}>
                       {formatSignedPct(row.dayChangePct)}
                     </td>
-                    <td className={`px-3 py-2.5 text-right font-mono font-medium num-tabular ${pnlTone(row.pnl)}`}>
+                    <td className={`px-3 py-2.5 text-right font-semibold num-tabular ${pnlTone(row.pnl)}`}>
                       {formatInr(row.pnl, numberScale)}
                     </td>
-                    <td className={`px-3 py-2.5 text-right font-mono font-medium num-tabular ${pnlTone(row.pnlPct)}`}>
+                    <td className={`px-3 py-2.5 text-right font-semibold num-tabular ${pnlTone(row.pnlPct)}`}>
                       {formatSignedPct(row.pnlPct)}
                     </td>
                     <td
                       title={row.xirrReason ?? undefined}
-                      className={`px-3 py-2.5 text-right font-mono font-medium num-tabular ${pnlTone(row.xirrPct)}`}
+                      className={`px-3 py-2.5 text-right font-semibold num-tabular ${pnlTone(row.xirrPct)}`}
                     >
                       {row.xirrPct !== null ? `${row.xirrPct.toFixed(1)}%` : "n/a"}
                     </td>
@@ -544,7 +544,7 @@ export function PortfolioPage({
                         type="button"
                         onClick={() => handleDelete(row.ticker)}
                         aria-label={`Remove ${row.ticker}`}
-                        className="font-mono text-[11px] text-slate-400 transition hover:text-red-600 dark:text-[#64748B] dark:hover:text-red-400"
+                        className="text-[11px] text-slate-400 transition hover:text-red-600 dark:text-[#A0AEC0] dark:hover:text-[#F06575]"
                       >
                         ✕
                       </button>

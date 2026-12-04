@@ -113,24 +113,24 @@ export function DashboardPage({
 
             <div className="space-y-4">
               <div className="saas-card p-5">
-                <div className="saas-eyebrow">
+                <div className="text-sm font-semibold text-slate-900 dark:text-[#E8EDF5]">
                   Today&apos;s Portfolio Movers
                 </div>
                 <div className="mt-3 grid gap-4 sm:grid-cols-2">
                   <div>
-                    <div className="text-[11px] font-medium uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                    <div className="text-[11px] font-medium uppercase tracking-wider text-emerald-600 dark:text-[#20C997]">
                       Top Gainers
                     </div>
                     {summary.topGainers.length === 0 ? (
-                      <div className="mt-1.5 text-xs text-slate-500 dark:text-[#94A3B8]">n/a</div>
+                      <div className="mt-1.5 text-xs font-normal text-slate-500 dark:text-[#A0AEC0]">n/a</div>
                     ) : (
                       <ul className="mt-2 space-y-1.5 text-xs">
                         {summary.topGainers.map((r) => (
-                          <li key={r.ticker} className="flex items-center justify-between font-mono num-tabular">
-                            <Link to={`/stock/${r.ticker}`} className="font-semibold text-[#7778F5] hover:text-[#8F90F7] hover:underline">
+                          <li key={r.ticker} className="flex items-center justify-between num-tabular">
+                            <Link to={`/stock/${r.ticker}`} className="font-semibold text-[#8585F5] hover:text-[#9292FF] hover:underline">
                               {r.ticker}
                             </Link>
-                            <span className="font-medium text-emerald-600 dark:text-emerald-400">
+                            <span className="font-semibold text-emerald-600 dark:text-[#20C997]">
                               {formatSignedPct(r.dayChangePct)}
                             </span>
                           </li>
@@ -139,19 +139,19 @@ export function DashboardPage({
                     )}
                   </div>
                   <div>
-                    <div className="text-[11px] font-medium uppercase tracking-wider text-red-600 dark:text-red-400">
+                    <div className="text-[11px] font-medium uppercase tracking-wider text-red-600 dark:text-[#F06575]">
                       Top Losers
                     </div>
                     {summary.topLosers.length === 0 ? (
-                      <div className="mt-1.5 text-xs text-slate-500 dark:text-[#94A3B8]">n/a</div>
+                      <div className="mt-1.5 text-xs font-normal text-slate-500 dark:text-[#A0AEC0]">n/a</div>
                     ) : (
                       <ul className="mt-2 space-y-1.5 text-xs">
                         {summary.topLosers.map((r) => (
-                          <li key={r.ticker} className="flex items-center justify-between font-mono num-tabular">
-                            <Link to={`/stock/${r.ticker}`} className="font-semibold text-[#7778F5] hover:text-[#8F90F7] hover:underline">
+                          <li key={r.ticker} className="flex items-center justify-between num-tabular">
+                            <Link to={`/stock/${r.ticker}`} className="font-semibold text-[#8585F5] hover:text-[#9292FF] hover:underline">
                               {r.ticker}
                             </Link>
-                            <span className="font-medium text-red-600 dark:text-red-400">
+                            <span className="font-semibold text-red-600 dark:text-[#F06575]">
                               {formatSignedPct(r.dayChangePct)}
                             </span>
                           </li>
@@ -163,17 +163,17 @@ export function DashboardPage({
               </div>
 
               <div className="saas-card p-5">
-                <div className="saas-eyebrow">
+                <div className="text-sm font-semibold text-slate-900 dark:text-[#E8EDF5]">
                   Market-Cap Split
                 </div>
                 <div className="mt-3 flex flex-wrap gap-2.5 text-xs">
                   {summary.marketCapExposure.map((b) => (
                     <div
                       key={b.label}
-                      className="saas-card-subtle px-3 py-1.5 font-mono num-tabular"
+                      className="saas-card-subtle px-3 py-1.5 num-tabular"
                     >
-                      <span className="text-slate-500 dark:text-[#94A3B8]">{b.label}: </span>
-                      <span className="font-semibold text-slate-900 dark:text-white">
+                      <span className="font-normal text-slate-500 dark:text-[#A0AEC0]">{b.label}: </span>
+                      <span className="font-semibold text-slate-900 dark:text-[#E8EDF5]">
                         {b.weightPct.toFixed(1)}%
                       </span>
                     </div>
@@ -184,13 +184,13 @@ export function DashboardPage({
           </section>
         </>
       ) : (
-        <section className="saas-card border-[#7778F5]/35 p-5 text-xs">
-          <div className="text-sm font-semibold text-[#7778F5]">
+        <section className="saas-card border-[#8585F5]/30 p-5 text-xs">
+          <div className="text-sm font-semibold text-[#8585F5]">
             No Portfolio Loaded in Browser
           </div>
-          <p className="mt-1.5 leading-relaxed text-slate-600 dark:text-[#94A3B8]">
+          <p className="mt-1.5 font-normal leading-relaxed text-slate-600 dark:text-[#A0AEC0]">
             Import your CSV (standard or <code>Name,Avg. Price,%</code>) on the{" "}
-            <Link to="/portfolio" className="font-medium text-[#7778F5] underline hover:text-[#8F90F7]">
+            <Link to="/portfolio" className="font-medium text-[#8585F5] underline hover:text-[#9292FF]">
               Portfolio
             </Link>{" "}
             page to unlock live KPI cards, sector donut, XIRR, and movers. Your holdings stay strictly in browser localStorage.
@@ -199,16 +199,16 @@ export function DashboardPage({
       )}
 
       <section className="saas-card overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-5 py-3.5 dark:border-[#202B40]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-5 py-3.5 dark:border-[#263149]">
           <div>
-            <h1 className="text-base font-semibold tracking-tight text-slate-900 dark:text-white">
+            <h1 className="text-lg font-bold tracking-tight text-slate-900 dark:text-[#E8EDF5]">
               NSE Watchlist Market Tape
             </h1>
-            <p className="mt-0.5 text-xs text-slate-500 dark:text-[#94A3B8]">
+            <p className="mt-0.5 text-xs font-normal text-slate-500 dark:text-[#A0AEC0]">
               Live-ish NSE EOD/intraday snapshots from pipeline/config/watchlist.json (no holdings stored)
             </p>
           </div>
-          <div className="flex items-center gap-2 font-mono text-[11px] text-slate-500 dark:text-[#94A3B8]">
+          <div className="flex items-center gap-2 text-[11px] text-slate-500 dark:text-[#A0AEC0]">
             {prices ? (
               <>
                 {isStale(prices.as_of, prices.freshness) ? (
@@ -223,20 +223,20 @@ export function DashboardPage({
         </div>
 
         {pricesLoading ? (
-          <div className="px-5 py-6 text-xs text-slate-500 dark:text-[#94A3B8]">
+          <div className="px-5 py-6 text-xs font-normal text-slate-500 dark:text-[#A0AEC0]">
             Loading watchlist prices...
           </div>
         ) : pricesError ? (
-          <div className="px-5 py-4 text-xs font-medium text-red-600 dark:text-red-400">{pricesError}</div>
+          <div className="px-5 py-4 text-xs font-medium text-red-600 dark:text-[#F06575]">{pricesError}</div>
         ) : priceItems.length === 0 ? (
-          <div className="px-5 py-6 text-xs text-slate-500 dark:text-[#94A3B8]">
+          <div className="px-5 py-6 text-xs font-normal text-slate-500 dark:text-[#A0AEC0]">
             n/a (no tickers in watchlist.json or prices.json empty)
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:border-[#202B40] dark:bg-[#0B1122] dark:text-[#94A3B8]">
+                <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:border-[#263149] dark:bg-[#182238] dark:text-[#A0AEC0]">
                   <th className="px-5 py-2.5">Ticker</th>
                   <th className="px-3 py-2.5 text-right">LTP (INR)</th>
                   <th className="px-3 py-2.5 text-right">1D %</th>
@@ -248,54 +248,54 @@ export function DashboardPage({
                   <th className="px-4 py-2.5">Freshness</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-[#202B40]">
+              <tbody className="divide-y divide-slate-200 dark:divide-[#263149]">
                 {priceItems.map((item) => {
                   const stale = isStale(item.as_of, item.freshness);
                   const fc = forecasts?.tickers?.[item.ticker];
                   const upside = fc?.implied_upside_pct ?? null;
                   const upsideClass =
                     upside === null
-                      ? "text-slate-500 dark:text-[#94A3B8]"
+                      ? "text-slate-500 dark:text-[#A0AEC0]"
                       : upside >= 0
-                        ? "text-emerald-600 dark:text-emerald-400"
-                        : "text-red-600 dark:text-red-400";
+                        ? "text-emerald-600 dark:text-[#20C997]"
+                        : "text-red-600 dark:text-[#F06575]";
                   const chg = item.day_change_pct;
                   const chgClass =
                     chg === null
-                      ? "text-slate-500 dark:text-[#94A3B8]"
+                      ? "text-slate-500 dark:text-[#A0AEC0]"
                       : chg >= 0
-                        ? "text-emerald-600 dark:text-emerald-400"
-                        : "text-red-600 dark:text-red-400";
+                        ? "text-emerald-600 dark:text-[#20C997]"
+                        : "text-red-600 dark:text-[#F06575]";
 
                   return (
-                    <tr key={item.ticker} className="transition-colors hover:bg-slate-50 dark:hover:bg-[#141E36]">
-                      <td className="px-5 py-2.5 font-mono font-semibold">
+                    <tr key={item.ticker} className="transition-colors hover:bg-slate-50 dark:hover:bg-[#182238]/60">
+                      <td className="px-5 py-2.5 font-semibold">
                         <Link
                           to={`/stock/${item.ticker}`}
-                          className="text-[#7778F5] hover:text-[#8F90F7] hover:underline"
+                          className="text-[#8585F5] hover:text-[#9292FF] hover:underline"
                         >
                           {item.ticker}
                         </Link>
                       </td>
-                      <td className="px-3 py-2.5 text-right font-mono font-medium text-slate-900 dark:text-white num-tabular">
+                      <td className="px-3 py-2.5 text-right font-semibold text-slate-900 dark:text-[#E8EDF5] num-tabular">
                         {formatInr(item.ltp, "exact", item.reason ?? undefined)}
                       </td>
-                      <td className={`px-3 py-2.5 text-right font-mono font-medium num-tabular ${chgClass}`}>
+                      <td className={`px-3 py-2.5 text-right font-semibold num-tabular ${chgClass}`}>
                         {formatSignedPct(chg)}
                       </td>
-                      <td className="px-3 py-2.5 text-right font-mono text-slate-500 dark:text-[#94A3B8] num-tabular">
+                      <td className="px-3 py-2.5 text-right font-semibold text-slate-500 dark:text-[#A0AEC0] num-tabular">
                         {formatInr(item.low_52w, "exact")}
                       </td>
-                      <td className="px-3 py-2.5 text-right font-mono text-slate-500 dark:text-[#94A3B8] num-tabular">
+                      <td className="px-3 py-2.5 text-right font-semibold text-slate-500 dark:text-[#A0AEC0] num-tabular">
                         {formatInr(item.high_52w, "exact")}
                       </td>
-                      <td className={`px-3 py-2.5 text-right font-mono font-medium num-tabular ${upsideClass}`}>
+                      <td className={`px-3 py-2.5 text-right font-semibold num-tabular ${upsideClass}`}>
                         {upside !== null ? formatSignedPct(upside) : "n/a"}
                       </td>
-                      <td className="px-3 py-2.5 font-mono text-[11px]">
+                      <td className="px-3 py-2.5 text-[11px]">
                         <span
                           title={fc?.confidence_label ?? "unavailable"}
-                          className="rounded-md border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[10px] font-medium text-slate-700 dark:border-[#202B40] dark:bg-[#0B1122] dark:text-slate-300"
+                          className="rounded-md border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[10px] font-medium text-slate-700 dark:border-[#263149] dark:bg-[#182238] dark:text-[#A0AEC0]"
                         >
                           {fc?.tier ?? "n/a"}
                         </span>
@@ -310,7 +310,7 @@ export function DashboardPage({
                           label={`${item.ticker} 1Y trend`}
                         />
                       </td>
-                      <td className="px-4 py-2.5 font-mono text-[11px]">
+                      <td className="px-4 py-2.5 text-[11px]">
                         {stale ? (
                           <span
                             title={item.reason ?? "Stale or missing price"}
@@ -319,7 +319,7 @@ export function DashboardPage({
                             stale
                           </span>
                         ) : (
-                          <span className="rounded-md border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[10px] font-medium text-slate-600 dark:border-[#202B40] dark:bg-[#0B1122] dark:text-[#94A3B8]">
+                          <span className="rounded-md border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[10px] font-medium text-slate-600 dark:border-[#263149] dark:bg-[#182238] dark:text-[#A0AEC0]">
                             ok
                           </span>
                         )}

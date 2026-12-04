@@ -30,10 +30,10 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
           role="alert"
           className="saas-card mx-auto my-8 max-w-xl border-red-500/40 p-6 text-xs"
         >
-          <h2 className="text-sm font-semibold text-red-600 dark:text-red-400">
+          <h2 className="text-sm font-semibold text-red-600 dark:text-[#F06575]">
             Dashboard View Error
           </h2>
-          <p className="mt-2 text-slate-600 dark:text-[#94A3B8]">{this.state.message}</p>
+          <p className="mt-2 font-normal text-slate-600 dark:text-[#A0AEC0]">{this.state.message}</p>
           <div className="mt-4 flex gap-2">
             <button
               type="button"

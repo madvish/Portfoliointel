@@ -106,30 +106,33 @@ export function AppShell({
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen bg-slate-50 text-slate-900 dark:bg-[#080D1B] dark:text-white">
-      <aside className="hidden w-60 shrink-0 flex-col border-r border-slate-200 bg-white dark:border-[#202B40] dark:bg-[#10182B] md:flex">
+    <div className="flex min-h-screen bg-slate-50 font-normal text-slate-900 dark:bg-[#080F20] dark:text-[#E8EDF5]">
+      <aside className="hidden w-64 shrink-0 flex-col border-r border-slate-200 bg-white dark:border-[#263149] dark:bg-[#101830] md:flex">
         <div className="sticky top-0 flex h-screen flex-col justify-between p-4">
-          <div className="space-y-6">
+          <div className="space-y-5">
             <NavLink
               to="/"
-              className="group flex items-center gap-2.5 rounded-lg px-2 py-1.5 text-sm font-semibold tracking-tight text-slate-900 dark:text-white"
+              className="group flex items-center gap-2.5 rounded-xl border border-transparent px-2.5 py-2 text-sm font-semibold tracking-tight text-slate-900 transition-colors hover:bg-slate-100 dark:text-[#E8EDF5] dark:hover:bg-[#182238]"
             >
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#7778F5]/15 text-[#7778F5] ring-1 ring-[#7778F5]/30 transition-colors group-hover:bg-[#7778F5] group-hover:text-white">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4" aria-hidden="true">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#1B1A45]/10 text-[#8585F5] ring-1 ring-[#8585F5]/25 dark:bg-[#1B1A45] dark:text-[#9292FF]">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className="h-4 w-4" aria-hidden="true">
                   <path d="M4 18V6l6 5 4-4 6 5v6" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </span>
               <div className="flex min-w-0 items-center gap-2">
                 <span className="truncate font-semibold tracking-[-0.01em]">PORTFOLIOINTEL</span>
-                <span className="rounded-md border border-slate-200 bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-medium text-slate-600 dark:border-[#202B40] dark:bg-[#080D1B] dark:text-[#94A3B8]">
+                <span className="rounded-md border border-slate-200 bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600 dark:border-[#263149] dark:bg-[#182238] dark:text-[#A0AEC0]">
                   NSE
                 </span>
               </div>
             </NavLink>
 
-            <div className="space-y-1">
-              <div className="px-2.5 pb-1.5 text-[10px] font-medium uppercase tracking-[0.1em] text-slate-400 dark:text-[#64748B]">
-                Research Suite
+            <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-2 dark:border-[#263149] dark:bg-[#182238]">
+              <div className="flex items-center justify-between px-2.5 pb-1.5 pt-1 text-[10px] font-medium uppercase tracking-[0.09em] text-slate-500 dark:text-[#A0AEC0]">
+                <span>Research Suite</span>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-3.5 w-3.5 text-slate-400 dark:text-[#A0AEC0]" aria-hidden="true">
+                  <path d="M6 8l4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
               </div>
               <nav aria-label="Primary navigation" className="space-y-1">
                 {NAV_ITEMS.map((item) => (
@@ -138,22 +141,36 @@ export function AppShell({
                     to={item.to}
                     end={item.end}
                     className={({ isActive }) =>
-                      `flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors duration-150 ${
+                      `flex items-center justify-between gap-2.5 rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors duration-150 ${
                         isActive
-                          ? "bg-[#7778F5]/15 text-[#5D5EE5] ring-1 ring-[#7778F5]/30 dark:text-white"
-                          : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-[#94A3B8] dark:hover:bg-[#152038] dark:hover:text-white"
+                          ? "bg-[#1B1A45] text-[#8585F5] ring-1 ring-[#8585F5]/25"
+                          : "text-slate-600 hover:bg-white hover:text-slate-900 dark:text-[#A0AEC0] dark:hover:bg-[#131E32] dark:hover:text-[#E8EDF5]"
                       }`
                     }
                   >
                     {({ isActive }) => (
                       <>
-                        <NavIcon
-                          name={item.icon}
-                          className={`h-4 w-4 shrink-0 ${
-                            isActive ? "text-[#7778F5]" : "text-slate-400 dark:text-[#64748B]"
+                        <span className="flex min-w-0 items-center gap-2.5">
+                          <NavIcon
+                            name={item.icon}
+                            className={`h-4 w-4 shrink-0 ${
+                              isActive ? "text-[#9292FF]" : "text-slate-400 dark:text-[#A0AEC0]"
+                            }`}
+                          />
+                          <span className="truncate">{item.label}</span>
+                        </span>
+                        <svg
+                          viewBox="0 0 20 20"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                          className={`h-3.5 w-3.5 shrink-0 transition-opacity ${
+                            isActive ? "text-[#9292FF] opacity-100" : "text-[#A0AEC0] opacity-40"
                           }`}
-                        />
-                        <span className="truncate">{item.label}</span>
+                          aria-hidden="true"
+                        >
+                          <path d="M8 6l4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
                       </>
                     )}
                   </NavLink>
@@ -162,38 +179,38 @@ export function AppShell({
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-[11px] dark:border-[#202B40] dark:bg-[#0B1122]">
-            <div className="font-medium text-slate-700 dark:text-slate-200">
+          <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-[11px] dark:border-[#263149] dark:bg-[#131E32]">
+            <div className="font-semibold text-slate-800 dark:text-[#E8EDF5]">
               Private Static Architecture
             </div>
-            <p className="mt-1 leading-relaxed text-slate-500 dark:text-[#94A3B8]">
-              Holdings and keys remain in localStorage. Never uploaded to external servers.
+            <p className="mt-1 font-normal leading-relaxed text-slate-500 dark:text-[#A0AEC0]">
+              Holdings and keys remain in browser localStorage. Zero external server uploads.
             </p>
           </div>
         </div>
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-[#202B40] dark:bg-[#080D1B]/95">
+        <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur dark:border-[#263149] dark:bg-[#101830]/95">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
             <div className="flex items-center gap-3">
               <NavLink
                 to="/"
                 onClick={() => setMobileNavOpen(false)}
                 aria-label="PortfolioIntel Home"
-                className="flex items-center gap-2 text-sm font-semibold tracking-tight text-slate-900 dark:text-white md:hidden"
+                className="flex items-center gap-2 text-sm font-semibold tracking-tight text-slate-900 dark:text-[#E8EDF5] md:hidden"
               >
-                <span className="inline-block h-2.5 w-2.5 rounded-sm bg-[#7778F5]" />
+                <span className="inline-block h-2.5 w-2.5 rounded-sm bg-[#8585F5]" />
                 <span>Portfolio Intelligence</span>
               </NavLink>
-              <span className="hidden text-xs font-medium text-slate-500 dark:text-[#94A3B8] md:inline">
+              <span className="hidden text-xs font-medium text-slate-500 dark:text-[#A0AEC0] md:inline">
                 Institutional Equity Research · NSE India
               </span>
             </div>
 
             <div className="flex items-center gap-2">
               <div
-                className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 font-mono text-[11px] dark:border-[#202B40] dark:bg-[#10182B]"
+                className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-[11px] dark:border-[#263149] dark:bg-[#182238]"
                 role="group"
                 aria-label="INR display unit"
               >
@@ -204,8 +221,8 @@ export function AppShell({
                     onClick={() => onChangeNumberScale(unit)}
                     className={`rounded-md px-2.5 py-1 font-medium transition-colors ${
                       numberScale === unit
-                        ? "bg-[#7778F5] text-white"
-                        : "text-slate-600 hover:text-slate-900 dark:text-[#94A3B8] dark:hover:text-white"
+                        ? "bg-[#1B1A45] text-[#8585F5] ring-1 ring-[#8585F5]/25"
+                        : "text-slate-600 hover:text-slate-900 dark:text-[#A0AEC0] dark:hover:text-[#E8EDF5]"
                     }`}
                   >
                     {unit === "lakh" ? "L" : unit === "crore" ? "Cr" : "₹"}
@@ -217,7 +234,7 @@ export function AppShell({
                 type="button"
                 onClick={onToggleTheme}
                 aria-label="Toggle color theme"
-                className="saas-btn-secondary py-1 font-mono text-[11px]"
+                className="saas-btn-secondary py-1 text-[11px]"
               >
                 {theme === "dark" ? "Light" : "Dark"}
               </button>
@@ -227,9 +244,12 @@ export function AppShell({
                 onClick={() => setMobileNavOpen((prev) => !prev)}
                 aria-expanded={mobileNavOpen}
                 aria-label="Toggle navigation menu"
-                className="saas-btn-secondary py-1 text-[11px] md:hidden"
+                className="saas-btn-secondary inline-flex items-center gap-1 py-1 text-[11px] md:hidden"
               >
-                {mobileNavOpen ? "Close" : "Menu"}
+                <span>{mobileNavOpen ? "Close" : "Menu"}</span>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-3 w-3" aria-hidden="true">
+                  <path d="M6 8l4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
               </button>
             </div>
           </div>
@@ -237,7 +257,7 @@ export function AppShell({
           {mobileNavOpen ? (
             <nav
               aria-label="Mobile navigation"
-              className="grid grid-cols-2 gap-1.5 border-t border-slate-200 bg-white px-4 py-3 dark:border-[#202B40] dark:bg-[#10182B] md:hidden"
+              className="grid grid-cols-2 gap-1.5 border-t border-slate-200 bg-white px-4 py-3 dark:border-[#263149] dark:bg-[#182238] md:hidden"
             >
               {NAV_ITEMS.map((item) => (
                 <NavLink
@@ -248,13 +268,22 @@ export function AppShell({
                   className={({ isActive }) =>
                     `flex items-center gap-2 rounded-lg border px-2.5 py-2 text-xs font-medium transition-colors ${
                       isActive
-                        ? "border-[#7778F5]/40 bg-[#7778F5]/15 text-[#5D5EE5] dark:text-white"
-                        : "border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-[#202B40] dark:text-[#94A3B8] dark:hover:bg-[#141E36]"
+                        ? "border-[#8585F5]/30 bg-[#1B1A45] text-[#8585F5]"
+                        : "border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-[#263149] dark:text-[#A0AEC0] dark:hover:bg-[#131E32] dark:hover:text-[#E8EDF5]"
                     }`
                   }
                 >
-                  <NavIcon name={item.icon} className="h-3.5 w-3.5 shrink-0 text-[#7778F5]" />
-                  <span className="truncate">{item.label}</span>
+                  {({ isActive }) => (
+                    <>
+                      <NavIcon
+                        name={item.icon}
+                        className={`h-3.5 w-3.5 shrink-0 ${
+                          isActive ? "text-[#9292FF]" : "text-slate-400 dark:text-[#A0AEC0]"
+                        }`}
+                      />
+                      <span className="truncate">{item.label}</span>
+                    </>
+                  )}
                 </NavLink>
               ))}
             </nav>
@@ -265,12 +294,12 @@ export function AppShell({
 
         <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">{children}</main>
 
-        <footer className="border-t border-slate-200 bg-white px-4 py-3 text-[11px] text-slate-500 sm:px-6 dark:border-[#202B40] dark:bg-[#10182B] dark:text-[#94A3B8]">
+        <footer className="border-t border-slate-200 bg-white px-4 py-3 text-[11px] text-slate-500 sm:px-6 dark:border-[#263149] dark:bg-[#101830] dark:text-[#A0AEC0]">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
             <span>
               Analysis support only — not investment advice. Holdings stay in browser localStorage.
             </span>
-            <span className="font-mono text-[11px]">INR · IST (Asia/Kolkata) · Static GitHub Pages</span>
+            <span className="text-[11px] num-tabular">INR · IST (Asia/Kolkata) · Static GitHub Pages</span>
           </div>
         </footer>
       </div>

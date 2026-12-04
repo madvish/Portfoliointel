@@ -79,8 +79,8 @@ describe("MacroStrip", () => {
 
     const tnxCard = screen.getByText("US 10Y Yield").closest("[data-sentiment]");
     expect(tnxCard).toHaveAttribute("data-sentiment", "neutral");
-    expect(tnxCard?.className).toContain("dark:bg-[#10182B]");
-    expect(screen.getByText("0.00%").className).toContain("dark:text-[#94A3B8]");
+    expect(tnxCard?.className).toContain("dark:bg-[#131E32]");
+    expect(screen.getByText("0.00%").className).toContain("dark:text-[#A0AEC0]");
 
     const vixCard = screen.getByText("India VIX").closest("[data-sentiment]");
     expect(vixCard).toHaveAttribute("data-sentiment", "neutral");

@@ -55,9 +55,9 @@ function downloadCsv(filename: string, content: string): void {
 }
 
 function deltaTone(val: number): string {
-  if (val > 0) return "text-emerald-600 dark:text-emerald-400";
-  if (val < 0) return "text-red-600 dark:text-red-400";
-  return "text-[#787164] dark:text-[#8f897d]";
+  if (val > 0) return "text-emerald-600 dark:text-[#20C997]";
+  if (val < 0) return "text-red-600 dark:text-[#F06575]";
+  return "text-slate-500 dark:text-[#A0AEC0]";
 }
 
 export function ConsolidationPage({
@@ -167,12 +167,12 @@ export function ConsolidationPage({
         {
           label: "Before %",
           data: allSectors.map((sec) => beforeMap.get(sec) ?? 0),
-          backgroundColor: "rgba(100, 116, 139, 0.45)",
+          backgroundColor: "rgba(160, 174, 192, 0.45)",
         },
         {
           label: "After %",
           data: allSectors.map((sec) => afterMap.get(sec) ?? 0),
-          backgroundColor: "rgba(119, 120, 245, 0.85)",
+          backgroundColor: "rgba(133, 133, 245, 0.88)",
         },
       ],
     };
@@ -180,13 +180,13 @@ export function ConsolidationPage({
 
   if (holdings.length === 0) {
     return (
-      <section className="saas-card border-[#7778F5]/35 p-5 text-xs">
-        <h1 className="text-sm font-semibold text-[#7778F5]">
+      <section className="saas-card border-[#8585F5]/30 p-5 text-xs">
+        <h1 className="text-sm font-semibold text-[#8585F5]">
           Consolidation Lab
         </h1>
-        <p className="mt-2 leading-relaxed text-slate-600 dark:text-[#94A3B8]">
+        <p className="mt-2 font-normal leading-relaxed text-slate-600 dark:text-[#A0AEC0]">
           Import your holdings on the{" "}
-          <Link to="/portfolio" className="font-medium text-[#7778F5] underline hover:text-[#8F90F7]">
+          <Link to="/portfolio" className="font-medium text-[#8585F5] underline hover:text-[#9292FF]">
             Portfolio
           </Link>{" "}
           page first to rank positions by conviction, simulate Keep / Trim / Exit toward 15–20 core names, and compare before-vs-after portfolio risk.
@@ -203,19 +203,19 @@ export function ConsolidationPage({
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3.5 dark:border-[#202B40]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3.5 dark:border-[#263149]">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-[#E8EDF5]">
             Consolidation Lab
           </h1>
-          <p className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8]">
+          <p className="mt-1 text-xs font-normal text-slate-500 dark:text-[#A0AEC0]">
             Rank holdings bottom-up by conviction, apply Keep / Trim (50%) / Exit (0%), and test concentrating toward 15–20 names.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <label className="saas-card-subtle flex items-center gap-2 px-3 py-1 font-mono text-xs">
-            <span className="font-medium text-slate-600 dark:text-[#94A3B8]">Target:</span>
+          <label className="saas-card-subtle flex items-center gap-2 px-3 py-1 text-xs">
+            <span className="font-medium text-slate-600 dark:text-[#A0AEC0]">Target:</span>
             <input
               type="range"
               aria-label="Target holdings count"
@@ -223,9 +223,9 @@ export function ConsolidationPage({
               max={20}
               value={targetCount}
               onChange={(e) => setTargetCount(Number(e.target.value))}
-              className="w-24 accent-[#7778F5]"
+              className="w-24 accent-[#8585F5]"
             />
-            <strong className="w-5 text-right text-[#7778F5] num-tabular">{targetCount}</strong>
+            <strong className="w-5 text-right font-semibold text-[#8585F5] num-tabular">{targetCount}</strong>
           </label>
 
           <button
@@ -241,8 +241,8 @@ export function ConsolidationPage({
             onClick={() => setBlindTest((v) => !v)}
             className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
               blindTest
-                ? "border-[#7778F5]/40 bg-[#7778F5]/15 text-[#5D5EE5] dark:text-[#A5A6FA]"
-                : "border-slate-300 bg-white text-slate-700 hover:border-slate-400 hover:bg-slate-50 dark:border-[#202B40] dark:bg-[#141E36] dark:text-slate-200 dark:hover:border-[#2D3C59]"
+                ? "border-[#8585F5]/30 bg-[#1B1A45] text-[#8585F5]"
+                : "border-slate-300 bg-white text-slate-700 hover:border-slate-400 hover:bg-slate-50 dark:border-[#263149] dark:bg-[#182238] dark:text-[#E8EDF5] dark:hover:border-[#8585F5]/50"
             }`}
           >
             {blindTest ? "Blind Test: ON" : "Blind Test"}
@@ -269,7 +269,7 @@ export function ConsolidationPage({
       </div>
 
       {loading ? (
-        <div className="text-xs text-slate-500 dark:text-[#94A3B8]">Loading market &amp; forecast context...</div>
+        <div className="text-xs font-normal text-slate-500 dark:text-[#A0AEC0]">Loading market &amp; forecast context...</div>
       ) : (
         <>
           <section
@@ -280,9 +280,9 @@ export function ConsolidationPage({
               <div className="saas-eyebrow">
                 Holdings Count
               </div>
-              <div className="mt-1.5 font-mono text-base font-semibold text-slate-900 dark:text-white num-tabular">
+              <div className="mt-1.5 text-base font-semibold text-slate-900 dark:text-[#E8EDF5] num-tabular">
                 {analysis.before.holdingsCount} →{" "}
-                <span className="text-[#7778F5]">{analysis.after.holdingsCount}</span>
+                <span className="text-[#8585F5]">{analysis.after.holdingsCount}</span>
               </div>
             </div>
 
@@ -290,9 +290,9 @@ export function ConsolidationPage({
               <div className="saas-eyebrow">
                 Top-5 Concentration
               </div>
-              <div className="mt-1.5 font-mono text-base font-semibold text-slate-900 dark:text-white num-tabular">
+              <div className="mt-1.5 text-base font-semibold text-slate-900 dark:text-[#E8EDF5] num-tabular">
                 {analysis.before.top5ConcentrationPct?.toFixed(1) ?? "n/a"}% →{" "}
-                <span className="text-[#7778F5]">
+                <span className="text-[#8585F5]">
                   {analysis.after.top5ConcentrationPct?.toFixed(1) ?? "n/a"}%
                 </span>
               </div>
@@ -302,9 +302,9 @@ export function ConsolidationPage({
               <div className="saas-eyebrow">
                 HHI Index
               </div>
-              <div className="mt-1.5 font-mono text-base font-semibold text-slate-900 dark:text-white num-tabular">
+              <div className="mt-1.5 text-base font-semibold text-slate-900 dark:text-[#E8EDF5] num-tabular">
                 {analysis.before.hhi !== null ? Math.round(analysis.before.hhi) : "n/a"} →{" "}
-                <span className="text-[#7778F5]">
+                <span className="text-[#8585F5]">
                   {analysis.after.hhi !== null ? Math.round(analysis.after.hhi) : "n/a"}
                 </span>
               </div>
@@ -314,9 +314,9 @@ export function ConsolidationPage({
               <div className="saas-eyebrow">
                 Portfolio Beta (1Y)
               </div>
-              <div className="mt-1.5 font-mono text-base font-semibold text-slate-900 dark:text-white num-tabular">
+              <div className="mt-1.5 text-base font-semibold text-slate-900 dark:text-[#E8EDF5] num-tabular">
                 {analysis.before.portfolioBeta ?? "n/a"} →{" "}
-                <span className="text-[#7778F5]">{analysis.after.portfolioBeta ?? "n/a"}</span>
+                <span className="text-[#8585F5]">{analysis.after.portfolioBeta ?? "n/a"}</span>
               </div>
             </div>
 
@@ -324,9 +324,9 @@ export function ConsolidationPage({
               <div className="saas-eyebrow">
                 Wtd 3Y Implied Return
               </div>
-              <div className="mt-1.5 font-mono text-base font-semibold text-slate-900 dark:text-white num-tabular">
+              <div className="mt-1.5 text-base font-semibold text-slate-900 dark:text-[#E8EDF5] num-tabular">
                 {formatSignedPct(analysis.before.weighted3yImpliedReturnPct)} →{" "}
-                <span className={returnDelta !== null ? deltaTone(returnDelta) : "text-[#7778F5]"}>
+                <span className={returnDelta !== null ? deltaTone(returnDelta) : "text-[#8585F5]"}>
                   {formatSignedPct(analysis.after.weighted3yImpliedReturnPct)}
                 </span>
               </div>
@@ -334,18 +334,18 @@ export function ConsolidationPage({
           </section>
 
           {analysis.redundantPairs.length > 0 ? (
-            <section className="saas-card border-[#7778F5]/35 p-4 text-xs">
-              <div className="saas-eyebrow text-[#7778F5]">
+            <section className="saas-card border-[#8585F5]/30 p-4 text-xs">
+              <div className="saas-eyebrow text-[#8585F5]">
                 Redundant Correlated Pairs (&gt; 0.80 1Y Return Correlation)
               </div>
               <div className="mt-2.5 flex flex-wrap gap-2">
                 {analysis.redundantPairs.map((pair) => (
                   <span
                     key={`${pair.a}-${pair.b}`}
-                    className={`rounded-lg border px-2.5 py-1 font-mono font-medium num-tabular ${
+                    className={`rounded-lg border px-2.5 py-1 font-medium num-tabular ${
                       pair.bothActive
-                        ? "border-[#7778F5]/40 bg-[#7778F5]/15 text-[#5D5EE5] dark:text-[#A5A6FA]"
-                        : "border-slate-200 text-slate-400 line-through dark:border-[#202B40] dark:text-[#64748B]"
+                        ? "border-[#8585F5]/30 bg-[#1B1A45] text-[#8585F5]"
+                        : "border-slate-200 text-slate-400 line-through dark:border-[#263149] dark:text-[#A0AEC0]/60"
                     }`}
                   >
                     {blindTest ? "Masked Pair" : `${pair.a} ↔ ${pair.b}`}: {pair.correlation.toFixed(2)}
@@ -359,7 +359,7 @@ export function ConsolidationPage({
           <section className="saas-card overflow-x-auto">
             <table className="w-full border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:border-[#202B40] dark:bg-[#0B1122] dark:text-[#94A3B8]">
+                <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:border-[#263149] dark:bg-[#182238] dark:text-[#A0AEC0]">
                   <th className="px-4 py-2.5">#</th>
                   <th className="px-3 py-2.5">{blindTest ? "Blind ID" : "Ticker"}</th>
                   <th className="px-3 py-2.5">Sector</th>
@@ -372,53 +372,53 @@ export function ConsolidationPage({
                   <th className="px-4 py-2.5">Redundancy (&gt;0.8)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-[#202B40]">
+              <tbody className="divide-y divide-slate-200 dark:divide-[#263149]">
                 {analysis.rows.map((row, idx) => (
                   <tr
                     key={row.ticker}
                     className={
                       row.action === "exit"
                         ? "bg-red-500/5 opacity-60"
-                        : "transition-colors hover:bg-slate-50 dark:hover:bg-[#141E36]"
+                        : "transition-colors hover:bg-slate-50 dark:hover:bg-[#182238]/60"
                     }
                   >
-                    <td className="px-4 py-2.5 font-mono text-slate-400 dark:text-[#64748B] num-tabular">{idx + 1}</td>
-                    <td className="px-3 py-2.5 font-mono font-semibold">
+                    <td className="px-4 py-2.5 text-slate-400 dark:text-[#A0AEC0] num-tabular">{idx + 1}</td>
+                    <td className="px-3 py-2.5 font-semibold">
                       {blindTest ? (
-                        <span className="text-slate-900 dark:text-white">
+                        <span className="text-slate-900 dark:text-[#E8EDF5]">
                           HOLDING-{String(idx + 1).padStart(2, "0")}
                         </span>
                       ) : (
                         <Link
                           to={`/stock/${row.ticker}`}
-                          className="text-[#7778F5] hover:text-[#8F90F7] hover:underline"
+                          className="text-[#8585F5] hover:text-[#9292FF] hover:underline"
                         >
                           {row.ticker}
                         </Link>
                       )}
                     </td>
-                    <td className="px-3 py-2.5 text-slate-600 dark:text-[#94A3B8]">{row.sector}</td>
-                    <td className="px-3 py-2.5 text-right font-mono font-semibold text-[#7778F5] num-tabular">
+                    <td className="px-3 py-2.5 font-normal text-slate-600 dark:text-[#A0AEC0]">{row.sector}</td>
+                    <td className="px-3 py-2.5 text-right font-semibold text-[#8585F5] num-tabular">
                       {row.conviction.totalScore}
                     </td>
                     <td
-                      className={`px-3 py-2.5 text-right font-mono font-medium num-tabular ${
+                      className={`px-3 py-2.5 text-right font-semibold num-tabular ${
                         row.impliedUpsidePct === null
-                          ? "text-slate-400 dark:text-[#64748B]"
+                          ? "text-slate-400 dark:text-[#A0AEC0]"
                           : deltaTone(row.impliedUpsidePct)
                       }`}
                     >
                       {formatSignedPct(row.impliedUpsidePct)}
                     </td>
-                    <td className="px-3 py-2.5 text-right font-mono text-slate-700 dark:text-slate-200 num-tabular">
+                    <td className="px-3 py-2.5 text-right font-semibold text-slate-700 dark:text-[#E8EDF5] num-tabular">
                       {row.beta1y !== null ? row.beta1y.toFixed(2) : "n/a"}
                     </td>
-                    <td className="px-3 py-2.5 text-right font-mono text-slate-700 dark:text-slate-200 num-tabular">
+                    <td className="px-3 py-2.5 text-right font-semibold text-slate-700 dark:text-[#E8EDF5] num-tabular">
                       {row.currentWeightPct.toFixed(2)}%
                     </td>
                     <td className="px-3 py-2.5">
                       <div
-                        className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 font-mono text-[10px] dark:border-[#202B40] dark:bg-[#080D1B]"
+                        className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-[10px] dark:border-[#263149] dark:bg-[#182238]"
                         role="group"
                         aria-label={`Decision for ${row.ticker}`}
                       >
@@ -433,8 +433,8 @@ export function ConsolidationPage({
                                   ? "bg-red-600 text-white"
                                   : act === "trim"
                                     ? "bg-amber-500 text-slate-950"
-                                    : "bg-[#7778F5] text-white"
-                                : "text-slate-500 hover:text-slate-900 dark:text-[#94A3B8] dark:hover:text-white"
+                                    : "bg-[#1B1A45] text-[#8585F5] ring-1 ring-[#8585F5]/30"
+                                : "text-slate-500 hover:text-slate-900 dark:text-[#A0AEC0] dark:hover:text-[#E8EDF5]"
                             }`}
                           >
                             {act}
@@ -442,14 +442,14 @@ export function ConsolidationPage({
                         ))}
                       </div>
                     </td>
-                    <td className="px-3 py-2.5 text-right font-mono font-semibold text-slate-900 dark:text-white num-tabular">
+                    <td className="px-3 py-2.5 text-right font-semibold text-slate-900 dark:text-[#E8EDF5] num-tabular">
                       {row.postWeightPct.toFixed(2)}%
                     </td>
-                    <td className="px-4 py-2.5 font-mono text-[11px]">
+                    <td className="px-4 py-2.5 text-[11px]">
                       {row.redundantPeers.length === 0 ? (
-                        <span className="text-slate-400 dark:text-[#64748B]">—</span>
+                        <span className="text-slate-400 dark:text-[#A0AEC0]">—</span>
                       ) : (
-                        <span className="font-medium text-[#7778F5]">
+                        <span className="font-medium text-[#8585F5]">
                           {blindTest
                             ? `${row.redundantPeers.length} peer(s)`
                             : row.redundantPeers
@@ -466,7 +466,7 @@ export function ConsolidationPage({
 
           <section className="grid gap-4 lg:grid-cols-2">
             <div className="saas-card p-5">
-              <div className="saas-eyebrow">
+              <div className="text-sm font-semibold text-slate-900 dark:text-[#E8EDF5]">
                 Before vs After Sector Weights (%)
               </div>
               <div className="mt-3 h-56">
@@ -480,7 +480,7 @@ export function ConsolidationPage({
                     }}
                   />
                 ) : (
-                  <div className="flex h-full items-center justify-center font-mono text-xs text-slate-400 dark:text-[#64748B]">
+                  <div className="flex h-full items-center justify-center text-xs text-slate-400 dark:text-[#A0AEC0]">
                     Sector comparison chart
                   </div>
                 )}
@@ -488,38 +488,38 @@ export function ConsolidationPage({
             </div>
 
             <div className="saas-card p-5">
-              <div className="saas-eyebrow">
+              <div className="text-sm font-semibold text-slate-900 dark:text-[#E8EDF5]">
                 Before vs After Factor Exposure
               </div>
               {analysis.before.factorExposures.length === 0 ? (
-                <div className="mt-3 text-xs text-slate-500 dark:text-[#94A3B8]">
+                <div className="mt-3 text-xs font-normal text-slate-500 dark:text-[#A0AEC0]">
                   Factor map unavailable.
                 </div>
               ) : (
-                <table className="mt-3 w-full border-collapse text-left font-mono text-xs num-tabular">
+                <table className="mt-3 w-full border-collapse text-left text-xs num-tabular">
                   <thead>
-                    <tr className="border-b border-slate-200 text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:border-[#202B40] dark:text-[#94A3B8]">
+                    <tr className="border-b border-slate-200 text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:border-[#263149] dark:text-[#A0AEC0]">
                       <th className="py-1.5 pr-2">Factor</th>
                       <th className="py-1.5 pr-2 text-right">Before</th>
                       <th className="py-1.5 pr-2 text-right">After</th>
                       <th className="py-1.5 text-right">Delta</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-200 dark:divide-[#202B40]">
+                  <tbody className="divide-y divide-slate-200 dark:divide-[#263149]">
                     {analysis.before.factorExposures.map((bf) => {
                       const af = analysis.after.factorExposures.find((x) => x.key === bf.key);
                       const afterVal = af?.netExposure ?? 0;
                       const delta = Number((afterVal - bf.netExposure).toFixed(2));
                       return (
                         <tr key={bf.key}>
-                          <td className="py-2 pr-2 font-sans font-medium text-slate-900 dark:text-white">
+                          <td className="py-2 pr-2 font-medium text-slate-900 dark:text-[#E8EDF5]">
                             {bf.label}
                           </td>
-                          <td className="py-2 pr-2 text-right text-slate-600 dark:text-[#94A3B8]">{bf.netExposure.toFixed(2)}</td>
-                          <td className="py-2 pr-2 text-right font-semibold text-[#7778F5]">
+                          <td className="py-2 pr-2 text-right font-semibold text-slate-600 dark:text-[#A0AEC0]">{bf.netExposure.toFixed(2)}</td>
+                          <td className="py-2 pr-2 text-right font-semibold text-[#8585F5]">
                             {afterVal.toFixed(2)}
                           </td>
-                          <td className="py-2 text-right text-slate-500 dark:text-[#94A3B8]">
+                          <td className="py-2 text-right font-semibold text-slate-500 dark:text-[#A0AEC0]">
                             {delta >= 0 ? `+${delta.toFixed(2)}` : delta.toFixed(2)}
                           </td>
                         </tr>

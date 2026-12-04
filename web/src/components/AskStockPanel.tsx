@@ -50,24 +50,24 @@ export function AskStockPanel({ ticker, publicContext }: AskStockPanelProps) {
     <section className="saas-card space-y-3.5 p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
+          <h2 className="text-sm font-semibold text-slate-900 dark:text-[#E8EDF5]">
             Ask About {ticker} (Browser-Side · Optional Key)
           </h2>
-          <p className="mt-1 text-xs text-slate-500 dark:text-[#94A3B8]">
+          <p className="mt-1 text-xs font-normal text-slate-500 dark:text-[#A0AEC0]">
             Sends only public ticker, price, forecast, factor, and news data — never your portfolio quantities or costs.
           </p>
         </div>
         {hasKey ? (
-          <span className="rounded-md bg-[#7778F5]/15 px-2 py-0.5 font-mono text-[10px] font-medium text-[#5D5EE5] ring-1 ring-[#7778F5]/30 dark:text-[#A5A6FA]">
+          <span className="rounded-md bg-[#1B1A45] px-2 py-0.5 text-[10px] font-medium text-[#8585F5] ring-1 ring-[#8585F5]/30">
             {cfg.provider} · {cfg.model}
           </span>
         ) : null}
       </div>
 
       {!hasKey ? (
-        <div className="saas-card-subtle p-3.5 text-xs text-slate-600 dark:text-[#94A3B8]">
+        <div className="saas-card-subtle p-3.5 text-xs font-normal text-slate-600 dark:text-[#A0AEC0]">
           Paste a free Groq / OpenRouter / Gemini API key (or pick Local Ollama for unlimited offline inference) in{" "}
-          <Link to="/settings" className="font-medium text-[#7778F5] hover:text-[#8F90F7] hover:underline">
+          <Link to="/settings" className="font-medium text-[#8585F5] hover:text-[#9292FF] hover:underline">
             Settings
           </Link>{" "}
           (stored strictly in browser localStorage) to enable on-demand stock Q&amp;A.
@@ -109,11 +109,11 @@ export function AskStockPanel({ ticker, publicContext }: AskStockPanelProps) {
           </form>
 
           {error ? (
-            <div className="text-xs font-medium text-red-600 dark:text-red-400">{error}</div>
+            <div className="text-xs font-medium text-red-600 dark:text-[#F06575]">{error}</div>
           ) : null}
 
           {answer ? (
-            <div className="saas-card-subtle whitespace-pre-wrap p-3.5 text-xs leading-relaxed text-slate-700 dark:text-slate-200">
+            <div className="saas-card-subtle whitespace-pre-wrap p-3.5 text-xs font-normal leading-relaxed text-slate-700 dark:text-[#E8EDF5]">
               {answer}
             </div>
           ) : null}
