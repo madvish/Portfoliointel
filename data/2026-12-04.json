@@ -1,11 +1,11 @@
 {
   "meta": {
     "date": "2026-12-04",
-    "generated_at": "2026-12-04T17:31:57+05:30",
-    "data_cutoff": "2026-12-04 17:31 IST",
+    "generated_at": "2026-12-04T17:40:40+05:30",
+    "data_cutoff": "2026-12-04 17:40 IST",
     "version": "2.0.0",
     "narrative_status": "unavailable",
-    "narrative_note": "GROQ_API_KEY missing; published quantitative brief only",
+    "narrative_note": "Groq narrative failed: HTTPError",
     "model": null
   },
   "regime": {
@@ -114,10 +114,10 @@
       "group": "FX & Dollar",
       "unit": "%",
       "level": 105.18,
-      "chg_1d": 0.14,
-      "chg_1w": 1.13,
-      "chg_1m": 3.62,
-      "z_1m": 0.34,
+      "chg_1d": 0.13,
+      "chg_1w": 1.12,
+      "chg_1m": 3.61,
+      "z_1m": 0.32,
       "signal": "up",
       "note": null
     },
@@ -142,11 +142,11 @@
       "label": "Brent Crude",
       "group": "Commodities",
       "unit": "%",
-      "level": 90.59,
-      "chg_1d": -2.53,
-      "chg_1w": -5.08,
-      "chg_1m": -4.26,
-      "z_1m": -0.77,
+      "level": 90.51,
+      "chg_1d": -2.61,
+      "chg_1w": -5.17,
+      "chg_1m": -4.34,
+      "z_1m": -0.79,
       "signal": "down",
       "note": null
     },
@@ -523,6 +523,7 @@
     "India 10Y G-Sec yield unavailable (pluggable adapter returned null)",
     "FII/DII net cash flows unavailable (pluggable adapter returned null)",
     "NSE advance/decline breadth unavailable (pluggable adapter returned null)",
-    "GROQ_API_KEY not set; headline sentiment unpopulated"
+    "Headline sentiment LLM call unavailable (HTTPError)",
+    "Groq narrative failed: HTTPError"
   ]
 }
