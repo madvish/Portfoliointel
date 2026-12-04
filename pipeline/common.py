@@ -97,9 +97,12 @@ def safe_float(val: Any) -> float | None:
 
 
 def fetch_yf_history(symbol: str, *, period: str = "1y", interval: str = "1d") -> pd.DataFrame:
-    """Fetch OHLCV history from yfinance with timeout and retry isolation."""
+    """Fetch OHLCV history from yfinance with timeout, retry on empty DataFrame, and isolation."""
     def _call() -> pd.DataFrame:
-        return yf.Ticker(symbol).history(period=period, interval=interval, auto_adjust=False)
+        df = yf.Ticker(symbol).history(period=period, interval=interval, auto_adjust=False)
+        if df is None or df.empty or "Close" not in df.columns or df["Close"].dropna().empty:
+            raise ValueError(f"Empty price history returned by yfinance for {symbol}")
+        return df
 
     return with_retries(_call, retries=2, delay_sec=1.0, timeout_sec=20.0)
 

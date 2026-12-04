@@ -197,3 +197,28 @@ def test_fetch_macro_uses_fred_when_key_set(
     assert payload["series"]["FRED:DFF"]["last"] == 4.5
     raw_written = (data_dir / "macro.json").read_text(encoding="utf-8")
     assert "secret-test-key" not in raw_written
+
+
+def test_fetch_prices_preserves_cache_on_empty_history(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    config_path = tmp_path / "watchlist.json"
+    config_path.write_text(json.dumps({"tickers": [{"ticker": "BEL", "name": "BEL", "sector": "Industrials"}]}), encoding="utf-8")
+    data_dir = tmp_path / "data"
+    data_dir.mkdir()
+    (data_dir / "prices.json").write_text(
+        json.dumps({
+            "source": "yfinance",
+            "as_of": "2026-12-04T13:42:10+05:30",
+            "freshness": "fresh",
+            "items": {"BEL": {"ticker": "BEL", "symbol": "BEL.NS", "ltp": 419.8, "freshness": "fresh"}},
+        }),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(fetch_prices, "fetch_yf_history", lambda *_a, **_kw: pd.DataFrame())
+    monkeypatch.setattr(fetch_prices, "fetch_yf_metadata", lambda *_a, **_kw: {"market_cap_cr": None, "name": None, "raw_sector": None, "raw_industry": None})
+    monkeypatch.setattr(fetch_prices, "fetch_yf_market_cap_cr", lambda *_a, **_kw: None)
+
+    payload = fetch_prices.run_fetch_prices(config_path=config_path, data_dir=data_dir)
+    assert payload["items"]["BEL"]["ltp"] == 419.8
+    assert payload["items"]["BEL"]["freshness"] == "stale"

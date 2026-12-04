@@ -61,5 +61,5 @@ jobs:
             exit 0
           fi
           git commit -m "chore(brief): refresh Morning Analyst Brief $(date -u +%Y-%m-%d)"
-          git pull --rebase origin main
+          git pull --rebase -X theirs origin main
           git push origin main

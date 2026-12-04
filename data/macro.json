@@ -1,15 +1,15 @@
 {
   "source": "yfinance",
-  "as_of": "2026-12-04T13:30:35+05:30",
+  "as_of": "2026-12-04T21:40:14+05:30",
   "freshness": "fresh",
   "series": {
     "^NSEI": {
       "symbol": "^NSEI",
       "label": "Nifty 50",
-      "last": 25708.05,
-      "change_1d_pct": 0.23,
-      "change_1m_pct": 7.97,
-      "change_1y_pct": -1.25,
+      "last": 25698.9,
+      "change_1d_pct": 0.2,
+      "change_1m_pct": 7.93,
+      "change_1y_pct": -1.29,
       "sparkline": [
         22687.65,
         22600.0,
@@ -40,7 +40,7 @@
         25893.25,
         25670.0,
         25648.5,
-        25708.05
+        25698.9
       ],
       "sparkline_1y": [
         26033.75,
@@ -288,10 +288,10 @@
         25893.25,
         25670.0,
         25648.5,
-        25708.05
+        25698.9
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:30:35+05:30",
+      "as_of": "2026-12-04T21:40:14+05:30",
       "freshness": "fresh",
       "reason": null,
       "history_1y": [
@@ -1277,17 +1277,17 @@
         },
         {
           "date": "2026-12-04",
-          "close": 25708.05
+          "close": 25698.9
         }
       ]
     },
     "^BSESN": {
       "symbol": "^BSESN",
       "label": "BSE Sensex",
-      "last": 83946.11,
-      "change_1d_pct": 0.69,
-      "change_1m_pct": 9.14,
-      "change_1y_pct": -1.55,
+      "last": 83796.94,
+      "change_1d_pct": 0.52,
+      "change_1m_pct": 8.94,
+      "change_1y_pct": -1.72,
       "sparkline": [
         73249.39,
         73123.83,
@@ -1318,7 +1318,7 @@
         84483.08,
         83630.69,
         83367.37,
-        83946.11
+        83796.94
       ],
       "sparkline_1y": [
         85265.32,
@@ -1566,20 +1566,20 @@
         84483.08,
         83630.69,
         83367.37,
-        83946.11
+        83796.94
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:30:35+05:30",
+      "as_of": "2026-12-04T21:40:14+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "^INDIAVIX": {
       "symbol": "^INDIAVIX",
       "label": "India VIX",
-      "last": 15.37,
-      "change_1d_pct": 0.39,
-      "change_1m_pct": -2.23,
-      "change_1y_pct": 42.05,
+      "last": 15.06,
+      "change_1d_pct": -1.63,
+      "change_1m_pct": -4.2,
+      "change_1y_pct": 39.19,
       "sparkline": [
         15.76,
         16.86,
@@ -1610,7 +1610,7 @@
         15.77,
         16.1,
         15.31,
-        15.37
+        15.06
       ],
       "sparkline_1y": [
         10.82,
@@ -1857,22 +1857,21 @@
         15.77,
         16.1,
         15.31,
-        15.37
+        15.06
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:30:35+05:30",
+      "as_of": "2026-12-04T21:40:14+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "^GSPC": {
       "symbol": "^GSPC",
       "label": "S&P 500",
-      "last": 7405.98,
-      "change_1d_pct": 0.06,
-      "change_1m_pct": -2.15,
-      "change_1y_pct": 8.0,
+      "last": 7315.66,
+      "change_1d_pct": -1.22,
+      "change_1m_pct": -4.85,
+      "change_1y_pct": 6.69,
       "sparkline": [
-        7663.43,
         7623.68,
         7676.77,
         7722.6,
@@ -1901,7 +1900,8 @@
         7344.73,
         7404.2,
         7401.26,
-        7405.98
+        7405.98,
+        7315.66
       ],
       "sparkline_1y": [
         6857.12,
@@ -2154,22 +2154,22 @@
         7344.73,
         7404.2,
         7401.26,
-        7405.98
+        7405.98,
+        7315.66
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:30:35+05:30",
+      "as_of": "2026-12-04T21:40:14+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "^IXIC": {
       "symbol": "^IXIC",
       "label": "Nasdaq Composite",
-      "last": 24773.02,
-      "change_1d_pct": 0.34,
-      "change_1m_pct": -2.36,
-      "change_1y_pct": 5.39,
+      "last": 24213.54,
+      "change_1d_pct": -2.26,
+      "change_1m_pct": -5.92,
+      "change_1y_pct": 3.01,
       "sparkline": [
-        26008.86,
         25955.34,
         26169.38,
         26477.81,
@@ -2198,7 +2198,8 @@
         24479.21,
         24800.05,
         24689.01,
-        24773.02
+        24773.02,
+        24213.54
       ],
       "sparkline_1y": [
         23505.14,
@@ -2451,20 +2452,21 @@
         24479.21,
         24800.05,
         24689.01,
-        24773.02
+        24773.02,
+        24213.54
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:30:35+05:30",
+      "as_of": "2026-12-04T21:40:14+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "DX-Y.NYB": {
       "symbol": "DX-Y.NYB",
       "label": "US Dollar Index (DXY)",
-      "last": 105.18,
-      "change_1d_pct": 0.13,
-      "change_1m_pct": 3.62,
-      "change_1y_pct": 6.25,
+      "last": 104.81,
+      "change_1d_pct": -0.22,
+      "change_1m_pct": 3.25,
+      "change_1y_pct": 5.88,
       "sparkline": [
         101.81,
         101.96,
@@ -2495,7 +2497,7 @@
         104.72,
         104.84,
         105.04,
-        105.18
+        104.81
       ],
       "sparkline_1y": [
         98.99,
@@ -2749,22 +2751,21 @@
         104.72,
         104.84,
         105.04,
-        105.18
+        104.81
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:30:35+05:30",
+      "as_of": "2026-12-04T21:40:14+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "^TNX": {
       "symbol": "^TNX",
       "label": "US 10Y Yield",
-      "last": 5.08,
-      "change_1d_pct": 0.0,
-      "change_1m_pct": 2.63,
-      "change_1y_pct": 25.12,
+      "last": 5.0,
+      "change_1d_pct": -1.57,
+      "change_1m_pct": 2.25,
+      "change_1y_pct": 21.65,
       "sparkline": [
-        4.95,
         4.99,
         4.99,
         4.99,
@@ -2793,10 +2794,10 @@
         4.92,
         5.05,
         5.08,
-        5.08
+        5.08,
+        5.0
       ],
       "sparkline_1y": [
-        4.06,
         4.11,
         4.14,
         4.17,
@@ -3047,20 +3048,21 @@
         4.92,
         5.05,
         5.08,
-        5.08
+        5.08,
+        5.0
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:30:35+05:30",
+      "as_of": "2026-12-04T21:40:14+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "BZ=F": {
       "symbol": "BZ=F",
       "label": "Brent Crude",
-      "last": 89.38,
-      "change_1d_pct": -3.83,
-      "change_1m_pct": -5.54,
-      "change_1y_pct": 41.29,
+      "last": 87.93,
+      "change_1d_pct": -5.39,
+      "change_1m_pct": -7.07,
+      "change_1y_pct": 39.0,
       "sparkline": [
         116.72,
         115.81,
@@ -3091,7 +3093,7 @@
         94.79,
         95.33,
         92.94,
-        89.38
+        87.93
       ],
       "sparkline_1y": [
         63.26,
@@ -3345,20 +3347,20 @@
         94.79,
         95.33,
         92.94,
-        89.38
+        87.93
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:30:35+05:30",
+      "as_of": "2026-12-04T21:40:14+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "GC=F": {
       "symbol": "GC=F",
       "label": "Gold",
-      "last": 3655.5,
-      "change_1d_pct": -3.06,
-      "change_1m_pct": -10.25,
-      "change_1y_pct": -13.85,
+      "last": 3759.9,
+      "change_1d_pct": -0.29,
+      "change_1m_pct": -7.69,
+      "change_1y_pct": -11.39,
       "sparkline": [
         4007.9,
         4038.4,
@@ -3389,7 +3391,7 @@
         3627.7,
         3679.5,
         3770.9,
-        3655.5
+        3759.9
       ],
       "sparkline_1y": [
         4243.0,
@@ -3643,20 +3645,20 @@
         3627.7,
         3679.5,
         3770.9,
-        3655.5
+        3759.9
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:30:35+05:30",
+      "as_of": "2026-12-04T21:40:14+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "USDINR=X": {
       "symbol": "USDINR=X",
       "label": "USD / INR",
-      "last": 92.95,
-      "change_1d_pct": -0.04,
-      "change_1m_pct": -1.66,
-      "change_1y_pct": 3.08,
+      "last": 92.96,
+      "change_1d_pct": -0.03,
+      "change_1m_pct": -1.65,
+      "change_1y_pct": 3.09,
       "sparkline": [
         94.94,
         95.19,
@@ -3687,7 +3689,7 @@
         92.27,
         92.53,
         92.99,
-        92.95
+        92.96
       ],
       "sparkline_1y": [
         90.17,
@@ -3949,10 +3951,10 @@
         92.27,
         92.53,
         92.99,
-        92.95
+        92.96
       ],
       "source": "yfinance",
-      "as_of": "2026-12-04T13:30:35+05:30",
+      "as_of": "2026-12-04T21:40:14+05:30",
       "freshness": "fresh",
       "reason": null
     }

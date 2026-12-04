@@ -265,9 +265,17 @@ def run_fetch_prices(
             )
             if item["freshness"] == "fresh":
                 fresh_count += 1
-            elif item.get("reason"):
-                errors.append(f"{ticker}: {item['reason']}")
-            items[ticker] = item
+                items[ticker] = item
+            else:
+                reason_msg = item.get("reason") or "No fresh price data"
+                errors.append(f"{ticker}: {reason_msg}")
+                items[ticker] = fallback_entry(
+                    ticker,
+                    previous_items,
+                    "ltp",
+                    reason_msg,
+                    item,
+                )
         except Exception as exc:  # noqa: BLE001
             err_msg = str(exc) or exc.__class__.__name__
             errors.append(f"{ticker}: {err_msg}")

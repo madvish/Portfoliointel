@@ -153,9 +153,17 @@ def run_fetch_macro(*, data_dir: Path = DATA_DIR) -> dict[str, Any]:
                 item["history_1y"] = history_1y
             if item["freshness"] == "fresh":
                 fresh_count += 1
-            elif item.get("reason"):
-                errors.append(f"{symbol}: {item['reason']}")
-            series[symbol] = item
+                series[symbol] = item
+            else:
+                reason_msg = item.get("reason") or "No valid observations"
+                errors.append(f"{symbol}: {reason_msg}")
+                series[symbol] = fallback_entry(
+                    symbol,
+                    previous_series,
+                    "last",
+                    reason_msg,
+                    item,
+                )
         except Exception as exc:  # noqa: BLE001
             err_msg = str(exc) or exc.__class__.__name__
             errors.append(f"{symbol}: {err_msg}")
