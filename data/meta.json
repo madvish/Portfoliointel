@@ -1,6 +1,6 @@
 {
   "source": "pipeline",
-  "as_of": "2026-12-04T18:11:29+05:30",
+  "as_of": "2026-12-04T18:16:29+05:30",
   "freshness": "fresh",
   "datasets": {
     "prices": {
@@ -28,11 +28,11 @@
       "count": 28
     },
     "brief": {
-      "source": "morning-brief-quant",
-      "as_of": "2026-12-04T18:11:29+05:30",
+      "source": "openai/gpt-oss-120b",
+      "as_of": "2026-12-04T18:16:29+05:30",
       "freshness": "fresh",
       "count": 11,
-      "reason": "Groq narrative failed: HTTPError"
+      "reason": "Narrative rejected by numeric traceability check: ['25,000', '25,000', '25,000', '95', '26,500']"
     }
   }
 }

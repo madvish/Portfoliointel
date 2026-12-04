@@ -1,12 +1,12 @@
 {
   "meta": {
     "date": "2026-12-04",
-    "generated_at": "2026-12-04T18:11:29+05:30",
-    "data_cutoff": "2026-12-04 18:11 IST",
+    "generated_at": "2026-12-04T18:16:29+05:30",
+    "data_cutoff": "2026-12-04 18:16 IST",
     "version": "2.0.0",
     "narrative_status": "unavailable",
-    "narrative_note": "Groq narrative failed: HTTPError",
-    "model": null
+    "narrative_note": "Narrative rejected by numeric traceability check: ['25,000', '25,000', '25,000', '95', '26,500']",
+    "model": "openai/gpt-oss-120b"
   },
   "regime": {
     "tag": "Neutral/Transition",
@@ -113,11 +113,11 @@
       "label": "DXY",
       "group": "FX & Dollar",
       "unit": "%",
-      "level": 105.2,
-      "chg_1d": 0.15,
+      "level": 105.19,
+      "chg_1d": 0.14,
       "chg_1w": 1.14,
       "chg_1m": 3.63,
-      "z_1m": 0.38,
+      "z_1m": 0.36,
       "signal": "up",
       "note": null
     },
@@ -142,11 +142,11 @@
       "label": "Brent Crude",
       "group": "Commodities",
       "unit": "%",
-      "level": 90.47,
-      "chg_1d": -2.66,
-      "chg_1w": -5.21,
-      "chg_1m": -4.39,
-      "z_1m": -0.8,
+      "level": 90.64,
+      "chg_1d": -2.47,
+      "chg_1w": -5.03,
+      "chg_1m": -4.21,
+      "z_1m": -0.75,
       "signal": "down",
       "note": null
     },
@@ -155,11 +155,11 @@
       "label": "Gold",
       "group": "Commodities",
       "unit": "%",
-      "level": 3669.2,
-      "chg_1d": -2.7,
-      "chg_1w": 0.81,
-      "chg_1m": -9.91,
-      "z_1m": -1.45,
+      "level": 3670.9,
+      "chg_1d": -2.65,
+      "chg_1w": 0.86,
+      "chg_1m": -9.87,
+      "z_1m": -1.43,
       "signal": "down",
       "note": null
     },
@@ -198,54 +198,54 @@
   "divergences": [],
   "sectors": [],
   "sentiment": {
-    "score": null,
+    "score": -0.0,
     "n_headlines": 30,
     "by_sector": {
-      "it": null,
+      "it": 0.225,
       "chemicals": null,
-      "healthcare": null,
-      "energy": null
+      "healthcare": 0.5,
+      "energy": -0.133
     },
     "items": [
       {
         "id": "ac658588",
         "title": "RBI hikes rates, opens corporate debt market to FPIs: 7 big takeaways from MPC",
         "source": "ET Markets",
-        "sector": "other",
+        "sector": "macro",
         "url": "https://economictimes.indiatimes.com/markets/stocks/news/rbi-hikes-rates-opens-corporate-debt-market-to-fpis-7-big-takeaways-from-mpc/slideshow/136452982.cms",
         "published_at": "2026-12-04T17:22:24+05:30",
-        "score": null,
-        "label": "n/a"
+        "score": -0.3,
+        "label": "negative"
       },
       {
         "id": "789952b5",
         "title": "Outsized RBI rate hike helps Indian rupee hold ground in face of firmer dollar",
         "source": "ET Markets",
-        "sector": "other",
+        "sector": "macro",
         "url": "https://economictimes.indiatimes.com/markets/forex/forex-news/outsized-rbi-rate-hike-helps-indian-rupee-hold-ground-in-face-of-firmer-dollar/articleshow/136449679.cms",
         "published_at": "2026-12-04T16:01:45+05:30",
-        "score": null,
-        "label": "n/a"
+        "score": -0.2,
+        "label": "negative"
       },
       {
         "id": "cdc7946b",
         "title": "RBI's first outsized rate hike in 4 years drags Indian bonds lower",
         "source": "ET Markets",
-        "sector": "other",
+        "sector": "macro",
         "url": "https://economictimes.indiatimes.com/markets/bonds/rbis-first-outsized-rate-hike-in-4-years-drags-indian-bonds-lower/articleshow/136442114.cms",
         "published_at": "2026-12-04T11:20:47+05:30",
-        "score": null,
-        "label": "n/a"
+        "score": -0.4,
+        "label": "negative"
       },
       {
         "id": "0b53445e",
         "title": "Goldman Sachs, JPMorgan and other Wall Street banks see more upside in Jio Platforms after its bumper IPO",
         "source": "ET Markets",
-        "sector": "other",
+        "sector": "it",
         "url": "https://economictimes.indiatimes.com/markets/stocks/news/goldman-sachs-jpmorgan-and-other-wall-street-banks-see-more-upside-in-jio-platforms-after-its-bumper-ipo/articleshow/136442012.cms",
         "published_at": "2026-12-04T11:15:31+05:30",
-        "score": null,
-        "label": "n/a"
+        "score": 0.6,
+        "label": "positive"
       },
       {
         "id": "8c13b3a9",
@@ -254,8 +254,8 @@
         "sector": "other",
         "url": "https://economictimes.indiatimes.com/markets/us-stocks/news/why-ibm-shares-are-surging-amid-growing-encryption-concerns/slideshow/136442612.cms",
         "published_at": "2026-12-04T11:10:39+05:30",
-        "score": null,
-        "label": "n/a"
+        "score": 0.0,
+        "label": "neutral"
       },
       {
         "id": "bd219f3b",
@@ -264,38 +264,38 @@
         "sector": "other",
         "url": "https://economictimes.indiatimes.com/markets/us-stocks/news/anthropics-post-ipo-comeback-7-things-to-know-about-the-stock-rally/slideshow/136441902.cms",
         "published_at": "2026-12-04T10:57:34+05:30",
-        "score": null,
-        "label": "n/a"
+        "score": 0.0,
+        "label": "neutral"
       },
       {
         "id": "5c168e3e",
         "title": "FIIs pare stakes in 19 midcap stocks for 4 straight quarters, shares crash up to 52% in a year",
         "source": "ET Markets",
-        "sector": "other",
+        "sector": "macro",
         "url": "https://economictimes.indiatimes.com/markets/stocks/news/fiis-pare-stakes-in-19-midcap-stocks-for-4-straight-quarters-shares-crash-up-to-52-in-a-year/slideshow/136441655.cms",
         "published_at": "2026-12-04T10:47:16+05:30",
-        "score": null,
-        "label": "n/a"
+        "score": -0.6,
+        "label": "negative"
       },
       {
         "id": "c3c0c027",
         "title": "Tech Mahindra Share Price Live Updates: Tech Mahindra Bonus Updates",
         "source": "ET Markets",
-        "sector": "other",
+        "sector": "it",
         "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/tech-mahindra-share-price-live-04-dec-2026/liveblog/136440464.cms",
         "published_at": "2026-12-04T10:03:43+05:30",
-        "score": null,
-        "label": "n/a"
+        "score": 0.0,
+        "label": "neutral"
       },
       {
         "id": "5535fa2d",
         "title": "Wipro Share Price Live Updates: Wipro Bonus Updates",
         "source": "ET Markets",
-        "sector": "other",
+        "sector": "it",
         "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/wipro-stock-price-livestock-price-today-live-updates-04-dec-2026/liveblog/136440365.cms",
         "published_at": "2026-12-04T10:01:59+05:30",
-        "score": null,
-        "label": "n/a"
+        "score": 0.0,
+        "label": "neutral"
       },
       {
         "id": "96bba9c4",
@@ -304,8 +304,8 @@
         "sector": "other",
         "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/kotak-bank-stock-price-today-live-04-dec-2026/liveblog/136440363.cms",
         "published_at": "2026-12-04T10:01:58+05:30",
-        "score": null,
-        "label": "n/a"
+        "score": 0.0,
+        "label": "neutral"
       },
       {
         "id": "6a431866",
@@ -314,8 +314,8 @@
         "sector": "other",
         "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/hero-motocorp-stock-price-livestock-price-today-live-updates-04-dec-2026/liveblog/136440346.cms",
         "published_at": "2026-12-04T10:01:46+05:30",
-        "score": null,
-        "label": "n/a"
+        "score": 0.0,
+        "label": "neutral"
       },
       {
         "id": "b4e51d32",
@@ -324,18 +324,18 @@
         "sector": "other",
         "url": "https://economictimes.indiatimes.com/markets/stocks/stock-liveblog/icici-bank-share-price-today-live-updates-04-dec-2026/liveblog/136440345.cms",
         "published_at": "2026-12-04T10:01:46+05:30",
-        "score": null,
-        "label": "n/a"
+        "score": 0.0,
+        "label": "neutral"
       },
       {
         "id": "9b56e4a0",
         "title": "Rupee jumps against dollar after RBI’s surprise 50 bps repo rate hike. What are experts saying?",
         "source": "ET Markets",
-        "sector": "other",
+        "sector": "macro",
         "url": "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-inches-higher-forward-premiums-dip-amid-competing-bets-on-rbi-rate-verdict/articleshow/136440120.cms",
         "published_at": "2026-12-04T09:54:05+05:30",
-        "score": null,
-        "label": "n/a"
+        "score": -0.2,
+        "label": "negative"
       },
       {
         "id": "21bcc3dc",
@@ -344,58 +344,58 @@
         "sector": "other",
         "url": "https://economictimes.indiatimes.com/markets/stocks/news/retail-favourites-reliance-industries-hdfc-bank-among-top-10-stocks-with-highest-retail-holdings-by-value-in-q2/slideshow/136440584.cms",
         "published_at": "2026-12-04T09:49:52+05:30",
-        "score": null,
-        "label": "n/a"
+        "score": 0.4,
+        "label": "positive"
       },
       {
         "id": "fa7083a6",
         "title": "India bonds slip as market braces for pivotal RBI verdict",
         "source": "ET Markets",
-        "sector": "other",
+        "sector": "macro",
         "url": "https://economictimes.indiatimes.com/markets/bonds/india-bonds-slip-as-market-braces-for-pivotal-rbi-verdict/articleshow/136440011.cms",
         "published_at": "2026-12-04T09:49:17+05:30",
-        "score": null,
-        "label": "n/a"
+        "score": -0.3,
+        "label": "negative"
       },
       {
         "id": "80d8f83c",
         "title": "Max Healthcare among 6 stocks showing White Marubozu Pattern",
         "source": "ET Markets",
-        "sector": "other",
+        "sector": "healthcare",
         "url": "https://economictimes.indiatimes.com/markets/stocks/news/max-healthcare-among-6-stocks-showing-white-marubozu-pattern/slideshow/136439828.cms",
         "published_at": "2026-12-04T09:30:41+05:30",
-        "score": null,
-        "label": "n/a"
+        "score": 0.5,
+        "label": "positive"
       },
       {
         "id": "2bc101a5",
         "title": "Vedanta Aluminium Metal among 3 stocks closing below VWAP",
         "source": "ET Markets",
-        "sector": "other",
+        "sector": "energy",
         "url": "https://economictimes.indiatimes.com/markets/stocks/news/vedanta-aluminium-metal-among-3-stocks-closing-below-vwap/slideshow/136439705.cms",
         "published_at": "2026-12-04T09:26:17+05:30",
-        "score": null,
-        "label": "n/a"
+        "score": -0.4,
+        "label": "negative"
       },
       {
         "id": "2b5ffed7",
         "title": "Brainbees Solutions among 5 stocks showing RSI Trending Up",
         "source": "ET Markets",
-        "sector": "other",
+        "sector": "it",
         "url": "https://economictimes.indiatimes.com/markets/stocks/news/brainbees-solutions-among-5-stocks-showing-rsi-trending-up/slideshow/136439515.cms",
         "published_at": "2026-12-04T09:17:11+05:30",
-        "score": null,
-        "label": "n/a"
+        "score": 0.3,
+        "label": "positive"
       },
       {
         "id": "00a77cd2",
         "title": "India’s growth-stock trade roars back after a bruising 2025",
         "source": "ET Markets",
-        "sector": "other",
+        "sector": "macro",
         "url": "https://economictimes.indiatimes.com/markets/stocks/news/indias-growth-stock-trade-roars-back-after-a-bruising-2025/articleshow/136438958.cms",
         "published_at": "2026-12-04T08:58:22+05:30",
-        "score": null,
-        "label": "n/a"
+        "score": 0.5,
+        "label": "positive"
       },
       {
         "id": "f7497e00",
@@ -404,18 +404,18 @@
         "sector": "other",
         "url": "https://economictimes.indiatimes.com/markets/stocks/news/hdfc-life-among-4-stocks-closing-below-200-dma/slideshow/136438834.cms",
         "published_at": "2026-12-04T08:41:46+05:30",
-        "score": null,
-        "label": "n/a"
+        "score": -0.4,
+        "label": "negative"
       },
       {
         "id": "b246fcfc",
         "title": "Silver tumbles nearly 6%, gold slides 2.5% on MCX as dollar strengthens ahead of US jobs data: Gold Silver Rates Live Updates",
         "source": "ET Markets",
-        "sector": "other",
+        "sector": "macro",
         "url": "https://economictimes.indiatimes.com/markets/stocks/live-blog/live-updates-gold-rate-today-4th-december-24k-22k-20k-18-carat-mcx-gold-silver-price-in-delhi-hyderabad-chennai-bengaluru-citywise/liveblog/136441481.cms",
         "published_at": "2026-12-04T08:26:47+05:30",
-        "score": null,
-        "label": "n/a"
+        "score": -0.3,
+        "label": "negative"
       },
       {
         "id": "54d472be",
@@ -424,58 +424,58 @@
         "sector": "other",
         "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/kkr-backed-incred-holdings-seeks-1-billion-valuation-in-india-ipo/articleshow/136438222.cms",
         "published_at": "2026-12-04T08:12:52+05:30",
-        "score": null,
-        "label": "n/a"
+        "score": 0.2,
+        "label": "positive"
       },
       {
         "id": "63f5bfd5",
         "title": "Dollar heads for sixth weekly gain as bets on Fed tightening grow",
         "source": "ET Markets",
-        "sector": "other",
+        "sector": "macro",
         "url": "https://economictimes.indiatimes.com/markets/forex/forex-news/dollar-heads-for-sixth-weekly-gain-as-bets-on-fed-tightening-grow/articleshow/136437930.cms",
         "published_at": "2026-12-04T07:49:13+05:30",
-        "score": null,
-        "label": "n/a"
+        "score": -0.3,
+        "label": "negative"
       },
       {
         "id": "39885acd",
         "title": "Gold little changed ahead of US payrolls data",
         "source": "ET Markets",
-        "sector": "other",
+        "sector": "macro",
         "url": "https://economictimes.indiatimes.com/markets/commodities/news/gold-little-changed-ahead-of-us-payrolls-data/articleshow/136437703.cms",
         "published_at": "2026-12-04T07:36:28+05:30",
-        "score": null,
-        "label": "n/a"
+        "score": 0.0,
+        "label": "neutral"
       },
       {
         "id": "c8b9a294",
         "title": "Oil inches up after more than 2% drop, investors eye Middle East disruptions",
         "source": "ET Markets",
-        "sector": "other",
+        "sector": "energy",
         "url": "https://economictimes.indiatimes.com/markets/commodities/news/oil-inches-up-after-more-than-2-drop-investors-eye-middle-east-disruptions/articleshow/136437692.cms",
         "published_at": "2026-12-04T07:33:02+05:30",
-        "score": null,
-        "label": "n/a"
+        "score": -0.2,
+        "label": "negative"
       },
       {
         "id": "2c6331ed",
         "title": "Stock Market Highlights: Sensex snaps 3-day losing run, ends 430 pts higher, Nifty near 25,700; HCL Tech jumps 4%, HUL 2%",
         "source": "ET Markets",
-        "sector": "other",
+        "sector": "macro",
         "url": "https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-tata-steel-tvs-motor-share-price-04-december-2026/liveblog/136437667.cms",
         "published_at": "2026-12-04T07:18:23+05:30",
-        "score": null,
-        "label": "n/a"
+        "score": 0.6,
+        "label": "positive"
       },
       {
         "id": "27ccdeb4",
         "title": "Global Market Today: Asian stocks rise as Korea rallies, Bitcoin sinks",
         "source": "ET Markets",
-        "sector": "other",
+        "sector": "macro",
         "url": "https://economictimes.indiatimes.com/markets/us-stocks/news/global-market-today-asian-stocks-to-track-us-chip-rally-bitcoin-sinks/articleshow/136437109.cms",
         "published_at": "2026-12-04T06:33:49+05:30",
-        "score": null,
-        "label": "n/a"
+        "score": 0.3,
+        "label": "positive"
       },
       {
         "id": "9a00bbab",
@@ -484,8 +484,8 @@
         "sector": "other",
         "url": "https://economictimes.indiatimes.com/markets/us-stocks/news/mapping-the-market-goldman-shares-ready-to-rebound/articleshow/136424728.cms",
         "published_at": "2026-12-03T20:45:07+05:30",
-        "score": null,
-        "label": "n/a"
+        "score": 0.0,
+        "label": "neutral"
       },
       {
         "id": "fc96c5cf",
@@ -494,18 +494,18 @@
         "sector": "other",
         "url": "https://economictimes.indiatimes.com/markets/us-stocks/news/american-eagle-falls-as-concerns-around-womens-denim-business-linger/articleshow/136424640.cms",
         "published_at": "2026-12-03T20:42:59+05:30",
-        "score": null,
-        "label": "n/a"
+        "score": 0.0,
+        "label": "neutral"
       },
       {
         "id": "5ad22e2a",
         "title": "IEX incorporates wholly-owned subsidiary for mineral trading",
         "source": "ET Markets",
-        "sector": "other",
+        "sector": "energy",
         "url": "https://economictimes.indiatimes.com/markets/stocks/news/iex-incorporates-wholly-owned-subsidiary-for-mineral-trading/articleshow/136421938.cms",
         "published_at": "2026-12-03T19:23:20+05:30",
-        "score": null,
-        "label": "n/a"
+        "score": 0.2,
+        "label": "positive"
       }
     ]
   },
@@ -526,9 +526,8 @@
   "risks": [],
   "data_gaps": [
     "India 10Y G-Sec yield unavailable (pluggable adapter returned null)",
-    "FII/DII net cash flows unavailable (Fincrux adapter returned null)",
+    "FII/DII net cash flows unavailable (HTTP 429: Request limit exceeded. Upgrade your subscription to increase your request limit.)",
     "NSE advance/decline breadth unavailable (pluggable adapter returned null)",
-    "Headline sentiment LLM call unavailable (HTTPError)",
-    "Groq narrative failed: HTTPError"
+    "Narrative rejected by numeric traceability check: ['25,000', '25,000', '25,000', '95', '26,500']"
   ]
 }
