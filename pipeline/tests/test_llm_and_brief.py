@@ -141,6 +141,68 @@ def test_complete_json_discovers_flash_model_on_404(
     assert res["data"] == {"ok": "live"}
 
 
+def test_complete_json_discovers_groq_chat_model_on_404(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    cfg_path = tmp_path / "llm.json"
+    cfg_path.write_text(
+        json.dumps(
+            {
+                "timeout_sec": 5,
+                "max_retries": 0,
+                "providers": [
+                    {
+                        "name": "groq",
+                        "base_url": "https://api.groq.com/openai/v1",
+                        "model": "llama-3.3-70b-versatile",
+                        "api_key_env": "KEY_GROQ",
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setenv("KEY_GROQ", "secret-groq")
+
+    class FakeResp:
+        def __init__(self, status: int, data: Any = None):
+            self.status_code = status
+            self._data = data
+            self.headers: dict[str, str] = {}
+            self.text = json.dumps(data)
+            self.ok = status < 400
+
+        def json(self) -> Any:
+            return self._data
+
+    def fake_post(_url: str, **kwargs: Any) -> FakeResp:
+        model = kwargs["json"]["model"]
+        if model == "llama-3.3-70b-versatile":
+            return FakeResp(404, {"error": {"message": "Model not found"}})
+        assert model == "openai/gpt-oss-120b"
+        return FakeResp(200, {"choices": [{"message": {"content": '{"ok": "groq"}'}}]})
+
+    def fake_get(_url: str, **_kwargs: Any) -> FakeResp:
+        return FakeResp(
+            200,
+            {
+                "data": [
+                    {"id": "whisper-large-v3"},
+                    {"id": "openai/gpt-oss-120b"},
+                ]
+            },
+        )
+
+    monkeypatch.setattr(llm.requests, "post", fake_post)
+    monkeypatch.setattr(llm.requests, "get", fake_get)
+
+    schema = {"type": "object", "required": ["ok"], "properties": {"ok": {"type": "string"}}}
+    res = llm.complete_json("sys", "usr", schema, config_path=cfg_path)
+    assert res is not None
+    assert res["model"] == "openai/gpt-oss-120b"
+    assert res["data"] == {"ok": "groq"}
+
+
 def test_build_brief_number_check_cache_and_voice(tmp_path: Path) -> None:
     data_dir = tmp_path / "data"
     data_dir.mkdir()

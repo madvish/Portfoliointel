@@ -100,7 +100,12 @@ def _extract_error_detail(resp: requests.Response) -> str:
     return ""
 
 
-def _discover_fallback_model(base_url: str, api_key: str, timeout_sec: float) -> str | None:
+def _discover_fallback_model(
+    base_url: str,
+    api_key: str,
+    timeout_sec: float,
+    exclude_model: str = "",
+) -> str | None:
     try:
         resp = requests.get(
             f"{base_url}/models",
@@ -111,17 +116,29 @@ def _discover_fallback_model(base_url: str, api_key: str, timeout_sec: float) ->
             return None
         data = resp.json()
         models = data.get("data", []) if isinstance(data, dict) else []
-        ids = [str(m.get("id", "")) for m in models if isinstance(m, dict) and m.get("id")]
+        blocked_terms = ("whisper", "tts", "guard", "embed", "image", "audio", "realtime", "veo", "imagen")
+        ids = [
+            str(m.get("id", ""))
+            for m in models
+            if isinstance(m, dict)
+            and m.get("id")
+            and str(m.get("id", "")) != exclude_model
+            and not any(bad in str(m.get("id", "")).lower() for bad in blocked_terms)
+        ]
         for cand in ids:
             low = cand.lower()
-            if "flash" in low and "lite" not in low and "image" not in low and "audio" not in low:
+            if "flash" in low and "lite" not in low:
                 return cand
         for cand in ids:
             if "flash" in cand.lower():
                 return cand
+        for keyword in ("gpt-oss-120b", "gpt-oss", "llama", "qwen", "deepseek"):
+            for cand in ids:
+                if keyword in cand.lower():
+                    return cand
+        return ids[0] if ids else None
     except Exception:  # noqa: BLE001
         return None
-    return None
 
 
 def _post_chat_completion(
@@ -165,7 +182,9 @@ def _post_chat_completion(
                 raise RuntimeError(f"HTTP 429 rate limited (Retry-After={retry_after}s)")
             if resp.status_code == 404 and not tried_discovery:
                 tried_discovery = True
-                discovered = _discover_fallback_model(base_url, api_key, timeout_sec)
+                discovered = _discover_fallback_model(
+                    base_url, api_key, timeout_sec, exclude_model=model
+                )
                 if discovered and discovered != model:
                     model = discovered
                     body["model"] = discovered

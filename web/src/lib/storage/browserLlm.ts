@@ -20,8 +20,12 @@ export const BROWSER_LLM_PRESETS: Record<
   groq: {
     label: "Groq (Free · ~1,000 req/day)",
     baseUrl: "https://api.groq.com/openai/v1",
-    defaultModel: "llama-3.3-70b-versatile",
-    fallbackModels: ["llama-3.1-8b-instant", "openai/gpt-oss-120b"],
+    defaultModel: "openai/gpt-oss-120b",
+    fallbackModels: [
+      "openai/gpt-oss-20b",
+      "llama-3.3-70b-versatile",
+      "llama-3.1-8b-instant",
+    ],
     requiresKey: true,
     note: "Free key at console.groq.com (no card required). Fast LPU inference; ~30 RPM / 1,000 req/day cap.",
   },
