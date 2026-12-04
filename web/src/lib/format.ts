@@ -141,7 +141,13 @@ export interface HhiDescriptor {
   rangesText: string;
 }
 
-export const HHI_RANGES_TEXT = "<1k diverse · 1k–1.8k balanced · >2.5k conc.";
+export const HHI_RANGE_BANDS = [
+  { label: "<1k diverse", colorClass: "text-emerald-600 dark:text-[#20C997]" },
+  { label: "1k–1.8k balanced", colorClass: "text-amber-600 dark:text-amber-400" },
+  { label: ">2.5k concentrated", colorClass: "text-red-600 dark:text-[#F06575]" },
+] as const;
+
+export const HHI_RANGES_TEXT = HHI_RANGE_BANDS.map((b) => b.label).join(" · ");
 
 /** Derive effective number of stocks (10,000 / HHI) and institutional concentration band. */
 export function describeHhi(hhi: number | null | undefined): HhiDescriptor {

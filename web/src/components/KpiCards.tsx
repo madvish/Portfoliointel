@@ -2,6 +2,7 @@ import type { PortfolioSummary } from "../lib/analytics/portfolio";
 import { describeHhi, formatInr, formatSignedPct } from "../lib/format";
 import { performanceTextClass } from "../lib/sentimentTheme";
 import type { NumberScale } from "../types/portfolio";
+import { HhiRangeLegend } from "./HhiRangeLegend";
 
 interface KpiCardsProps {
   summary: PortfolioSummary;
@@ -15,7 +16,7 @@ interface KpiCardDescriptor {
   secondaryText: string;
   secondaryClass?: string;
   secondaryTitle?: string;
-  captionText?: string;
+  showHhiLegend?: boolean;
 }
 
 export function KpiCards({ summary, numberScale }: KpiCardsProps) {
@@ -67,7 +68,7 @@ export function KpiCards({ summary, numberScale }: KpiCardsProps) {
         hhiInfo.bandLabel
           ? `${hhiInfo.bandLabel} · Effective bets = 10,000 / HHI · ${hhiInfo.rangesText}`
           : hhiInfo.rangesText,
-      captionText: hhiInfo.rangesText,
+      showHhiLegend: true,
     },
   ];
 
@@ -99,11 +100,7 @@ export function KpiCards({ summary, numberScale }: KpiCardsProps) {
           >
             {card.secondaryText}
           </div>
-          {card.captionText ? (
-            <div className="mt-1 text-[10px] font-normal leading-tight text-slate-400 dark:text-[#A0AEC0]/75 num-tabular">
-              {card.captionText}
-            </div>
-          ) : null}
+          {card.showHhiLegend ? <HhiRangeLegend /> : null}
         </div>
       ))}
     </section>

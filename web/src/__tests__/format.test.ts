@@ -50,7 +50,7 @@ describe("describeHhi", () => {
     expect(describeHhi(500)).toEqual({
       effectiveStocks: 20,
       bandLabel: "Diversified",
-      rangesText: "<1k diverse · 1k–1.8k balanced · >2.5k conc.",
+      rangesText: "<1k diverse · 1k–1.8k balanced · >2.5k concentrated",
     });
     expect(describeHhi(2000).effectiveStocks).toBe(5);
     expect(describeHhi(2000).bandLabel).toBe("Moderate conc.");

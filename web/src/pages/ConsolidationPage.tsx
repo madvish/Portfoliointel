@@ -9,6 +9,7 @@ import {
 import { useEffect, useMemo, useState } from "react";
 import { Bar } from "react-chartjs-2";
 import { Link } from "react-router-dom";
+import { HhiRangeLegend } from "../components/HhiRangeLegend";
 import {
   buildConsolidationAnalysis,
   exportConsolidationCsv,
@@ -318,9 +319,7 @@ export function ConsolidationPage({
                         ? `~${beforeHhi.effectiveStocks} → ~${afterHhi.effectiveStocks} eff. stocks`
                         : "Effective stocks: n/a"}
                     </div>
-                    <div className="mt-0.5 text-[10px] font-normal leading-tight text-slate-400 dark:text-[#A0AEC0]/75">
-                      {afterHhi.rangesText}
-                    </div>
+                    <HhiRangeLegend />
                   </>
                 );
               })()}
