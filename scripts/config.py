@@ -141,10 +141,20 @@ def score_regime_from_inputs(score_inputs: dict[str, Any]) -> dict[str, Any]:
 # Documented in README.md — key read strictly from os.environ.
 # ---------------------------------------------------------------------------
 
+_LAST_FINCRUX_ERROR: str | None = None
+
+
+def get_last_fincrux_error() -> str | None:
+    """Return non-secret reason from the latest Fincrux adapter call, if it failed."""
+    return _LAST_FINCRUX_ERROR
+
+
 def _fincrux_get(route: str, params: dict[str, Any] | None = None) -> Any | None:
     """Query Fincrux API safely using FINCRUX_API_KEY; return payload['data'] or None."""
+    global _LAST_FINCRUX_ERROR
     api_key = os.environ.get("FINCRUX_API_KEY", "").strip()
     if not api_key:
+        _LAST_FINCRUX_ERROR = "FINCRUX_API_KEY not set"
         return None
     query = {k: v for k, v in (params or {}).items() if v is not None}
     query["api_key"] = api_key
@@ -152,16 +162,36 @@ def _fincrux_get(route: str, params: dict[str, Any] | None = None) -> Any | None
     try:
         resp = requests.get(
             url,
-            headers={"Accept": "application/json"},
+            headers={
+                "Accept": "application/json",
+                "User-Agent": "fincrux-python/0.3.0",
+                "X-Fincrux-Client": "python",
+            },
             params=query,
             timeout=FINCRUX_TIMEOUT_SEC,
         )
+        try:
+            payload = resp.json()
+        except Exception:  # noqa: BLE001
+            payload = None
+
         if not resp.ok:
+            msg = ""
+            if isinstance(payload, dict):
+                msg = str(payload.get("message", ""))[:100]
+            _LAST_FINCRUX_ERROR = f"HTTP {resp.status_code}{f': {msg}' if msg else ''}"
             return None
-        payload = resp.json()
-        if isinstance(payload, dict) and str(payload.get("success", "")).lower() == "true":
-            return payload.get("data")
-    except Exception:  # noqa: BLE001
+
+        if isinstance(payload, dict):
+            if str(payload.get("success", "")).lower() == "false":
+                _LAST_FINCRUX_ERROR = f"API error: {str(payload.get('message', ''))[:100]}"
+                return None
+            if "data" in payload:
+                _LAST_FINCRUX_ERROR = None
+                return payload.get("data")
+        _LAST_FINCRUX_ERROR = "unexpected Fincrux response shape"
+    except Exception as exc:  # noqa: BLE001
+        _LAST_FINCRUX_ERROR = exc.__class__.__name__
         return None
     return None
 
@@ -233,11 +263,18 @@ def _unwrap_flow_rows(data: Any, preferred_key: str) -> list[dict[str, Any]]:
     if isinstance(data, list):
         return [r for r in data if isinstance(r, dict)]
     if isinstance(data, dict):
-        if isinstance(data.get(preferred_key), list):
-            return [r for r in data[preferred_key] if isinstance(r, dict)]
+        sub = data.get(preferred_key)
+        if isinstance(sub, list):
+            return [r for r in sub if isinstance(r, dict)]
+        if isinstance(sub, dict):
+            return _unwrap_flow_rows(sub, "data")
         for val in data.values():
             if isinstance(val, list):
                 return [r for r in val if isinstance(r, dict)]
+            if isinstance(val, dict):
+                nested = _unwrap_flow_rows(val, "data")
+                if nested:
+                    return nested
     return []
 
 
@@ -287,16 +324,21 @@ def fetch_india_10y() -> dict[str, Any] | None:
 
 def fetch_fii_dii_flows(history_path: Path | None = None) -> dict[str, Any] | None:
     """Fetch FII/DII net cash flows (INR Cr) via Fincrux API and compute 3D regime label."""
+    global _LAST_FINCRUX_ERROR
     if not os.environ.get("FINCRUX_API_KEY", "").strip():
+        _LAST_FINCRUX_ERROR = "FINCRUX_API_KEY not set"
         return None
 
-    from_str = (datetime.now() - timedelta(days=14)).strftime("%Y-%m-%d")
+    from_str = (datetime.now() - timedelta(days=21)).strftime("%Y-%m-%d")
     fii_payload = _fincrux_get(
         "/api/market/fii",
         {"data_type": "cash", "interval": "1D", "from": from_str, "force_update": "false"},
     )
     fii_raw_rows = _unwrap_flow_rows(fii_payload, "cash")
     if not fii_raw_rows:
+        if not _LAST_FINCRUX_ERROR:
+            keys_hint = list(fii_payload.keys())[:5] if isinstance(fii_payload, dict) else type(fii_payload).__name__
+            _LAST_FINCRUX_ERROR = f"no cash FII rows parsed (got {keys_hint})"
         return None
 
     dii_payload = _fincrux_get(

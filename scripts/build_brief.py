@@ -527,36 +527,136 @@ def fetch_rss_headlines(lookback_hours: int = config.HEADLINE_LOOKBACK_HOURS) ->
 # Groq Client (Sentiment Call 1 & Narrative Call 2)
 # ---------------------------------------------------------------------------
 
-def _call_groq_json(system_prompt: str, user_prompt: str, api_key: str) -> dict[str, Any]:
-    headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
-    body = {
-        "model": config.GROQ_MODEL,
-        "temperature": config.GROQ_TEMPERATURE,
-        "response_format": {"type": "json_object"},
-        "messages": [
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_prompt},
-        ],
-    }
+def _discover_groq_models(api_key: str, exclude: set[str]) -> list[str]:
+    """Query Groq /openai/v1/models cleanly for fallback chat models when primary is unavailable."""
+    try:
+        resp = requests.get(
+            "https://api.groq.com/openai/v1/models",
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "User-Agent": "PortfolioIntel-Brief/2.0",
+            },
+            timeout=10.0,
+        )
+        if not resp.ok:
+            return []
+        models = resp.json().get("data", [])
+        blocked = ("whisper", "tts", "guard", "embed", "image", "audio", "safeguard")
+        ids = [
+            str(m.get("id", ""))
+            for m in models
+            if isinstance(m, dict)
+            and m.get("id")
+            and str(m.get("id", "")) not in exclude
+            and not any(b in str(m.get("id", "")).lower() for b in blocked)
+        ]
+        # Prefer larger text models used across this repo
+        prioritized = sorted(
+            ids,
+            key=lambda mid: (
+                0 if "gpt-oss-120b" in mid else 1 if "llama-3.3" in mid else 2 if "gpt-oss" in mid else 3,
+                mid,
+            ),
+        )
+        return prioritized[:3]
+    except Exception:  # noqa: BLE001
+        return []
 
+
+def _parse_json_content(raw_text: str) -> dict[str, Any]:
+    cleaned = re.sub(r"<think>.*?</think>", "", raw_text, flags=re.S | re.I).strip()
+    fence_match = re.match(r"^```(?:json)?\s*\n?(.*?)\n?```\s*$", cleaned, flags=re.S | re.I)
+    if fence_match:
+        cleaned = fence_match.group(1).strip()
+    parsed = json.loads(cleaned)
+    if isinstance(parsed, dict):
+        return parsed
+    raise ValueError("Groq response root is not a JSON object")
+
+
+_LAST_GROQ_MODEL = config.GROQ_MODEL
+
+
+def _call_groq_json(system_prompt: str, user_prompt: str, api_key: str) -> dict[str, Any]:
+    global _LAST_GROQ_MODEL
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+        "User-Agent": "PortfolioIntel-Brief/2.0",
+    }
+    candidates = [config.GROQ_MODEL, "openai/gpt-oss-120b", "openai/gpt-oss-20b"]
+    # Preserve order without duplicates
+    queue = list(dict.fromkeys(candidates))
+    tried: set[str] = set()
+    discovered = False
     last_err: Exception | None = None
-    for attempt in range(config.GROQ_MAX_RETRIES + 1):
-        try:
-            resp = requests.post(config.GROQ_API_URL, headers=headers, json=body, timeout=config.GROQ_TIMEOUT_SEC)
-            if resp.status_code == 429 and attempt < config.GROQ_MAX_RETRIES:
-                wait_sec = float(resp.headers.get("Retry-After", 2 ** (attempt + 1)))
-                time.sleep(min(wait_sec, 10.0))
-                continue
-            resp.raise_for_status()
-            content = resp.json()["choices"][0]["message"]["content"]
-            parsed = json.loads(content)
-            if isinstance(parsed, dict):
+
+    while queue:
+        model_id = queue.pop(0)
+        tried.add(model_id)
+        use_json_format = True
+        for attempt in range(config.GROQ_MAX_RETRIES + 1):
+            body: dict[str, Any] = {
+                "model": model_id,
+                "temperature": config.GROQ_TEMPERATURE,
+                "messages": [
+                    {"role": "system", "content": system_prompt},
+                    {"role": "user", "content": user_prompt},
+                ],
+            }
+            if use_json_format:
+                body["response_format"] = {"type": "json_object"}
+            try:
+                resp = requests.post(
+                    config.GROQ_API_URL,
+                    headers=headers,
+                    json=body,
+                    timeout=config.GROQ_TIMEOUT_SEC,
+                )
+                if resp.status_code == 429 and attempt < config.GROQ_MAX_RETRIES:
+                    wait_sec = float(resp.headers.get("Retry-After", 2 ** (attempt + 1)))
+                    time.sleep(min(wait_sec, 10.0))
+                    continue
+
+                if not resp.ok:
+                    detail = ""
+                    try:
+                        err_json = resp.json()
+                        err_obj = err_json.get("error", err_json) if isinstance(err_json, dict) else {}
+                        detail = str(err_obj.get("message", ""))[:140]
+                    except Exception:  # noqa: BLE001
+                        detail = resp.text[:140]
+
+                    low = detail.lower()
+                    # If JSON mode failed for this model/prompt, retry without response_format once
+                    if resp.status_code == 400 and use_json_format and ("json" in low or "response_format" in low):
+                        use_json_format = False
+                        continue
+                    # If model is decommissioned / unsupported / not found, try next model or live discovery
+                    if resp.status_code in (400, 404) and any(
+                        tok in low for tok in ("model", "decommission", "not found", "does not exist", "access")
+                    ):
+                        if not discovered:
+                            discovered = True
+                            for extra in _discover_groq_models(api_key, tried | set(queue)):
+                                queue.append(extra)
+                        last_err = RuntimeError(f"HTTP {resp.status_code} ({model_id}): {detail}")
+                        break
+
+                    raise RuntimeError(f"HTTP {resp.status_code} ({model_id}): {detail}")
+
+                content = resp.json()["choices"][0]["message"]["content"]
+                parsed = _parse_json_content(content)
+                _LAST_GROQ_MODEL = model_id
                 return parsed
-            raise ValueError("Groq response root is not a JSON object")
-        except Exception as exc:  # noqa: BLE001
-            last_err = exc
-            if attempt < config.GROQ_MAX_RETRIES:
-                time.sleep(2 ** attempt)
+            except Exception as exc:  # noqa: BLE001
+                last_err = exc
+                msg = str(exc)
+                non_retryable = any(msg.startswith(f"HTTP {code}") for code in (400, 401, 403, 404))
+                if attempt < config.GROQ_MAX_RETRIES and not non_retryable:
+                    time.sleep(2 ** attempt)
+                else:
+                    break
     assert last_err is not None
     raise last_err
 
@@ -748,8 +848,8 @@ def run_build_brief(
     if india_10y is None:
         data_gaps.append("India 10Y G-Sec yield unavailable (pluggable adapter returned null)")
     if fii_dii is None:
-        reason = "FINCRUX_API_KEY not set" if not has_fincrux else "Fincrux adapter returned null"
-        data_gaps.append(f"FII/DII net cash flows unavailable ({reason})")
+        detail = config.get_last_fincrux_error() or ("FINCRUX_API_KEY not set" if not has_fincrux else "Fincrux adapter returned null")
+        data_gaps.append(f"FII/DII net cash flows unavailable ({detail})")
     if adv_dec is None:
         data_gaps.append("NSE advance/decline breadth unavailable (pluggable adapter returned null)")
 
@@ -796,7 +896,8 @@ def run_build_brief(
                 res1 = _call_groq_json(sys_sent, usr_sent, groq_key)
                 llm_sentiment_items = res1.get("items", []) if isinstance(res1.get("items"), list) else []
             except Exception as exc:  # noqa: BLE001
-                data_gaps.append(f"Headline sentiment LLM call unavailable ({exc.__class__.__name__})")
+                err_msg = str(exc).strip()[:140] or exc.__class__.__name__
+                data_gaps.append(f"Headline sentiment LLM call unavailable ({err_msg})")
         else:
             data_gaps.append("GROQ_API_KEY not set; headline sentiment unpopulated")
 
@@ -840,10 +941,11 @@ def run_build_brief(
         try:
             raw_narrative = _call_groq_json(sys_narr, json.dumps(facts_payload, ensure_ascii=False), groq_key)
             narrative_status = "available"
-            model_used = config.GROQ_MODEL
+            model_used = _LAST_GROQ_MODEL
         except Exception as exc:  # noqa: BLE001
             narrative_status = "unavailable"
-            narrative_note = f"Groq narrative failed: {exc.__class__.__name__}"
+            err_msg = str(exc).strip()[:140] or exc.__class__.__name__
+            narrative_note = f"Groq narrative failed: {err_msg}"
             data_gaps.append(narrative_note)
     else:
         narrative_status = "unavailable"

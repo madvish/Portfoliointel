@@ -182,3 +182,33 @@ def test_fincrux_fii_dii_adapter_and_3d_streak(
     monkeypatch.delenv("FINCRUX_API_KEY", raising=False)
     assert config.fetch_fii_dii_flows(hist_path) is None
     assert config.fetch_advance_decline() is None
+
+
+def test_groq_model_fallback_on_404(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls: list[str] = []
+
+    class FakeResp:
+        def __init__(self, status_code: int, payload: dict[str, Any]) -> None:
+            self.status_code = status_code
+            self.ok = 200 <= status_code < 300
+            self._payload = payload
+            self.headers: dict[str, str] = {}
+            self.text = json.dumps(payload)
+
+        def json(self) -> dict[str, Any]:
+            return self._payload
+
+    def fake_post(_url: str, *, json: dict[str, Any], **_kw: Any) -> FakeResp:
+        model = str(json["model"])
+        calls.append(model)
+        if model == config.GROQ_MODEL:
+            return FakeResp(400, {"error": {"message": "The model has been decommissioned"}})
+        return FakeResp(200, {"choices": [{"message": {"content": '{"items": [{"id": "h1"}]}'}}]})
+
+    monkeypatch.setattr(build_brief.requests, "post", fake_post)
+    monkeypatch.setattr(build_brief, "_discover_groq_models", lambda *_a, **_kw: [])
+
+    out = build_brief._call_groq_json("return json", "hello", "test-key")
+    assert out == {"items": [{"id": "h1"}]}
+    assert calls == [config.GROQ_MODEL, "openai/gpt-oss-120b"]
+    assert build_brief._LAST_GROQ_MODEL == "openai/gpt-oss-120b"
