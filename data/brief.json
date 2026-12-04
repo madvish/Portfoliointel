@@ -1,28 +1,28 @@
 {
   "source": "deterministic-template",
-  "as_of": "2026-12-03T19:02:58+05:30",
+  "as_of": "2026-12-04T12:55:38+05:30",
   "freshness": "fresh",
   "generated_by": "template",
   "provider": "none",
   "model": "deterministic-template",
-  "macro_summary": "Known market backdrop: Nifty 50 at 25648.5 (-0.08% 1D); India VIX at 15.31 (-4.91% 1D); US 10Y at 5.08 (+0.59% 1D); Brent at 90.8 (-4.75% 1D); USD/INR at 92.96 (+0.46% 1D). Inference: near-term positioning should stay anchored to earnings-revising stocks rather than macro beta alone, given limited cross-asset visibility.",
+  "macro_summary": "Known market backdrop: Nifty 50 at 25690.3 (+0.16% 1D); India VIX at 15.3 (-0.07% 1D); US 10Y at 5.08 (+0.00% 1D); Brent at 89.83 (-3.35% 1D); USD/INR at 92.98 (-0.01% 1D). Inference: near-term positioning should stay anchored to earnings-revising stocks rather than macro beta alone, given limited cross-asset visibility.",
   "holdings_impact": [
     {
       "ticker": "HDFCBANK",
-      "note": "Known: order_win headline (sentiment +0.00). Inference: Potentially material to forward estimates pending unit-economics check.",
+      "note": "Known: results headline (sentiment +0.00). Inference: Potentially material to forward estimates pending unit-economics check.",
       "news_ids": [
+        "80540d956ce0",
         "02d366fdc84d",
-        "0607230b64ab",
-        "4de3272ff7a6"
+        "0607230b64ab"
       ]
     },
     {
-      "ticker": "NATIONALUM",
+      "ticker": "PIIND",
       "note": "Known: regulatory headline (sentiment +0.00). Inference: Potentially material to forward estimates pending unit-economics check.",
       "news_ids": [
-        "b90abe4fee4e",
-        "5cfd4409d15e",
-        "e760f24f2bc6"
+        "f1b106a93b4e",
+        "42585f3a0656",
+        "a3f5b64371fa"
       ]
     },
     {
@@ -34,11 +34,18 @@
       ]
     },
     {
-      "ticker": "PIIND",
+      "ticker": "NTPC",
       "note": "Known: guidance headline (sentiment +0.00). Inference: Potentially material to forward estimates pending unit-economics check.",
       "news_ids": [
-        "98400af8a8ef",
-        "a3f5b64371fa"
+        "05f69df5b788",
+        "4f8c5fb7c299"
+      ]
+    },
+    {
+      "ticker": "EICHERMOT",
+      "note": "Known: results headline (sentiment +0.00). Inference: Potentially material to forward estimates pending unit-economics check.",
+      "news_ids": [
+        "a83ab3ae742c"
       ]
     },
     {
@@ -61,24 +68,17 @@
       "news_ids": [
         "f30d881e3a3a"
       ]
-    },
-    {
-      "ticker": "FORCEMOT",
-      "note": "Known: guidance headline (sentiment +0.00). Inference: Potentially material to forward estimates pending unit-economics check.",
-      "news_ids": [
-        "23cf8b1410ef"
-      ]
     }
   ],
   "risks": [
+    "PIIND: regulatory risk flagged in [f1b106a93b4e] (sentiment 0.0).",
     "KOTAKBANK: management risk flagged in [f87394b91719] (sentiment -0.4).",
     "HDFCBANK: regulatory risk flagged in [0607230b64ab] (sentiment 0.0).",
-    "BANKBARODA: regulatory risk flagged in [f30d881e3a3a] (sentiment 0.0).",
-    "SUNPHARMA: regulatory risk flagged in [8e17a8734903] (sentiment 0.0)."
+    "BANKBARODA: regulatory risk flagged in [f30d881e3a3a] (sentiment 0.0)."
   ],
   "watchlist_actions": [
-    "PIIND: T2 implied upside +34.51% vs LTP 1646.4; validate variant view and catalyst before sizing.",
-    "ONGC: T2 implied upside +28.48% vs LTP 223.44; validate variant view and catalyst before sizing.",
-    "NATIONALUM: T2 implied upside +28.25% vs LTP 302.75; validate variant view and catalyst before sizing."
+    "TMPV: T3 implied upside +1616.95% vs LTP 256.45; validate variant view and catalyst before sizing.",
+    "FORCEMOT: T3 implied upside +146.04% vs LTP 23000.0; validate variant view and catalyst before sizing.",
+    "MOTHERSON: T3 implied upside +144.78% vs LTP 164.17; validate variant view and catalyst before sizing."
   ]
 }
