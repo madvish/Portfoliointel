@@ -118,19 +118,19 @@ export function NewsPage({ holdings }: NewsPageProps) {
 
   return (
     <section className="space-y-4">
-      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#e8e2d6] pb-3 dark:border-[#20242e]">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-[#111111]/15 pb-3 dark:border-[#2a2a36]">
         <div>
-          <h1 className="font-serif text-2xl tracking-tight text-[#1a1815] dark:text-[#f2ede3]">
+          <h1 className="font-display text-2xl font-bold uppercase tracking-tight text-[#111111] dark:text-white">
             News Intelligence
           </h1>
-          <p className="mt-1 text-xs text-[#645d52] dark:text-[#9c968a]">
+          <p className="mt-1 text-xs text-[#45454f] dark:text-[#9c9cac]">
             Deduplicated 14-day RSS coverage (Google News, ET Markets, Moneycontrol), event tags, and sentiment scoring.
           </p>
         </div>
         {news ? (
-          <div className="flex items-center gap-2 font-mono text-xs text-[#787164] dark:text-[#8c877c]">
+          <div className="flex items-center gap-2 font-mono text-xs text-[#555562] dark:text-[#9c9cac]">
             {isStale(news.as_of, news.freshness) ? (
-              <span className="rounded bg-red-600 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-white">
+              <span className="border-2 border-[#111111] bg-red-600 px-1.5 py-0.5 text-[10px] font-bold uppercase text-white dark:border-white/80">
                 STALE
               </span>
             ) : null}
@@ -139,20 +139,20 @@ export function NewsPage({ holdings }: NewsPageProps) {
         ) : null}
       </div>
 
-      <div className="lux-panel flex flex-wrap items-center gap-2.5 p-3.5 text-xs">
+      <div className="neo-panel flex flex-wrap items-center gap-2.5 p-3.5 text-xs">
         <input
           type="text"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search headline or ticker..."
-          className="lux-input w-52 text-xs"
+          className="neo-input w-52 text-xs"
         />
 
         <select
           aria-label="Filter by ticker"
           value={selectedTicker}
           onChange={(e) => setSelectedTicker(e.target.value)}
-          className="lux-input px-2.5 font-mono text-xs"
+          className="neo-input px-2.5 font-mono text-xs"
         >
           <option value="ALL">All Tickers</option>
           {availableTickers.map((t) => (
@@ -166,7 +166,7 @@ export function NewsPage({ holdings }: NewsPageProps) {
           aria-label="Filter by event type"
           value={selectedEvent}
           onChange={(e) => setSelectedEvent(e.target.value as "all" | NewsEventType)}
-          className="lux-input px-2.5 font-mono text-xs"
+          className="neo-input px-2.5 font-mono text-xs"
         >
           {EVENT_TYPES.map((ev) => (
             <option key={ev} value={ev}>
@@ -179,7 +179,7 @@ export function NewsPage({ holdings }: NewsPageProps) {
           aria-label="Filter by sentiment"
           value={sentimentFilter}
           onChange={(e) => setSentimentFilter(e.target.value as SentimentFilter)}
-          className="lux-input px-2.5 font-mono text-xs"
+          className="neo-input px-2.5 font-mono text-xs"
         >
           <option value="all">All Sentiment</option>
           <option value="positive">Positive (&gt; +0.1)</option>
@@ -187,18 +187,18 @@ export function NewsPage({ holdings }: NewsPageProps) {
           <option value="negative">Negative (&lt; -0.1)</option>
         </select>
 
-        <label className="inline-flex items-center gap-1.5 font-mono text-xs text-[#5c5549] dark:text-[#c7c1b6]">
+        <label className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#2b2b35] dark:text-[#d0d0dc]">
           <input
             type="checkbox"
             checked={portfolioOnly}
             disabled={holdings.length === 0}
             onChange={(e) => setPortfolioOnly(e.target.checked)}
-            className="rounded border-[#cbc3b4] text-champagne-600 focus:ring-champagne-500 disabled:opacity-40"
+            className="border-2 border-[#111111] text-neopop-500 focus:ring-neopop-500 disabled:opacity-40"
           />
           <span>My Holdings Only</span>
         </label>
 
-        <div className="ml-auto flex items-center gap-3 font-mono text-[11px] num-tabular text-[#787164] dark:text-[#8c877c]">
+        <div className="ml-auto flex items-center gap-3 font-mono text-[11px] font-bold num-tabular text-[#555562] dark:text-[#9c9cac]">
           <span>Showing {filteredArticles.length}</span>
           <span className="text-emerald-600 dark:text-emerald-400">+{stats.pos}</span>
           <span>={stats.neu}</span>
@@ -207,25 +207,25 @@ export function NewsPage({ holdings }: NewsPageProps) {
       </div>
 
       {loading ? (
-        <div className="text-xs text-[#787164] dark:text-[#8f897d]">Loading news articles...</div>
+        <div className="font-mono text-xs text-[#45454f] dark:text-[#9c9cac]">Loading news articles...</div>
       ) : error ? (
-        <div className="rounded-xl border border-red-500/40 bg-red-500/5 p-3.5 text-xs text-red-600 dark:text-red-400">
+        <div className="border-2 border-red-600 bg-red-500/10 p-3.5 text-xs font-medium text-red-600 dark:text-red-400">
           {error}
         </div>
       ) : filteredArticles.length === 0 ? (
-        <div className="lux-panel p-6 text-center text-xs text-[#787164] dark:text-[#8f897d]">
+        <div className="neo-panel p-6 text-center text-xs text-[#45454f] dark:text-[#9c9cac]">
           No news articles match the current filters.
         </div>
       ) : (
-        <div className="lux-panel divide-y divide-[#ece6da] overflow-hidden dark:divide-[#1c202a]">
+        <div className="neo-panel divide-y-2 divide-[#111111]/10 overflow-hidden dark:divide-[#262632]">
           {filteredArticles.map((art) => (
-            <article key={art.id} className="space-y-2 px-5 py-3.5 transition-colors hover:bg-alabaster-100/70 dark:hover:bg-obsidian-850/70">
+            <article key={art.id} className="space-y-2 px-5 py-3.5 transition-colors hover:bg-chalk-100 dark:hover:bg-neoblack-850">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <a
                   href={art.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm font-medium text-[#1a1815] transition-colors hover:text-champagne-700 hover:underline dark:text-[#f2ede3] dark:hover:text-champagne-300"
+                  className="text-sm font-bold text-[#111111] transition-colors hover:text-neopop-600 hover:underline dark:text-white dark:hover:text-neopop-300"
                 >
                   {art.title}
                 </a>
@@ -233,11 +233,11 @@ export function NewsPage({ holdings }: NewsPageProps) {
                   title={art.sentiment_signals?.join(", ") || "Sentiment score"}
                   className="flex shrink-0 items-center gap-1.5 font-mono text-xs"
                 >
-                  <span className={`font-semibold num-tabular ${sentimentTone(art.sentiment)}`}>
+                  <span className={`font-bold num-tabular ${sentimentTone(art.sentiment)}`}>
                     {sentimentLabel(art.sentiment)}
                   </span>
                   {art.sentiment_method ? (
-                    <span className="rounded border border-[#dad3c4] px-1.5 py-0.5 text-[10px] uppercase text-[#787164] dark:border-[#2a2f3c] dark:text-[#8c877c]">
+                    <span className="border border-[#111111]/40 px-1.5 py-0.5 text-[10px] font-bold uppercase text-[#45454f] dark:border-[#393947] dark:text-[#9c9cac]">
                       {art.sentiment_method}
                     </span>
                   ) : null}
@@ -245,19 +245,19 @@ export function NewsPage({ holdings }: NewsPageProps) {
               </div>
 
               <div className="flex flex-wrap items-center gap-2 text-[11px]">
-                <span className="rounded-md border border-champagne-600/35 bg-champagne-500/12 px-1.5 py-0.5 font-mono text-[10px] uppercase text-champagne-700 dark:border-champagne-500/35 dark:text-champagne-300">
+                <span className="border border-[#111111] bg-neopop-500 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase text-white dark:border-white/60">
                   {art.event_type}
                 </span>
                 {art.tickers.map((t) => (
                   <Link
                     key={t}
                     to={`/stock/${t}`}
-                    className="rounded border border-[#dad3c4] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#3b362e] transition hover:border-champagne-500 hover:text-champagne-700 dark:border-[#2a2f3c] dark:text-[#d5d0c5] dark:hover:text-champagne-300"
+                    className="border border-[#111111]/40 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#111111] transition hover:border-neopop-500 hover:bg-neopop-500 hover:text-white dark:border-[#393947] dark:text-[#e8e8f0]"
                   >
                     {t}
                   </Link>
                 ))}
-                <span className="font-mono text-[#787164] dark:text-[#8c877c]">
+                <span className="font-mono text-[#555562] dark:text-[#9c9cac]">
                   {art.source} · {formatIstTimestamp(art.published_at)}
                 </span>
               </div>

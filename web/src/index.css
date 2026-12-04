@@ -5,46 +5,39 @@
 @layer base {
   body {
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    background-image: radial-gradient(
-      ellipse 80% 45% at 50% -10%,
-      rgba(200, 164, 100, 0.06),
-      transparent 70%
-    );
-    background-attachment: fixed;
+    background-image: radial-gradient(rgba(17, 17, 17, 0.07) 1px, transparent 0);
+    background-size: 20px 20px;
   }
 
   .dark body {
-    background-image: radial-gradient(
-      ellipse 85% 45% at 50% -12%,
-      rgba(200, 164, 100, 0.075),
-      transparent 68%
-    );
+    background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 0);
+    background-size: 20px 20px;
   }
 }
 
 @layer components {
-  .lux-panel {
-    @apply rounded-xl border border-[#e3ddd1] bg-[#fdfcf9]/95 shadow-lux-light transition-colors dark:border-[#232732] dark:bg-[#101218]/95 dark:shadow-lux;
+  .neo-panel {
+    @apply rounded-none border-2 border-[#111111] bg-white shadow-neo-light transition-transform dark:border-[#32323f] dark:bg-[#16161b] dark:shadow-neo;
   }
 
-  .lux-panel-soft {
-    @apply rounded-lg border border-[#e7e1d5] bg-[#f8f6f1] dark:border-[#1e222c] dark:bg-[#14171f];
+  .neo-panel-soft {
+    @apply rounded-none border-2 border-[#111111]/85 bg-[#f4f3ee] dark:border-[#2a2a36] dark:bg-[#101014];
   }
 
-  .lux-eyebrow {
-    @apply text-[10px] font-semibold uppercase tracking-[0.16em] text-[#7a7366] dark:text-[#8c877c];
+  .neo-eyebrow {
+    @apply text-[10px] font-bold uppercase tracking-[0.16em] text-[#45454f] dark:text-[#9c9cac];
   }
 
-  .lux-input {
-    @apply rounded-lg border border-[#dbd4c6] bg-white px-3 py-1.5 text-sm text-[#1a1815] placeholder-[#9c9486] outline-none transition focus:border-champagne-600 focus:ring-1 focus:ring-champagne-500/30 dark:border-[#292e3b] dark:bg-[#0c0e13] dark:text-[#ece8df] dark:placeholder-[#656874] dark:focus:border-champagne-500;
+  .neo-input {
+    @apply rounded-none border-2 border-[#111111] bg-white px-3 py-1.5 text-sm text-[#111111] placeholder-[#6b6b76] outline-none transition focus:border-neopop-500 focus:shadow-neo-light-sm dark:border-[#393947] dark:bg-[#0d0d0d] dark:text-[#f4f4ef] dark:placeholder-[#717182] dark:focus:border-neopop-400 dark:focus:shadow-neo-sm;
   }
 
-  .lux-btn-primary {
-    @apply inline-flex items-center justify-center rounded-lg bg-champagne-600 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#fdfcf9] shadow-sm transition hover:bg-champagne-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-500/50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-champagne-500 dark:text-[#0d0e12] dark:hover:bg-champagne-400;
+  .neo-btn-primary {
+    @apply inline-flex items-center justify-center rounded-none border-2 border-[#111111] bg-neopop-500 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-neo-light-sm transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-neopop-600 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neopop-400 disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#e6e6e0] dark:bg-neopop-500 dark:text-white dark:shadow-neo-sm dark:hover:bg-neopop-400;
   }
 
-  .lux-btn-secondary {
-    @apply inline-flex items-center justify-center rounded-lg border border-[#dbd4c6] bg-white px-3 py-1.5 text-xs font-medium text-[#3b362e] transition hover:border-champagne-600/50 hover:text-champagne-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne-500/40 disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#292e3b] dark:bg-[#14171f] dark:text-[#d5d0c5] dark:hover:border-champagne-500/50 dark:hover:text-champagne-300;
+  .neo-btn-secondary {
+    @apply inline-flex items-center justify-center rounded-none border-2 border-[#111111] bg-white px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-[#111111] shadow-neo-light-sm transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#f4f3ee] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neopop-400 disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#393947] dark:bg-[#1e1e26] dark:text-[#f4f4ef] dark:shadow-neo-sm dark:hover:border-neopop-400 dark:hover:text-neopop-300;
   }
 }
 
@@ -62,10 +55,9 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(138, 130, 117, 0.28);
-  border-radius: 9999px;
+  background: rgba(113, 113, 130, 0.45);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(200, 164, 100, 0.45);
+  background: rgba(41, 98, 255, 0.75);
 }

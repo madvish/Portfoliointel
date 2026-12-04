@@ -5,26 +5,26 @@ export default {
   theme: {
     extend: {
       colors: {
-        obsidian: {
-          950: "#090a0d",
-          900: "#101218",
-          850: "#151821",
-          800: "#1b1f2a",
-          700: "#262b38",
+        neoblack: {
+          950: "#0d0d0d",
+          900: "#16161b",
+          850: "#1e1e26",
+          800: "#282832",
+          700: "#393947",
         },
-        alabaster: {
-          50: "#fdfcf9",
-          100: "#f6f4ef",
-          200: "#ebe6dc",
-          300: "#ddd5c7",
+        chalk: {
+          50: "#ffffff",
+          100: "#f4f3ee",
+          200: "#e6e4dc",
+          300: "#d2cfc4",
         },
-        champagne: {
-          200: "#f0e1be",
-          300: "#e2ca94",
-          400: "#d4b472",
-          500: "#c8a464",
-          600: "#a88342",
-          700: "#85642b",
+        neopop: {
+          200: "#dbe6ff",
+          300: "#8cb0ff",
+          400: "#5989ff",
+          500: "#2962ff",
+          600: "#1c4ee0",
+          700: "#133ab3",
         },
       },
       fontFamily: {
@@ -37,7 +37,7 @@ export default {
           '"Segoe UI"',
           "sans-serif",
         ],
-        serif: ['"Instrument Serif"', "Georgia", "Cambria", "serif"],
+        display: ['"Space Grotesk"', '"Plus Jakarta Sans"', "sans-serif"],
         mono: [
           '"JetBrains Mono"',
           "ui-monospace",
@@ -51,8 +51,10 @@ export default {
         ],
       },
       boxShadow: {
-        lux: "0 1px 0 0 rgba(255, 255, 255, 0.04) inset, 0 14px 36px -18px rgba(0, 0, 0, 0.72)",
-        "lux-light": "0 1px 0 0 rgba(255, 255, 255, 0.9) inset, 0 10px 28px -16px rgba(28, 24, 18, 0.14)",
+        neo: "4px 4px 0px #000000",
+        "neo-sm": "2px 2px 0px #000000",
+        "neo-light": "4px 4px 0px #111111",
+        "neo-light-sm": "2px 2px 0px #111111",
       },
     },
   },

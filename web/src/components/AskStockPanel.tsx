@@ -47,34 +47,34 @@ export function AskStockPanel({ ticker, publicContext }: AskStockPanelProps) {
   };
 
   return (
-    <section className="lux-panel space-y-3 p-5">
+    <section className="neo-panel space-y-3 p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#2c2821] dark:text-[#ebe5da]">
+          <h2 className="font-display text-sm font-bold uppercase tracking-wider text-[#111111] dark:text-white">
             Ask About {ticker} (Browser-Side · Optional Key)
           </h2>
-          <p className="mt-1 text-[11px] text-[#787164] dark:text-[#8c877c]">
+          <p className="mt-1 text-[11px] text-[#45454f] dark:text-[#9c9cac]">
             Sends only public ticker, price, forecast, factor, and news data — never your portfolio quantities or costs.
           </p>
         </div>
         {hasKey ? (
-          <span className="rounded-md border border-champagne-600/35 bg-champagne-500/12 px-2 py-0.5 font-mono text-[10px] text-champagne-700 dark:border-champagne-500/35 dark:text-champagne-300">
+          <span className="border-2 border-[#111111] bg-neopop-500 px-2 py-0.5 font-mono text-[10px] font-bold text-white dark:border-white/80">
             {cfg.provider} · {cfg.model}
           </span>
         ) : null}
       </div>
 
       {!hasKey ? (
-        <div className="lux-panel-soft p-3 text-xs text-[#5c5549] dark:text-[#9c968a]">
+        <div className="neo-panel-soft p-3 text-xs text-[#2b2b35] dark:text-[#b4b4c4]">
           Paste a free Groq / OpenRouter / Gemini API key (or pick Local Ollama for unlimited offline inference) in{" "}
-          <Link to="/settings" className="font-semibold text-champagne-700 underline dark:text-champagne-300">
+          <Link to="/settings" className="font-bold text-neopop-600 underline dark:text-neopop-300">
             Settings
           </Link>{" "}
           (stored strictly in browser localStorage) to enable on-demand stock Q&amp;A.
         </div>
       ) : (
         <>
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-wrap gap-2">
             {QUICK_PROMPTS.map((qp) => (
               <button
                 key={qp}
@@ -84,7 +84,7 @@ export function AskStockPanel({ ticker, publicContext }: AskStockPanelProps) {
                   setQuestion(qp);
                   void submitQuestion(qp);
                 }}
-                className="lux-btn-secondary py-1 text-[11px]"
+                className="neo-btn-secondary py-1 text-[11px]"
               >
                 {qp}
               </button>
@@ -97,23 +97,23 @@ export function AskStockPanel({ ticker, publicContext }: AskStockPanelProps) {
               value={question}
               onChange={(e) => setQuestion(e.target.value)}
               placeholder={`Ask about ${ticker}...`}
-              className="lux-input flex-1 text-xs"
+              className="neo-input flex-1 text-xs"
             />
             <button
               type="submit"
               disabled={loading || !question.trim()}
-              className="lux-btn-primary font-mono"
+              className="neo-btn-primary font-mono"
             >
               {loading ? "Asking..." : "Ask"}
             </button>
           </form>
 
           {error ? (
-            <div className="text-xs text-red-600 dark:text-red-400">{error}</div>
+            <div className="text-xs font-semibold text-red-600 dark:text-red-400">{error}</div>
           ) : null}
 
           {answer ? (
-            <div className="lux-panel-soft whitespace-pre-wrap p-3.5 text-xs leading-relaxed text-[#2c2821] dark:text-[#e2ddd2]">
+            <div className="neo-panel-soft whitespace-pre-wrap p-3.5 text-xs leading-relaxed text-[#111111] dark:text-[#e8e8f0]">
               {answer}
             </div>
           ) : null}

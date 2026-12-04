@@ -5,20 +5,20 @@ interface ConvictionCardProps {
 }
 
 function scoreTone(score: number): string {
-  if (score >= 70) return "text-champagne-700 dark:text-champagne-300";
-  if (score >= 45) return "text-[#1a1815] dark:text-[#f2ede3]";
-  return "text-[#8a7554] dark:text-[#b0976c]";
+  if (score >= 70) return "text-neopop-600 dark:text-neopop-300";
+  if (score >= 45) return "text-[#111111] dark:text-white";
+  return "text-[#626270] dark:text-[#9c9cac]";
 }
 
 export function ConvictionCard({ conviction }: ConvictionCardProps) {
   return (
-    <section className="lux-panel p-5">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e8e2d6] pb-3 dark:border-[#20242e]">
+    <section className="neo-panel p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#111111]/15 pb-3 dark:border-[#2a2a36]">
         <div>
-          <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#2c2821] dark:text-[#ebe5da]">
+          <h2 className="font-display text-sm font-bold uppercase tracking-wider text-[#111111] dark:text-white">
             Conviction Score Breakdown
           </h2>
-          <p className="mt-1 text-[11px] text-[#787164] dark:text-[#8c877c]">
+          <p className="mt-1 text-[11px] text-[#45454f] dark:text-[#9c9cac]">
             Weighted 0–100 score across upside, growth, 1Y valuation, news trend, momentum, and liquidity.
           </p>
         </div>
@@ -26,10 +26,10 @@ export function ConvictionCard({ conviction }: ConvictionCardProps) {
         <div className="text-right font-mono num-tabular">
           <div className={`text-2xl font-bold ${scoreTone(conviction.totalScore)}`}>
             {conviction.totalScore}
-            <span className="text-xs font-normal text-[#8c877c]">/100</span>
+            <span className="text-xs font-normal text-[#717182]">/100</span>
           </div>
           {conviction.missingCount > 0 ? (
-            <div className="text-[10px] text-champagne-700 dark:text-champagne-400">
+            <div className="text-[10px] font-bold text-neopop-600 dark:text-neopop-300">
               {conviction.missingCount} neutral fallback(s)
             </div>
           ) : null}
@@ -44,24 +44,24 @@ export function ConvictionCard({ conviction }: ConvictionCardProps) {
             className="space-y-1 text-xs"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="font-medium text-[#3b362e] dark:text-[#d5d0c5]">
+              <span className="font-bold text-[#111111] dark:text-[#e8e8f0]">
                 {comp.label}{" "}
-                <span className="font-mono text-[10px] text-[#8c877c]">
+                <span className="font-mono text-[10px] font-normal text-[#626270] dark:text-[#88889a]">
                   ({comp.weightPct.toFixed(0)}%)
                 </span>
               </span>
               <div className="flex items-center gap-2 font-mono num-tabular">
-                <span className="text-[11px] text-[#787164] dark:text-[#8f897d]">
+                <span className="text-[11px] text-[#555562] dark:text-[#9c9cac]">
                   {comp.rawLabel}
                 </span>
-                <span className="w-9 text-right font-semibold text-[#1a1815] dark:text-[#f2ede3]">
+                <span className="w-9 text-right font-bold text-[#111111] dark:text-white">
                   {comp.score}
                 </span>
               </div>
             </div>
-            <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#e8e2d6] dark:bg-obsidian-800">
+            <div className="h-2 w-full border border-[#111111]/40 bg-chalk-100 dark:border-[#393947] dark:bg-neoblack-950">
               <div
-                className="h-full rounded-full bg-champagne-600 dark:bg-champagne-500"
+                className="h-full bg-neopop-500"
                 style={{ width: `${comp.score}%` }}
               />
             </div>
@@ -70,9 +70,9 @@ export function ConvictionCard({ conviction }: ConvictionCardProps) {
       </div>
 
       {conviction.flags.length > 0 ? (
-        <ul className="mt-3.5 space-y-1 border-t border-[#e8e2d6] pt-3 text-[11px] text-champagne-700 dark:border-[#20242e] dark:text-champagne-300">
+        <ul className="mt-3.5 space-y-1 border-t-2 border-[#111111]/15 pt-3 text-[11px] font-medium text-neopop-600 dark:border-[#2a2a36] dark:text-neopop-300">
           {conviction.flags.map((flag) => (
-            <li key={flag}>• {flag}</li>
+            <li key={flag}>■ {flag}</li>
           ))}
         </ul>
       ) : null}

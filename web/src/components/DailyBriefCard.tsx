@@ -17,7 +17,7 @@ export function DailyBriefCard({
 }: DailyBriefCardProps) {
   if (loading) {
     return (
-      <section className="lux-panel p-5 text-xs text-[#787164] dark:text-[#8f897d]">
+      <section className="neo-panel p-5 font-mono text-xs text-[#45454f] dark:text-[#9c9cac]">
         Loading daily analyst brief...
       </section>
     );
@@ -25,7 +25,7 @@ export function DailyBriefCard({
 
   if (error || !brief) {
     return (
-      <section className="rounded-xl border border-red-500/40 bg-red-500/5 p-5 text-xs text-red-600 dark:text-red-400">
+      <section className="border-2 border-red-600 bg-red-500/10 p-5 text-xs font-medium text-red-600 dark:text-red-400">
         Daily brief unavailable: {error ?? "n/a"}
       </section>
     );
@@ -41,52 +41,52 @@ export function DailyBriefCard({
   return (
     <section
       aria-label="Daily Analyst Brief"
-      className="lux-panel space-y-3.5 p-5"
+      className="neo-panel space-y-3.5 p-5"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e8e2d6] pb-3 dark:border-[#20242e]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#111111]/15 pb-3 dark:border-[#2a2a36]">
         <div className="flex flex-wrap items-center gap-2.5">
-          <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#2c2821] dark:text-[#ebe5da]">
+          <h2 className="font-display text-sm font-bold uppercase tracking-wider text-[#111111] dark:text-white">
             Morning Analyst Brief
           </h2>
           <span
-            className={`rounded-md border px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider ${
+            className={`border-2 px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider ${
               isLlm
-                ? "border-champagne-600/35 bg-champagne-500/12 text-champagne-700 dark:border-champagne-500/35 dark:text-champagne-300"
-                : "border-[#dad3c4] bg-alabaster-100 text-[#6c6559] dark:border-[#2a2f3c] dark:bg-obsidian-850 dark:text-[#b8b2a6]"
+                ? "border-[#111111] bg-neopop-500 text-white dark:border-[#e6e6e0]"
+                : "border-[#111111]/40 bg-chalk-100 text-[#45454f] dark:border-[#393947] dark:bg-neoblack-850 dark:text-[#c7c7d6]"
             }`}
           >
             {isLlm ? `LLM · ${brief.provider}` : "TEMPLATE"}
           </span>
           {stale ? (
-            <span className="rounded bg-red-600 px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase text-white">
+            <span className="border-2 border-[#111111] bg-red-600 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase text-white dark:border-white/80">
               STALE
             </span>
           ) : null}
         </div>
-        <span className="font-mono text-[11px] text-[#787164] dark:text-[#8c877c] num-tabular">
+        <span className="font-mono text-[11px] text-[#555562] dark:text-[#9c9cac] num-tabular">
           {brief.model} · as_of: {formatIstTimestamp(brief.as_of)}
         </span>
       </div>
 
-      <p className="text-[13px] leading-relaxed text-[#2c2821] dark:text-[#e2ddd2]">
+      <p className="text-[13px] leading-relaxed text-[#111111] dark:text-[#e8e8f0]">
         {brief.macro_summary || "n/a (no macro summary generated)"}
       </p>
 
       {impacts.length > 0 ? (
         <div className="space-y-2">
-          <div className="lux-eyebrow font-mono">
+          <div className="neo-eyebrow font-mono">
             Watchlist Materiality &amp; News Impact
           </div>
           <div className="grid gap-2.5 md:grid-cols-2">
             {impacts.map((item) => (
               <div
                 key={item.ticker}
-                className="lux-panel-soft p-3 text-xs"
+                className="neo-panel-soft p-3 text-xs"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <Link
                     to={`/stock/${item.ticker}`}
-                    className="font-mono font-semibold text-champagne-700 hover:underline dark:text-champagne-300"
+                    className="font-mono font-bold text-neopop-600 hover:underline dark:text-neopop-300"
                   >
                     {item.ticker}
                   </Link>
@@ -100,14 +100,14 @@ export function DailyBriefCard({
                           target="_blank"
                           rel="noopener noreferrer"
                           title={art.title}
-                          className="rounded border border-[#dad3c4] px-1.5 py-0.5 font-mono text-[10px] text-[#645d52] transition hover:border-champagne-500 hover:text-champagne-700 dark:border-[#2a2f3c] dark:text-[#9c968a] dark:hover:text-champagne-300"
+                          className="border border-[#111111]/40 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#2b2b35] transition hover:border-neopop-500 hover:bg-neopop-500 hover:text-white dark:border-[#393947] dark:text-[#b4b4c4]"
                         >
                           #{nid.slice(0, 6)}
                         </a>
                       ) : (
                         <span
                           key={nid}
-                          className="rounded border border-[#dad3c4] px-1.5 py-0.5 font-mono text-[10px] text-[#8c877c] dark:border-[#2a2f3c] dark:text-[#6f6b63]"
+                          className="border border-[#111111]/25 px-1.5 py-0.5 font-mono text-[10px] text-[#626270] dark:border-[#2e2e3a] dark:text-[#717182]"
                         >
                           #{nid.slice(0, 6)}
                         </span>
@@ -115,35 +115,35 @@ export function DailyBriefCard({
                     })}
                   </div>
                 </div>
-                <p className="mt-1.5 leading-relaxed text-[#464037] dark:text-[#ccc6ba]">{item.note}</p>
+                <p className="mt-1.5 leading-relaxed text-[#2b2b35] dark:text-[#d0d0dc]">{item.note}</p>
               </div>
             ))}
           </div>
         </div>
       ) : null}
 
-      <div className="grid gap-3 border-t border-[#e8e2d6] pt-3.5 text-xs dark:border-[#20242e] md:grid-cols-2">
+      <div className="grid gap-3 border-t-2 border-[#111111]/15 pt-3.5 text-xs dark:border-[#2a2a36] md:grid-cols-2">
         <div>
-          <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-red-600 dark:text-red-400">
+          <div className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-red-600 dark:text-red-400">
             Key Risks
           </div>
-          <ul className="mt-1.5 space-y-1 text-[#464037] dark:text-[#ccc6ba]">
+          <ul className="mt-1.5 space-y-1 text-[#2b2b35] dark:text-[#d0d0dc]">
             {risks.length === 0 ? (
-              <li className="text-[#787164] dark:text-[#8c877c]">n/a</li>
+              <li className="text-[#555562] dark:text-[#88889a]">n/a</li>
             ) : (
-              risks.map((r) => <li key={r}>• {r}</li>)
+              risks.map((r) => <li key={r}>■ {r}</li>)
             )}
           </ul>
         </div>
         <div>
-          <div className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-champagne-700 dark:text-champagne-300">
+          <div className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-neopop-600 dark:text-neopop-300">
             Watchlist Focus
           </div>
-          <ul className="mt-1.5 space-y-1 text-[#464037] dark:text-[#ccc6ba]">
+          <ul className="mt-1.5 space-y-1 text-[#2b2b35] dark:text-[#d0d0dc]">
             {actions.length === 0 ? (
-              <li className="text-[#787164] dark:text-[#8c877c]">n/a</li>
+              <li className="text-[#555562] dark:text-[#88889a]">n/a</li>
             ) : (
-              actions.map((a) => <li key={a}>• {a}</li>)
+              actions.map((a) => <li key={a}>■ {a}</li>)
             )}
           </ul>
         </div>

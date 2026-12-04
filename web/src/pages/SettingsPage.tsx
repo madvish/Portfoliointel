@@ -94,29 +94,29 @@ export function SettingsPage({
 
   return (
     <div className="space-y-5">
-      <div className="border-b border-[#e8e2d6] pb-3.5 dark:border-[#20242e]">
-        <h1 className="font-serif text-2xl tracking-tight text-[#1a1815] dark:text-[#f2ede3]">
+      <div className="border-b-2 border-[#111111] pb-3.5 dark:border-[#32323f]">
+        <h1 className="font-display text-2xl font-bold uppercase tracking-tight text-[#111111] dark:text-[#f4f4ef]">
           Settings &amp; Diagnostics
         </h1>
-        <p className="mt-1 text-xs text-[#645d52] dark:text-[#9c968a]">
+        <p className="mt-1 text-xs text-[#4b4b55] dark:text-[#a2a2ae]">
           Conviction score weights, factor map overrides (localStorage), Tier-1 manual forecast template, and dataset freshness.
         </p>
       </div>
 
-      <section className="lux-panel p-5">
+      <section className="neo-panel p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#2c2821] dark:text-[#ebe5da]">
+            <h2 className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#111111] dark:text-[#f4f4ef]">
               Conviction Score Weights (Normalized to 100%)
             </h2>
-            <p className="mt-1 text-xs text-[#645d52] dark:text-[#9c968a]">
-              Current sum: <strong className="font-mono text-[#1a1815] dark:text-[#f2ede3]">{totalWeight}</strong> (auto-normalized during scoring).
+            <p className="mt-1 text-xs text-[#4b4b55] dark:text-[#a2a2ae]">
+              Current sum: <strong className="font-mono text-[#111111] dark:text-[#f4f4ef]">{totalWeight}</strong> (auto-normalized during scoring).
             </p>
           </div>
           <button
             type="button"
             onClick={() => onChangeConvictionWeights(DEFAULT_CONVICTION_WEIGHTS)}
-            className="lux-btn-secondary font-mono"
+            className="neo-btn-secondary font-mono"
           >
             Reset Defaults
           </button>
@@ -124,8 +124,8 @@ export function SettingsPage({
 
         <div className="mt-3.5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {WEIGHT_FIELDS.map(({ key, label }) => (
-            <label key={key} className="lux-panel-soft flex items-center justify-between gap-2 px-3 py-2.5 text-xs">
-              <span>{label}</span>
+            <label key={key} className="neo-panel-soft flex items-center justify-between gap-2 px-3 py-2.5 text-xs">
+              <span className="font-medium">{label}</span>
               <input
                 type="number"
                 min={0}
@@ -137,20 +137,20 @@ export function SettingsPage({
                     [key]: Math.max(0, Number(e.target.value) || 0),
                   })
                 }
-                className="lux-input w-16 py-1 text-right font-mono text-xs"
+                className="neo-input w-16 py-1 text-right font-mono text-xs"
               />
             </label>
           ))}
         </div>
       </section>
 
-      <section className="lux-panel p-5">
+      <section className="neo-panel p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#2c2821] dark:text-[#ebe5da]">
+            <h2 className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#111111] dark:text-[#f4f4ef]">
               Factor Sensitivity Map Overrides (localStorage)
             </h2>
-            <p className="mt-1 text-xs text-[#645d52] dark:text-[#9c968a]">
+            <p className="mt-1 text-xs text-[#4b4b55] dark:text-[#a2a2ae]">
               Defaults loaded from <code>pipeline/config/factor_map.json</code>. Override signed betas per ticker locally.
             </p>
           </div>
@@ -160,7 +160,7 @@ export function SettingsPage({
                 aria-label="Select ticker factor map"
                 value={selectedTicker}
                 onChange={(e) => setSelectedTicker(e.target.value)}
-                className="lux-input py-1 font-mono text-xs"
+                className="neo-input py-1 font-mono text-xs"
               >
                 {Object.keys(factorMap.tickers)
                   .sort()
@@ -174,7 +174,7 @@ export function SettingsPage({
             <button
               type="button"
               onClick={() => onChangeFactorOverrides({})}
-              className="lux-btn-secondary font-mono"
+              className="neo-btn-secondary font-mono"
             >
               Clear Overrides
             </button>
@@ -184,8 +184,8 @@ export function SettingsPage({
         {factorMap ? (
           <div className="mt-3.5 grid gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
             {factorMap.factors.map((f) => (
-              <label key={f.key} className="lux-panel-soft flex items-center justify-between gap-2 px-3 py-2 text-xs">
-                <span className="truncate">{f.label}</span>
+              <label key={f.key} className="neo-panel-soft flex items-center justify-between gap-2 px-3 py-2 text-xs">
+                <span className="truncate font-medium">{f.label}</span>
                 <input
                   type="number"
                   step="0.05"
@@ -193,7 +193,7 @@ export function SettingsPage({
                   max={2}
                   value={mergedFactors[f.key] ?? 0}
                   onChange={(e) => handleFactorEdit(f.key, Number(e.target.value) || 0)}
-                  className="lux-input w-16 px-1.5 py-1 text-right font-mono text-xs"
+                  className="neo-input w-16 px-1.5 py-1 text-right font-mono text-xs"
                 />
               </label>
             ))}
@@ -201,36 +201,36 @@ export function SettingsPage({
         ) : null}
       </section>
 
-      <section className="lux-panel p-5">
+      <section className="neo-panel p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#2c2821] dark:text-[#ebe5da]">
+            <h2 className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#111111] dark:text-[#f4f4ef]">
               Tier 1 Manual Forecast CSV Template
             </h2>
-            <p className="mt-1 text-xs text-[#645d52] dark:text-[#9c968a]">
+            <p className="mt-1 text-xs text-[#4b4b55] dark:text-[#a2a2ae]">
               Place model files at <code>data/forecasts/manual/&lt;TICKER&gt;.csv</code> to override consensus (T2) and sector mean-reversion (T3).
             </p>
           </div>
           <button
             type="button"
             onClick={downloadTemplate}
-            className="lux-btn-primary font-mono"
+            className="neo-btn-primary font-mono"
           >
             Download _TEMPLATE.csv
           </button>
         </div>
-        <pre className="lux-panel-soft mt-3 overflow-x-auto p-3.5 font-mono text-[11px] text-[#3b362e] dark:text-[#ccc6ba]">
+        <pre className="neo-panel-soft mt-3 overflow-x-auto p-3.5 font-mono text-[11px] text-[#111111] dark:text-[#d4d4de]">
           {MANUAL_FORECAST_TEMPLATE}
         </pre>
       </section>
 
-      <section className="lux-panel p-5">
+      <section className="neo-panel p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#2c2821] dark:text-[#ebe5da]">
+            <h2 className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#111111] dark:text-[#f4f4ef]">
               Optional Browser LLM API Key (localStorage Only)
             </h2>
-            <p className="mt-1 text-xs text-[#645d52] dark:text-[#9c968a]">
+            <p className="mt-1 text-xs text-[#4b4b55] dark:text-[#a2a2ae]">
               Powers on-demand &ldquo;Ask about this stock&rdquo; Q&amp;A in Stock Detail. Never committed or sent to any backend.
             </p>
           </div>
@@ -241,7 +241,7 @@ export function SettingsPage({
                 saveBrowserLlmConfig(browserLlm);
                 setKeySavedMsg(true);
               }}
-              className="lux-btn-primary font-mono"
+              className="neo-btn-primary font-mono"
             >
               {keySavedMsg ? "Saved ✓" : "Save Key"}
             </button>
@@ -252,7 +252,7 @@ export function SettingsPage({
                 setBrowserLlm(loadBrowserLlmConfig());
                 setKeySavedMsg(false);
               }}
-              className="lux-btn-secondary font-mono"
+              className="neo-btn-secondary font-mono"
             >
               Clear
             </button>
@@ -261,7 +261,7 @@ export function SettingsPage({
 
         <div className="mt-3.5 grid gap-3 sm:grid-cols-3 text-xs">
           <label className="space-y-1">
-            <span className="font-mono text-[11px] text-[#645d52] dark:text-[#9c968a]">Provider</span>
+            <span className="font-mono text-[11px] font-bold uppercase text-[#4b4b55] dark:text-[#a2a2ae]">Provider</span>
             <select
               value={browserLlm.provider}
               onChange={(e) => {
@@ -273,7 +273,7 @@ export function SettingsPage({
                 });
                 setKeySavedMsg(false);
               }}
-              className="lux-input w-full font-mono text-xs"
+              className="neo-input w-full font-mono text-xs"
             >
               {Object.entries(BROWSER_LLM_PRESETS).map(([id, info]) => (
                 <option key={id} value={id}>
@@ -283,7 +283,7 @@ export function SettingsPage({
             </select>
           </label>
           <label className="space-y-1">
-            <span className="font-mono text-[11px] text-[#645d52] dark:text-[#9c968a]">Model</span>
+            <span className="font-mono text-[11px] font-bold uppercase text-[#4b4b55] dark:text-[#a2a2ae]">Model</span>
             <input
               type="text"
               value={browserLlm.model}
@@ -291,11 +291,11 @@ export function SettingsPage({
                 setBrowserLlm({ ...browserLlm, model: e.target.value });
                 setKeySavedMsg(false);
               }}
-              className="lux-input w-full font-mono text-xs"
+              className="neo-input w-full font-mono text-xs"
             />
           </label>
           <label className="space-y-1">
-            <span className="font-mono text-[11px] text-[#645d52] dark:text-[#9c968a]">API Key</span>
+            <span className="font-mono text-[11px] font-bold uppercase text-[#4b4b55] dark:text-[#a2a2ae]">API Key</span>
             <input
               type="password"
               value={browserLlm.apiKey}
@@ -308,55 +308,55 @@ export function SettingsPage({
                   ? "Paste key (stays in browser)"
                   : "Optional for Local Ollama"
               }
-              className="lux-input w-full font-mono text-xs"
+              className="neo-input w-full font-mono text-xs"
             />
           </label>
         </div>
-        <p className="mt-2.5 text-[11px] text-[#787164] dark:text-[#8c877c]">
+        <p className="mt-2.5 text-[11px] text-[#5b5b66] dark:text-[#9898a6]">
           {BROWSER_LLM_PRESETS[browserLlm.provider].note}
         </p>
       </section>
 
-      <section className="lux-panel p-5">
-        <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#2c2821] dark:text-[#ebe5da]">
+      <section className="neo-panel p-5">
+        <h2 className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#111111] dark:text-[#f4f4ef]">
           Dataset Freshness (meta.json)
         </h2>
         {!meta ? (
-          <div className="mt-2.5 text-xs text-[#787164] dark:text-[#8f897d]">Loading meta.json...</div>
+          <div className="mt-2.5 text-xs text-[#5b5b66] dark:text-[#9898a6]">Loading meta.json...</div>
         ) : (
           <div className="mt-3 overflow-x-auto">
             <table className="w-full border-collapse text-left font-mono text-xs">
               <thead>
-                <tr className="border-b border-[#e8e2d6] text-[11px] uppercase tracking-wider text-[#787164] dark:border-[#20242e] dark:text-[#8c877c]">
-                  <th className="py-2 pr-3">Dataset</th>
+                <tr className="border-b-2 border-[#111111] bg-chalk-100 text-[11px] font-bold uppercase tracking-wider text-[#4b4b55] dark:border-[#32323f] dark:bg-neoblack-950 dark:text-[#a2a2ae]">
+                  <th className="py-2 pl-2 pr-3">Dataset</th>
                   <th className="py-2 pr-3">Source</th>
                   <th className="py-2 pr-3">as_of (IST)</th>
                   <th className="py-2 pr-3 text-right">Count</th>
                   <th className="py-2 pr-3">Status</th>
-                  <th className="py-2">Note</th>
+                  <th className="py-2 pr-2">Note</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#ece6da] dark:divide-[#1c202a]">
+              <tbody className="divide-y divide-[#d4d2c7] dark:divide-[#262630]">
                 {Object.entries(meta.datasets).map(([name, info]) => {
                   const stale = isStale(info.as_of, info.freshness);
                   return (
                     <tr key={name}>
-                      <td className="py-2.5 pr-3 font-semibold">{name}</td>
-                      <td className="py-2.5 pr-3 text-[#645d52] dark:text-[#9c968a]">{info.source}</td>
+                      <td className="py-2.5 pl-2 pr-3 font-bold">{name}</td>
+                      <td className="py-2.5 pr-3 text-[#4b4b55] dark:text-[#a2a2ae]">{info.source}</td>
                       <td className="py-2.5 pr-3 num-tabular">{formatIstTimestamp(info.as_of)}</td>
                       <td className="py-2.5 pr-3 text-right num-tabular">{info.count}</td>
                       <td className="py-2.5 pr-3">
                         {stale ? (
-                          <span className="rounded bg-red-600 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-white">
+                          <span className="border border-[#111111] bg-red-600 px-1.5 py-0.5 text-[10px] font-bold uppercase text-white">
                             stale
                           </span>
                         ) : (
-                          <span className="rounded border border-champagne-600/40 bg-champagne-500/12 px-1.5 py-0.5 text-[10px] text-champagne-700 dark:border-champagne-500/40 dark:text-champagne-300">
+                          <span className="border border-neopop-500 bg-neopop-500/15 px-1.5 py-0.5 text-[10px] font-bold uppercase text-neopop-700 dark:border-neopop-400 dark:text-neopop-300">
                             fresh
                           </span>
                         )}
                       </td>
-                      <td className="py-2.5 text-[#787164] dark:text-[#8c877c]">{info.reason ?? "—"}</td>
+                      <td className="py-2.5 pr-2 text-[#5b5b66] dark:text-[#9898a6]">{info.reason ?? "—"}</td>
                     </tr>
                   );
                 })}

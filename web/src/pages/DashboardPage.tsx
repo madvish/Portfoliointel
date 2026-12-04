@@ -112,25 +112,25 @@ export function DashboardPage({
             <SectorDonut exposure={summary.sectorExposure} numberScale={numberScale} />
 
             <div className="space-y-4">
-              <div className="lux-panel p-5">
-                <div className="lux-eyebrow font-mono">
+              <div className="neo-panel p-5">
+                <div className="neo-eyebrow font-mono">
                   Today&apos;s Portfolio Movers
                 </div>
                 <div className="mt-3 grid gap-4 sm:grid-cols-2">
                   <div>
-                    <div className="font-mono text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
+                    <div className="font-mono text-[11px] font-bold uppercase text-emerald-600 dark:text-emerald-400">
                       Top Gainers
                     </div>
                     {summary.topGainers.length === 0 ? (
-                      <div className="mt-1.5 text-xs text-[#787164] dark:text-[#8f897d]">n/a</div>
+                      <div className="mt-1.5 text-xs text-[#555562] dark:text-[#9c9cac]">n/a</div>
                     ) : (
                       <ul className="mt-2 space-y-1.5 text-xs">
                         {summary.topGainers.map((r) => (
                           <li key={r.ticker} className="flex items-center justify-between font-mono num-tabular">
-                            <Link to={`/stock/${r.ticker}`} className="text-champagne-700 hover:underline dark:text-champagne-300">
+                            <Link to={`/stock/${r.ticker}`} className="font-bold text-neopop-600 hover:underline dark:text-neopop-300">
                               {r.ticker}
                             </Link>
-                            <span className="text-emerald-600 dark:text-emerald-400">
+                            <span className="font-bold text-emerald-600 dark:text-emerald-400">
                               {formatSignedPct(r.dayChangePct)}
                             </span>
                           </li>
@@ -139,19 +139,19 @@ export function DashboardPage({
                     )}
                   </div>
                   <div>
-                    <div className="font-mono text-[11px] font-medium text-red-600 dark:text-red-400">
+                    <div className="font-mono text-[11px] font-bold uppercase text-red-600 dark:text-red-400">
                       Top Losers
                     </div>
                     {summary.topLosers.length === 0 ? (
-                      <div className="mt-1.5 text-xs text-[#787164] dark:text-[#8f897d]">n/a</div>
+                      <div className="mt-1.5 text-xs text-[#555562] dark:text-[#9c9cac]">n/a</div>
                     ) : (
                       <ul className="mt-2 space-y-1.5 text-xs">
                         {summary.topLosers.map((r) => (
                           <li key={r.ticker} className="flex items-center justify-between font-mono num-tabular">
-                            <Link to={`/stock/${r.ticker}`} className="text-champagne-700 hover:underline dark:text-champagne-300">
+                            <Link to={`/stock/${r.ticker}`} className="font-bold text-neopop-600 hover:underline dark:text-neopop-300">
                               {r.ticker}
                             </Link>
-                            <span className="text-red-600 dark:text-red-400">
+                            <span className="font-bold text-red-600 dark:text-red-400">
                               {formatSignedPct(r.dayChangePct)}
                             </span>
                           </li>
@@ -162,18 +162,18 @@ export function DashboardPage({
                 </div>
               </div>
 
-              <div className="lux-panel p-5">
-                <div className="lux-eyebrow font-mono">
+              <div className="neo-panel p-5">
+                <div className="neo-eyebrow font-mono">
                   Market-Cap Split
                 </div>
                 <div className="mt-3 flex flex-wrap gap-2.5 text-xs">
                   {summary.marketCapExposure.map((b) => (
                     <div
                       key={b.label}
-                      className="lux-panel-soft px-3 py-1.5 font-mono num-tabular"
+                      className="neo-panel-soft px-3 py-1.5 font-mono num-tabular"
                     >
-                      <span className="text-[#787164] dark:text-[#8c877c]">{b.label}: </span>
-                      <span className="font-semibold text-[#1a1815] dark:text-[#f2ede3]">
+                      <span className="text-[#45454f] dark:text-[#9c9cac]">{b.label}: </span>
+                      <span className="font-bold text-[#111111] dark:text-white">
                         {b.weightPct.toFixed(1)}%
                       </span>
                     </div>
@@ -184,13 +184,13 @@ export function DashboardPage({
           </section>
         </>
       ) : (
-        <section className="lux-panel border-champagne-600/35 p-5 text-xs dark:border-champagne-500/30">
-          <div className="font-mono font-semibold uppercase tracking-[0.14em] text-champagne-700 dark:text-champagne-300">
+        <section className="neo-panel border-neopop-500 p-5 text-xs">
+          <div className="font-display text-sm font-bold uppercase tracking-wider text-neopop-600 dark:text-neopop-300">
             No Portfolio Loaded in Browser
           </div>
-          <p className="mt-1.5 leading-relaxed text-[#5c5549] dark:text-[#b8b2a6]">
+          <p className="mt-1.5 leading-relaxed text-[#2b2b35] dark:text-[#c7c7d6]">
             Import your CSV (standard or <code>Name,Avg. Price,%</code>) on the{" "}
-            <Link to="/portfolio" className="font-semibold text-champagne-700 underline dark:text-champagne-300">
+            <Link to="/portfolio" className="font-bold text-neopop-600 underline dark:text-neopop-300">
               Portfolio
             </Link>{" "}
             page to unlock live KPI cards, sector donut, XIRR, and movers. Your holdings stay strictly in browser localStorage.
@@ -198,21 +198,21 @@ export function DashboardPage({
         </section>
       )}
 
-      <section className="lux-panel overflow-hidden">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e8e2d6] px-5 py-3 dark:border-[#20242e]">
+      <section className="neo-panel overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#111111]/15 px-5 py-3 dark:border-[#2a2a36]">
           <div>
-            <h1 className="font-serif text-xl tracking-tight text-[#1a1815] dark:text-[#f2ede3]">
+            <h1 className="font-display text-lg font-bold uppercase tracking-wider text-[#111111] dark:text-white">
               NSE Watchlist Market Tape
             </h1>
-            <p className="text-xs text-[#787164] dark:text-[#8c877c]">
+            <p className="text-xs text-[#45454f] dark:text-[#9c9cac]">
               Live-ish NSE EOD/intraday snapshots from pipeline/config/watchlist.json (no holdings stored)
             </p>
           </div>
-          <div className="flex items-center gap-2 font-mono text-[11px] text-[#787164] dark:text-[#8c877c]">
+          <div className="flex items-center gap-2 font-mono text-[11px] text-[#555562] dark:text-[#9c9cac]">
             {prices ? (
               <>
                 {isStale(prices.as_of, prices.freshness) ? (
-                  <span className="rounded bg-red-600 px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                  <span className="border-2 border-[#111111] bg-red-600 px-1.5 py-0.5 text-[10px] font-bold text-white dark:border-white/80">
                     STALE
                   </span>
                 ) : null}
@@ -223,20 +223,20 @@ export function DashboardPage({
         </div>
 
         {pricesLoading ? (
-          <div className="px-5 py-6 text-xs text-[#787164] dark:text-[#8f897d]">
+          <div className="px-5 py-6 text-xs text-[#45454f] dark:text-[#9c9cac]">
             Loading watchlist prices...
           </div>
         ) : pricesError ? (
-          <div className="px-5 py-4 text-xs text-red-600 dark:text-red-400">{pricesError}</div>
+          <div className="px-5 py-4 text-xs font-semibold text-red-600 dark:text-red-400">{pricesError}</div>
         ) : priceItems.length === 0 ? (
-          <div className="px-5 py-6 text-xs text-[#787164] dark:text-[#8f897d]">
+          <div className="px-5 py-6 text-xs text-[#45454f] dark:text-[#9c9cac]">
             n/a (no tickers in watchlist.json or prices.json empty)
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-[#e8e2d6] font-mono text-[11px] uppercase tracking-wider text-[#787164] dark:border-[#20242e] dark:text-[#8c877c]">
+                <tr className="border-b-2 border-[#111111]/15 font-mono text-[11px] font-bold uppercase tracking-wider text-[#45454f] dark:border-[#2a2a36] dark:text-[#9c9cac]">
                   <th className="px-5 py-2.5">Ticker</th>
                   <th className="px-3 py-2.5 text-right">LTP (INR)</th>
                   <th className="px-3 py-2.5 text-right">1D %</th>
@@ -248,54 +248,54 @@ export function DashboardPage({
                   <th className="px-4 py-2.5">Freshness</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#ece6da] dark:divide-[#1c202a]">
+              <tbody className="divide-y divide-[#111111]/10 dark:divide-[#262632]">
                 {priceItems.map((item) => {
                   const stale = isStale(item.as_of, item.freshness);
                   const fc = forecasts?.tickers?.[item.ticker];
                   const upside = fc?.implied_upside_pct ?? null;
                   const upsideClass =
                     upside === null
-                      ? "text-[#787164] dark:text-[#8f897d]"
+                      ? "text-[#45454f] dark:text-[#9c9cac]"
                       : upside >= 0
                         ? "text-emerald-600 dark:text-emerald-400"
                         : "text-red-600 dark:text-red-400";
                   const chg = item.day_change_pct;
                   const chgClass =
                     chg === null
-                      ? "text-[#787164] dark:text-[#8f897d]"
+                      ? "text-[#45454f] dark:text-[#9c9cac]"
                       : chg >= 0
                         ? "text-emerald-600 dark:text-emerald-400"
                         : "text-red-600 dark:text-red-400";
 
                   return (
-                    <tr key={item.ticker} className="transition-colors hover:bg-alabaster-100/70 dark:hover:bg-obsidian-850/70">
-                      <td className="px-5 py-2.5 font-mono font-semibold">
+                    <tr key={item.ticker} className="transition-colors hover:bg-chalk-100 dark:hover:bg-neoblack-850">
+                      <td className="px-5 py-2.5 font-mono font-bold">
                         <Link
                           to={`/stock/${item.ticker}`}
-                          className="text-champagne-700 hover:underline dark:text-champagne-300"
+                          className="text-neopop-600 hover:underline dark:text-neopop-300"
                         >
                           {item.ticker}
                         </Link>
                       </td>
-                      <td className="px-3 py-2.5 text-right font-mono num-tabular">
+                      <td className="px-3 py-2.5 text-right font-mono font-semibold num-tabular">
                         {formatInr(item.ltp, "exact", item.reason ?? undefined)}
                       </td>
-                      <td className={`px-3 py-2.5 text-right font-mono font-medium num-tabular ${chgClass}`}>
+                      <td className={`px-3 py-2.5 text-right font-mono font-bold num-tabular ${chgClass}`}>
                         {formatSignedPct(chg)}
                       </td>
-                      <td className="px-3 py-2.5 text-right font-mono text-[#645d52] dark:text-[#9c968a] num-tabular">
+                      <td className="px-3 py-2.5 text-right font-mono text-[#45454f] dark:text-[#9c9cac] num-tabular">
                         {formatInr(item.low_52w, "exact")}
                       </td>
-                      <td className="px-3 py-2.5 text-right font-mono text-[#645d52] dark:text-[#9c968a] num-tabular">
+                      <td className="px-3 py-2.5 text-right font-mono text-[#45454f] dark:text-[#9c9cac] num-tabular">
                         {formatInr(item.high_52w, "exact")}
                       </td>
-                      <td className={`px-3 py-2.5 text-right font-mono font-medium num-tabular ${upsideClass}`}>
+                      <td className={`px-3 py-2.5 text-right font-mono font-bold num-tabular ${upsideClass}`}>
                         {upside !== null ? formatSignedPct(upside) : "n/a"}
                       </td>
                       <td className="px-3 py-2.5 font-mono text-[11px]">
                         <span
                           title={fc?.confidence_label ?? "unavailable"}
-                          className="rounded border border-[#dad3c4] px-1.5 py-0.5 text-[10px] text-[#5c5549] dark:border-[#2a2f3c] dark:text-[#c7c1b6]"
+                          className="border border-[#111111]/40 px-1.5 py-0.5 text-[10px] font-bold text-[#111111] dark:border-[#393947] dark:text-[#d0d0dc]"
                         >
                           {fc?.tier ?? "n/a"}
                         </span>
@@ -314,12 +314,12 @@ export function DashboardPage({
                         {stale ? (
                           <span
                             title={item.reason ?? "Stale or missing price"}
-                            className="rounded bg-red-600 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-white"
+                            className="border border-[#111111] bg-red-600 px-1.5 py-0.5 text-[10px] font-bold uppercase text-white"
                           >
                             stale
                           </span>
                         ) : (
-                          <span className="rounded border border-[#dad3c4] px-1.5 py-0.5 text-[10px] text-[#5c5549] dark:border-[#2a2f3c] dark:text-[#b8b2a6]">
+                          <span className="border border-[#111111]/40 px-1.5 py-0.5 text-[10px] font-bold text-[#111111] dark:border-[#393947] dark:text-[#b4b4c4]">
                             ok
                           </span>
                         )}

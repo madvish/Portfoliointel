@@ -62,7 +62,7 @@ export function Sparkline({
 
   const strokeClass =
     effectiveChange === null
-      ? "stroke-champagne-600 dark:stroke-champagne-400"
+      ? "stroke-neopop-500 dark:stroke-neopop-400"
       : effectiveChange >= 0
         ? "stroke-emerald-500"
         : "stroke-red-500";
