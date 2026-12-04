@@ -5,6 +5,11 @@ import {
   isStale,
   macroSparklineValues,
 } from "../lib/format";
+import {
+  getDailySentiment,
+  performanceCardClasses,
+  performanceTextClass,
+} from "../lib/sentimentTheme";
 import type { MacroPayload, MacroSeriesItem } from "../types/data";
 import { Sparkline } from "./Sparkline";
 
@@ -92,22 +97,19 @@ export function MacroStrip({ macro, loading, error }: MacroStripProps) {
           {items.map((item) => {
             const itemStale = isStale(item.as_of, item.freshness);
             const change = item.change_1d_pct;
-            const changeColor =
-              change === null
-                ? "text-slate-500 dark:text-[#94A3B8]"
-                : change >= 0
-                  ? "text-emerald-600 dark:text-emerald-400"
-                  : "text-red-600 dark:text-red-400";
+            const sentiment = getDailySentiment(change);
+            const changeColor = performanceTextClass(change);
 
             return (
               <div
                 key={item.symbol}
+                data-sentiment={sentiment}
                 title={item.reason ?? `${item.label} (${item.symbol}) · ${formatIstTimestamp(item.as_of)}`}
-                className="saas-card flex items-center justify-between gap-2 px-3.5 py-2.5 hover:border-[#7778F5]/50"
+                className={`${performanceCardClasses(change)} flex items-center justify-between gap-2 px-3.5 py-2.5`}
               >
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
-                    <span className="truncate text-[11px] font-medium text-slate-600 dark:text-[#94A3B8]">
+                    <span className="truncate text-[11px] font-medium text-slate-700 dark:text-slate-200">
                       {item.label}
                     </span>
                     {itemStale ? (
