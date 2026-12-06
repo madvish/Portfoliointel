@@ -184,7 +184,7 @@
     "dxy_us10y": "both_rising",
     "brent": "flat",
     "inr": "appreciating",
-    "fii": "unknown",
+    "fii": "mixed",
     "gold_vs_equity": "gold_down_equity_up",
     "nifty_50dma": 23914.04,
     "nifty_200dma": 24004.05,
@@ -192,9 +192,9 @@
     "advance_decline": null,
     "advances": null,
     "declines": null,
-    "fii_net_cr": null,
+    "fii_net_cr": -456.31,
     "dii_net_cr": null,
-    "fii_as_of": null
+    "fii_as_of": "2026-12-04"
   },
   "divergences": [
     {
@@ -594,7 +594,6 @@
   ],
   "data_gaps": [
     "India 10Y G-Sec yield unavailable (pluggable adapter returned null)",
-    "FII/DII net cash flows unavailable (HTTP 429: Request limit exceeded. Upgrade your subscription to increase your request limit.)",
     "NSE advance/decline breadth unavailable (pluggable adapter returned null)"
   ]
 }

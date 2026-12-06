@@ -3,11 +3,12 @@ for the static Morning Analyst Brief generator.
 """
 from __future__ import annotations
 
-from datetime import datetime, timedelta
+from datetime import datetime
 import json
 import os
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -209,9 +210,20 @@ def _parse_float(value: Any) -> float | None:
 
 
 def _normalize_indian_date(raw_date: Any) -> str | None:
-    if not raw_date:
+    if raw_date is None or isinstance(raw_date, bool):
         return None
+    if isinstance(raw_date, (int, float)) or (
+        isinstance(raw_date, str) and raw_date.strip().isdigit()
+    ):
+        try:
+            num = float(raw_date)
+            sec = num / 1000.0 if num > 1e11 else num
+            return datetime.fromtimestamp(sec, ZoneInfo("Asia/Kolkata")).strftime("%Y-%m-%d")
+        except (ValueError, OSError, OverflowError):
+            return None
     text = str(raw_date).strip()
+    if not text:
+        return None
     if "T" in text:
         text = text.split("T", 1)[0]
     for fmt in ("%Y-%m-%d", "%d-%b-%Y", "%d-%m-%Y", "%d/%m/%Y"):
@@ -224,7 +236,11 @@ def _normalize_indian_date(raw_date: Any) -> str | None:
 
 def _extract_flow_row(row: dict[str, Any]) -> tuple[str, float] | None:
     date_iso = _normalize_indian_date(
-        row.get("date") or row.get("trade_date") or row.get("Date") or row.get("timestamp")
+        row.get("time_stamp")
+        or row.get("date")
+        or row.get("trade_date")
+        or row.get("Date")
+        or row.get("timestamp")
     )
     if not date_iso:
         return None
@@ -236,6 +252,7 @@ def _extract_flow_row(row: dict[str, Any]) -> tuple[str, float] | None:
         "net_investment",
         "net_investment_cr",
         "net_purchase",
+        "net_amount",
         "fii_net",
         "dii_net",
         "net_cr",
@@ -246,11 +263,11 @@ def _extract_flow_row(row: dict[str, Any]) -> tuple[str, float] | None:
 
     buy_val = None
     sell_val = None
-    for bkey in ("gross_purchase", "gross_buy", "buy", "buy_value", "buyValue", "purchase"):
+    for bkey in ("buy_amount", "gross_purchase", "gross_buy", "buy", "buy_value", "buyValue", "purchase"):
         buy_val = _parse_float(row.get(bkey))
         if buy_val is not None:
             break
-    for skey in ("gross_sales", "gross_sell", "sell", "sell_value", "sellValue", "sales"):
+    for skey in ("sell_amount", "gross_sales", "gross_sell", "sell", "sell_value", "sellValue", "sales"):
         sell_val = _parse_float(row.get(skey))
         if sell_val is not None:
             break
@@ -329,10 +346,9 @@ def fetch_fii_dii_flows(history_path: Path | None = None) -> dict[str, Any] | No
         _LAST_FINCRUX_ERROR = "FINCRUX_API_KEY not set"
         return None
 
-    from_str = (datetime.now() - timedelta(days=21)).strftime("%Y-%m-%d")
     fii_payload = _fincrux_get(
         "/api/market/fii",
-        {"data_type": "cash", "interval": "1D", "from": from_str, "force_update": "false"},
+        {"data_type": "cash", "interval": "1D", "force_update": "false"},
     )
     fii_raw_rows = _unwrap_flow_rows(fii_payload, "cash")
     if not fii_raw_rows:
@@ -343,7 +359,7 @@ def fetch_fii_dii_flows(history_path: Path | None = None) -> dict[str, Any] | No
 
     dii_payload = _fincrux_get(
         "/api/market/dii",
-        {"interval": "1D", "from": from_str, "force_update": "false"},
+        {"interval": "1D", "force_update": "false"},
     )
     dii_by_date: dict[str, float] = {}
     for row in _unwrap_flow_rows(dii_payload, "dii"):

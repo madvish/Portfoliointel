@@ -153,18 +153,19 @@ def test_fincrux_fii_dii_adapter_and_3d_streak(
     monkeypatch.setenv("FINCRUX_API_KEY", "test-fincrux-key")
 
     def fake_fincrux(route: str, params: dict[str, Any] | None = None) -> Any:
+        assert "from" not in (params or {})
         if route == "/api/market/fii":
             return {
                 "cash": [
-                    {"date": "2026-12-03", "net": -1096.08},
-                    {"date": "2026-12-02", "buy": 1200.0, "sell": 2000.0},
-                    {"date": "2026-12-01", "net_value": "-650.0"},
+                    {"time_stamp": 1796322600000, "buy_amount": 12452.48, "sell_amount": 12908.79},
+                    {"time_stamp": 1796236200000, "buy_amount": 12994.81, "sell_amount": 14090.89},
+                    {"date": "2026-12-02", "net_value": "-650.0"},
                 ]
             }
         if route == "/api/market/dii":
             return [
-                {"date": "2026-12-03", "net": 18.03},
-                {"date": "2026-12-02", "net": 500.0},
+                {"time_stamp": 1796322600000, "buy_amount": 14000.0, "sell_amount": 13500.0},
+                {"time_stamp": 1796236200000, "buy_amount": 16532.23, "sell_amount": 16514.2},
             ]
         return None
 
@@ -172,9 +173,9 @@ def test_fincrux_fii_dii_adapter_and_3d_streak(
 
     fii = config.fetch_fii_dii_flows(hist_path)
     assert fii is not None
-    assert fii["fii_net_cr"] == -1096.08
-    assert fii["dii_net_cr"] == 18.03
-    assert fii["as_of"] == "2026-12-03"
+    assert fii["fii_net_cr"] == -456.31
+    assert fii["dii_net_cr"] == 500.0
+    assert fii["as_of"] == "2026-12-04"
     assert fii["label"] == "net_seller_3d"
     assert fii["history_days"] == 3
 
