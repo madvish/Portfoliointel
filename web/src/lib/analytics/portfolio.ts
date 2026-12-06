@@ -25,6 +25,12 @@ export interface EnrichedHolding {
 export interface ExposureBucket {
   label: string;
   value: number;
+  invested: number;
+  liveValue: number | null;
+  pnl: number | null;
+  pnlPct: number | null;
+  dayChangeValue: number | null;
+  dayChangePct: number | null;
   weightPct: number;
   count: number;
 }
@@ -71,24 +77,71 @@ function aggregateExposure(
   totalBase: number,
 ): ExposureBucket[] {
   if (totalBase <= 0) return [];
-  const map = new Map<string, { value: number; count: number }>();
+  const map = new Map<
+    string,
+    {
+      value: number;
+      invested: number;
+      liveSum: number;
+      daySum: number;
+      hasUnpriced: boolean;
+      hasMissingDay: boolean;
+      count: number;
+    }
+  >();
 
   for (const row of rows) {
     const val = row.currentValue ?? row.investedValue;
     const key = keyFn(row);
-    const prev = map.get(key) ?? { value: 0, count: 0 };
+    const prev = map.get(key) ?? {
+      value: 0,
+      invested: 0,
+      liveSum: 0,
+      daySum: 0,
+      hasUnpriced: false,
+      hasMissingDay: false,
+      count: 0,
+    };
     prev.value += val;
+    prev.invested += row.investedValue;
+    if (row.currentValue === null) {
+      prev.hasUnpriced = true;
+    } else {
+      prev.liveSum += row.currentValue;
+    }
+    if (row.dayChangeValue === null) {
+      prev.hasMissingDay = true;
+    } else {
+      prev.daySum += row.dayChangeValue;
+    }
     prev.count += 1;
     map.set(key, prev);
   }
 
   return Array.from(map.entries())
-    .map(([label, agg]) => ({
-      label,
-      value: agg.value,
-      weightPct: (agg.value / totalBase) * 100,
-      count: agg.count,
-    }))
+    .map(([label, agg]) => {
+      const liveValue = agg.hasUnpriced ? null : agg.liveSum;
+      const pnl = liveValue !== null ? liveValue - agg.invested : null;
+      const pnlPct = pnl !== null && agg.invested > 0 ? (pnl / agg.invested) * 100 : null;
+      const dayChangeValue = agg.hasUnpriced || agg.hasMissingDay ? null : agg.daySum;
+      const dayChangePct =
+        dayChangeValue !== null && liveValue !== null && liveValue - dayChangeValue > 0
+          ? (dayChangeValue / (liveValue - dayChangeValue)) * 100
+          : null;
+
+      return {
+        label,
+        value: agg.value,
+        invested: agg.invested,
+        liveValue,
+        pnl,
+        pnlPct,
+        dayChangeValue,
+        dayChangePct,
+        weightPct: (agg.value / totalBase) * 100,
+        count: agg.count,
+      };
+    })
     .sort((a, b) => b.value - a.value);
 }
 

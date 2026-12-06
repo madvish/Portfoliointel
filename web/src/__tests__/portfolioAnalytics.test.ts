@@ -78,6 +78,16 @@ describe("analyzePortfolio", () => {
     expect(summary.hhi).toBeCloseTo(40 * 40 + 60 * 60, 2); // 5200
     expect(summary.portfolioXirrPct).not.toBeNull();
     expect(summary.sectorExposure).toHaveLength(2);
+    // Chemicals: SRF value 60k on 40k invested -> +50% return, -1.0% 1D
+    expect(summary.sectorExposure[0]?.label).toBe("Chemicals");
+    expect(summary.sectorExposure[0]?.invested).toBe(40_000);
+    expect(summary.sectorExposure[0]?.pnl).toBe(20_000);
+    expect(summary.sectorExposure[0]?.pnlPct).toBeCloseTo(50, 2);
+    expect(summary.sectorExposure[0]?.dayChangePct).toBeCloseTo(-1.0, 2);
+    // IT Services: TCS value 40k on 30k invested -> +33.33% return, +2.0% 1D
+    expect(summary.sectorExposure[1]?.label).toBe("IT Services");
+    expect(summary.sectorExposure[1]?.pnlPct).toBeCloseTo(33.33, 2);
+    expect(summary.sectorExposure[1]?.dayChangePct).toBeCloseTo(2.0, 2);
     expect(rows[0]?.weightPct).toBeCloseTo(40, 2);
     expect(rows[1]?.weightPct).toBeCloseTo(60, 2);
   });

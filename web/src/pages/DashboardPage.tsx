@@ -98,77 +98,75 @@ export function DashboardPage({
         <>
           <KpiCards summary={summary} numberScale={numberScale} />
 
-          <section className="grid gap-4 lg:grid-cols-2">
-            <SectorDonut exposure={summary.sectorExposure} numberScale={numberScale} />
+          <SectorDonut exposure={summary.sectorExposure} numberScale={numberScale} />
 
-            <div className="space-y-4">
-              <div className="saas-card p-5">
-                <div className="text-sm font-semibold text-slate-900 dark:text-[#E8EDF5]">
-                  Today&apos;s Portfolio Movers
+          <section className="grid gap-4 lg:grid-cols-2">
+            <div className="saas-card p-5">
+              <div className="text-sm font-semibold text-slate-900 dark:text-[#E8EDF5]">
+                Today&apos;s Portfolio Movers
+              </div>
+              <div className="mt-3 grid gap-4 sm:grid-cols-2">
+                <div>
+                  <div className="text-[11px] font-medium uppercase tracking-wider text-emerald-600 dark:text-[#20C997]">
+                    Top Gainers
+                  </div>
+                  {summary.topGainers.length === 0 ? (
+                    <div className="mt-1.5 text-xs font-normal text-slate-500 dark:text-[#A0AEC0]">n/a</div>
+                  ) : (
+                    <ul className="mt-2 space-y-1.5 text-xs">
+                      {summary.topGainers.map((r) => (
+                        <li key={r.ticker} className="flex items-center justify-between num-tabular">
+                          <Link to={`/stock/${r.ticker}`} className="font-semibold text-[#8585F5] hover:text-[#9292FF] hover:underline">
+                            {r.ticker}
+                          </Link>
+                          <span className="font-semibold text-emerald-600 dark:text-[#20C997]">
+                            {formatSignedPct(r.dayChangePct)}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
-                <div className="mt-3 grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <div className="text-[11px] font-medium uppercase tracking-wider text-emerald-600 dark:text-[#20C997]">
-                      Top Gainers
-                    </div>
-                    {summary.topGainers.length === 0 ? (
-                      <div className="mt-1.5 text-xs font-normal text-slate-500 dark:text-[#A0AEC0]">n/a</div>
-                    ) : (
-                      <ul className="mt-2 space-y-1.5 text-xs">
-                        {summary.topGainers.map((r) => (
-                          <li key={r.ticker} className="flex items-center justify-between num-tabular">
-                            <Link to={`/stock/${r.ticker}`} className="font-semibold text-[#8585F5] hover:text-[#9292FF] hover:underline">
-                              {r.ticker}
-                            </Link>
-                            <span className="font-semibold text-emerald-600 dark:text-[#20C997]">
-                              {formatSignedPct(r.dayChangePct)}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
+                <div>
+                  <div className="text-[11px] font-medium uppercase tracking-wider text-red-600 dark:text-[#F06575]">
+                    Top Losers
                   </div>
-                  <div>
-                    <div className="text-[11px] font-medium uppercase tracking-wider text-red-600 dark:text-[#F06575]">
-                      Top Losers
-                    </div>
-                    {summary.topLosers.length === 0 ? (
-                      <div className="mt-1.5 text-xs font-normal text-slate-500 dark:text-[#A0AEC0]">n/a</div>
-                    ) : (
-                      <ul className="mt-2 space-y-1.5 text-xs">
-                        {summary.topLosers.map((r) => (
-                          <li key={r.ticker} className="flex items-center justify-between num-tabular">
-                            <Link to={`/stock/${r.ticker}`} className="font-semibold text-[#8585F5] hover:text-[#9292FF] hover:underline">
-                              {r.ticker}
-                            </Link>
-                            <span className="font-semibold text-red-600 dark:text-[#F06575]">
-                              {formatSignedPct(r.dayChangePct)}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
+                  {summary.topLosers.length === 0 ? (
+                    <div className="mt-1.5 text-xs font-normal text-slate-500 dark:text-[#A0AEC0]">n/a</div>
+                  ) : (
+                    <ul className="mt-2 space-y-1.5 text-xs">
+                      {summary.topLosers.map((r) => (
+                        <li key={r.ticker} className="flex items-center justify-between num-tabular">
+                          <Link to={`/stock/${r.ticker}`} className="font-semibold text-[#8585F5] hover:text-[#9292FF] hover:underline">
+                            {r.ticker}
+                          </Link>
+                          <span className="font-semibold text-red-600 dark:text-[#F06575]">
+                            {formatSignedPct(r.dayChangePct)}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               </div>
+            </div>
 
-              <div className="saas-card p-5">
-                <div className="text-sm font-semibold text-slate-900 dark:text-[#E8EDF5]">
-                  Market-Cap Split
-                </div>
-                <div className="mt-3 flex flex-wrap gap-2.5 text-xs">
-                  {summary.marketCapExposure.map((b) => (
-                    <div
-                      key={b.label}
-                      className="saas-card-subtle px-3 py-1.5 num-tabular"
-                    >
-                      <span className="font-normal text-slate-500 dark:text-[#A0AEC0]">{b.label}: </span>
-                      <span className="font-semibold text-slate-900 dark:text-[#E8EDF5]">
-                        {b.weightPct.toFixed(1)}%
-                      </span>
-                    </div>
-                  ))}
-                </div>
+            <div className="saas-card p-5">
+              <div className="text-sm font-semibold text-slate-900 dark:text-[#E8EDF5]">
+                Market-Cap Split
+              </div>
+              <div className="mt-3 flex flex-wrap gap-2.5 text-xs">
+                {summary.marketCapExposure.map((b) => (
+                  <div
+                    key={b.label}
+                    className="saas-card-subtle px-3 py-1.5 num-tabular"
+                  >
+                    <span className="font-normal text-slate-500 dark:text-[#A0AEC0]">{b.label}: </span>
+                    <span className="font-semibold text-slate-900 dark:text-[#E8EDF5]">
+                      {b.weightPct.toFixed(1)}%
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
           </section>
