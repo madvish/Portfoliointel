@@ -4,6 +4,7 @@ import { AskStockPanel } from "../components/AskStockPanel";
 import { ConvictionCard } from "../components/ConvictionCard";
 import { ForecastPanel } from "../components/ForecastPanel";
 import { PriceChart } from "../components/PriceChart";
+import { StockReportCard, ratingBadgeClass } from "../components/ResearchReportCards";
 import { scoreStockConviction } from "../lib/analytics/conviction";
 import { resolveTickerFactors } from "../lib/analytics/factors";
 import {
@@ -111,9 +112,34 @@ export function StockDetailPage({
     [news, ticker],
   );
   const stockReports = useMemo(
-    () => (reports?.stock_reports ?? []).filter((r) => r.tickers.includes(ticker)).slice(0, 8),
+    () => (reports?.stock_reports ?? []).filter((r) => r.tickers.includes(ticker)).slice(0, 12),
     [reports, ticker],
   );
+  const reportStats = useMemo(() => {
+    const tps = stockReports
+      .map((r) => r.target_price)
+      .filter((tp): tp is number => typeof tp === "number" && tp > 0);
+    const avgTp = tps.length > 0 ? tps.reduce((a, b) => a + b, 0) / tps.length : null;
+    const minTp = tps.length > 0 ? Math.min(...tps) : null;
+    const maxTp = tps.length > 0 ? Math.max(...tps) : null;
+    const ltpVal = priceItem?.ltp ?? null;
+    const avgUpside = avgTp !== null && ltpVal !== null && ltpVal > 0 ? ((avgTp - ltpVal) / ltpVal) * 100 : null;
+    let buy = 0;
+    let hold = 0;
+    let sell = 0;
+    for (const r of stockReports) {
+      const low = (r.rating || "").toLowerCase();
+      if (low.includes("buy") || low.includes("outperform") || low.includes("overweight") || low.includes("accumulate") || low.includes("add")) {
+        buy += 1;
+      } else if (low.includes("sell") || low.includes("reduce") || low.includes("underperform") || low.includes("underweight")) {
+        sell += 1;
+      } else if (r.rating && low !== "not rated") {
+        hold += 1;
+      }
+    }
+    const yahooTp = forecast?.estimates?.[forecast.estimates.length - 1]?.target_price ?? null;
+    return { avgTp, minTp, maxTp, tpCount: tps.length, avgUpside, buy, hold, sell, yahooTp };
+  }, [stockReports, priceItem?.ltp, forecast]);
   const meta = lookupNseMeta(ticker);
   const holding = holdings.find((h) => h.ticker.trim().toUpperCase() === ticker);
   const sector = resolveSector(priceItem, holding?.sector || meta?.sector);
@@ -310,6 +336,259 @@ export function StockDetailPage({
 
           <ForecastPanel forecast={forecast} ltp={priceItem?.ltp ?? null} />
 
+          <section className="saas-card overflow-hidden">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-5 py-3.5 dark:border-[#263149]">
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="text-sm font-semibold text-slate-900 dark:text-[#E8EDF5]">
+                    Sell-Side Broker Target Prices &amp; Research Factors ({stockReports.length})
+                  </h2>
+                  <span className="rounded-md bg-[#1B1A45] px-2 py-0.5 text-[10px] font-medium text-[#8585F5]">
+                    Separate from Yahoo Forecasts
+                  </span>
+                </div>
+                <p className="mt-0.5 text-[11px] font-normal text-slate-500 dark:text-[#A0AEC0]">
+                  Source: Telegram @{reports?.channel ?? "EquityResearchReportsbyMWIZ"} PDFs (last {reports?.stats?.lookback_days ?? 90} days) · Distinct from Yahoo Finance consensus in 3-Year Forecast above.
+                </p>
+              </div>
+              <Link to="/reports" className="text-xs font-medium text-[#8585F5] hover:text-[#9292FF] hover:underline">
+                Open Research PDFs →
+              </Link>
+            </div>
+
+            {stockReports.length === 0 ? (
+              <div className="px-5 py-4 text-xs text-slate-500 dark:text-[#A0AEC0]">
+                {reports?.reason
+                  ? `No broker PDFs loaded (${reports.reason}).`
+                  : `No sell-side PDF reports matched ${ticker} in the last ${reports?.stats?.lookback_days ?? 90} days.`}
+              </div>
+            ) : (
+              <div className="space-y-4 p-5">
+                <div className="grid gap-3 sm:grid-cols-4">
+                  <div className="saas-card-subtle p-3">
+                    <div className="text-[10px] font-medium uppercase tracking-wider text-slate-500 dark:text-[#A0AEC0]">
+                      Avg Broker PDF Target Price
+                    </div>
+                    <div className="mt-1 text-base font-semibold text-slate-900 dark:text-[#E8EDF5] num-tabular">
+                      {reportStats.avgTp !== null ? formatInr(reportStats.avgTp, "exact") : "n/a"}
+                      {reportStats.avgUpside !== null ? (
+                        <span
+                          className={`ml-1.5 text-xs ${
+                            reportStats.avgUpside >= 0
+                              ? "text-emerald-600 dark:text-[#20C997]"
+                              : "text-red-600 dark:text-[#F06575]"
+                          }`}
+                        >
+                          ({formatSignedPct(reportStats.avgUpside)})
+                        </span>
+                      ) : null}
+                    </div>
+                    <div className="mt-0.5 text-[10px] text-slate-500 dark:text-[#A0AEC0]">
+                      Source: {reportStats.tpCount} broker PDF{reportStats.tpCount === 1 ? "" : "s"}
+                    </div>
+                  </div>
+
+                  <div className="saas-card-subtle p-3">
+                    <div className="text-[10px] font-medium uppercase tracking-wider text-slate-500 dark:text-[#A0AEC0]">
+                      Broker TP Range
+                    </div>
+                    <div className="mt-1 text-sm font-semibold text-slate-900 dark:text-[#E8EDF5] num-tabular">
+                      {reportStats.minTp !== null && reportStats.maxTp !== null
+                        ? `${formatInr(reportStats.minTp, "exact")} – ${formatInr(reportStats.maxTp, "exact")}`
+                        : "n/a"}
+                    </div>
+                    <div className="mt-0.5 text-[10px] text-slate-500 dark:text-[#A0AEC0]">
+                      Low to high across reports
+                    </div>
+                  </div>
+
+                  <div className="saas-card-subtle p-3">
+                    <div className="text-[10px] font-medium uppercase tracking-wider text-slate-500 dark:text-[#A0AEC0]">
+                      Broker Rating Mix
+                    </div>
+                    <div className="mt-1 text-sm font-semibold text-slate-900 dark:text-[#E8EDF5] num-tabular">
+                      {reportStats.buy} Buy · {reportStats.hold} Hold · {reportStats.sell} Sell
+                    </div>
+                    <div className="mt-0.5 text-[10px] text-slate-500 dark:text-[#A0AEC0]">
+                      Source: Individual sell-side notes
+                    </div>
+                  </div>
+
+                  <div className="saas-card-subtle p-3">
+                    <div className="text-[10px] font-medium uppercase tracking-wider text-slate-500 dark:text-[#A0AEC0]">
+                      Yahoo Forecast TP (Compare)
+                    </div>
+                    <div className="mt-1 text-sm font-semibold text-slate-700 dark:text-[#CBD5E1] num-tabular">
+                      {reportStats.yahooTp !== null ? formatInr(reportStats.yahooTp, "exact") : "n/a"}
+                    </div>
+                    <div className="mt-0.5 text-[10px] text-slate-500 dark:text-[#A0AEC0]">
+                      Source: {forecast?.source ?? "forecasts.json"} (Separate)
+                    </div>
+                  </div>
+                </div>
+
+                <div className="overflow-x-auto rounded-lg border border-slate-200 dark:border-[#263149]">
+                  <table className="w-full border-collapse text-left text-xs">
+                    <thead>
+                      <tr className="border-b border-slate-200 bg-slate-50 text-[10px] font-medium uppercase tracking-wider text-slate-500 dark:border-[#263149] dark:bg-[#182238] dark:text-[#A0AEC0]">
+                        <th className="px-3 py-2">Source (Broker · Date)</th>
+                        <th className="px-3 py-2">Rating</th>
+                        <th className="px-3 py-2 text-right">Target Price</th>
+                        <th className="px-3 py-2 text-right">Upside vs LTP</th>
+                        <th className="px-3 py-2">Valuation / Key Factors</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-200 dark:divide-[#263149]">
+                      {stockReports.map((r) => {
+                        const upside =
+                          typeof r.target_price === "number" &&
+                          typeof priceItem?.ltp === "number" &&
+                          priceItem.ltp > 0
+                            ? ((r.target_price - priceItem.ltp) / priceItem.ltp) * 100
+                            : null;
+                        const factorNote =
+                          r.valuation_basis ||
+                          r.financial_highlights?.[0] ||
+                          r.key_points[0] ||
+                          r.summary;
+                        return (
+                          <tr key={`tbl-${r.id}`} className="hover:bg-slate-50 dark:hover:bg-[#182238]/60">
+                            <td className="px-3 py-2">
+                              <div className="font-semibold text-slate-900 dark:text-[#E8EDF5]">
+                                {r.broker || "Sell-side broker"}
+                              </div>
+                              <div className="text-[10px] text-slate-500 dark:text-[#A0AEC0] num-tabular">
+                                {r.report_date} · Telegram @{reports?.channel ?? "EquityResearchReportsbyMWIZ"}
+                              </div>
+                            </td>
+                            <td className="px-3 py-2">
+                              <span className={`rounded border px-1.5 py-0.5 text-[10px] font-semibold uppercase ${ratingBadgeClass(r.rating)}`}>
+                                {r.rating || "NOT RATED"}
+                              </span>
+                            </td>
+                            <td className="px-3 py-2 text-right font-semibold text-slate-900 dark:text-[#E8EDF5] num-tabular">
+                              {typeof r.target_price === "number" ? formatInr(r.target_price, "exact") : "n/a"}
+                            </td>
+                            <td
+                              className={`px-3 py-2 text-right font-semibold num-tabular ${
+                                upside === null
+                                  ? "text-slate-500 dark:text-[#A0AEC0]"
+                                  : upside >= 0
+                                    ? "text-emerald-600 dark:text-[#20C997]"
+                                    : "text-red-600 dark:text-[#F06575]"
+                              }`}
+                            >
+                              {upside !== null ? formatSignedPct(upside) : "n/a"}
+                            </td>
+                            <td className="px-3 py-2 text-[11px] text-slate-600 dark:text-[#CBD5E1]">
+                              {factorNote}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+
+                {stockReports.some(
+                  (r) =>
+                    (r.financial_highlights?.length ?? 0) > 0 ||
+                    r.catalysts.length > 0 ||
+                    r.risks.length > 0,
+                ) ? (
+                  <div className="grid gap-3 md:grid-cols-3">
+                    <div className="saas-card-subtle p-3 text-xs">
+                      <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-[#A0AEC0]">
+                        Financial &amp; Valuation Factors
+                      </div>
+                      <ul className="mt-2 space-y-1.5 text-[11px] text-slate-700 dark:text-[#CBD5E1]">
+                        {stockReports
+                          .flatMap((r) =>
+                            (r.financial_highlights ?? []).map((item) => ({
+                              item,
+                              src: `${r.broker} (${r.report_date})`,
+                            })),
+                          )
+                          .slice(0, 6)
+                          .map((entry, idx) => (
+                            <li key={idx}>
+                              • {entry.item}{" "}
+                              <span className="text-[10px] text-slate-400 dark:text-[#8E9BB0]">
+                                — Source: {entry.src}
+                              </span>
+                            </li>
+                          ))}
+                      </ul>
+                    </div>
+
+                    <div className="rounded-lg border border-emerald-500/20 bg-emerald-500/5 p-3 text-xs dark:border-[#176B50]/60 dark:bg-[#10251F]/60">
+                      <div className="text-[11px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-[#20C997]">
+                        Broker-Cited Catalysts
+                      </div>
+                      <ul className="mt-2 space-y-1.5 text-[11px] text-slate-700 dark:text-[#E8EDF5]">
+                        {stockReports
+                          .flatMap((r) =>
+                            r.catalysts.map((item) => ({
+                              item,
+                              src: `${r.broker} (${r.report_date})`,
+                            })),
+                          )
+                          .slice(0, 6)
+                          .map((entry, idx) => (
+                            <li key={idx}>
+                              • {entry.item}{" "}
+                              <span className="text-[10px] text-slate-500 dark:text-[#A0AEC0]">
+                                — Source: {entry.src}
+                              </span>
+                            </li>
+                          ))}
+                      </ul>
+                    </div>
+
+                    <div className="rounded-lg border border-rose-500/20 bg-rose-500/5 p-3 text-xs dark:border-[#713047]/60 dark:bg-[#29151E]/60">
+                      <div className="text-[11px] font-semibold uppercase tracking-wider text-rose-700 dark:text-[#F06575]">
+                        Broker-Cited Risks
+                      </div>
+                      <ul className="mt-2 space-y-1.5 text-[11px] text-slate-700 dark:text-[#E8EDF5]">
+                        {stockReports
+                          .flatMap((r) =>
+                            r.risks.map((item) => ({
+                              item,
+                              src: `${r.broker} (${r.report_date})`,
+                            })),
+                          )
+                          .slice(0, 6)
+                          .map((entry, idx) => (
+                            <li key={idx}>
+                              • {entry.item}{" "}
+                              <span className="text-[10px] text-slate-500 dark:text-[#A0AEC0]">
+                                — Source: {entry.src}
+                              </span>
+                            </li>
+                          ))}
+                      </ul>
+                    </div>
+                  </div>
+                ) : null}
+
+                <div className="space-y-3">
+                  <div className="text-xs font-semibold text-slate-900 dark:text-[#E8EDF5]">
+                    Report Summaries &amp; Detailed Insights
+                  </div>
+                  {stockReports.map((r) => (
+                    <StockReportCard
+                      key={r.id}
+                      report={r}
+                      ltp={priceItem?.ltp ?? null}
+                      channel={reports?.channel ?? "EquityResearchReportsbyMWIZ"}
+                      showTickers={false}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+          </section>
+
           <section className="saas-card p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -384,72 +663,6 @@ export function StockDetailPage({
           <section className="saas-card p-5">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-semibold text-slate-900 dark:text-[#E8EDF5]">
-                Sell-Side Research Coverage ({stockReports.length})
-              </h2>
-              <Link to="/reports" className="text-xs font-medium text-[#8585F5] hover:text-[#9292FF] hover:underline">
-                Open Research PDFs →
-              </Link>
-            </div>
-            <div className="mt-3 space-y-2.5">
-              {stockReports.length === 0 ? (
-                <div className="text-xs text-slate-500 dark:text-[#A0AEC0]">
-                  No sell-side PDF reports matched {ticker} yet.
-                </div>
-              ) : (
-                stockReports.map((r) => {
-                  const upside =
-                    typeof r.target_price === "number" &&
-                    typeof priceItem?.ltp === "number" &&
-                    priceItem.ltp > 0
-                      ? ((r.target_price - priceItem.ltp) / priceItem.ltp) * 100
-                      : null;
-                  return (
-                    <div
-                      key={r.id}
-                      className="rounded-lg border border-slate-200 bg-slate-50/70 p-3 dark:border-white/[0.06] dark:bg-white/[0.02]"
-                    >
-                      <div className="flex flex-wrap items-start justify-between gap-2">
-                        <div>
-                          <div className="text-xs font-semibold text-slate-900 dark:text-[#E8EDF5]">
-                            {r.title || r.filename}
-                          </div>
-                          <div className="mt-0.5 text-[11px] text-slate-500 dark:text-[#A0AEC0]">
-                            {r.broker || "Sell-side broker"} ·{" "}
-                            {r.report_date || formatIstTimestamp(r.published_at)}
-                          </div>
-                        </div>
-                        <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="rounded bg-indigo-500/15 px-2 py-0.5 text-[10px] font-semibold text-indigo-700 dark:text-indigo-300">
-                            {r.rating || "UNRATED"}
-                          </span>
-                          {typeof r.target_price === "number" ? (
-                            <span className="rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold tabular-nums text-emerald-700 dark:text-emerald-300">
-                              TP {formatInr(r.target_price)}
-                              {upside !== null ? ` (${formatSignedPct(upside)})` : ""}
-                            </span>
-                          ) : null}
-                        </div>
-                      </div>
-                      <p className="mt-1.5 text-xs leading-relaxed text-slate-700 dark:text-[#CBD5E1]">
-                        {r.summary}
-                      </p>
-                      {r.key_points.length > 0 ? (
-                        <ul className="mt-1.5 list-disc space-y-0.5 pl-4 text-[11px] text-slate-600 dark:text-[#A0AEC0]">
-                          {r.key_points.slice(0, 3).map((pt, idx) => (
-                            <li key={idx}>{pt}</li>
-                          ))}
-                        </ul>
-                      ) : null}
-                    </div>
-                  );
-                })
-              )}
-            </div>
-          </section>
-
-          <section className="saas-card p-5">
-            <div className="flex items-center justify-between">
-              <h2 className="text-sm font-semibold text-slate-900 dark:text-[#E8EDF5]">
                 Recent Tagged News ({stockNews.length})
               </h2>
               <Link to="/news" className="text-xs font-medium text-[#8585F5] hover:text-[#9292FF] hover:underline">
@@ -502,11 +715,18 @@ export function StockDetailPage({
               })),
               sell_side_reports: stockReports.map((r) => ({
                 id: r.id,
+                source: `${r.broker} (${r.report_date}) via Telegram @${reports?.channel ?? "EquityResearchReportsbyMWIZ"}`,
+                filename: r.filename,
                 broker: r.broker,
                 rating: r.rating,
                 target_price: r.target_price,
+                valuation_basis: r.valuation_basis ?? "",
+                financial_highlights: r.financial_highlights ?? [],
+                catalysts: r.catalysts,
+                risks: r.risks,
                 report_date: r.report_date,
                 summary: r.summary,
+                detailed_summary: r.detailed_summary ?? r.summary,
               })),
             }}
           />

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { MacroReportCard } from "../components/ResearchReportCards";
 import { Sparkline } from "../components/Sparkline";
 import { computePortfolioFactorExposure } from "../lib/analytics/factors";
 import { analyzePortfolio } from "../lib/analytics/portfolio";
@@ -323,40 +324,11 @@ export function MacroPage({ holdings, factorOverrides }: MacroPageProps) {
         ) : (
           <div className="mt-4 grid gap-3 md:grid-cols-2">
             {(reports?.macro_reports ?? []).slice(0, 6).map((item) => (
-              <article
+              <MacroReportCard
                 key={item.id}
-                className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-white/[0.06] dark:bg-white/[0.02]"
-              >
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div>
-                    <h3 className="text-xs font-semibold text-slate-900 dark:text-[#E8EDF5]">
-                      {item.title || item.filename}
-                    </h3>
-                    <div className="mt-0.5 text-[11px] text-slate-500 dark:text-[#A0AEC0]">
-                      {item.broker || "Institutional Research"} ·{" "}
-                      {item.report_date || formatIstTimestamp(item.published_at)}
-                    </div>
-                  </div>
-                  <span className="rounded bg-violet-500/15 px-2 py-0.5 text-[10px] font-semibold uppercase text-violet-700 dark:text-violet-300">
-                    {item.scope}
-                  </span>
-                </div>
-                <p className="mt-2 text-xs leading-relaxed text-slate-700 dark:text-[#CBD5E1]">
-                  {item.summary}
-                </p>
-                {item.key_takeaways.length > 0 ? (
-                  <ul className="mt-2 list-disc space-y-0.5 pl-4 text-[11px] text-slate-600 dark:text-[#A0AEC0]">
-                    {item.key_takeaways.slice(0, 3).map((pt, idx) => (
-                      <li key={idx}>{pt}</li>
-                    ))}
-                  </ul>
-                ) : null}
-                {item.market_implication ? (
-                  <div className="mt-2 rounded bg-white/70 px-2.5 py-1.5 text-[11px] text-slate-700 dark:bg-black/20 dark:text-[#CBD5E1]">
-                    <span className="font-semibold">Implication:</span> {item.market_implication}
-                  </div>
-                ) : null}
-              </article>
+                report={item}
+                channel={reports?.channel ?? "EquityResearchReportsbyMWIZ"}
+              />
             ))}
           </div>
         )}

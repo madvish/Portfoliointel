@@ -1,7 +1,10 @@
 from __future__ import annotations
 
+import asyncio
 import json
+from datetime import datetime, timedelta
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -63,7 +66,10 @@ def test_synthesize_stock_report_grounds_target_price(monkeypatch: pytest.Monkey
                 "rating": "Buy",
                 "target_price": 485,
                 "cmp_in_report": 9999,  # hallucinated number must be nulled out
+                "valuation_basis": "25x FY28E EPS",
                 "summary": "Strong defence order backlog drives earnings visibility.",
+                "detailed_summary": "Q2FY27 revenue grew 18% YoY on strong execution. Management maintained FY27 margin guidance.",
+                "financial_highlights": ["Q2FY27 Revenue +18% YoY", "EBITDA margin 24.5%"],
                 "key_points": ["Order book remains robust."],
                 "catalysts": ["Q3 defence execution"],
                 "risks": ["Component delays"],
@@ -81,7 +87,39 @@ def test_synthesize_stock_report_grounds_target_price(monkeypatch: pytest.Monkey
     assert out["rating"] == "Buy"
     assert out["target_price"] == 485.0
     assert out["cmp_in_report"] is None
+    assert out["valuation_basis"] == "25x FY28E EPS"
+    assert "Q2FY27 revenue grew 18% YoY" in out["detailed_summary"]
+    assert out["financial_highlights"] == ["Q2FY27 Revenue +18% YoY", "EBITDA margin 24.5%"]
     assert out["ai_synthesized"] is True
+
+
+def test_collect_channel_messages_respects_90d_cutoff() -> None:
+    now = datetime.now(fetch_reports.IST)
+    msgs = [
+        SimpleNamespace(id=300, date=now - timedelta(days=2)),
+        SimpleNamespace(id=299, date=now - timedelta(days=45)),
+        SimpleNamespace(id=298, date=now - timedelta(days=88)),
+        SimpleNamespace(id=297, date=now - timedelta(days=95)),
+        SimpleNamespace(id=296, date=now - timedelta(days=110)),
+    ]
+
+    class _FakeClient:
+        async def iter_messages(self, _entity: Any, limit: int = 10000):
+            for m in msgs[:limit]:
+                yield m
+
+    collected = asyncio.run(
+        fetch_reports._collect_channel_messages(
+            _FakeClient(),
+            "EquityResearchReportsbyMWIZ",
+            min_id=0,
+            max_msgs=500,
+            max_backfill_msgs=10000,
+            lookback_days=90,
+            backfill=False,
+        )
+    )
+    assert [m.id for m in collected] == [300, 299, 298]
 
 
 def test_run_fetch_reports_fail_soft_and_mocked_scan(

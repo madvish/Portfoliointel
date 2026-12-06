@@ -1,23 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { MacroReportCard, StockReportCard } from "../components/ResearchReportCards";
 import { fetchDataFile, useAutoRefreshTick } from "../lib/dataClient";
-import { formatIstTimestamp, formatSignedPct, isStale } from "../lib/format";
+import { formatIstTimestamp, isStale } from "../lib/format";
 import type { PricesPayload, ReportsPayload } from "../types/data";
 import type { Holding } from "../types/portfolio";
 
 interface ReportsPageProps {
   holdings: Holding[];
-}
-
-function ratingBadgeClass(rating: string): string {
-  const low = rating.toLowerCase();
-  if (low.includes("buy") || low.includes("outperform") || low.includes("overweight") || low.includes("accumulate")) {
-    return "border-emerald-500/40 bg-emerald-500/15 text-emerald-700 dark:border-[#176B50] dark:bg-[#10251F] dark:text-[#20C997]";
-  }
-  if (low.includes("sell") || low.includes("reduce") || low.includes("underperform") || low.includes("underweight")) {
-    return "border-rose-500/40 bg-rose-500/15 text-rose-700 dark:border-[#713047] dark:bg-[#29151E] dark:text-[#F06575]";
-  }
-  return "border-amber-500/40 bg-amber-500/15 text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300";
 }
 
 export function ReportsPage({ holdings }: ReportsPageProps) {
@@ -70,7 +59,7 @@ export function ReportsPage({ holdings }: ReportsPageProps) {
       if (holdingsOnly && !rep.tickers.some((t) => holdingTickers.has(t))) return false;
       if (
         q &&
-        !`${rep.title} ${rep.broker} ${rep.summary} ${rep.tickers.join(" ")}`.toLowerCase().includes(q)
+        !`${rep.title} ${rep.broker} ${rep.summary} ${rep.detailed_summary ?? ""} ${rep.tickers.join(" ")}`.toLowerCase().includes(q)
       ) {
         return false;
       }
@@ -82,7 +71,7 @@ export function ReportsPage({ holdings }: ReportsPageProps) {
     const q = search.trim().toLowerCase();
     return (reports?.macro_reports ?? []).filter((rep) => {
       if (!q) return true;
-      return `${rep.title} ${rep.broker} ${rep.summary} ${rep.sectors.join(" ")}`.toLowerCase().includes(q);
+      return `${rep.title} ${rep.broker} ${rep.summary} ${rep.detailed_summary ?? ""} ${rep.sectors.join(" ")}`.toLowerCase().includes(q);
     });
   }, [reports, search]);
 
@@ -96,7 +85,8 @@ export function ReportsPage({ holdings }: ReportsPageProps) {
             Sell-Side Research PDFs
           </h1>
           <p className="mt-1 text-xs font-normal text-slate-500 dark:text-[#A0AEC0]">
-            Filename-filtered institutional reports from @{reports?.channel ?? "EquityResearchReportsbyMWIZ"} — portfolio stocks and macro/sector coverage retained, rest discarded.
+            Filename-filtered institutional reports from @{reports?.channel ?? "EquityResearchReportsbyMWIZ"} (last{" "}
+            {reports?.stats?.lookback_days ?? 90} days) — portfolio stocks and macro/sector coverage retained, rest discarded.
           </p>
         </div>
         {reports ? (
@@ -209,47 +199,11 @@ export function ReportsPage({ holdings }: ReportsPageProps) {
             ) : (
               <div className="grid gap-3 md:grid-cols-2">
                 {filteredMacroReports.map((rep) => (
-                  <article key={rep.id} className="saas-card space-y-2.5 p-4 text-xs">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="rounded-md bg-[#1B1A45] px-2 py-0.5 text-[10px] font-semibold text-[#8585F5]">
-                        {rep.scope}
-                      </span>
-                      <span className="text-[11px] text-slate-500 dark:text-[#A0AEC0] num-tabular">
-                        {rep.broker} · {rep.report_date}
-                      </span>
-                    </div>
-                    <h3 className="text-sm font-semibold text-slate-900 dark:text-[#E8EDF5]">
-                      {rep.title}
-                    </h3>
-                    <p className="font-normal leading-relaxed text-slate-600 dark:text-[#A0AEC0]">
-                      {rep.summary}
-                    </p>
-                    {rep.key_takeaways.length > 0 ? (
-                      <ul className="space-y-1 text-slate-700 dark:text-[#E8EDF5]">
-                        {rep.key_takeaways.map((pt) => (
-                          <li key={pt}>• {pt}</li>
-                        ))}
-                      </ul>
-                    ) : null}
-                    {rep.market_implication ? (
-                      <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] text-slate-700 dark:border-[#263149] dark:bg-[#182238] dark:text-[#A0AEC0]">
-                        <strong className="font-medium text-slate-900 dark:text-[#E8EDF5]">Implication:</strong>{" "}
-                        {rep.market_implication}
-                      </div>
-                    ) : null}
-                    {rep.sectors.length > 0 ? (
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {rep.sectors.map((sec) => (
-                          <span
-                            key={sec}
-                            className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-medium text-slate-600 dark:border-[#263149] dark:bg-[#182238] dark:text-[#A0AEC0]"
-                          >
-                            {sec}
-                          </span>
-                        ))}
-                      </div>
-                    ) : null}
-                  </article>
+                  <MacroReportCard
+                    key={rep.id}
+                    report={rep}
+                    channel={reports?.channel ?? "EquityResearchReportsbyMWIZ"}
+                  />
                 ))}
               </div>
             )}
@@ -268,89 +222,13 @@ export function ReportsPage({ holdings }: ReportsPageProps) {
                 {filteredStockReports.map((rep) => {
                   const primaryTicker = rep.tickers[0];
                   const ltp = primaryTicker ? priceMap[primaryTicker]?.ltp ?? null : null;
-                  const upsidePct =
-                    rep.target_price !== null && ltp !== null && ltp > 0
-                      ? ((rep.target_price - ltp) / ltp) * 100
-                      : null;
-
                   return (
-                    <article key={rep.id} className="saas-card space-y-2.5 p-4 text-xs">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex flex-wrap items-center gap-2">
-                          {rep.tickers.map((t) => (
-                            <Link
-                              key={t}
-                              to={`/stock/${t}`}
-                              className="rounded-md bg-[#1B1A45] px-2 py-0.5 font-semibold text-[#8585F5] hover:text-[#9292FF]"
-                            >
-                              {t}
-                            </Link>
-                          ))}
-                          <span className={`rounded-md border px-2 py-0.5 text-[10px] font-semibold uppercase ${ratingBadgeClass(rep.rating)}`}>
-                            {rep.rating}
-                          </span>
-                          {rep.target_price !== null ? (
-                            <span className="font-semibold text-slate-800 dark:text-[#E8EDF5] num-tabular">
-                              TP ₹{rep.target_price.toLocaleString("en-IN")}
-                              {upsidePct !== null ? (
-                                <span
-                                  className={`ml-1.5 ${
-                                    upsidePct >= 0
-                                      ? "text-emerald-600 dark:text-[#20C997]"
-                                      : "text-red-600 dark:text-[#F06575]"
-                                  }`}
-                                >
-                                  ({formatSignedPct(upsidePct)})
-                                </span>
-                              ) : null}
-                            </span>
-                          ) : null}
-                        </div>
-                        <span className="text-[11px] text-slate-500 dark:text-[#A0AEC0] num-tabular">
-                          {rep.broker} · {rep.report_date}
-                        </span>
-                      </div>
-
-                      <h3 className="text-sm font-semibold text-slate-900 dark:text-[#E8EDF5]">
-                        {rep.title}
-                      </h3>
-                      <p className="font-normal leading-relaxed text-slate-600 dark:text-[#A0AEC0]">
-                        {rep.summary}
-                      </p>
-
-                      {rep.key_points.length > 0 ? (
-                        <ul className="space-y-1 text-slate-700 dark:text-[#E8EDF5]">
-                          {rep.key_points.map((pt) => (
-                            <li key={pt}>• {pt}</li>
-                          ))}
-                        </ul>
-                      ) : null}
-
-                      {(rep.catalysts.length > 0 || rep.risks.length > 0) ? (
-                        <div className="grid gap-2 pt-1 sm:grid-cols-2">
-                          {rep.catalysts.length > 0 ? (
-                            <div className="rounded-lg border border-emerald-500/20 bg-emerald-500/5 px-3 py-2 text-[11px] text-slate-700 dark:border-[#176B50]/60 dark:bg-[#10251F]/60 dark:text-[#E8EDF5]">
-                              <div className="font-semibold text-emerald-700 dark:text-[#20C997]">Catalysts</div>
-                              <ul className="mt-1 space-y-0.5">
-                                {rep.catalysts.map((c) => (
-                                  <li key={c}>• {c}</li>
-                                ))}
-                              </ul>
-                            </div>
-                          ) : null}
-                          {rep.risks.length > 0 ? (
-                            <div className="rounded-lg border border-rose-500/20 bg-rose-500/5 px-3 py-2 text-[11px] text-slate-700 dark:border-[#713047]/60 dark:bg-[#29151E]/60 dark:text-[#E8EDF5]">
-                              <div className="font-semibold text-rose-700 dark:text-[#F06575]">Risks</div>
-                              <ul className="mt-1 space-y-0.5">
-                                {rep.risks.map((rk) => (
-                                  <li key={rk}>• {rk}</li>
-                                ))}
-                              </ul>
-                            </div>
-                          ) : null}
-                        </div>
-                      ) : null}
-                    </article>
+                    <StockReportCard
+                      key={rep.id}
+                      report={rep}
+                      ltp={ltp}
+                      channel={reports?.channel ?? "EquityResearchReportsbyMWIZ"}
+                    />
                   );
                 })}
               </div>

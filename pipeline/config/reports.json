@@ -1,10 +1,12 @@
 {
   "channel": "EquityResearchReportsbyMWIZ",
-  "max_messages_per_run": 120,
-  "max_pdf_pages": 8,
-  "max_text_chars": 12000,
-  "max_stock_reports": 60,
-  "max_macro_reports": 40,
+  "lookback_days": 90,
+  "max_messages_per_run": 500,
+  "max_backfill_messages": 10000,
+  "max_pdf_pages": 12,
+  "max_text_chars": 20000,
+  "max_stock_reports": 250,
+  "max_macro_reports": 100,
   "macro_keywords": [
     "macro",
     "economy",

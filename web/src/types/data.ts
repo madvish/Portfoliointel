@@ -281,7 +281,10 @@ export interface StockResearchReport {
   rating: string;
   target_price: number | null;
   cmp_in_report?: number | null;
+  valuation_basis?: string;
   summary: string;
+  detailed_summary?: string;
+  financial_highlights?: string[];
   key_points: string[];
   catalysts: string[];
   risks: string[];
@@ -300,6 +303,7 @@ export interface MacroResearchReport {
   scope: string;
   sectors: string[];
   summary: string;
+  detailed_summary?: string;
   key_takeaways: string[];
   market_implication: string;
   ai_synthesized: boolean;
@@ -316,6 +320,7 @@ export interface ReportsPayload extends DataEnvelope {
     matched_macro_sector: number;
     discarded: number;
     unreadable_pdfs?: number;
+    lookback_days?: number;
   };
   stock_reports: StockResearchReport[];
   macro_reports: MacroResearchReport[];

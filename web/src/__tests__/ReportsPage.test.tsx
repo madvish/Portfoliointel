@@ -39,7 +39,10 @@ describe("ReportsPage", () => {
                 rating: "BUY",
                 target_price: 500,
                 cmp_in_report: 400,
+                valuation_basis: "28x FY28E EPS",
                 summary: "Strong defence electronics order inflow supports margin expansion.",
+                detailed_summary: "Q2FY27 defence revenue rose 22% YoY with EBITDA margin expanding 140bps.\nManagement reiterated 15-17% revenue guidance.",
+                financial_highlights: ["Q2FY27 Revenue +22% YoY", "EBITDA margin 25.1%"],
                 key_points: ["Orderbook visibility > 3 years"],
                 catalysts: ["QRSAM award"],
                 risks: ["Execution delay"],
@@ -139,6 +142,15 @@ describe("ReportsPage", () => {
     expect(screen.getByText(/TP ₹500/i)).toBeTruthy();
     expect(screen.getByText(/\(\+25\.00%\)/i)).toBeTruthy();
     expect(screen.getByText(/SBIN Steady Credit Growth/i)).toBeTruthy();
+
+    // Expand detailed summary
+    expect(screen.queryByText(/Management reiterated 15-17% revenue guidance/i)).toBeNull();
+    const detailButtons = screen.getAllByRole("button", { name: /View Detailed Summary/i });
+    const belDetailBtn = detailButtons[1];
+    expect(belDetailBtn).toBeDefined();
+    if (belDetailBtn) fireEvent.click(belDetailBtn);
+    expect(screen.getByText(/Management reiterated 15-17% revenue guidance/i)).toBeTruthy();
+    expect(screen.getByText(/Q2FY27 Revenue \+22% YoY/i)).toBeTruthy();
 
     fireEvent.click(screen.getByLabelText(/My Holdings Only/i));
     expect(screen.getByText(/BEL Q2 Defence Orderbook Acceleration/i)).toBeTruthy();

@@ -6,6 +6,7 @@ import json
 import os
 import re
 import tempfile
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -79,7 +80,10 @@ STOCK_REPORT_SCHEMA: dict[str, Any] = {
         "rating": {"type": "string"},
         "target_price": {"type": ["number", "null"]},
         "cmp_in_report": {"type": ["number", "null"]},
+        "valuation_basis": {"type": "string"},
         "summary": {"type": "string"},
+        "detailed_summary": {"type": "string"},
+        "financial_highlights": {"type": "array", "items": {"type": "string"}},
         "key_points": {"type": "array", "items": {"type": "string"}},
         "catalysts": {"type": "array", "items": {"type": "string"}},
         "risks": {"type": "array", "items": {"type": "string"}},
@@ -96,6 +100,7 @@ MACRO_REPORT_SCHEMA: dict[str, Any] = {
         "scope": {"type": "string"},
         "sectors": {"type": "array", "items": {"type": "string"}},
         "summary": {"type": "string"},
+        "detailed_summary": {"type": "string"},
         "key_takeaways": {"type": "array", "items": {"type": "string"}},
         "market_implication": {"type": "string"},
     },
@@ -108,11 +113,13 @@ def load_reports_config(config_path: Path | None = None) -> dict[str, Any]:
         path,
         {
             "channel": DEFAULT_CHANNEL,
-            "max_messages_per_run": 120,
-            "max_pdf_pages": 8,
-            "max_text_chars": 12000,
-            "max_stock_reports": 60,
-            "max_macro_reports": 40,
+            "lookback_days": 90,
+            "max_messages_per_run": 500,
+            "max_backfill_messages": 10000,
+            "max_pdf_pages": 12,
+            "max_text_chars": 20000,
+            "max_stock_reports": 250,
+            "max_macro_reports": 100,
             "macro_keywords": ["macro", "economy", "strategy", "rbi", "inflation", "gdp", "fii", "flows"],
             "sector_keywords": ["defence", "industrials", "banking", "pharma", "chemicals", "energy", "auto", "it services"],
         },
@@ -307,7 +314,10 @@ def synthesize_stock_report(
         "You are an institutional Indian equity research assistant. Extract ONLY factual details explicitly present "
         "in the provided sell-side PDF excerpt. NEVER invent or extrapolate target prices, ratings, or EPS numbers. "
         "If rating or target_price is not explicitly stated, set rating='Not Rated' and target_price=null. "
-        "Return strict JSON matching the requested schema."
+        "Include: (1) a concise 2-sentence 'summary', (2) a thorough multi-paragraph 'detailed_summary' covering "
+        "quarterly results (e.g., Q2FY27 revenue/EBITDA/PAT/margins), segment performance, management guidance, "
+        "valuation methodology, and thesis nuances, (3) 'valuation_basis' (e.g., '24x FY28E EPS' or ''), and "
+        "(4) factual 'financial_highlights' bullets. Return strict JSON matching the requested schema."
     )
     user_prompt = json.dumps(
         {
@@ -331,6 +341,9 @@ def synthesize_stock_report(
         if isinstance(cmp_val, (int, float)) and not _number_in_source(float(cmp_val), pdf_text):
             cmp_val = None
 
+        short_summary = str(d.get("summary") or _fallback_excerpt(pdf_text)).strip()
+        detailed_summary = str(d.get("detailed_summary") or short_summary or _fallback_excerpt(pdf_text, 1600)).strip()
+
         return {
             "id": f"tg-{message_id}",
             "message_id": message_id,
@@ -343,10 +356,13 @@ def synthesize_stock_report(
             "rating": str(d.get("rating") or "Not Rated").strip() or "Not Rated",
             "target_price": round(float(tp), 2) if isinstance(tp, (int, float)) else None,
             "cmp_in_report": round(float(cmp_val), 2) if isinstance(cmp_val, (int, float)) else None,
-            "summary": str(d.get("summary") or _fallback_excerpt(pdf_text)).strip(),
-            "key_points": [str(x).strip() for x in d.get("key_points", [])[:4] if str(x).strip()],
-            "catalysts": [str(x).strip() for x in d.get("catalysts", [])[:3] if str(x).strip()],
-            "risks": [str(x).strip() for x in d.get("risks", [])[:3] if str(x).strip()],
+            "valuation_basis": str(d.get("valuation_basis") or "").strip(),
+            "summary": short_summary,
+            "detailed_summary": detailed_summary,
+            "financial_highlights": [str(x).strip() for x in d.get("financial_highlights", [])[:6] if str(x).strip()],
+            "key_points": [str(x).strip() for x in d.get("key_points", [])[:6] if str(x).strip()],
+            "catalysts": [str(x).strip() for x in d.get("catalysts", [])[:4] if str(x).strip()],
+            "risks": [str(x).strip() for x in d.get("risks", [])[:4] if str(x).strip()],
             "ai_synthesized": True,
             "model": llm_res.get("model"),
         }
@@ -363,7 +379,10 @@ def synthesize_stock_report(
         "rating": "Not Rated",
         "target_price": None,
         "cmp_in_report": None,
+        "valuation_basis": "",
         "summary": _fallback_excerpt(pdf_text) or "Extracted text unavailable (LLM skipped/unconfigured).",
+        "detailed_summary": _fallback_excerpt(pdf_text, 1600) or "Extracted text unavailable (LLM skipped/unconfigured).",
+        "financial_highlights": [],
         "key_points": [],
         "catalysts": [],
         "risks": [],
@@ -389,7 +408,8 @@ def synthesize_macro_report(
     sys_prompt = (
         "You are an institutional Indian macro and sector strategist. Summarize ONLY factual takeaways from "
         "the supplied sell-side macro/sector report excerpt. NEVER invent numbers or forecasts not in the text. "
-        "Return strict JSON matching the requested schema."
+        "Include both a concise 2-sentence 'summary' and a multi-paragraph 'detailed_summary' covering key macro/policy "
+        "indicators, sector impacts, and market positioning nuances. Return strict JSON matching the requested schema."
     )
     user_prompt = json.dumps(
         {
@@ -405,6 +425,8 @@ def synthesize_macro_report(
     llm_res = complete_json(sys_prompt, user_prompt, MACRO_REPORT_SCHEMA, config_path=config_path)
     if llm_res and isinstance(llm_res.get("data"), dict):
         d = llm_res["data"]
+        short_summary = str(d.get("summary") or _fallback_excerpt(pdf_text)).strip()
+        detailed_summary = str(d.get("detailed_summary") or short_summary or _fallback_excerpt(pdf_text, 1600)).strip()
         return {
             "id": f"tg-{message_id}",
             "message_id": message_id,
@@ -415,8 +437,9 @@ def synthesize_macro_report(
             "title": str(d.get("title") or clean_title).strip() or clean_title,
             "scope": str(d.get("scope") or default_scope).strip() or default_scope,
             "sectors": [str(s).strip() for s in d.get("sectors", [])[:5] if str(s).strip()],
-            "summary": str(d.get("summary") or _fallback_excerpt(pdf_text)).strip(),
-            "key_takeaways": [str(x).strip() for x in d.get("key_takeaways", [])[:4] if str(x).strip()],
+            "summary": short_summary,
+            "detailed_summary": detailed_summary,
+            "key_takeaways": [str(x).strip() for x in d.get("key_takeaways", [])[:6] if str(x).strip()],
             "market_implication": str(d.get("market_implication") or "").strip(),
             "ai_synthesized": True,
             "model": llm_res.get("model"),
@@ -433,6 +456,7 @@ def synthesize_macro_report(
         "scope": default_scope,
         "sectors": [],
         "summary": _fallback_excerpt(pdf_text) or "Extracted text unavailable (LLM skipped/unconfigured).",
+        "detailed_summary": _fallback_excerpt(pdf_text, 1600) or "Extracted text unavailable (LLM skipped/unconfigured).",
         "key_takeaways": [],
         "market_implication": "",
         "ai_synthesized": False,
@@ -454,6 +478,41 @@ def _extract_attachment_filename(message: Any) -> str | None:
     return None
 
 
+def _msg_dt_ist(raw_dt: Any) -> datetime:
+    if raw_dt is None:
+        return datetime.now(IST)
+    if getattr(raw_dt, "tzinfo", None) is None:
+        return raw_dt.replace(tzinfo=IST)
+    return raw_dt.astimezone(IST)
+
+
+async def _collect_channel_messages(
+    client: Any,
+    entity: Any,
+    *,
+    min_id: int,
+    max_msgs: int,
+    max_backfill_msgs: int,
+    lookback_days: int,
+    backfill: bool,
+) -> list[Any]:
+    cutoff_dt = datetime.now(IST) - timedelta(days=max(1, lookback_days))
+    if min_id <= 0 or backfill:
+        collected: list[Any] = []
+        async for msg in client.iter_messages(entity, limit=max_backfill_msgs):
+            raw_dt = getattr(msg, "date", None)
+            if raw_dt is not None and _msg_dt_ist(raw_dt) < cutoff_dt:
+                break
+            collected.append(msg)
+        return collected
+
+    messages = await client.get_messages(entity, limit=max_msgs, min_id=min_id)
+    return [
+        m for m in messages
+        if getattr(m, "date", None) is None or _msg_dt_ist(getattr(m, "date", None)) >= cutoff_dt
+    ]
+
+
 async def _scan_channel_async(
     *,
     api_id: int,
@@ -463,16 +522,21 @@ async def _scan_channel_async(
     min_id: int,
     cfg: dict[str, Any],
     watchlist_matchers: dict[str, list[str]],
+    lookback_days: int = 90,
+    backfill: bool = False,
+    existing_complete_ids: set[str] | None = None,
     llm_config_path: Path | None = None,
 ) -> dict[str, Any]:
     from telethon import TelegramClient
     from telethon.sessions import StringSession
 
-    max_msgs = int(cfg.get("max_messages_per_run", 120))
-    max_pages = int(cfg.get("max_pdf_pages", 8))
-    max_chars = int(cfg.get("max_text_chars", 12000))
+    max_msgs = int(cfg.get("max_messages_per_run", 500))
+    max_backfill_msgs = int(cfg.get("max_backfill_messages", 10000))
+    max_pages = int(cfg.get("max_pdf_pages", 12))
+    max_chars = int(cfg.get("max_text_chars", 20000))
     macro_kw = list(cfg.get("macro_keywords", []))
     sector_kw = list(cfg.get("sector_keywords", []))
+    skip_ids = existing_complete_ids or set()
 
     new_stock_reports: list[dict[str, Any]] = []
     new_macro_reports: list[dict[str, Any]] = []
@@ -485,7 +549,15 @@ async def _scan_channel_async(
 
     async with TelegramClient(StringSession(session_str), api_id, api_hash) as client:
         entity = await client.get_entity(channel)
-        messages = await client.get_messages(entity, limit=max_msgs, min_id=min_id)
+        messages = await _collect_channel_messages(
+            client,
+            entity,
+            min_id=min_id,
+            max_msgs=max_msgs,
+            max_backfill_msgs=max_backfill_msgs,
+            lookback_days=lookback_days,
+            backfill=backfill,
+        )
 
         with tempfile.TemporaryDirectory(prefix="tg_reports_") as tmp_dir_str:
             tmp_dir = Path(tmp_dir_str)
@@ -494,6 +566,9 @@ async def _scan_channel_async(
                 if msg_id > highest_id:
                     highest_id = msg_id
                 scanned += 1
+
+                if f"tg-{msg_id}" in skip_ids:
+                    continue
 
                 filename = _extract_attachment_filename(msg)
                 if not filename:
@@ -507,10 +582,7 @@ async def _scan_channel_async(
                     continue
 
                 raw_dt = getattr(msg, "date", None)
-                if raw_dt is not None:
-                    pub_iso = raw_dt.astimezone(IST).replace(microsecond=0).isoformat()
-                else:
-                    pub_iso = now_ist_iso()
+                pub_iso = _msg_dt_ist(raw_dt).replace(microsecond=0).isoformat() if raw_dt is not None else now_ist_iso()
 
                 safe_name = re.sub(r"[^A-Za-z0-9._-]+", "_", Path(filename).name)
                 dest_path = tmp_dir / f"{msg_id}_{safe_name}"
@@ -586,11 +658,14 @@ def run_fetch_reports(
     *,
     config_dir: Path = CONFIG_DIR,
     data_dir: Path = DATA_DIR,
+    lookback_days: int | None = None,
+    backfill: bool = False,
 ) -> dict[str, Any]:
     """Scan configured public Telegram channel for sell-side PDFs matching watchlist or macro/sector."""
     as_of = now_ist_iso()
     reports_path = data_dir / "reports.json"
     cfg = load_reports_config(config_dir / "reports.json")
+    effective_lookback = int(lookback_days if lookback_days is not None else cfg.get("lookback_days", 90))
     channel = normalize_channel_handle(os.environ.get("TELEGRAM_CHANNEL") or cfg.get("channel"))
 
     existing = load_json_safe(
@@ -601,7 +676,13 @@ def run_fetch_reports(
             "as_of": as_of,
             "freshness": "stale",
             "last_message_id": 0,
-            "stats": {"scanned": 0, "matched_stock": 0, "matched_macro_sector": 0, "discarded": 0},
+            "stats": {
+                "scanned": 0,
+                "matched_stock": 0,
+                "matched_macro_sector": 0,
+                "discarded": 0,
+                "lookback_days": effective_lookback,
+            },
             "stock_reports": [],
             "macro_reports": [],
         },
@@ -630,6 +711,14 @@ def run_fetch_reports(
     watchlist_matchers = load_watchlist_matchers(config_dir / "watchlist.json", config_dir / "aliases.json")
     min_id = int(existing.get("last_message_id", 0) or 0)
     llm_cfg = config_dir / "llm.json"
+    existing_complete_ids = {
+        str(item.get("id"))
+        for item in list(existing.get("stock_reports", [])) + list(existing.get("macro_reports", []))
+        if isinstance(item, dict)
+        and item.get("id")
+        and item.get("ai_synthesized")
+        and item.get("detailed_summary")
+    }
 
     try:
         scan = asyncio.run(
@@ -641,6 +730,9 @@ def run_fetch_reports(
                 min_id=min_id,
                 cfg=cfg,
                 watchlist_matchers=watchlist_matchers,
+                lookback_days=effective_lookback,
+                backfill=backfill,
+                existing_complete_ids=existing_complete_ids,
                 llm_config_path=llm_cfg if llm_cfg.exists() else None,
             )
         )
@@ -661,12 +753,12 @@ def run_fetch_reports(
     merged_stock = _merge_reports(
         list(existing.get("stock_reports", [])),
         scan["stock_reports"],
-        int(cfg.get("max_stock_reports", 60)),
+        int(cfg.get("max_stock_reports", 250)),
     )
     merged_macro = _merge_reports(
         list(existing.get("macro_reports", [])),
         scan["macro_reports"],
-        int(cfg.get("max_macro_reports", 40)),
+        int(cfg.get("max_macro_reports", 100)),
     )
     stats = {
         "scanned": scan["scanned"],
@@ -674,6 +766,7 @@ def run_fetch_reports(
         "matched_macro_sector": scan["matched_macro_sector"],
         "discarded": scan["discarded"],
         "unreadable_pdfs": scan["unreadable_pdfs"],
+        "lookback_days": effective_lookback,
     }
     payload = {
         "source": "telegram-sellside",
@@ -681,7 +774,7 @@ def run_fetch_reports(
         "as_of": as_of,
         "freshness": "fresh",
         "reason": None,
-        "last_message_id": scan["highest_id"],
+        "last_message_id": max(min_id, int(scan["highest_id"])),
         "stats": stats,
         "stock_reports": merged_stock,
         "macro_reports": merged_macro,
@@ -703,9 +796,16 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Fetch & synthesize sell-side PDF reports from Telegram.")
     parser.add_argument("--config-dir", type=Path, default=CONFIG_DIR)
     parser.add_argument("--data-dir", type=Path, default=DATA_DIR)
+    parser.add_argument("--lookback-days", type=int, default=None, help="Scan up to N days back (default from config)")
+    parser.add_argument("--backfill", action="store_true", help="Re-scan lookback window skipping already enriched IDs")
     args = parser.parse_args()
 
-    res = run_fetch_reports(config_dir=args.config_dir, data_dir=args.data_dir)
+    res = run_fetch_reports(
+        config_dir=args.config_dir,
+        data_dir=args.data_dir,
+        lookback_days=args.lookback_days,
+        backfill=args.backfill,
+    )
     print(
         f"reports: stock={len(res.get('stock_reports', []))} macro={len(res.get('macro_reports', []))} "
         f"freshness={res.get('freshness')}"
