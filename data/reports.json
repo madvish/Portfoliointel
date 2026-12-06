@@ -2,8 +2,8 @@
   "source": "telegram-sellside",
   "channel": "EquityResearchReportsbyMWIZ",
   "as_of": "2026-12-06T15:59:17+05:30",
-  "freshness": "fresh",
-  "reason": null,
+  "freshness": "stale",
+  "reason": "Telegram scan failed (DependencyError)",
   "last_message_id": 24902,
   "stats": {
     "scanned": 120,
