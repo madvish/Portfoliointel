@@ -122,6 +122,31 @@ def test_collect_channel_messages_respects_90d_cutoff() -> None:
     assert [m.id for m in collected] == [300, 299, 298]
 
 
+def test_extract_pdf_text_handles_aes_encrypted_pdf(tmp_path: Path) -> None:
+    from pypdf import PdfWriter
+
+    writer = PdfWriter()
+    writer.add_blank_page(width=200, height=200)
+    writer.encrypt(user_password="", owner_password="broker-owner-lock", algorithm="AES-256")
+    pdf_path = tmp_path / "encrypted_broker.pdf"
+    with pdf_path.open("wb") as fh:
+        writer.write(fh)
+
+    # Should decrypt cleanly without raising DependencyError even with blank page
+    out = fetch_reports.extract_pdf_text(pdf_path)
+    assert out == ""
+
+    pw_writer = PdfWriter()
+    pw_writer.add_blank_page(width=200, height=200)
+    pw_writer.encrypt(user_password="secret", owner_password="owner", algorithm="AES-256")
+    pw_path = tmp_path / "locked_user_pw.pdf"
+    with pw_path.open("wb") as fh:
+        pw_writer.write(fh)
+
+    # Password-locked PDF fails soft to empty string
+    assert fetch_reports.extract_pdf_text(pw_path) == ""
+
+
 def test_run_fetch_reports_fail_soft_and_mocked_scan(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

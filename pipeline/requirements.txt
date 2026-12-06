@@ -7,6 +7,7 @@ feedparser>=6.0.11
 jsonschema>=4.20.0
 telethon>=1.36.0
 pypdf>=4.0.0
+cryptography>=42.0.0
 # Optional for Phase 3b FinBERT scoring (ENABLE_FINBERT=true):
 # transformers>=4.45.0
 # torch>=2.4.0

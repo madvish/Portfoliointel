@@ -258,9 +258,15 @@ def classify_report_filename(
     return {"category": "discard", "tickers": [], "matched_terms": []}
 
 
-def extract_pdf_text(pdf_path: Path, max_pages: int = 8, max_chars: int = 12000) -> str:
-    """Extract clean readable text from the executive summary pages of a PDF."""
+def extract_pdf_text(pdf_path: Path, max_pages: int = 10, max_chars: int = 12000) -> str:
+    """Extract clean readable text from the executive summary pages of a PDF (supports AES decryption)."""
     reader = PdfReader(str(pdf_path))
+    if getattr(reader, "is_encrypted", False):
+        try:
+            if reader.decrypt("") == 0:
+                return ""
+        except Exception:  # noqa: BLE001
+            return ""
     chunks: list[str] = []
     total_chars = 0
     for page in reader.pages[:max_pages]:
@@ -538,6 +544,9 @@ async def _scan_channel_async(
     sector_kw = list(cfg.get("sector_keywords", []))
     skip_ids = existing_complete_ids or set()
 
+    max_stock = int(cfg.get("max_stock_reports", 250))
+    max_macro = int(cfg.get("max_macro_reports", 100))
+
     new_stock_reports: list[dict[str, Any]] = []
     new_macro_reports: list[dict[str, Any]] = []
     scanned = 0
@@ -561,7 +570,8 @@ async def _scan_channel_async(
 
         with tempfile.TemporaryDirectory(prefix="tg_reports_") as tmp_dir_str:
             tmp_dir = Path(tmp_dir_str)
-            for msg in sorted(messages, key=lambda m: getattr(m, "id", 0)):
+            # Process newest-first so latest Q2FY27 & recent reports fill retention caps first
+            for msg in sorted(messages, key=lambda m: getattr(m, "id", 0), reverse=True):
                 msg_id = int(getattr(msg, "id", 0))
                 if msg_id > highest_id:
                     highest_id = msg_id
@@ -581,6 +591,11 @@ async def _scan_channel_async(
                     discarded += 1
                     continue
 
+                if category == "stock" and len(new_stock_reports) >= max_stock:
+                    continue
+                if category != "stock" and len(new_macro_reports) >= max_macro:
+                    continue
+
                 raw_dt = getattr(msg, "date", None)
                 pub_iso = _msg_dt_ist(raw_dt).replace(microsecond=0).isoformat() if raw_dt is not None else now_ist_iso()
 
@@ -592,6 +607,10 @@ async def _scan_channel_async(
                         unreadable_pdfs += 1
                         continue
                     pdf_text = extract_pdf_text(Path(downloaded), max_pages=max_pages, max_chars=max_chars)
+                except Exception as pdf_exc:  # noqa: BLE001
+                    print(f"[fetch_reports] skipping unreadable PDF {filename} (msg={msg_id}): {pdf_exc.__class__.__name__}")
+                    unreadable_pdfs += 1
+                    continue
                 finally:
                     if dest_path.exists():
                         dest_path.unlink(missing_ok=True)
@@ -737,6 +756,7 @@ def run_fetch_reports(
             )
         )
     except Exception as exc:  # noqa: BLE001
+        print(f"[fetch_reports] scan exception: {exc.__class__.__name__}: {exc}")
         reason = f"Telegram scan failed ({exc.__class__.__name__})"
         payload = {
             **existing,

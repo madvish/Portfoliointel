@@ -114,10 +114,16 @@ export function ReportsPage({ holdings }: ReportsPageProps) {
           {reports?.reason ? (
             <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-xs text-amber-800 dark:text-amber-300">
               <div className="font-semibold">Telegram PDF Scanner Notice: {reports.reason}</div>
-              <p className="mt-1 font-normal">
-                Run <code>python scripts/telegram_session.py</code> locally to create <code>TELEGRAM_SESSION</code>, add{" "}
-                <code>TELEGRAM_API_ID</code>, <code>TELEGRAM_API_HASH</code>, and <code>TELEGRAM_SESSION</code> to GitHub Actions Secrets, then trigger <strong>Actions → Telegram Research Reports</strong>.
-              </p>
+              {reports.reason.toLowerCase().includes("missing") ? (
+                <p className="mt-1 font-normal">
+                  Run <code>python scripts/telegram_session.py</code> locally to create <code>TELEGRAM_SESSION</code>, add{" "}
+                  <code>TELEGRAM_API_ID</code>, <code>TELEGRAM_API_HASH</code>, and <code>TELEGRAM_SESSION</code> to GitHub Actions Secrets, then trigger <strong>Actions → Telegram Research Reports</strong>.
+                </p>
+              ) : (
+                <p className="mt-1 font-normal">
+                  Showing last good snapshot (if any). Check the workflow log under <strong>Actions → Telegram Research Reports</strong> and re-run to retry.
+                </p>
+              )}
             </div>
           ) : null}
 
