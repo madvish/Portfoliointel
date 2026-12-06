@@ -5,6 +5,7 @@ import json
 import os
 import re
 import tempfile
+import time
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -104,7 +105,8 @@ def clean_caption_text(raw_text: str, max_chars: int = 18000) -> str:
         if ln.isdigit():
             continue
         ln = re.sub(r"<[^>]+>", " ", ln)
-        ln = re.sub(r"\[(?:Music|Applause|Laughter|Inaudible)[^\]]*\]", " ", ln, flags=re.I)
+        ln = re.sub(r"\[[^\]]+\]", " ", ln)
+        ln = ln.replace(">>", " ")
         ln = re.sub(r"\s+", " ", ln).strip()
         if not ln:
             continue
@@ -172,6 +174,20 @@ def fetch_video_transcript(video_id: str, max_chars: int = 18000) -> dict[str, A
     return {"transcript": "", "language": None, "error": last_err or "Transcript unavailable"}
 
 
+def _extract_date_from_title(title: str) -> str | None:
+    m = re.search(
+        r"\b(\d{1,2})\s+(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(202\d)\b",
+        title,
+        flags=re.I,
+    )
+    if m:
+        day, mon, yr = int(m.group(1)), m.group(2)[:3].lower(), int(m.group(3))
+        months = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6, "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12}
+        if mon in months and 1 <= day <= 31:
+            return f"{yr:04d}-{months[mon]:02d}-{day:02d}"
+    return None
+
+
 def list_channel_live_streams(channel_input: str, max_streams: int = 15) -> list[dict[str, Any]]:
     """Fetch metadata for the channel's Live Streams tab using yt-dlp."""
     import yt_dlp
@@ -198,16 +214,20 @@ def list_channel_live_streams(channel_input: str, max_streams: int = 15) -> list
         vid = parse_youtube_video_id(str(entry.get("id") or entry.get("url") or ""))
         if not vid:
             continue
+        title_str = str(entry.get("title") or f"Live Stream {vid}").strip()
         upload_date = str(entry.get("upload_date") or "").strip()
         if re.fullmatch(r"\d{8}", upload_date):
             pub_date = f"{upload_date[:4]}-{upload_date[4:6]}-{upload_date[6:8]}"
             pub_iso = f"{pub_date}T09:00:00+05:30"
+        elif isinstance(entry.get("timestamp"), (int, float)) and float(entry.get("timestamp", 0)) > 0:
+            dt = datetime.fromtimestamp(float(entry["timestamp"]), tz=IST)
+            pub_date = dt.strftime("%Y-%m-%d")
+            pub_iso = dt.replace(microsecond=0).isoformat()
         else:
-            ts = entry.get("timestamp")
-            if isinstance(ts, (int, float)) and ts > 0:
-                dt = datetime.fromtimestamp(ts, tz=IST)
-                pub_date = dt.strftime("%Y-%m-%d")
-                pub_iso = dt.replace(microsecond=0).isoformat()
+            title_date = _extract_date_from_title(title_str)
+            if title_date:
+                pub_date = title_date
+                pub_iso = f"{title_date}T19:00:00+05:30"
             else:
                 pub_iso = now_ist_iso()
                 pub_date = pub_iso[:10]
@@ -216,7 +236,7 @@ def list_channel_live_streams(channel_input: str, max_streams: int = 15) -> list
             {
                 "video_id": vid,
                 "url": f"https://www.youtube.com/watch?v={vid}",
-                "title": str(entry.get("title") or f"Live Stream {vid}").strip(),
+                "title": title_str,
                 "channel": channel_title,
                 "published_date": pub_date,
                 "published_at": pub_iso,
@@ -266,6 +286,52 @@ def fetch_single_video_meta(video_id: str) -> dict[str, Any]:
             "live_status": "vod",
             "source_type": "manual_url",
         }
+
+
+def _select_spoken_market_pointers(transcript: str) -> tuple[list[str], list[str], str]:
+    banter = (
+        "watching from", "hello and welcome", "subscribe", "almost done", "usual suspects",
+        "going bankrupt", "wait for a couple", "good evening", "everybody is coming",
+        "like share", "hit the bell", "says ", "one life design", "isn't it",
+    )
+    market_terms = (
+        "nifty", "bank nifty", "sensex", "support", "resistance", "level", "target",
+        "stop", "call", "put", "oi", "open interest", "fii", "dii", "vix", "expiry",
+        "breakout", "rejection", "pattern", "divergence", "bullish", "bearish", "trend",
+        "future", "rsi", "margin", "guidance", "ebitda", "revenue", "rbi", "yield",
+        "crude", "sector", "buy", "sell", "short", "long", "upside", "downside",
+    )
+    cleaned = re.sub(r"\[[^\]]+\]", " ", transcript).replace(">>", " ")
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+
+    scored: list[tuple[int, int, str]] = []
+    seen: set[str] = set()
+    for idx, raw_sent in enumerate(re.split(r"(?<=[.!?])\s+", cleaned)):
+        s = raw_sent.strip(" -–:;|")
+        if len(s) < 42 or len(s) > 250 or s.endswith("?"):
+            continue
+        low = s.lower()
+        if any(b in low for b in banter):
+            continue
+        score = sum(2 for t in market_terms if t in low)
+        if re.search(r"\b\d{2,5}(?:\.\d+)?%?\b", s):
+            score += 2
+        if score < 2:
+            continue
+        norm = re.sub(r"[^a-z0-9]+", "", low)[:50]
+        if norm in seen:
+            continue
+        seen.add(norm)
+        scored.append((score, idx, s))
+
+    scored.sort(key=lambda x: (-x[0], x[1]))
+    top = [item[2] for item in scored[:6]]
+    if not top:
+        pts = extract_action_pointers(cleaned)
+        top = pts.get("key_points", [])[:5]
+    summary_pts = top[:4]
+    implication = top[0] if top else ""
+    return top, summary_pts, implication
 
 
 def tag_watchlist_tickers(
@@ -346,19 +412,11 @@ def synthesize_video_analysis(
             "model": llm_res.get("model"),
         }
 
-    # Deterministic bulleted fallback if no pipeline LLM key is set
+    # Deterministic spoken-transcript market action extractor (no LLM required)
     if transcript:
-        pts = extract_action_pointers(transcript)
-        combined = []
-        for lst in (pts.get("financial_highlights", []), pts.get("catalysts", []), pts.get("risks", []), pts.get("key_points", [])):
-            for item in lst:
-                if item not in combined:
-                    combined.append(item)
-        action_pts = combined[:7] or pts.get("key_points", [])[:5]
-        summary_pts = pts.get("key_points", [])[:4] or action_pts[:4]
-        implication = pts["catalysts"][0] if pts.get("catalysts") else (pts["risks"][0] if pts.get("risks") else "")
+        action_pts, summary_pts, implication = _select_spoken_market_pointers(transcript)
     else:
-        action_pts = ["Transcript captions unavailable for this stream; open Video Intel and paste transcript or use Gemini URL mode."]
+        action_pts = ["Captions unavailable/rate-limited on server; click 'Analyze with AI Key' (Google Gemini in Settings) to summarize this YouTube URL directly in-browser."]
         summary_pts = []
         implication = ""
 
@@ -461,12 +519,14 @@ def run_fetch_videos(
             targets.extend(list_channel_live_streams(channel, max_streams=max_streams))
 
         incoming: list[dict[str, Any]] = []
-        for meta in targets:
+        for idx, meta in enumerate(targets):
             item_id = f"yt-{meta['video_id']}"
             prev = existing_by_id.get(item_id)
             if prev and prev.get("transcript") and (prev.get("ai_synthesized") or not os.environ.get("GROQ_API_KEY")):
                 incoming.append(prev)
                 continue
+            if idx > 0:
+                time.sleep(1.5)
             cap_res = fetch_video_transcript(meta["video_id"], max_chars=max_chars)
             transcript = cap_res.get("transcript", "")
             tickers = tag_watchlist_tickers(meta["title"], transcript, watchlist_matchers)

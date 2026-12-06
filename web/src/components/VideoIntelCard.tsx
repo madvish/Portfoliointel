@@ -62,7 +62,11 @@ export function VideoIntelCard({
               }
               className="rounded-md border border-emerald-500/40 bg-emerald-500/10 px-2 py-1 text-[11px] font-medium text-emerald-700 transition hover:bg-emerald-500/20 disabled:cursor-not-allowed disabled:opacity-50 dark:text-[#20C997]"
             >
-              {analyzing ? "Analyzing..." : "Analyze with AI Key"}
+              {analyzing
+                ? "Analyzing..."
+                : video.transcript?.trim()
+                  ? "Analyze with AI Key"
+                  : "Analyze URL with AI Key"}
             </button>
           ) : null}
           <button
