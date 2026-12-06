@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { AlertsPanel } from "../components/AlertsPanel";
-import { DailyBriefCard } from "../components/DailyBriefCard";
 import { KpiCards } from "../components/KpiCards";
 import { MacroStrip } from "../components/MacroStrip";
 import { SectorDonut } from "../components/SectorDonut";
@@ -10,7 +9,6 @@ import { buildAlerts } from "../lib/analytics/alerts";
 import { analyzePortfolio } from "../lib/analytics/portfolio";
 import { fetchDataFile, useAutoRefreshTick } from "../lib/dataClient";
 import { formatInr, formatIstTimestamp, formatSignedPct, isStale } from "../lib/format";
-import { useMorningBrief } from "../lib/useMorningBrief";
 import type {
   ForecastsPayload,
   MacroPayload,
@@ -42,7 +40,6 @@ export function DashboardPage({
   const [pricesError, setPricesError] = useState<string | null>(null);
   const [forecasts, setForecasts] = useState<ForecastsPayload | null>(null);
   const [news, setNews] = useState<NewsPayload | null>(null);
-  const morningBrief = useMorningBrief();
   const refreshTick = useAutoRefreshTick();
 
   useEffect(() => {
@@ -326,18 +323,7 @@ export function DashboardPage({
         )}
       </section>
 
-      <DailyBriefCard
-        brief={morningBrief.brief}
-        archiveDates={morningBrief.archiveDates}
-        selectedDate={morningBrief.selectedDate}
-        onSelectDate={morningBrief.selectDate}
-        loading={morningBrief.loading}
-        error={morningBrief.error}
-      />
-
-      <div className="no-print">
-        <AlertsPanel alerts={alerts} />
-      </div>
+      <AlertsPanel alerts={alerts} />
     </div>
   );
 }
