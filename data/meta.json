@@ -1,6 +1,6 @@
 {
   "source": "pipeline",
-  "as_of": "2026-12-06T17:09:39+05:30",
+  "as_of": "2026-12-06T18:18:37+05:30",
   "freshness": "fresh",
   "datasets": {
     "prices": {
@@ -36,10 +36,9 @@
     },
     "reports": {
       "source": "telegram-sellside",
-      "as_of": "2026-12-06T16:16:35+05:30",
-      "freshness": "stale",
-      "count": 11,
-      "reason": "Telegram scan failed (DependencyError)"
+      "as_of": "2026-12-06T17:54:05+05:30",
+      "freshness": "fresh",
+      "count": 179
     }
   }
 }
