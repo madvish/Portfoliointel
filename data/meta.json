@@ -1,6 +1,6 @@
 {
   "source": "pipeline",
-  "as_of": "2026-12-05T00:57:12+05:30",
+  "as_of": "2026-12-06T15:35:42+05:30",
   "freshness": "fresh",
   "datasets": {
     "prices": {
@@ -33,6 +33,13 @@
       "freshness": "fresh",
       "count": 11,
       "reason": null
+    },
+    "reports": {
+      "source": "telegram-sellside",
+      "as_of": "2026-12-06T15:35:42+05:30",
+      "freshness": "stale",
+      "count": 0,
+      "reason": "Telegram secrets missing (TELEGRAM_API_ID/TELEGRAM_API_HASH/TELEGRAM_SESSION)"
     }
   }
 }

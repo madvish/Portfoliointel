@@ -268,3 +268,55 @@ export interface FactorMapPayload extends DataEnvelope {
   sector_defaults: Record<string, Record<string, number>>;
   tickers: Record<string, Record<string, number>>;
 }
+
+export interface StockResearchReport {
+  id: string;
+  message_id: number;
+  filename: string;
+  tickers: string[];
+  broker: string;
+  report_date: string;
+  published_at: string;
+  title: string;
+  rating: string;
+  target_price: number | null;
+  cmp_in_report?: number | null;
+  summary: string;
+  key_points: string[];
+  catalysts: string[];
+  risks: string[];
+  ai_synthesized: boolean;
+  model?: string | null;
+}
+
+export interface MacroResearchReport {
+  id: string;
+  message_id: number;
+  filename: string;
+  broker: string;
+  report_date: string;
+  published_at: string;
+  title: string;
+  scope: string;
+  sectors: string[];
+  summary: string;
+  key_takeaways: string[];
+  market_implication: string;
+  ai_synthesized: boolean;
+  model?: string | null;
+}
+
+export interface ReportsPayload extends DataEnvelope {
+  channel: string;
+  last_message_id: number;
+  reason?: string;
+  stats: {
+    scanned: number;
+    matched_stock: number;
+    matched_macro_sector: number;
+    discarded: number;
+    unreadable_pdfs?: number;
+  };
+  stock_reports: StockResearchReport[];
+  macro_reports: MacroResearchReport[];
+}

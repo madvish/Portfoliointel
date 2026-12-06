@@ -22,6 +22,7 @@ import { MacroPage } from "./pages/MacroPage";
 import { MorningBriefPage } from "./pages/MorningBriefPage";
 import { NewsPage } from "./pages/NewsPage";
 import { PortfolioPage } from "./pages/PortfolioPage";
+import { ReportsPage } from "./pages/ReportsPage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { StockDetailPage } from "./pages/StockDetailPage";
 import type { MetaPayload } from "./types/data";
@@ -141,6 +142,7 @@ export function App() {
               element={<MacroPage holdings={holdings} factorOverrides={factorOverrides} />}
             />
             <Route path="/news" element={<NewsPage holdings={holdings} />} />
+            <Route path="/reports" element={<ReportsPage holdings={holdings} />} />
             <Route
               path="/consolidation"
               element={

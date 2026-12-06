@@ -20,6 +20,7 @@ type NavIconId =
   | "brief"
   | "portfolio"
   | "stock"
+  | "reports"
   | "macro"
   | "news"
   | "consolidation"
@@ -35,6 +36,7 @@ const NAV_ITEMS: Array<{
   { to: "/brief", label: "Morning Brief", icon: "brief" },
   { to: "/portfolio", label: "Portfolio", icon: "portfolio" },
   { to: "/stock/BEL", label: "Stock Research", icon: "stock" },
+  { to: "/reports", label: "Research PDFs", icon: "reports" },
   { to: "/macro", label: "Macro & Factors", icon: "macro" },
   { to: "/news", label: "News Intel", icon: "news" },
   { to: "/consolidation", label: "Consolidation Lab", icon: "consolidation" },
@@ -70,6 +72,15 @@ function NavIcon({ name, className = "h-4 w-4 shrink-0" }: { name: NavIconId; cl
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
           <path d="M3 3v18h18" />
           <path d="m19 9-5 5-4-4-3 3" />
+        </svg>
+      );
+    case "reports":
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <path d="M14 2v6h6" />
+          <circle cx="11.5" cy="14.5" r="2.5" />
+          <path d="M13.3 16.3 15 18" />
         </svg>
       );
     case "macro":

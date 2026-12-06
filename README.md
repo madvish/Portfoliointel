@@ -40,6 +40,8 @@ pipeline/
   fetch_news.py         # Google News + ET Markets + Moneycontrol RSS (14d, max 30/ticker, deduped)
   score_news.py         # Event classifier + rule sentiment + optional cached FinBERT (--finbert)
   fetch_forecasts.py    # 3-tier FY27E–FY29E engine (T1 manual CSV > T2 consensus > T3 sector mean-reversion)
+  fetch_reports.py      # Telegram sell-side PDF scanner (filename-filtered, pypdf + Groq synthesis)
+  config/reports.json   # Channel handle, scan caps, macro/sector filename keywords
   llm.py                # Provider-agnostic OpenAI-compatible client (Gemini -> OpenRouter -> Groq)
   tests/                # pytest unit test suite for /pipeline
 tests/
@@ -54,7 +56,7 @@ data/
 web/
   src/lib/analytics/    # Pure, unit-tested portfolio, brief regime, XIRR, risk, factor, conviction, alerts
   src/lib/csv/          # Standard + allocation ("Name,Avg. Price,%") CSV parser & exporter
-  src/pages/            # Dashboard, Morning Brief (/brief), Portfolio, Stock/:ticker, Macro, News, Consolidation, Settings
+  src/pages/            # Dashboard, Portfolio, Stock/:ticker, Macro, News, Reports, Consolidation, Settings
 ```
 
 ---
@@ -77,6 +79,8 @@ python -m pipeline.fetch_macro
 python -m pipeline.fetch_news
 python -m pipeline.score_news             # add --finbert (or ENABLE_FINBERT=true) for Phase 3b FinBERT
 python -m pipeline.fetch_forecasts
+python -m pipeline.fetch_reports          # Scan Telegram channel PDFs (requires TELEGRAM_* + GROQ_API_KEY)
+python scripts/telegram_session.py        # Generate StringSession once locally for GitHub Secrets
 ```
 
 ### Frontend (`web/`) & Local Static Preview
@@ -99,10 +103,11 @@ If serving `web/dist/` directly with Python (`python -m http.server 4173 --direc
 
 1. **GitHub Pages**: **Settings → Pages → Source → GitHub Actions**.
    - `deploy.yml` sets `VITE_BASE_PATH="/${GITHUB_REPOSITORY#*/}/"` automatically so subpath routing matches exact repo capitalization.
-   - Both `Data Refresh` and `Morning Analyst Brief` trigger `deploy.yml` upon completion.
-2. **Workflow Permissions**: **Settings → Actions → General → Workflow permissions → Read and write permissions** (allows `morning_brief.yml` and `data-refresh.yml` to commit updated `data/*.json` snapshots only on change).
+   - Both `Data Refresh`, `Morning Analyst Brief`, and `Telegram Research Reports` trigger `deploy.yml` upon completion.
+2. **Workflow Permissions**: **Settings → Actions → General → Workflow permissions → Read and write permissions** (allows workflows to commit updated `data/*.json` snapshots only on change).
 3. **Secrets** (**Settings → Secrets and variables → Actions**):
-   - `GROQ_API_KEY` — used solely by `scripts/build_brief.py` in GitHub Actions to generate headline sentiment scores and narrative synthesis (never exposed to browser JS). If omitted or rate-limited, `build_brief.py` fails soft and publishes a validated numbers-only brief with `narrative: null`.
+   - `GROQ_API_KEY` — used by `scripts/build_brief.py` and `pipeline/fetch_reports.py` in GitHub Actions to generate narrative synthesis and PDF intelligence (never exposed to browser JS).
+   - `TELEGRAM_API_ID`, `TELEGRAM_API_HASH`, `TELEGRAM_SESSION` — used by `pipeline/fetch_reports.py` (`.github/workflows/reports-refresh.yml`) to scan public channel `@EquityResearchReportsbyMWIZ` by **filename only**, download matched watchlist-stock and macro/sector PDFs to ephemeral `/tmp`, extract text (`pypdf`), delete PDFs immediately, and write grounded JSON to `data/reports.json`. Generate `TELEGRAM_SESSION` locally via `python scripts/telegram_session.py`. Optional repo variable `TELEGRAM_CHANNEL` overrides the channel handle.
    - `FINCRUX_API_KEY` — used by `scripts/config.py` in GitHub Actions to fetch daily FII/DII net cash flows (`/api/market/fii` + `/api/market/dii`, 2 requests/day within the free-tier limit). Never stored in code or frontend bundles.
    - `FRED_API_KEY` — optional key for `pipeline/fetch_macro.py` US Treasury/Fed Funds series.
 4. **Customizing the Morning Analyst Brief**:

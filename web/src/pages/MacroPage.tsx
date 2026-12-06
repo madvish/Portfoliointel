@@ -12,7 +12,7 @@ import {
   isStale,
   macroSparklineValues,
 } from "../lib/format";
-import type { FactorMapPayload, MacroPayload, PricesPayload } from "../types/data";
+import type { FactorMapPayload, MacroPayload, PricesPayload, ReportsPayload } from "../types/data";
 import type { Holding } from "../types/portfolio";
 
 interface MacroPageProps {
@@ -29,6 +29,7 @@ export function MacroPage({ holdings, factorOverrides }: MacroPageProps) {
   const [macro, setMacro] = useState<MacroPayload | null>(null);
   const [prices, setPrices] = useState<PricesPayload | null>(null);
   const [factorMap, setFactorMap] = useState<FactorMapPayload | null>(null);
+  const [reports, setReports] = useState<ReportsPayload | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const refreshTick = useAutoRefreshTick();
@@ -39,12 +40,14 @@ export function MacroPage({ holdings, factorOverrides }: MacroPageProps) {
       fetchDataFile<MacroPayload>("macro.json"),
       fetchDataFile<PricesPayload>("prices.json"),
       fetchDataFile<FactorMapPayload>("factor_map.json"),
-    ]).then(([mRes, pRes, fmRes]) => {
+      fetchDataFile<ReportsPayload>("reports.json"),
+    ]).then(([mRes, pRes, fmRes, rRes]) => {
       if (!active) return;
       setMacro(mRes.data);
       setError(mRes.error);
       setPrices(pRes.data);
       setFactorMap(fmRes.data);
+      setReports(rRes?.data ?? null);
       setLoading(false);
     });
     return () => {
@@ -294,6 +297,67 @@ export function MacroPage({ holdings, factorOverrides }: MacroPageProps) {
         ) : (
           <div className="text-xs font-normal text-slate-500 dark:text-[#A0AEC0]">
             Need at least 2 tickers with 1Y daily history to build a correlation matrix.
+          </div>
+        )}
+      </section>
+
+      <section className="saas-card p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-[#E8EDF5]">
+              Macro &amp; Strategy Report Intelligence ({(reports?.macro_reports ?? []).length})
+            </h2>
+            <p className="mt-0.5 text-xs text-slate-500 dark:text-[#A0AEC0]">
+              Sell-side macro, RBI policy, India strategy, and sector reports scanned from Telegram PDFs.
+            </p>
+          </div>
+          <Link to="/reports" className="text-xs font-medium text-[#8585F5] hover:text-[#9292FF] hover:underline">
+            Open Research PDFs →
+          </Link>
+        </div>
+
+        {(reports?.macro_reports ?? []).length === 0 ? (
+          <div className="mt-3 text-xs text-slate-500 dark:text-[#A0AEC0]">
+            {reports?.reason || "No macro or sector PDF intelligence ingested yet."}
+          </div>
+        ) : (
+          <div className="mt-4 grid gap-3 md:grid-cols-2">
+            {(reports?.macro_reports ?? []).slice(0, 6).map((item) => (
+              <article
+                key={item.id}
+                className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-white/[0.06] dark:bg-white/[0.02]"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <h3 className="text-xs font-semibold text-slate-900 dark:text-[#E8EDF5]">
+                      {item.title || item.filename}
+                    </h3>
+                    <div className="mt-0.5 text-[11px] text-slate-500 dark:text-[#A0AEC0]">
+                      {item.broker || "Institutional Research"} ·{" "}
+                      {item.report_date || formatIstTimestamp(item.published_at)}
+                    </div>
+                  </div>
+                  <span className="rounded bg-violet-500/15 px-2 py-0.5 text-[10px] font-semibold uppercase text-violet-700 dark:text-violet-300">
+                    {item.scope}
+                  </span>
+                </div>
+                <p className="mt-2 text-xs leading-relaxed text-slate-700 dark:text-[#CBD5E1]">
+                  {item.summary}
+                </p>
+                {item.key_takeaways.length > 0 ? (
+                  <ul className="mt-2 list-disc space-y-0.5 pl-4 text-[11px] text-slate-600 dark:text-[#A0AEC0]">
+                    {item.key_takeaways.slice(0, 3).map((pt, idx) => (
+                      <li key={idx}>{pt}</li>
+                    ))}
+                  </ul>
+                ) : null}
+                {item.market_implication ? (
+                  <div className="mt-2 rounded bg-white/70 px-2.5 py-1.5 text-[11px] text-slate-700 dark:bg-black/20 dark:text-[#CBD5E1]">
+                    <span className="font-semibold">Implication:</span> {item.market_implication}
+                  </div>
+                ) : null}
+              </article>
+            ))}
           </div>
         )}
       </section>

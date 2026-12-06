@@ -1,0 +1,16 @@
+{
+  "source": "telegram-sellside",
+  "channel": "EquityResearchReportsbyMWIZ",
+  "as_of": "2026-12-06T15:35:42+05:30",
+  "freshness": "stale",
+  "last_message_id": 0,
+  "stats": {
+    "scanned": 0,
+    "matched_stock": 0,
+    "matched_macro_sector": 0,
+    "discarded": 0
+  },
+  "stock_reports": [],
+  "macro_reports": [],
+  "reason": "Telegram secrets missing (TELEGRAM_API_ID/TELEGRAM_API_HASH/TELEGRAM_SESSION)"
+}
