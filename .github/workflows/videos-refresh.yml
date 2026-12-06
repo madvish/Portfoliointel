@@ -2,8 +2,8 @@ name: YouTube Live Streams
 
 on:
   schedule:
-    # Mon-Fri 16:30 UTC (22:00 IST) after market live streams conclude
-    - cron: "30 16 * * 1-5"
+    # Daily (Sun-Sat) 16:30 UTC (22:00 IST) after market/weekend live streams conclude
+    - cron: "30 16 * * *"
   workflow_dispatch:
     inputs:
       channel:
