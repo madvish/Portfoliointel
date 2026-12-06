@@ -46,10 +46,48 @@ def test_filename_classification_watchlist_macro_and_discard() -> None:
     )
     assert sector["category"] == "sector"
 
+    # Off-watchlist single company containing a sector word must be discarded
+    off_wl_stock = fetch_reports.classify_report_filename(
+        "Axis_Securities_sees_30%_UPSIDE_in_Healthcare_Global_Enterprises.pdf",
+        matchers,
+        macro_kw,
+        sector_kw,
+    )
+    assert off_wl_stock["category"] == "discard"
+
     non_pdf = fetch_reports.classify_report_filename(
         "BEL_note.txt", matchers, macro_kw, sector_kw
     )
     assert non_pdf["category"] == "discard"
+
+
+def test_deterministic_action_pointers_and_spam_cleanup(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(fetch_reports, "complete_json", lambda *_a, **_kw: None)
+    raw_pdf = (
+        "19th November, 2026 BUY Target Price 190 CMP Rs 155 "
+        "ALL FINANCIAL NEWS PAPER'S & MAGAZINE AVAILABLE CLICK AND JOIN MarketsZon "
+        "• Revenue grew 18% YoY in Q2FY27 led by European auto recovery and new EV wiring wins. "
+        "• EBITDA margin expanded 110 bps YoY to 9.4% aided by operating leverage. "
+        "• Key risk remains slower European passenger vehicle production and tariff uncertainty."
+    )
+    out = fetch_reports.synthesize_stock_report(
+        filename="Geojit_Samvardhana_Motherson.pdf",
+        tickers=["MOTHERSON"],
+        published_at="2026-11-20T09:00:00+05:30",
+        pdf_text=raw_pdf,
+        message_id=999,
+    )
+    assert out["broker"] == "Geojit"
+    assert out["rating"] == "BUY"
+    assert out["target_price"] == 190.0
+    assert out["cmp_in_report"] == 155.0
+    assert "MarketsZon" not in out["detailed_summary"]
+    lines = [ln.strip() for ln in out["detailed_summary"].splitlines() if ln.strip()]
+    assert len(lines) >= 3
+    assert all(ln.startswith("• ") for ln in lines)
+    assert any("Revenue grew 18% YoY in Q2FY27" in ln for ln in lines)
+    assert len(out["financial_highlights"]) >= 1
+    assert len(out["risks"]) >= 1
 
 
 def test_synthesize_stock_report_grounds_target_price(monkeypatch: pytest.MonkeyPatch) -> None:

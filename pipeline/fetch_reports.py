@@ -30,6 +30,8 @@ KNOWN_BROKERS: tuple[tuple[str, str], ...] = (
     ("mofs", "Motilal Oswal"),
     ("kotak", "Kotak Institutional Equities"),
     ("kie", "Kotak Institutional Equities"),
+    ("icicidirect", "ICICI Direct"),
+    ("icici direct", "ICICI Direct"),
     ("icici", "ICICI Securities"),
     ("isec", "ICICI Securities"),
     ("nuvama", "Nuvama"),
@@ -61,13 +63,57 @@ KNOWN_BROKERS: tuple[tuple[str, str], ...] = (
     ("iifl", "IIFL Securities"),
     ("elara", "Elara Capital"),
     ("dam capital", "DAM Capital"),
-    ("sharekhan", "Sharekhan"),
+    ("sharekhan", "Mirae Asset Sharekhan"),
+    ("mirae", "Mirae Asset Sharekhan"),
     ("bobcaps", "BOBCAPS"),
     ("sbi sec", "SBI Securities"),
+    ("sbicap", "SBICAP Securities"),
     ("ventura", "Ventura"),
+    ("dolatcapital", "Dolat Capital"),
     ("dolat", "Dolat Capital"),
+    ("geojit", "Geojit"),
+    ("plindia", "Prabhudas Lilladher"),
+    ("pl capital", "PL Capital"),
+    ("idbi", "IDBI Capital"),
+    ("nirmal", "Nirmal Bang"),
+    ("krchoksey", "KRChoksey"),
+    ("phillip", "PhillipCapital"),
+    ("philip", "PhillipCapital"),
+    ("iiflcap", "IIFL Securities"),
     ("centr", "Centrum"),
     ("investec", "Investec"),
+)
+
+_SECTOR_QUALIFIERS: tuple[str, ...] = (
+    "sector",
+    "industry",
+    "thematic",
+    "review",
+    "preview",
+    "wrap",
+    "outlook",
+    "strategy",
+    "monitor",
+    "brief",
+    "compendium",
+    "tracker",
+    "update",
+)
+_UNAMBIGUOUS_SECTOR_PHRASES: tuple[str, ...] = (
+    "sector update",
+    "sector report",
+    "oil & gas",
+    "oil and gas",
+    "capital goods",
+    "it services",
+    "specialty chemicals",
+    "consumer staples",
+    "metals n mining",
+    "metals & mining",
+)
+_SINGLE_STOCK_FN_RE = re.compile(
+    r"(?:sees\s+\d+%\s+(?:upside|downside)|initiating\s+coverage|result\s+update|investor\s+day|\bltd\b|\blimited\b)",
+    re.I,
 )
 
 STOCK_REPORT_SCHEMA: dict[str, Any] = {
@@ -167,11 +213,16 @@ def load_watchlist_matchers(
     return terms_by_ticker
 
 
-def infer_broker_from_filename(filename: str) -> str:
-    low = re.sub(r"[_\-\.\+]+", " ", filename.lower())
+def infer_broker_from_filename(filename: str, pdf_text: str = "") -> str:
+    low_fn = re.sub(r"[_\-\.\+]+", " ", filename.lower())
     for needle, display in KNOWN_BROKERS:
-        if needle in low:
+        if needle in low_fn:
             return display
+    if pdf_text:
+        low_txt = re.sub(r"[_\-\.\+]+", " ", pdf_text[:8000].lower())
+        for needle, display in KNOWN_BROKERS:
+            if needle in low_txt:
+                return display
     return "Unknown Broker"
 
 
@@ -248,12 +299,17 @@ def classify_report_filename(
         kw for kw in sector_keywords
         if re.search(rf"(?<![a-z0-9]){re.escape(kw.lower())}(?![a-z0-9])", low_clean)
     ]
-    if sector_hits:
-        return {
-            "category": "sector",
-            "tickers": [],
-            "matched_terms": sector_hits[:4],
-        }
+    if sector_hits and not _SINGLE_STOCK_FN_RE.search(low_clean):
+        has_qualifier = any(
+            re.search(rf"(?<![a-z0-9]){re.escape(q)}(?![a-z0-9])", low_clean)
+            for q in _SECTOR_QUALIFIERS
+        ) or any(phrase in low_clean for phrase in _UNAMBIGUOUS_SECTOR_PHRASES)
+        if has_qualifier:
+            return {
+                "category": "sector",
+                "tickers": [],
+                "matched_terms": sector_hits[:4],
+            }
 
     return {"category": "discard", "tickers": [], "matched_terms": []}
 
@@ -296,6 +352,212 @@ def _number_in_source(value: float | None, text: str) -> bool:
     return any(tok in normalized for tok in candidates if tok)
 
 
+def clean_pdf_text_noise(raw_text: str) -> str:
+    """Strip Telegram watermark banners, contact/email footers, and OCR clutter."""
+    text = raw_text or ""
+    noise_patterns = (
+        r"ALL\s+FINANCIAL\s+NEWS\s+PAPER'?S.*?MarketsZon[^•\n]*",
+        r"CLICK\s+AND\s+JOIN\s+MarketsZon[^•\n]*",
+        r"RESEARCH\s+REPORTS,\s*COURSE'?S,\s*BOOKS,\s*IPO,\s*INVESTMENT\s+REPORTS[^•\n]*",
+        r"Intentionally\s+Left\s+Blank",
+        r"Tel\s*:\s*\+?\d[\d\s\-()]{6,}",
+        r"(?:E-?mail|Email)\s*:\s*\S+@\S+",
+        r"\b[\w.+-]+@[\w-]+\.[\w.-]+\b",
+        r"Please\s+refer\s+to\s+important\s+disclosures[^\n•]*",
+    )
+    for pat in noise_patterns:
+        text = re.sub(pat, " ", text, flags=re.I)
+    text = re.sub(r"[ \t]+", " ", text)
+    return text.strip()
+
+
+def _extract_rating_from_text(clean_text: str) -> str:
+    head = clean_text[:2500]
+    patterns = (
+        r"(?:Rating|Recommendation|Reco)\s*[:\-–]\s*(STRONG\s+BUY|BUY|HOLD|SELL|ADD|REDUCE|ACCUMULATE|OUTPERFORM|UNDERPERFORM|OVERWEIGHT|UNDERWEIGHT|NEUTRAL)\b",
+        r"[–—\-]\s*(STRONG\s+BUY|BUY|HOLD|SELL|ADD|REDUCE|ACCUMULATE|OUTPERFORM|UNDERPERFORM|OVERWEIGHT|NEUTRAL)\b",
+        r"\b(?:202\d)\s+(STRONG\s+BUY|BUY|HOLD|SELL|ADD|REDUCE|ACCUMULATE|OUTPERFORM|UNDERPERFORM|OVERWEIGHT|UNDERWEIGHT|NEUTRAL)\b",
+        r"\b(STRONG\s+BUY|BUY|HOLD|SELL|ADD|REDUCE|ACCUMULATE|OUTPERFORM|UNDERPERFORM|OVERWEIGHT|UNDERWEIGHT)\s+(?:Target\s*Price|TP|CMP)\b",
+        r"\b(?:Maintain|Reiterate|Retain|Upgrade\s+to|Downgrade\s+to|Initiate(?:\s+coverage)?\s+with(?:\s+a)?)\s+(BUY|HOLD|SELL|ADD|REDUCE|ACCUMULATE|OUTPERFORM|UNDERPERFORM|NEUTRAL)\b",
+    )
+    for pat in patterns:
+        m = re.search(pat, head, flags=re.I)
+        if m:
+            return re.sub(r"\s+", " ", m.group(1).strip().upper())
+    return "Not Rated"
+
+
+def _parse_num_token(raw: str) -> float | None:
+    try:
+        val = float(raw.replace(",", ""))
+        if 10.0 <= val <= 250000.0:
+            return round(val, 2)
+    except ValueError:
+        pass
+    return None
+
+
+def _extract_tp_cmp_from_text(clean_text: str) -> tuple[float | None, float | None, str]:
+    head = clean_text[:3500]
+    tp: float | None = None
+    cmp_val: float | None = None
+    valuation = ""
+
+    tp_match = re.search(
+        r"(?:12\s*-?\s*m(?:onth|th)?\s*TP|Target\s*Price|Target|TP)\s*(?:\([^)]{1,14}\))?\s*[:\-–]?\s*(?:Rs\.?|INR|₹)?\s*([\d,]{2,8}(?:\.\d{1,2})?)\b",
+        head,
+        flags=re.I,
+    )
+    if tp_match:
+        tp = _parse_num_token(tp_match.group(1))
+
+    cmp_match = re.search(
+        r"(?:CMP|Current\s*Market\s*Price|Current\s*Price)\s*(?:\([^)]{1,14}\))?\s*[:\-–]?\s*(?:Rs\.?|INR|₹)?\s*([\d,]{2,8}(?:\.\d{1,2})?)\b",
+        head,
+        flags=re.I,
+    )
+    if cmp_match:
+        cmp_val = _parse_num_token(cmp_match.group(1))
+
+    val_match = re.search(
+        r"(\d+(?:\.\d+)?x\s+FY\d{2,4}[A-Za-z]*\s+(?:EPS|P/E|PE|EV/EBITDA|EV/Ebitda|P/BV?|PBV|ABV|SoTP|SOTP)|\bSOTP\b(?:-based)?)",
+        clean_text[:5000],
+        flags=re.I,
+    )
+    if val_match:
+        valuation = re.sub(r"\s+", " ", val_match.group(1)).strip()
+
+    return tp, cmp_val, valuation
+
+
+def _is_informative_pointer(s: str) -> bool:
+    if len(s) < 38 or len(s) > 260:
+        return False
+    low = s.lower()
+    skip_phrases = (
+        "financial summary",
+        "priced as on",
+        "market cap",
+        "52wk high",
+        "shareholding pattern",
+        "stock performance",
+        "enterprise value",
+        "bloomberg",
+        "all financial news",
+        "marketszon",
+        "intentionally left blank",
+        "quick snapshot",
+        "source:",
+        "y/e 31 mar",
+        "del value",
+        "free float",
+        "important disclosures",
+        "disclaimer for",
+        "securities and exchange commission",
+        "rule 15a-6",
+        "marco polo securities",
+        "non-affiliated broker",
+        "registered with the",
+        "services agreement",
+        "investors are advised to refer",
+        "institutional equity research page",
+        "the agent of",
+        "activities of phillipcapital",
+        "exchange act of 1934",
+        "broker-dealer",
+        "contact at marco polo",
+        "quick snapshot",
+        "powered by",
+    )
+    if any(p in low for p in skip_phrases):
+        return False
+    digits = sum(c.isdigit() for c in s)
+    alpha = sum(c.isalpha() for c in s)
+    if alpha < 25 or (digits / max(1, len(s))) > 0.35:
+        return False
+    return True
+
+
+def _split_clean_candidates(clean_text: str) -> list[str]:
+    candidates: list[str] = []
+    # Split on explicit bullet symbols first
+    bullet_parts = re.split(r"\s*[•▪►❖✔]\s*", clean_text)
+    for idx, part in enumerate(bullet_parts):
+        part_clean = re.sub(r"\s+", " ", part).strip(" -–:;|")
+        if idx > 0 and _is_informative_pointer(part_clean):
+            candidates.append(part_clean)
+            continue
+        # Also split prose chunks into clean analytical sentences
+        for sent in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9~])", part_clean):
+            s = sent.strip(" -–:;|")
+            if _is_informative_pointer(s):
+                candidates.append(s)
+
+    deduped: list[str] = []
+    seen: set[str] = set()
+    for c in candidates:
+        norm = re.sub(r"[^a-z0-9]+", "", c.lower())[:55]
+        if norm and norm not in seen:
+            seen.add(norm)
+            deduped.append(c)
+    return deduped
+
+
+def extract_action_pointers(raw_text: str) -> dict[str, Any]:
+    """Turn raw PDF text into structured, bulleted action pointers (never a raw paragraph wall)."""
+    cleaned = clean_pdf_text_noise(raw_text)
+    candidates = _split_clean_candidates(cleaned)
+
+    fin_terms = ("revenue", "ebitda", "pat", "margin", "eps", "y-o-y", "yoy", "qoq", "q-o-q", "cagr", "gdp", "cpi", "inflation", "repo", "bps", "nim", "revpar", "volume", "profit", "fy27", "fy28", "q2fy27")
+    cat_terms = ("growth", "expansion", "order", "backlog", "launch", "capex", "guidance", "tailwind", "upside", "recovery", "repricing", "capacity", "outperform", "strong", "boost", "gain", "positiv")
+    risk_terms = ("risk", "headwind", "slowdown", "weak", "delay", "pressure", "constraint", "shortage", "uncertain", "pinch", "tightening", "breach", "decline", "tariff", "adverse", "challenge", "elevated")
+
+    financial_highlights: list[str] = []
+    catalysts: list[str] = []
+    risks: list[str] = []
+    for c in candidates:
+        low = c.lower()
+        if any(t in low for t in fin_terms) and len(financial_highlights) < 4:
+            financial_highlights.append(c)
+        if any(t in low for t in risk_terms) and len(risks) < 3:
+            risks.append(c)
+        elif any(t in low for t in cat_terms) and len(catalysts) < 3:
+            catalysts.append(c)
+
+    action_pointers = candidates[:7]
+    if not action_pointers:
+        fallback = _fallback_excerpt(cleaned, 240)
+        action_pointers = [fallback] if fallback else ["No readable summary pointers extracted from PDF."]
+
+    summary = " ".join(action_pointers[:2])
+    if len(summary) > 360:
+        summary = action_pointers[0]
+
+    detailed_summary = "\n".join(f"• {pt}" for pt in action_pointers)
+    return {
+        "summary": summary,
+        "detailed_summary": detailed_summary,
+        "key_points": action_pointers[:5],
+        "financial_highlights": financial_highlights,
+        "catalysts": catalysts,
+        "risks": risks,
+    }
+
+
+def _normalize_pointers_to_bullets(raw_detail: str, fallback_points: list[str]) -> str:
+    lines = [
+        re.sub(r"^[•\-\*\d\.\)\s]+", "", ln).strip()
+        for ln in raw_detail.splitlines()
+        if ln.strip()
+    ]
+    if len(lines) <= 1 and len(raw_detail) > 220:
+        extracted = extract_action_pointers(raw_detail)
+        lines = extracted["key_points"]
+    if not lines:
+        lines = fallback_points
+    return "\n".join(f"• {ln}" for ln in lines[:8] if ln)
+
+
 def _fallback_excerpt(text: str, max_len: int = 320) -> str:
     compact = re.sub(r"\s+", " ", text).strip()
     if len(compact) <= max_len:
@@ -312,7 +574,7 @@ def synthesize_stock_report(
     message_id: int,
     config_path: Path | None = None,
 ) -> dict[str, Any]:
-    broker_guess = infer_broker_from_filename(filename)
+    broker_guess = infer_broker_from_filename(filename, pdf_text)
     date_default = published_at[:10]
     clean_title = _normalize_filename_tokens(filename)
 
@@ -320,9 +582,9 @@ def synthesize_stock_report(
         "You are an institutional Indian equity research assistant. Extract ONLY factual details explicitly present "
         "in the provided sell-side PDF excerpt. NEVER invent or extrapolate target prices, ratings, or EPS numbers. "
         "If rating or target_price is not explicitly stated, set rating='Not Rated' and target_price=null. "
-        "Include: (1) a concise 2-sentence 'summary', (2) a thorough multi-paragraph 'detailed_summary' covering "
-        "quarterly results (e.g., Q2FY27 revenue/EBITDA/PAT/margins), segment performance, management guidance, "
-        "valuation methodology, and thesis nuances, (3) 'valuation_basis' (e.g., '24x FY28E EPS' or ''), and "
+        "Include: (1) a concise 1-2 line 'summary', (2) 'detailed_summary' formatted STRICTLY as 5 to 8 concise "
+        "bulleted action pointers separated by newlines (e.g. '• Point 1\\n• Point 2') covering Q2FY27/quarterly financials, "
+        "segment drivers, guidance, valuation, and risks — NEVER prose paragraphs, (3) 'valuation_basis', and "
         "(4) factual 'financial_highlights' bullets. Return strict JSON matching the requested schema."
     )
     user_prompt = json.dumps(
@@ -347,8 +609,10 @@ def synthesize_stock_report(
         if isinstance(cmp_val, (int, float)) and not _number_in_source(float(cmp_val), pdf_text):
             cmp_val = None
 
+        key_pts = [str(x).strip() for x in d.get("key_points", [])[:6] if str(x).strip()]
         short_summary = str(d.get("summary") or _fallback_excerpt(pdf_text)).strip()
-        detailed_summary = str(d.get("detailed_summary") or short_summary or _fallback_excerpt(pdf_text, 1600)).strip()
+        raw_detail = str(d.get("detailed_summary") or "").strip()
+        detailed_summary = _normalize_pointers_to_bullets(raw_detail, key_pts or [short_summary])
 
         return {
             "id": f"tg-{message_id}",
@@ -366,12 +630,18 @@ def synthesize_stock_report(
             "summary": short_summary,
             "detailed_summary": detailed_summary,
             "financial_highlights": [str(x).strip() for x in d.get("financial_highlights", [])[:6] if str(x).strip()],
-            "key_points": [str(x).strip() for x in d.get("key_points", [])[:6] if str(x).strip()],
+            "key_points": key_pts,
             "catalysts": [str(x).strip() for x in d.get("catalysts", [])[:4] if str(x).strip()],
             "risks": [str(x).strip() for x in d.get("risks", [])[:4] if str(x).strip()],
             "ai_synthesized": True,
             "model": llm_res.get("model"),
         }
+
+    # Deterministic structured action-point & valuation fallback (no LLM required)
+    cleaned_txt = clean_pdf_text_noise(pdf_text)
+    det_rating = _extract_rating_from_text(cleaned_txt)
+    det_tp, det_cmp, det_val = _extract_tp_cmp_from_text(cleaned_txt)
+    pts = extract_action_pointers(cleaned_txt)
 
     return {
         "id": f"tg-{message_id}",
@@ -382,16 +652,16 @@ def synthesize_stock_report(
         "report_date": date_default,
         "published_at": published_at,
         "title": clean_title,
-        "rating": "Not Rated",
-        "target_price": None,
-        "cmp_in_report": None,
-        "valuation_basis": "",
-        "summary": _fallback_excerpt(pdf_text) or "Extracted text unavailable (LLM skipped/unconfigured).",
-        "detailed_summary": _fallback_excerpt(pdf_text, 1600) or "Extracted text unavailable (LLM skipped/unconfigured).",
-        "financial_highlights": [],
-        "key_points": [],
-        "catalysts": [],
-        "risks": [],
+        "rating": det_rating,
+        "target_price": det_tp,
+        "cmp_in_report": det_cmp,
+        "valuation_basis": det_val,
+        "summary": pts["summary"],
+        "detailed_summary": pts["detailed_summary"],
+        "financial_highlights": pts["financial_highlights"],
+        "key_points": pts["key_points"],
+        "catalysts": pts["catalysts"],
+        "risks": pts["risks"],
         "ai_synthesized": False,
         "model": None,
     }
@@ -406,7 +676,7 @@ def synthesize_macro_report(
     message_id: int,
     config_path: Path | None = None,
 ) -> dict[str, Any]:
-    broker_guess = infer_broker_from_filename(filename)
+    broker_guess = infer_broker_from_filename(filename, pdf_text)
     date_default = published_at[:10]
     clean_title = _normalize_filename_tokens(filename)
     default_scope = "Sector" if category == "sector" else "India Macro"
@@ -414,8 +684,9 @@ def synthesize_macro_report(
     sys_prompt = (
         "You are an institutional Indian macro and sector strategist. Summarize ONLY factual takeaways from "
         "the supplied sell-side macro/sector report excerpt. NEVER invent numbers or forecasts not in the text. "
-        "Include both a concise 2-sentence 'summary' and a multi-paragraph 'detailed_summary' covering key macro/policy "
-        "indicators, sector impacts, and market positioning nuances. Return strict JSON matching the requested schema."
+        "Include a concise 1-2 line 'summary' and 'detailed_summary' formatted STRICTLY as 5 to 8 concise bulleted "
+        "action pointers separated by newlines (e.g. '• Point 1\\n• Point 2') covering macro data, policy, sector impact, "
+        "and positioning — NEVER prose paragraphs. Return strict JSON matching the requested schema."
     )
     user_prompt = json.dumps(
         {
@@ -431,8 +702,10 @@ def synthesize_macro_report(
     llm_res = complete_json(sys_prompt, user_prompt, MACRO_REPORT_SCHEMA, config_path=config_path)
     if llm_res and isinstance(llm_res.get("data"), dict):
         d = llm_res["data"]
+        takeaways = [str(x).strip() for x in d.get("key_takeaways", [])[:6] if str(x).strip()]
         short_summary = str(d.get("summary") or _fallback_excerpt(pdf_text)).strip()
-        detailed_summary = str(d.get("detailed_summary") or short_summary or _fallback_excerpt(pdf_text, 1600)).strip()
+        raw_detail = str(d.get("detailed_summary") or "").strip()
+        detailed_summary = _normalize_pointers_to_bullets(raw_detail, takeaways or [short_summary])
         return {
             "id": f"tg-{message_id}",
             "message_id": message_id,
@@ -445,11 +718,15 @@ def synthesize_macro_report(
             "sectors": [str(s).strip() for s in d.get("sectors", [])[:5] if str(s).strip()],
             "summary": short_summary,
             "detailed_summary": detailed_summary,
-            "key_takeaways": [str(x).strip() for x in d.get("key_takeaways", [])[:6] if str(x).strip()],
+            "key_takeaways": takeaways,
             "market_implication": str(d.get("market_implication") or "").strip(),
             "ai_synthesized": True,
             "model": llm_res.get("model"),
         }
+
+    cleaned_txt = clean_pdf_text_noise(pdf_text)
+    pts = extract_action_pointers(cleaned_txt)
+    implication = pts["catalysts"][0] if pts["catalysts"] else (pts["risks"][0] if pts["risks"] else "")
 
     return {
         "id": f"tg-{message_id}",
@@ -461,10 +738,10 @@ def synthesize_macro_report(
         "title": clean_title,
         "scope": default_scope,
         "sectors": [],
-        "summary": _fallback_excerpt(pdf_text) or "Extracted text unavailable (LLM skipped/unconfigured).",
-        "detailed_summary": _fallback_excerpt(pdf_text, 1600) or "Extracted text unavailable (LLM skipped/unconfigured).",
-        "key_takeaways": [],
-        "market_implication": "",
+        "summary": pts["summary"],
+        "detailed_summary": pts["detailed_summary"],
+        "key_takeaways": pts["key_points"],
+        "market_implication": implication,
         "ai_synthesized": False,
         "model": None,
     }
@@ -656,6 +933,16 @@ async def _scan_channel_async(
     }
 
 
+def _content_fingerprint(item: dict[str, Any]) -> str:
+    tickers = ",".join(sorted(item.get("tickers", [])))
+    broker = str(item.get("broker", "")).lower().strip()
+    detail_alpha = re.sub(r"[^a-z]+", "", str(item.get("detailed_summary") or item.get("summary") or "").lower())[:70]
+    if detail_alpha:
+        return f"{tickers}|{broker}|{detail_alpha}"
+    fn_alpha = re.sub(r"[^a-z]+", "", str(item.get("filename", "")).lower())[:45]
+    return f"{tickers}|{broker}|{fn_alpha}|{item.get('report_date', '')}"
+
+
 def _merge_reports(
     existing: list[dict[str, Any]],
     incoming: list[dict[str, Any]],
@@ -667,10 +954,126 @@ def _merge_reports(
             by_id[str(item["id"])] = item
     ordered = sorted(
         by_id.values(),
-        key=lambda r: (str(r.get("report_date", "")), int(r.get("message_id", 0))),
+        key=lambda r: (bool(r.get("ai_synthesized")), str(r.get("report_date", "")), int(r.get("message_id", 0))),
         reverse=True,
     )
-    return ordered[:cap]
+    deduped: list[dict[str, Any]] = []
+    seen_fp: set[str] = set()
+    for item in ordered:
+        fp = _content_fingerprint(item)
+        if fp in seen_fp:
+            continue
+        seen_fp.add(fp)
+        deduped.append(item)
+    deduped.sort(key=lambda r: (str(r.get("report_date", "")), int(r.get("message_id", 0))), reverse=True)
+    return deduped[:cap]
+
+
+def reprocess_existing_reports(
+    *,
+    config_dir: Path = CONFIG_DIR,
+    data_dir: Path = DATA_DIR,
+) -> dict[str, Any]:
+    """Re-classify filenames, extract bulleted action points & TP/rating cleanly, and deduplicate existing reports.json."""
+    reports_path = data_dir / "reports.json"
+    cfg = load_reports_config(config_dir / "reports.json")
+    watchlist_matchers = load_watchlist_matchers(config_dir / "watchlist.json", config_dir / "aliases.json")
+    macro_kw = list(cfg.get("macro_keywords", []))
+    sector_kw = list(cfg.get("sector_keywords", []))
+
+    existing = load_json_safe(reports_path, {})
+    if not existing:
+        return existing
+
+    cleaned_stock: list[dict[str, Any]] = []
+    cleaned_macro: list[dict[str, Any]] = []
+
+    for item in existing.get("stock_reports", []):
+        if not isinstance(item, dict):
+            continue
+        fn = str(item.get("filename", ""))
+        raw_text = str(item.get("detailed_summary") or item.get("summary") or "")
+        match = classify_report_filename(fn, watchlist_matchers, macro_kw, sector_kw)
+        tickers = match["tickers"] if match["category"] == "stock" else list(item.get("tickers", []))
+
+        if item.get("ai_synthesized"):
+            pts = [str(x).strip() for x in item.get("key_points", []) if str(x).strip()]
+            item["detailed_summary"] = _normalize_pointers_to_bullets(raw_text, pts)
+            item["tickers"] = tickers
+            cleaned_stock.append(item)
+            continue
+
+        cleaned_txt = clean_pdf_text_noise(raw_text)
+        pts = extract_action_pointers(cleaned_txt)
+        det_rating = _extract_rating_from_text(cleaned_txt)
+        det_tp, det_cmp, det_val = _extract_tp_cmp_from_text(cleaned_txt)
+        broker = infer_broker_from_filename(fn, raw_text)
+        cleaned_stock.append(
+            {
+                **item,
+                "tickers": tickers,
+                "broker": broker if broker != "Unknown Broker" else item.get("broker", "Unknown Broker"),
+                "rating": det_rating if det_rating != "Not Rated" else item.get("rating", "Not Rated"),
+                "target_price": det_tp if det_tp is not None else item.get("target_price"),
+                "cmp_in_report": det_cmp if det_cmp is not None else item.get("cmp_in_report"),
+                "valuation_basis": det_val or item.get("valuation_basis", ""),
+                "summary": pts["summary"],
+                "detailed_summary": pts["detailed_summary"],
+                "financial_highlights": pts["financial_highlights"],
+                "key_points": pts["key_points"],
+                "catalysts": pts["catalysts"],
+                "risks": pts["risks"],
+            }
+        )
+
+    for item in existing.get("macro_reports", []):
+        if not isinstance(item, dict):
+            continue
+        fn = str(item.get("filename", ""))
+        match = classify_report_filename(fn, watchlist_matchers, macro_kw, sector_kw)
+        if match["category"] == "discard":
+            continue
+        raw_text = str(item.get("detailed_summary") or item.get("summary") or "")
+        if item.get("ai_synthesized"):
+            pts = [str(x).strip() for x in item.get("key_takeaways", []) if str(x).strip()]
+            item["detailed_summary"] = _normalize_pointers_to_bullets(raw_text, pts)
+            cleaned_macro.append(item)
+            continue
+
+        cleaned_txt = clean_pdf_text_noise(raw_text)
+        pts = extract_action_pointers(cleaned_txt)
+        broker = infer_broker_from_filename(fn, raw_text)
+        implication = pts["catalysts"][0] if pts["catalysts"] else (pts["risks"][0] if pts["risks"] else "")
+        cleaned_macro.append(
+            {
+                **item,
+                "broker": broker if broker != "Unknown Broker" else item.get("broker", "Unknown Broker"),
+                "summary": pts["summary"],
+                "detailed_summary": pts["detailed_summary"],
+                "key_takeaways": pts["key_points"],
+                "market_implication": implication or item.get("market_implication", ""),
+            }
+        )
+
+    merged_stock = _merge_reports(cleaned_stock, [], int(cfg.get("max_stock_reports", 250)))
+    merged_macro = _merge_reports(cleaned_macro, [], int(cfg.get("max_macro_reports", 100)))
+
+    payload = {
+        **existing,
+        "stock_reports": merged_stock,
+        "macro_reports": merged_macro,
+    }
+    write_json_atomic(reports_path, payload)
+    update_meta(
+        "reports",
+        source=str(existing.get("source", "telegram-sellside")),
+        as_of=str(existing.get("as_of", now_ist_iso())),
+        freshness=str(existing.get("freshness", "fresh")),
+        count=len(merged_stock) + len(merged_macro),
+        reason=existing.get("reason"),
+        data_dir=data_dir,
+    )
+    return payload
 
 
 def run_fetch_reports(
@@ -818,14 +1221,18 @@ def main() -> None:
     parser.add_argument("--data-dir", type=Path, default=DATA_DIR)
     parser.add_argument("--lookback-days", type=int, default=None, help="Scan up to N days back (default from config)")
     parser.add_argument("--backfill", action="store_true", help="Re-scan lookback window skipping already enriched IDs")
+    parser.add_argument("--reprocess-existing", action="store_true", help="Re-clean, deduplicate, and format action points on existing reports.json")
     args = parser.parse_args()
 
-    res = run_fetch_reports(
-        config_dir=args.config_dir,
-        data_dir=args.data_dir,
-        lookback_days=args.lookback_days,
-        backfill=args.backfill,
-    )
+    if args.reprocess_existing:
+        res = reprocess_existing_reports(config_dir=args.config_dir, data_dir=args.data_dir)
+    else:
+        res = run_fetch_reports(
+            config_dir=args.config_dir,
+            data_dir=args.data_dir,
+            lookback_days=args.lookback_days,
+            backfill=args.backfill,
+        )
     print(
         f"reports: stock={len(res.get('stock_reports', []))} macro={len(res.get('macro_reports', []))} "
         f"freshness={res.get('freshness')}"

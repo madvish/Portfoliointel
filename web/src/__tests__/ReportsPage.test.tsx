@@ -143,13 +143,15 @@ describe("ReportsPage", () => {
     expect(screen.getByText(/\(\+25\.00%\)/i)).toBeTruthy();
     expect(screen.getByText(/SBIN Steady Credit Growth/i)).toBeTruthy();
 
-    // Expand detailed summary
+    // Expand detailed summary and verify bulleted action pointers (no paragraph wall)
     expect(screen.queryByText(/Management reiterated 15-17% revenue guidance/i)).toBeNull();
     const detailButtons = screen.getAllByRole("button", { name: /View Detailed Summary/i });
     const belDetailBtn = detailButtons[1];
     expect(belDetailBtn).toBeDefined();
     if (belDetailBtn) fireEvent.click(belDetailBtn);
-    expect(screen.getByText(/Management reiterated 15-17% revenue guidance/i)).toBeTruthy();
+    expect(screen.getByText(/Key Pointers & Action Points/i)).toBeTruthy();
+    const guidanceItem = screen.getByText(/Management reiterated 15-17% revenue guidance/i);
+    expect(guidanceItem.closest("li")).toBeTruthy();
     expect(screen.getByText(/Q2FY27 Revenue \+22% YoY/i)).toBeTruthy();
 
     fireEvent.click(screen.getByLabelText(/My Holdings Only/i));

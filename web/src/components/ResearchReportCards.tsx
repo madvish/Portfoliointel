@@ -3,6 +3,52 @@ import { Link } from "react-router-dom";
 import { formatInr, formatIstTimestamp, formatSignedPct } from "../lib/format";
 import type { MacroResearchReport, StockResearchReport } from "../types/data";
 
+function splitToActionPointers(raw: string | undefined, extraLists: Array<string[] | undefined>): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+
+  const pushPoint = (candidate: string) => {
+    const clean = candidate
+      .replace(/ALL\s+FINANCIAL\s+NEWS\s+PAPER'?S.*?MarketsZon[^•\n]*/gi, " ")
+      .replace(/Intentionally\s+Left\s+Blank/gi, " ")
+      .replace(/Tel\s*:\s*\+?\d[\d\s\-()]{6,}/gi, " ")
+      .replace(/(?:E-?mail|Email)\s*:\s*\S+@\S+/gi, " ")
+      .replace(/^[•▪►❖✔\-\*\s]+/, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (clean.length < 15) return;
+    const key = clean.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 60);
+    if (!key || seen.has(key)) return;
+    seen.add(key);
+    out.push(clean);
+  };
+
+  const text = (raw ?? "").trim();
+  if (text) {
+    const lineOrBulletParts = text.split(/\n+|\s*[•▪►❖✔]\s*/);
+    for (const part of lineOrBulletParts) {
+      const trimmed = part.trim();
+      if (!trimmed) continue;
+      // If a long narrative block was passed without line breaks, split cleanly into sentence pointers
+      if (trimmed.length > 260 && !trimmed.startsWith("-")) {
+        for (const sent of trimmed.split(/(?<=[.!?])\s+(?=[A-Z0-9~])/)) {
+          pushPoint(sent);
+        }
+      } else {
+        pushPoint(trimmed);
+      }
+    }
+  }
+
+  for (const lst of extraLists) {
+    for (const item of lst ?? []) {
+      pushPoint(item);
+    }
+  }
+
+  return out;
+}
+
 export function ratingBadgeClass(rating: string): string {
   const low = rating.toLowerCase();
   if (low.includes("buy") || low.includes("outperform") || low.includes("overweight") || low.includes("accumulate") || low.includes("add")) {
@@ -36,8 +82,15 @@ export function StockReportCard({
       ? ((report.target_price - ltp) / ltp) * 100
       : null;
 
-  const detailedText = report.detailed_summary?.trim() || report.summary;
-  const highlights = report.financial_highlights ?? [];
+  const actionPointers = splitToActionPointers(report.detailed_summary || report.summary, [
+    report.key_points,
+  ]);
+  const actionKeySet = new Set(
+    actionPointers.map((p) => p.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 60)),
+  );
+  const highlights = (report.financial_highlights ?? []).filter(
+    (h) => !actionKeySet.has(h.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 60)),
+  );
 
   return (
     <article className="saas-card space-y-2.5 p-4 text-xs">
@@ -107,11 +160,16 @@ export function StockReportCard({
         <div className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 dark:border-[#263149] dark:bg-[#141D30]">
           <div>
             <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-[#A0AEC0]">
-              Detailed Research Summary
+              Key Pointers &amp; Action Points
             </div>
-            <p className="mt-1.5 whitespace-pre-line text-xs leading-relaxed text-slate-700 dark:text-[#CBD5E1]">
-              {detailedText}
-            </p>
+            <ul className="mt-1.5 space-y-1.5 text-xs leading-relaxed text-slate-700 dark:text-[#CBD5E1]">
+              {actionPointers.map((pt, idx) => (
+                <li key={`${idx}-${pt}`} className="flex items-start gap-2">
+                  <span className="mt-0.5 text-[#8585F5]">•</span>
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="flex flex-wrap gap-3 text-[11px] text-slate-600 dark:text-[#A0AEC0] num-tabular">
@@ -133,24 +191,11 @@ export function StockReportCard({
           {highlights.length > 0 ? (
             <div>
               <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-[#A0AEC0]">
-                Financial &amp; Quarterly Highlights
+                Additional Financial Metrics
               </div>
               <ul className="mt-1 space-y-1 text-slate-700 dark:text-[#E8EDF5]">
                 {highlights.map((h, i) => (
                   <li key={`${i}-${h}`}>• {h}</li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
-
-          {report.key_points.length > 0 ? (
-            <div>
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-[#A0AEC0]">
-                Key Thesis Takeaways
-              </div>
-              <ul className="mt-1 space-y-1 text-slate-700 dark:text-[#E8EDF5]">
-                {report.key_points.map((pt, i) => (
-                  <li key={`${i}-${pt}`}>• {pt}</li>
                 ))}
               </ul>
             </div>
@@ -204,7 +249,9 @@ export function MacroReportCard({
   defaultExpanded = false,
 }: MacroReportCardProps) {
   const [expanded, setExpanded] = useState(defaultExpanded);
-  const detailedText = report.detailed_summary?.trim() || report.summary;
+  const actionPointers = splitToActionPointers(report.detailed_summary || report.summary, [
+    report.key_takeaways,
+  ]);
 
   return (
     <article className="saas-card space-y-2.5 p-4 text-xs">
@@ -238,19 +285,17 @@ export function MacroReportCard({
         <div className="space-y-2.5 rounded-xl border border-slate-200 bg-slate-50/80 p-3.5 dark:border-[#263149] dark:bg-[#141D30]">
           <div>
             <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-[#A0AEC0]">
-              Detailed Macro &amp; Strategy Summary
+              Key Pointers &amp; Action Points
             </div>
-            <p className="mt-1.5 whitespace-pre-line text-xs leading-relaxed text-slate-700 dark:text-[#CBD5E1]">
-              {detailedText}
-            </p>
-          </div>
-          {report.key_takeaways.length > 0 ? (
-            <ul className="space-y-1 text-slate-700 dark:text-[#E8EDF5]">
-              {report.key_takeaways.map((pt, i) => (
-                <li key={`${i}-${pt}`}>• {pt}</li>
+            <ul className="mt-1.5 space-y-1.5 text-xs leading-relaxed text-slate-700 dark:text-[#CBD5E1]">
+              {actionPointers.map((pt, idx) => (
+                <li key={`${idx}-${pt}`} className="flex items-start gap-2">
+                  <span className="mt-0.5 text-[#8585F5]">•</span>
+                  <span>{pt}</span>
+                </li>
               ))}
             </ul>
-          ) : null}
+          </div>
           {report.market_implication ? (
             <div className="rounded-lg border border-slate-200 bg-white/80 px-3 py-2 text-[11px] text-slate-700 dark:border-[#263149] dark:bg-[#182238] dark:text-[#A0AEC0]">
               <strong className="font-medium text-slate-900 dark:text-[#E8EDF5]">Implication:</strong>{" "}
