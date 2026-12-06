@@ -118,7 +118,7 @@ async function analyzeWithGeminiDirect(
 
     const parts: Array<Record<string, unknown>> = [];
     if (!transcript.trim()) {
-      parts.push({ fileData: { mimeType: "video/*", fileUri: videoUrl } });
+      parts.push({ fileData: { fileUri: videoUrl } });
     }
     parts.push({ text: promptText });
 

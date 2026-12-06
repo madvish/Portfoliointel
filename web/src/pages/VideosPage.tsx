@@ -185,8 +185,8 @@ export function VideosPage({ holdings }: VideosPageProps) {
             </h2>
             <p className="mt-0.5 text-xs text-slate-500 dark:text-[#A0AEC0]">
               {browserCfg.provider === "gemini"
-                ? "Google Gemini selected: paste any public YouTube URL directly (no transcript paste needed)."
-                : "Static sites cannot bypass YouTube CORS for captions: switch to Google Gemini in Settings for direct URLs, OR paste the transcript below for Groq / OpenRouter / Ollama."}
+                ? "Google Gemini selected in Browser Settings: paste any public YouTube URL directly (no transcript paste needed)."
+                : "GitHub Secrets stay server-side for scheduled syncs. For instant browser URLs without pasting a transcript, select Google Gemini in Settings and save your key there; for Groq/OpenRouter, paste the transcript below."}
             </p>
           </div>
           <Link

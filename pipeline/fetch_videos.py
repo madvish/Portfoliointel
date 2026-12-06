@@ -362,6 +362,66 @@ def tag_watchlist_tickers(
     return sorted(set(matched))
 
 
+def _analyze_youtube_url_with_gemini(
+    *,
+    api_key: str,
+    meta: dict[str, Any],
+    tickers: list[str],
+) -> dict[str, Any] | None:
+    """Ask Google Gemini directly via file_uri (bypasses server IP blocks on YouTube captions)."""
+    import requests
+    from pipeline.llm import clean_model_output
+
+    prompt_text = (
+        f"You are an institutional Indian equity & macro strategist. Watch this public YouTube video "
+        f"({meta['url']}, title: {meta['title']}) and extract ONLY factual points discussed.\n"
+        f"Return STRICT JSON (NO prose paragraphs, NO markdown code fences) with keys:\n"
+        f'- "action_points": array of 4-8 crisp actionable market pointers/levels/calls\n'
+        f'- "summary_pointers": array of 3-5 concise spoken takeaways\n'
+        f'- "transcript_excerpt": concise bulleted spoken transcript highlights\n'
+        f'- "tickers": array of NSE ticker symbols discussed (candidate watchlist: {tickers})\n'
+        f'- "sectors": array of sectors discussed\n'
+        f'- "market_implication": single concise takeaway sentence'
+    )
+
+    body = {
+        "contents": [
+            {
+                "role": "user",
+                "parts": [
+                    {"file_data": {"file_uri": meta["url"]}},
+                    {"text": prompt_text},
+                ],
+            }
+        ],
+        "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"},
+    }
+
+    for model in ("gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"):
+        endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+        try:
+            resp = requests.post(endpoint, json=body, timeout=90)
+            if resp.status_code in (429, 503):
+                time.sleep(2.0)
+                resp = requests.post(endpoint, json=body, timeout=90)
+            if not resp.ok:
+                print(f"[fetch_videos] gemini direct ({model}) HTTP {resp.status_code}")
+                continue
+            payload = resp.json()
+            cands = payload.get("candidates") or []
+            parts = cands[0].get("content", {}).get("parts", []) if cands else []
+            raw_text = str(parts[0].get("text", "")) if parts else ""
+            if not raw_text.strip():
+                continue
+            parsed = json.loads(clean_model_output(raw_text))
+            if isinstance(parsed, dict):
+                return {"data": parsed, "model": model}
+        except Exception as exc:  # noqa: BLE001
+            print(f"[fetch_videos] gemini direct ({model}) error: {exc.__class__.__name__}")
+            continue
+    return None
+
+
 def synthesize_video_analysis(
     *,
     meta: dict[str, Any],
@@ -369,7 +429,7 @@ def synthesize_video_analysis(
     tickers: list[str],
     config_path: Path | None = None,
 ) -> dict[str, Any]:
-    """Generate structured action-point summary from a YouTube transcript."""
+    """Generate structured action-point summary from a YouTube transcript or direct Gemini video URI."""
     sys_prompt = (
         "You are an institutional Indian equity and macro strategist. Analyze ONLY what is explicitly stated "
         "in this YouTube market live stream / video transcript. Produce: (1) 4-8 crisp 'action_points' "
@@ -388,22 +448,32 @@ def synthesize_video_analysis(
         ensure_ascii=False,
     )
 
+    llm_res: dict[str, Any] | None = None
     if transcript:
         llm_res = complete_json(sys_prompt, user_prompt, VIDEO_ANALYSIS_SCHEMA, config_path=config_path)
     else:
-        llm_res = None
+        gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
+        if gemini_key:
+            llm_res = _analyze_youtube_url_with_gemini(api_key=gemini_key, meta=meta, tickers=tickers)
 
     if llm_res and isinstance(llm_res.get("data"), dict):
         d = llm_res["data"]
         action_pts = [str(x).strip() for x in d.get("action_points", [])[:8] if str(x).strip()]
         summary_pts = [str(x).strip() for x in d.get("summary_pointers", [])[:6] if str(x).strip()]
         sectors = [str(x).strip() for x in d.get("sectors", [])[:5] if str(x).strip()]
+        raw_tickers = d.get("tickers", [])
+        merged_tickers = sorted(
+            set(tickers)
+            | {str(t).strip().upper() for t in (raw_tickers if isinstance(raw_tickers, list) else []) if str(t).strip()}
+        )
+        excerpt = str(d.get("transcript_excerpt") or "").strip()
+        final_transcript = transcript or excerpt
         return {
             **meta,
             "id": f"yt-{meta['video_id']}",
-            "tickers": tickers,
-            "transcript": transcript,
-            "transcript_chars": len(transcript),
+            "tickers": merged_tickers,
+            "transcript": final_transcript,
+            "transcript_chars": len(final_transcript),
             "action_points": action_pts or summary_pts,
             "summary_pointers": summary_pts or action_pts[:4],
             "sectors": sectors,
@@ -518,15 +588,20 @@ def run_fetch_videos(
         if channel:
             targets.extend(list_channel_live_streams(channel, max_streams=max_streams))
 
+        has_any_ai_key = bool(
+            os.environ.get("GROQ_API_KEY")
+            or os.environ.get("GEMINI_API_KEY")
+            or os.environ.get("OPENROUTER_API_KEY")
+        )
         incoming: list[dict[str, Any]] = []
         for idx, meta in enumerate(targets):
             item_id = f"yt-{meta['video_id']}"
             prev = existing_by_id.get(item_id)
-            if prev and prev.get("transcript") and (prev.get("ai_synthesized") or not os.environ.get("GROQ_API_KEY")):
+            if prev and (prev.get("ai_synthesized") or (prev.get("transcript") and not has_any_ai_key)):
                 incoming.append(prev)
                 continue
             if idx > 0:
-                time.sleep(1.5)
+                time.sleep(2.0)
             cap_res = fetch_video_transcript(meta["video_id"], max_chars=max_chars)
             transcript = cap_res.get("transcript", "")
             tickers = tag_watchlist_tickers(meta["title"], transcript, watchlist_matchers)

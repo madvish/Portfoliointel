@@ -91,3 +91,43 @@ def test_run_fetch_videos_unconfigured_and_mocked_stream(tmp_path: Path, monkeyp
     assert vid["tickers"] == ["BEL"]
     assert len(vid["action_points"]) >= 2
     assert "140 bps" in vid["transcript"]
+
+
+def test_synthesize_video_analysis_falls_back_to_gemini_url_when_captions_blocked(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("GEMINI_API_KEY", "test-gemini-secret")
+    monkeypatch.setattr(
+        fetch_videos,
+        "_analyze_youtube_url_with_gemini",
+        lambda **_kw: {
+            "model": "gemini-2.5-flash",
+            "data": {
+                "action_points": ["Watch 25,200 Nifty support", "Prefer private banks over IT"],
+                "summary_pointers": ["Index held key moving average"],
+                "transcript_excerpt": "Nifty defended 25,200 into closing bell.",
+                "tickers": ["HDFCBANK"],
+                "sectors": ["Financials"],
+                "market_implication": "Constructive bias above 25,200.",
+            },
+        },
+    )
+
+    out = fetch_videos.synthesize_video_analysis(
+        meta={
+            "video_id": "xyz98765432",
+            "url": "https://www.youtube.com/watch?v=xyz98765432",
+            "title": "Market Closing Live",
+            "channel": "Be Sensibull",
+            "published_date": "2026-12-06",
+            "published_at": "2026-12-06T19:00:00+05:30",
+            "source_type": "channel_live_stream",
+        },
+        transcript="",
+        tickers=[],
+    )
+    assert out["ai_synthesized"] is True
+    assert out["model"] == "gemini-2.5-flash"
+    assert "Watch 25,200 Nifty support" in out["action_points"]
+    assert out["tickers"] == ["HDFCBANK"]
+    assert "25,200" in out["transcript"]
