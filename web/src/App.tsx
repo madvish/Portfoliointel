@@ -23,6 +23,7 @@ import { MorningBriefPage } from "./pages/MorningBriefPage";
 import { NewsPage } from "./pages/NewsPage";
 import { PortfolioPage } from "./pages/PortfolioPage";
 import { ReportsPage } from "./pages/ReportsPage";
+import { VideosPage } from "./pages/VideosPage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { StockDetailPage } from "./pages/StockDetailPage";
 import type { MetaPayload } from "./types/data";
@@ -143,6 +144,7 @@ export function App() {
             />
             <Route path="/news" element={<NewsPage holdings={holdings} />} />
             <Route path="/reports" element={<ReportsPage holdings={holdings} />} />
+            <Route path="/videos" element={<VideosPage holdings={holdings} />} />
             <Route
               path="/consolidation"
               element={

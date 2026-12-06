@@ -325,3 +325,33 @@ export interface ReportsPayload extends DataEnvelope {
   stock_reports: StockResearchReport[];
   macro_reports: MacroResearchReport[];
 }
+
+export interface VideoIntelItem {
+  id: string;
+  video_id: string;
+  url: string;
+  title: string;
+  channel: string;
+  published_date: string;
+  published_at: string;
+  duration_sec?: number | null;
+  live_status?: string;
+  source_type: "channel_live_stream" | "manual_url" | "browser_analyzed";
+  tickers: string[];
+  sectors: string[];
+  transcript?: string;
+  transcript_chars?: number;
+  transcript_error?: string | null;
+  language?: string | null;
+  action_points: string[];
+  summary_pointers: string[];
+  market_implication: string;
+  ai_synthesized: boolean;
+  model?: string | null;
+}
+
+export interface VideosPayload extends DataEnvelope {
+  channel: string;
+  reason?: string | null;
+  videos: VideoIntelItem[];
+}

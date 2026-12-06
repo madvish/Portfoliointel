@@ -42,6 +42,8 @@ pipeline/
   fetch_forecasts.py    # 3-tier FY27E–FY29E engine (T1 manual CSV > T2 consensus > T3 sector mean-reversion)
   fetch_reports.py      # Telegram sell-side PDF scanner (filename-filtered, pypdf + Groq synthesis)
   config/reports.json   # Channel handle, scan caps, macro/sector filename keywords
+  fetch_videos.py       # YouTube Live Stream transcript extractor (yt-dlp + youtube-transcript-api)
+  config/videos.json    # Channel @handle/streams monitor configuration
   llm.py                # Provider-agnostic OpenAI-compatible client (Gemini -> OpenRouter -> Groq)
   tests/                # pytest unit test suite for /pipeline
 tests/
@@ -56,7 +58,7 @@ data/
 web/
   src/lib/analytics/    # Pure, unit-tested portfolio, brief regime, XIRR, risk, factor, conviction, alerts
   src/lib/csv/          # Standard + allocation ("Name,Avg. Price,%") CSV parser & exporter
-  src/pages/            # Dashboard, Portfolio, Stock/:ticker, Macro, News, Reports, Consolidation, Settings
+  src/pages/            # Dashboard, Morning Brief, Portfolio, Stock/:ticker, Macro, News, Reports, Videos, Consolidation, Settings
 ```
 
 ---
@@ -81,6 +83,7 @@ python -m pipeline.score_news             # add --finbert (or ENABLE_FINBERT=tru
 python -m pipeline.fetch_forecasts
 python -m pipeline.fetch_reports          # Scan Telegram channel PDFs (requires TELEGRAM_* + GROQ_API_KEY)
 python scripts/telegram_session.py        # Generate StringSession once locally for GitHub Secrets
+python -m pipeline.fetch_videos           # Sync live-stream transcripts (or --url <youtube_url>)
 ```
 
 ### Frontend (`web/`) & Local Static Preview
@@ -103,7 +106,7 @@ If serving `web/dist/` directly with Python (`python -m http.server 4173 --direc
 
 1. **GitHub Pages**: **Settings → Pages → Source → GitHub Actions**.
    - `deploy.yml` sets `VITE_BASE_PATH="/${GITHUB_REPOSITORY#*/}/"` automatically so subpath routing matches exact repo capitalization.
-   - Both `Data Refresh`, `Morning Analyst Brief`, and `Telegram Research Reports` trigger `deploy.yml` upon completion.
+   - `Data Refresh`, `Morning Analyst Brief`, `Telegram Research Reports`, and `YouTube Live Streams` trigger `deploy.yml` upon completion.
 2. **Workflow Permissions**: **Settings → Actions → General → Workflow permissions → Read and write permissions** (allows workflows to commit updated `data/*.json` snapshots only on change).
 3. **Secrets** (**Settings → Secrets and variables → Actions**):
    - `GROQ_API_KEY` — used by `scripts/build_brief.py` and `pipeline/fetch_reports.py` in GitHub Actions to generate narrative synthesis and PDF intelligence (never exposed to browser JS).

@@ -1,6 +1,6 @@
 {
   "source": "pipeline",
-  "as_of": "2026-12-06T22:26:56+05:30",
+  "as_of": "2026-12-06T23:07:26+05:30",
   "freshness": "fresh",
   "datasets": {
     "prices": {
@@ -38,7 +38,14 @@
       "source": "telegram-sellside",
       "as_of": "2026-12-06T21:48:02+05:30",
       "freshness": "fresh",
-      "count": 124
+      "count": 87
+    },
+    "videos": {
+      "source": "youtube-streams",
+      "as_of": "2026-12-06T23:07:26+05:30",
+      "freshness": "stale",
+      "count": 0,
+      "reason": "YouTube channel not configured (set YOUTUBE_CHANNEL variable or pipeline/config/videos.json)"
     }
   }
 }

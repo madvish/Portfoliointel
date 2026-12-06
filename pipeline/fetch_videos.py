@@ -1,0 +1,544 @@
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import tempfile
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+from urllib.parse import parse_qs, urlparse
+
+from pipeline.common import (
+    CONFIG_DIR,
+    DATA_DIR,
+    IST,
+    load_json_safe,
+    now_ist_iso,
+    update_meta,
+    write_json_atomic,
+)
+from pipeline.fetch_reports import extract_action_pointers, load_watchlist_matchers
+from pipeline.llm import complete_json
+
+VIDEO_ANALYSIS_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "required": ["action_points", "summary_pointers", "sectors", "market_implication"],
+    "properties": {
+        "title": {"type": "string"},
+        "action_points": {"type": "array", "items": {"type": "string"}},
+        "summary_pointers": {"type": "array", "items": {"type": "string"}},
+        "sectors": {"type": "array", "items": {"type": "string"}},
+        "market_implication": {"type": "string"},
+    },
+}
+
+
+def load_videos_config(config_path: Path | None = None) -> dict[str, Any]:
+    path = config_path or (CONFIG_DIR / "videos.json")
+    return load_json_safe(
+        path,
+        {
+            "channel": "",
+            "streams_only": True,
+            "max_streams": 15,
+            "max_transcript_chars": 18000,
+            "lookback_days": 30,
+        },
+    )
+
+
+def parse_youtube_video_id(raw: str) -> str | None:
+    """Extract an 11-character YouTube video ID from standard, short, live, or embed URLs."""
+    val = (raw or "").strip()
+    if not val:
+        return None
+    if re.fullmatch(r"[A-Za-z0-9_-]{11}", val):
+        return val
+    try:
+        parsed = urlparse(val)
+    except ValueError:
+        return None
+    host = parsed.netloc.lower()
+    path_parts = [p for p in parsed.path.split("/") if p]
+    if "youtu.be" in host and path_parts:
+        cand = path_parts[0]
+        return cand if re.fullmatch(r"[A-Za-z0-9_-]{11}", cand) else None
+    if "youtube.com" in host or "youtube-nocookie.com" in host:
+        qs = parse_qs(parsed.query)
+        if "v" in qs and qs["v"]:
+            cand = qs["v"][0]
+            return cand if re.fullmatch(r"[A-Za-z0-9_-]{11}", cand) else None
+        for prefix in ("live", "shorts", "embed", "v"):
+            if len(path_parts) >= 2 and path_parts[0] == prefix:
+                cand = path_parts[1]
+                return cand if re.fullmatch(r"[A-Za-z0-9_-]{11}", cand) else None
+    return None
+
+
+def normalize_channel_streams_url(raw_channel: str) -> str:
+    """Normalize a channel handle or URL strictly to its /streams tab URL."""
+    val = (raw_channel or "").strip().rstrip("/")
+    if not val:
+        return ""
+    if val.startswith("http://") or val.startswith("https://"):
+        base = re.sub(r"/(?:videos|streams|shorts|playlists|featured|about)$", "", val, flags=re.I)
+        return f"{base}/streams"
+    handle = val if val.startswith("@") else f"@{val}"
+    return f"https://www.youtube.com/{handle}/streams"
+
+
+def clean_caption_text(raw_text: str, max_chars: int = 18000) -> str:
+    """Clean raw VTT/caption snippets into readable deduplicated transcript text."""
+    lines: list[str] = []
+    seen_recent: list[str] = []
+    for raw_ln in raw_text.splitlines():
+        ln = raw_ln.strip()
+        if not ln:
+            continue
+        if ln.upper().startswith(("WEBVTT", "KIND:", "LANGUAGE:")):
+            continue
+        if re.match(r"^\d{2}:\d{2}(?::\d{2})?[.,]\d{3}\s*-->", ln):
+            continue
+        if ln.isdigit():
+            continue
+        ln = re.sub(r"<[^>]+>", " ", ln)
+        ln = re.sub(r"\[(?:Music|Applause|Laughter|Inaudible)[^\]]*\]", " ", ln, flags=re.I)
+        ln = re.sub(r"\s+", " ", ln).strip()
+        if not ln:
+            continue
+        if ln in seen_recent[-4:]:
+            continue
+        seen_recent.append(ln)
+        lines.append(ln)
+
+    joined = " ".join(lines)
+    joined = re.sub(r"\s+", " ", joined).strip()
+    return joined[:max_chars]
+
+
+def _extract_vtt_subtitles_with_ytdlp(video_url: str, max_chars: int = 18000) -> dict[str, Any]:
+    import yt_dlp
+
+    with tempfile.TemporaryDirectory(prefix="yt_subs_") as tmp_dir:
+        opts = {
+            "quiet": True,
+            "no_warnings": True,
+            "skip_download": True,
+            "writesubtitles": True,
+            "writeautomaticsub": True,
+            "subtitleslangs": ["en", "en-IN", "en-US", "hi"],
+            "subtitlesformat": "vtt",
+            "outtmpl": str(Path(tmp_dir) / "%(id)s.%(ext)s"),
+        }
+        with yt_dlp.YoutubeDL(opts) as ydl:
+            info = ydl.extract_info(video_url, download=False) or {}
+            ydl.process_ie_result(info, download=True)
+        vtts = sorted(Path(tmp_dir).glob("*.vtt"))
+        if not vtts:
+            return {"transcript": "", "language": None, "error": "No subtitles found via yt-dlp"}
+        raw_vtt = vtts[0].read_text(encoding="utf-8", errors="ignore")
+        lang = vtts[0].stem.split(".")[-1] if "." in vtts[0].stem else "en"
+        cleaned = clean_caption_text(raw_vtt, max_chars=max_chars)
+        return {"transcript": cleaned, "language": lang, "error": None if cleaned else "Empty VTT transcript"}
+
+
+def fetch_video_transcript(video_id: str, max_chars: int = 18000) -> dict[str, Any]:
+    """Fetch transcript via youtube-transcript-api with yt-dlp VTT fallback."""
+    url = f"https://www.youtube.com/watch?v={video_id}"
+    last_err: str | None = None
+    try:
+        from youtube_transcript_api import YouTubeTranscriptApi
+
+        api = YouTubeTranscriptApi()
+        fetched = api.fetch(video_id, languages=("en-IN", "en", "en-US", "en-GB", "hi"))
+        raw_lines = [getattr(seg, "text", "") or (seg.get("text", "") if isinstance(seg, dict) else "") for seg in fetched]
+        cleaned = clean_caption_text("\n".join(raw_lines), max_chars=max_chars)
+        if cleaned:
+            lang = getattr(fetched, "language_code", None) or "en"
+            return {"transcript": cleaned, "language": lang, "error": None}
+    except Exception as exc:  # noqa: BLE001
+        last_err = f"youtube-transcript-api: {exc.__class__.__name__}"
+
+    try:
+        vtt_res = _extract_vtt_subtitles_with_ytdlp(url, max_chars=max_chars)
+        if vtt_res.get("transcript"):
+            return vtt_res
+        last_err = vtt_res.get("error") or last_err
+    except Exception as exc:  # noqa: BLE001
+        last_err = f"{last_err or ''} | yt-dlp: {exc.__class__.__name__}".strip(" |")
+
+    return {"transcript": "", "language": None, "error": last_err or "Transcript unavailable"}
+
+
+def list_channel_live_streams(channel_input: str, max_streams: int = 15) -> list[dict[str, Any]]:
+    """Fetch metadata for the channel's Live Streams tab using yt-dlp."""
+    import yt_dlp
+
+    streams_url = normalize_channel_streams_url(channel_input)
+    if not streams_url:
+        return []
+    opts = {
+        "quiet": True,
+        "no_warnings": True,
+        "skip_download": True,
+        "extract_flat": True,
+        "playlistend": max_streams,
+    }
+    with yt_dlp.YoutubeDL(opts) as ydl:
+        info = ydl.extract_info(streams_url, download=False) or {}
+
+    channel_title = str(info.get("channel") or info.get("uploader") or channel_input).strip()
+    entries = info.get("entries") or []
+    streams: list[dict[str, Any]] = []
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        vid = parse_youtube_video_id(str(entry.get("id") or entry.get("url") or ""))
+        if not vid:
+            continue
+        upload_date = str(entry.get("upload_date") or "").strip()
+        if re.fullmatch(r"\d{8}", upload_date):
+            pub_date = f"{upload_date[:4]}-{upload_date[4:6]}-{upload_date[6:8]}"
+            pub_iso = f"{pub_date}T09:00:00+05:30"
+        else:
+            ts = entry.get("timestamp")
+            if isinstance(ts, (int, float)) and ts > 0:
+                dt = datetime.fromtimestamp(ts, tz=IST)
+                pub_date = dt.strftime("%Y-%m-%d")
+                pub_iso = dt.replace(microsecond=0).isoformat()
+            else:
+                pub_iso = now_ist_iso()
+                pub_date = pub_iso[:10]
+
+        streams.append(
+            {
+                "video_id": vid,
+                "url": f"https://www.youtube.com/watch?v={vid}",
+                "title": str(entry.get("title") or f"Live Stream {vid}").strip(),
+                "channel": channel_title,
+                "published_date": pub_date,
+                "published_at": pub_iso,
+                "duration_sec": entry.get("duration"),
+                "live_status": str(entry.get("live_status") or "was_live"),
+                "source_type": "channel_live_stream",
+            }
+        )
+    return streams[:max_streams]
+
+
+def fetch_single_video_meta(video_id: str) -> dict[str, Any]:
+    url = f"https://www.youtube.com/watch?v={video_id}"
+    try:
+        import yt_dlp
+
+        opts = {"quiet": True, "no_warnings": True, "skip_download": True}
+        with yt_dlp.YoutubeDL(opts) as ydl:
+            info = ydl.extract_info(url, download=False) or {}
+        upload_date = str(info.get("upload_date") or "").strip()
+        pub_date = (
+            f"{upload_date[:4]}-{upload_date[4:6]}-{upload_date[6:8]}"
+            if re.fullmatch(r"\d{8}", upload_date)
+            else now_ist_iso()[:10]
+        )
+        return {
+            "video_id": video_id,
+            "url": url,
+            "title": str(info.get("title") or f"YouTube Video {video_id}").strip(),
+            "channel": str(info.get("channel") or info.get("uploader") or "YouTube").strip(),
+            "published_date": pub_date,
+            "published_at": f"{pub_date}T09:00:00+05:30",
+            "duration_sec": info.get("duration"),
+            "live_status": str(info.get("live_status") or ("was_live" if info.get("was_live") else "vod")),
+            "source_type": "manual_url",
+        }
+    except Exception:  # noqa: BLE001
+        now_iso = now_ist_iso()
+        return {
+            "video_id": video_id,
+            "url": url,
+            "title": f"YouTube Video {video_id}",
+            "channel": "YouTube",
+            "published_date": now_iso[:10],
+            "published_at": now_iso,
+            "duration_sec": None,
+            "live_status": "vod",
+            "source_type": "manual_url",
+        }
+
+
+def tag_watchlist_tickers(
+    title: str,
+    transcript: str,
+    watchlist_matchers: dict[str, list[str]],
+) -> list[str]:
+    raw = f"{title}\n{transcript[:12000]}"
+    low = raw.lower()
+    matched: list[str] = []
+    for ticker, terms in watchlist_matchers.items():
+        hit = False
+        if len(ticker) <= 3:
+            if re.search(rf"(?<![A-Za-z0-9]){re.escape(ticker)}(?![A-Za-z0-9])", raw):
+                hit = True
+        elif re.search(rf"(?<![a-z0-9]){re.escape(ticker.lower())}(?![a-z0-9])", low):
+            hit = True
+        if not hit:
+            for term in terms:
+                t_low = term.lower().strip()
+                if len(t_low) <= 3:
+                    continue
+                if re.search(rf"(?<![a-z0-9]){re.escape(t_low)}(?![a-z0-9])", low):
+                    hit = True
+                    break
+        if hit:
+            matched.append(ticker)
+    return sorted(set(matched))
+
+
+def synthesize_video_analysis(
+    *,
+    meta: dict[str, Any],
+    transcript: str,
+    tickers: list[str],
+    config_path: Path | None = None,
+) -> dict[str, Any]:
+    """Generate structured action-point summary from a YouTube transcript."""
+    sys_prompt = (
+        "You are an institutional Indian equity and macro strategist. Analyze ONLY what is explicitly stated "
+        "in this YouTube market live stream / video transcript. Produce: (1) 4-8 crisp 'action_points' "
+        "(concrete market calls, stock/sector posture, levels, risks, or triggers as short bulleted pointers), "
+        "(2) 3-5 'summary_pointers' (short key takeaways), (3) 'sectors' mentioned, and (4) 'market_implication'. "
+        "NEVER use prose paragraphs. NEVER fabricate numbers. Return strict JSON."
+    )
+    user_prompt = json.dumps(
+        {
+            "title": meta["title"],
+            "channel": meta["channel"],
+            "published_date": meta["published_date"],
+            "matched_watchlist_tickers": tickers,
+            "transcript": transcript[:14000],
+        },
+        ensure_ascii=False,
+    )
+
+    if transcript:
+        llm_res = complete_json(sys_prompt, user_prompt, VIDEO_ANALYSIS_SCHEMA, config_path=config_path)
+    else:
+        llm_res = None
+
+    if llm_res and isinstance(llm_res.get("data"), dict):
+        d = llm_res["data"]
+        action_pts = [str(x).strip() for x in d.get("action_points", [])[:8] if str(x).strip()]
+        summary_pts = [str(x).strip() for x in d.get("summary_pointers", [])[:6] if str(x).strip()]
+        sectors = [str(x).strip() for x in d.get("sectors", [])[:5] if str(x).strip()]
+        return {
+            **meta,
+            "id": f"yt-{meta['video_id']}",
+            "tickers": tickers,
+            "transcript": transcript,
+            "transcript_chars": len(transcript),
+            "action_points": action_pts or summary_pts,
+            "summary_pointers": summary_pts or action_pts[:4],
+            "sectors": sectors,
+            "market_implication": str(d.get("market_implication") or "").strip(),
+            "ai_synthesized": True,
+            "model": llm_res.get("model"),
+        }
+
+    # Deterministic bulleted fallback if no pipeline LLM key is set
+    if transcript:
+        pts = extract_action_pointers(transcript)
+        combined = []
+        for lst in (pts.get("financial_highlights", []), pts.get("catalysts", []), pts.get("risks", []), pts.get("key_points", [])):
+            for item in lst:
+                if item not in combined:
+                    combined.append(item)
+        action_pts = combined[:7] or pts.get("key_points", [])[:5]
+        summary_pts = pts.get("key_points", [])[:4] or action_pts[:4]
+        implication = pts["catalysts"][0] if pts.get("catalysts") else (pts["risks"][0] if pts.get("risks") else "")
+    else:
+        action_pts = ["Transcript captions unavailable for this stream; open Video Intel and paste transcript or use Gemini URL mode."]
+        summary_pts = []
+        implication = ""
+
+    return {
+        **meta,
+        "id": f"yt-{meta['video_id']}",
+        "tickers": tickers,
+        "transcript": transcript,
+        "transcript_chars": len(transcript),
+        "action_points": action_pts,
+        "summary_pointers": summary_pts,
+        "sectors": [],
+        "market_implication": implication,
+        "ai_synthesized": False,
+        "model": None,
+    }
+
+
+def _merge_videos(existing: list[dict[str, Any]], incoming: list[dict[str, Any]], cap: int = 30) -> list[dict[str, Any]]:
+    by_id: dict[str, dict[str, Any]] = {}
+    for item in existing + incoming:
+        if isinstance(item, dict) and item.get("id"):
+            vid = str(item["id"])
+            prev = by_id.get(vid)
+            # Keep whichever has richer transcript or AI synthesis
+            if prev is None or len(str(item.get("transcript", ""))) >= len(str(prev.get("transcript", ""))):
+                by_id[vid] = item
+    ordered = sorted(
+        by_id.values(),
+        key=lambda v: (str(v.get("published_date", "")), str(v.get("published_at", "")), str(v.get("id", ""))),
+        reverse=True,
+    )
+    return ordered[:cap]
+
+
+def run_fetch_videos(
+    *,
+    config_dir: Path = CONFIG_DIR,
+    data_dir: Path = DATA_DIR,
+    channel_override: str | None = None,
+    video_url: str | None = None,
+) -> dict[str, Any]:
+    """Sync live-stream transcripts from configured YouTube channel (or analyze a single video URL)."""
+    as_of = now_ist_iso()
+    videos_path = data_dir / "videos.json"
+    cfg = load_videos_config(config_dir / "videos.json")
+    channel = (channel_override or os.environ.get("YOUTUBE_CHANNEL") or str(cfg.get("channel", ""))).strip()
+    max_streams = int(cfg.get("max_streams", 15))
+    max_chars = int(cfg.get("max_transcript_chars", 18000))
+
+    existing = load_json_safe(
+        videos_path,
+        {
+            "source": "youtube-streams",
+            "channel": channel,
+            "as_of": as_of,
+            "freshness": "stale",
+            "videos": [],
+        },
+    )
+
+    if not channel and not video_url:
+        reason = "YouTube channel not configured (set YOUTUBE_CHANNEL variable or pipeline/config/videos.json)"
+        payload = {
+            **existing,
+            "source": "youtube-streams",
+            "channel": "",
+            "as_of": existing.get("as_of") or as_of,
+            "freshness": "stale",
+            "reason": reason,
+        }
+        write_json_atomic(videos_path, payload)
+        update_meta(
+            "videos",
+            source="youtube-streams",
+            as_of=as_of,
+            freshness="stale",
+            count=len(payload.get("videos", [])),
+            reason=reason,
+            data_dir=data_dir,
+        )
+        return payload
+
+    watchlist_matchers = load_watchlist_matchers(config_dir / "watchlist.json", config_dir / "aliases.json")
+    llm_cfg = config_dir / "llm.json"
+    existing_by_id = {
+        str(v.get("id")): v
+        for v in existing.get("videos", [])
+        if isinstance(v, dict) and v.get("id")
+    }
+
+    try:
+        targets: list[dict[str, Any]] = []
+        if video_url:
+            vid = parse_youtube_video_id(video_url)
+            if not vid:
+                raise ValueError(f"Invalid YouTube URL: {video_url}")
+            targets.append(fetch_single_video_meta(vid))
+        if channel:
+            targets.extend(list_channel_live_streams(channel, max_streams=max_streams))
+
+        incoming: list[dict[str, Any]] = []
+        for meta in targets:
+            item_id = f"yt-{meta['video_id']}"
+            prev = existing_by_id.get(item_id)
+            if prev and prev.get("transcript") and (prev.get("ai_synthesized") or not os.environ.get("GROQ_API_KEY")):
+                incoming.append(prev)
+                continue
+            cap_res = fetch_video_transcript(meta["video_id"], max_chars=max_chars)
+            transcript = cap_res.get("transcript", "")
+            tickers = tag_watchlist_tickers(meta["title"], transcript, watchlist_matchers)
+            analyzed = synthesize_video_analysis(
+                meta=meta,
+                transcript=transcript,
+                tickers=tickers,
+                config_path=llm_cfg if llm_cfg.exists() else None,
+            )
+            analyzed["language"] = cap_res.get("language")
+            analyzed["transcript_error"] = cap_res.get("error")
+            incoming.append(analyzed)
+
+        merged = _merge_videos(list(existing.get("videos", [])), incoming, cap=max(max_streams * 2, 30))
+        payload = {
+            "source": "youtube-streams",
+            "channel": channel or str(existing.get("channel", "")),
+            "as_of": as_of,
+            "freshness": "fresh",
+            "reason": None,
+            "videos": merged,
+        }
+        write_json_atomic(videos_path, payload)
+        update_meta(
+            "videos",
+            source="youtube-streams",
+            as_of=as_of,
+            freshness="fresh",
+            count=len(merged),
+            reason=None,
+            data_dir=data_dir,
+        )
+        return payload
+    except Exception as exc:  # noqa: BLE001
+        reason = f"YouTube stream fetch failed ({exc.__class__.__name__})"
+        print(f"[fetch_videos] error: {exc.__class__.__name__}: {exc}")
+        payload = {
+            **existing,
+            "source": "youtube-streams",
+            "channel": channel,
+            "freshness": "stale",
+            "reason": reason,
+        }
+        write_json_atomic(videos_path, payload)
+        update_meta(
+            "videos",
+            source="youtube-streams",
+            as_of=as_of,
+            freshness="stale",
+            count=len(payload.get("videos", [])),
+            reason=reason,
+            data_dir=data_dir,
+        )
+        return payload
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Fetch live-stream transcripts and action points from YouTube.")
+    parser.add_argument("--config-dir", type=Path, default=CONFIG_DIR)
+    parser.add_argument("--data-dir", type=Path, default=DATA_DIR)
+    parser.add_argument("--channel", type=str, default=None, help="YouTube channel @handle or URL")
+    parser.add_argument("--url", type=str, default=None, help="Optional single YouTube video URL to ingest")
+    args = parser.parse_args()
+
+    res = run_fetch_videos(
+        config_dir=args.config_dir,
+        data_dir=args.data_dir,
+        channel_override=args.channel,
+        video_url=args.url,
+    )
+    print(f"videos: count={len(res.get('videos', []))} freshness={res.get('freshness')}")
+
+
+if __name__ == "__main__":
+    main()
