@@ -2,9 +2,9 @@ name: Telegram Research Reports
 
 on:
   schedule:
-    # Twice daily Mon-Fri (07:30 IST = 02:00 UTC, 19:30 IST = 14:00 UTC)
-    - cron: "0 2 * * 1-5"
-    - cron: "0 14 * * 1-5"
+    # Twice daily all days (07:30 IST = 02:00 UTC, 19:30 IST = 14:00 UTC)
+    - cron: "0 2 * * *"
+    - cron: "0 14 * * *"
   workflow_dispatch:
     inputs:
       lookback_days:

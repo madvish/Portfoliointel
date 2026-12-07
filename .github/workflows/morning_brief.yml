@@ -2,8 +2,8 @@ name: Morning Analyst Brief
 
 on:
   schedule:
-    # 08:00 IST (02:30 UTC) Monday through Friday
-    - cron: "30 2 * * 1-5"
+    # 08:00 IST (02:30 UTC) daily (all days Sun-Sat)
+    - cron: "30 2 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
