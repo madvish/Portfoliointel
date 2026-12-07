@@ -1,0 +1,606 @@
+{
+  "meta": {
+    "date": "2026-12-07",
+    "generated_at": "2026-12-07T09:26:16+05:30",
+    "data_cutoff": "2026-12-07 09:26 IST",
+    "version": "2.0.0",
+    "narrative_status": "available",
+    "narrative_note": null,
+    "model": "openai/gpt-oss-120b"
+  },
+  "regime": {
+    "tag": "Neutral/Transition",
+    "total": 1,
+    "scores": {
+      "nifty_trend": 0,
+      "vix": 0,
+      "dxy_us10y": -1,
+      "brent": 1,
+      "inr": 1,
+      "fii": 0,
+      "gold_vs_equity": 0
+    },
+    "prev_tag": "Neutral/Transition",
+    "changed": false
+  },
+  "bottom_line": [
+    "Nifty 50 edged higher to 25735.55 (+0.14%) while the Sensex rose 0.52% to 83796.94.",
+    "IT services sentiment remains upbeat (0.5) suggesting a bias towards buying, whereas chemicals and healthcare sentiment data are unavailable.",
+    "Watch for Nifty closing below its 200‑day moving average of 24002.96 as a negative trigger; also monitor any RBI policy surprise."
+  ],
+  "markets": [
+    {
+      "id": "^NSEI",
+      "label": "Nifty 50",
+      "group": "India Equities",
+      "unit": "%",
+      "level": 25735.55,
+      "chg_1d": 0.14,
+      "chg_1w": -1.59,
+      "chg_1m": 7.41,
+      "z_1m": 0.15,
+      "signal": "up",
+      "note": null,
+      "dma_50": 23962.17,
+      "dma_200": 24002.96
+    },
+    {
+      "id": "^BSESN",
+      "label": "Sensex",
+      "group": "India Equities",
+      "unit": "%",
+      "level": 83796.94,
+      "chg_1d": 0.52,
+      "chg_1w": 0.55,
+      "chg_1m": 8.94,
+      "z_1m": 0.54,
+      "signal": "up",
+      "note": null
+    },
+    {
+      "id": "^NSEBANK",
+      "label": "Bank Nifty",
+      "group": "India Equities",
+      "unit": "%",
+      "level": 64010.35,
+      "chg_1d": -0.17,
+      "chg_1w": -1.2,
+      "chg_1m": 14.48,
+      "z_1m": -0.18,
+      "signal": "down",
+      "note": null
+    },
+    {
+      "id": "^INDIAVIX",
+      "label": "India VIX",
+      "group": "India Volatility",
+      "unit": "%",
+      "level": 15.22,
+      "chg_1d": 1.05,
+      "chg_1w": -5.83,
+      "chg_1m": 0.18,
+      "z_1m": 0.11,
+      "signal": "up",
+      "note": null
+    },
+    {
+      "id": "^GSPC",
+      "label": "S&P 500",
+      "group": "Global Equities",
+      "unit": "%",
+      "level": 7297.07,
+      "chg_1d": -1.47,
+      "chg_1w": -0.01,
+      "chg_1m": -5.09,
+      "z_1m": -1.58,
+      "signal": "down",
+      "note": null
+    },
+    {
+      "id": "^IXIC",
+      "label": "Nasdaq Composite",
+      "group": "Global Equities",
+      "unit": "%",
+      "level": 24186.78,
+      "chg_1d": -2.37,
+      "chg_1w": 0.24,
+      "chg_1m": -6.02,
+      "z_1m": -1.77,
+      "signal": "down",
+      "note": null
+    },
+    {
+      "id": "DX-Y.NYB",
+      "label": "DXY",
+      "group": "FX & Dollar",
+      "unit": "%",
+      "level": 105.01,
+      "chg_1d": 0.11,
+      "chg_1w": 0.59,
+      "chg_1m": 3.41,
+      "z_1m": 0.25,
+      "signal": "up",
+      "note": null
+    },
+    {
+      "id": "^TNX",
+      "label": "US 10Y",
+      "group": "Rates",
+      "unit": "bps",
+      "level": 5.02,
+      "chg_1d": -5.4,
+      "chg_1w": 8.6,
+      "chg_1m": 12.8,
+      "z_1m": -1.27,
+      "signal": "down",
+      "note": null,
+      "chg_1d_bps": -5.4,
+      "chg_1w_bps": 8.6,
+      "chg_1m_bps": 12.8
+    },
+    {
+      "id": "BZ=F",
+      "label": "Brent Crude",
+      "group": "Commodities",
+      "unit": "%",
+      "level": 92.92,
+      "chg_1d": 1.41,
+      "chg_1w": -2.86,
+      "chg_1m": -5.46,
+      "z_1m": 0.33,
+      "signal": "up",
+      "note": null
+    },
+    {
+      "id": "GC=F",
+      "label": "Gold",
+      "group": "Commodities",
+      "unit": "%",
+      "level": 3793.0,
+      "chg_1d": 0.26,
+      "chg_1w": 3.47,
+      "chg_1m": -7.79,
+      "z_1m": 0.15,
+      "signal": "up",
+      "note": null
+    },
+    {
+      "id": "USDINR=X",
+      "label": "USD / INR",
+      "group": "FX & Dollar",
+      "unit": "%",
+      "level": 92.88,
+      "chg_1d": 0.69,
+      "chg_1w": -0.11,
+      "chg_1m": -1.67,
+      "z_1m": 1.41,
+      "signal": "up",
+      "note": null
+    }
+  ],
+  "score_inputs": {
+    "nifty_trend": "mixed",
+    "vix": "flat",
+    "dxy_us10y": "both_rising",
+    "brent": "falling",
+    "inr": "appreciating",
+    "fii": "unknown",
+    "gold_vs_equity": "flat",
+    "nifty_50dma": 23962.17,
+    "nifty_200dma": 24002.96,
+    "india_10y": null,
+    "advance_decline": null,
+    "advances": null,
+    "declines": null,
+    "fii_net_cr": null,
+    "dii_net_cr": null,
+    "fii_as_of": null
+  },
+  "divergences": [
+    {
+      "title": "Equities Up vs Tightening Dollar/Rates",
+      "text": "Equities rose (Nifty 1D 0.14%, S&P 500 1D -1.47%) even while DXY (1W 0.59%) and US 10Y (1W 8.6 bps) both moved higher.",
+      "generated_by": "llm"
+    },
+    {
+      "title": "Sensex–Nifty 1M Dispersion",
+      "text": "Sensex (8.94% 1M) vs Nifty 50 (7.41% 1M) spread is 1.53 percentage points.",
+      "generated_by": "llm"
+    },
+    {
+      "title": "Muted VIX After >5% 1M Nifty Rally",
+      "text": "India VIX 1D move stayed flat (1.05%) despite Nifty 50 gaining 7.41% over 1M.",
+      "generated_by": "llm"
+    },
+    {
+      "title": "USD/INR vs DXY 1M Gap",
+      "text": "USD/INR (-1.67% 1M) diverged from DXY (3.41% 1M) by -5.08 percentage points.",
+      "generated_by": "llm"
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "IT Services",
+      "driver": "Positive sentiment score of 0.5",
+      "impact": "positive",
+      "implication": "Favourable bias for IT services equities; consider overweight or long positions.",
+      "watch": "Nifty closing below 200DMA (24002.96) would invalidate the bullish view.",
+      "generated_by": "llm"
+    },
+    {
+      "sector": "Chemicals",
+      "driver": "Sentiment data unavailable",
+      "impact": "neutral",
+      "implication": "No clear directional bias; maintain current exposure.",
+      "watch": "Nifty closing below 200DMA (24002.96) would be a negative trigger.",
+      "generated_by": "llm"
+    },
+    {
+      "sector": "Healthcare",
+      "driver": "Sentiment data unavailable",
+      "impact": "neutral",
+      "implication": "No clear directional bias; maintain current exposure.",
+      "watch": "Nifty closing below 200DMA (24002.96) would be a negative trigger.",
+      "generated_by": "llm"
+    },
+    {
+      "sector": "Energy",
+      "driver": "Positive sentiment score of 0.2",
+      "impact": "positive",
+      "implication": "Modest upside potential; consider selective long exposure.",
+      "watch": "Nifty closing below 200DMA (24002.96) would invalidate the view.",
+      "generated_by": "llm"
+    }
+  ],
+  "sentiment": {
+    "score": -0.01,
+    "n_headlines": 30,
+    "by_sector": {
+      "it": 0.5,
+      "chemicals": null,
+      "healthcare": null,
+      "energy": 0.2
+    },
+    "items": [
+      {
+        "id": "557097cc",
+        "title": "Indian appliance maker Atomberg to launch IPO on December 11, cuts issue size",
+        "source": "ET Markets",
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/indian-appliance-maker-atomberg-to-launch-ipo-on-december-11-cuts-issue-size/articleshow/136513124.cms",
+        "published_at": "2026-12-07T08:24:44+05:30",
+        "score": 0.4,
+        "label": "positive"
+      },
+      {
+        "id": "c27f5e59",
+        "title": "Gold slips from two-week high, silver falls as Fed decision looms over metals: Gold Silver Rates Live Updates",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/live-blog/live-updates-gold-rate-today-7th-december-24k-22k-20k-18-carat-mcx-gold-silver-price-in-delhi-hyderabad-chennai-bengaluru-citywise/liveblog/136513518.cms",
+        "published_at": "2026-12-07T08:23:45+05:30",
+        "score": -0.1,
+        "label": "neutral"
+      },
+      {
+        "id": "cb48793a",
+        "title": "US stocks begin 23-hour trading in new era for Wall Street",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/us-stocks/news/us-stocks-begin-23-hour-trading-in-new-era-for-wall-street/articleshow/136512924.cms",
+        "published_at": "2026-12-07T08:09:31+05:30",
+        "score": -0.2,
+        "label": "negative"
+      },
+      {
+        "id": "a44218a0",
+        "title": "Gold retreats from over two-week high; Fed decision in focus",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/commodities/news/gold-retreats-from-over-two-week-high-fed-decision-in-focus/articleshow/136512629.cms",
+        "published_at": "2026-12-07T07:51:49+05:30",
+        "score": -0.1,
+        "label": "neutral"
+      },
+      {
+        "id": "8b8a6024",
+        "title": "Cyberattack disrupts Bain-backed software firm WHI's IPO plan: Sources",
+        "source": "ET Markets",
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/us-stocks/news/cyberattack-disrupts-bain-backed-software-firm-whis-ipo-plan-sources/articleshow/136512464.cms",
+        "published_at": "2026-12-07T07:40:22+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "7da4e514",
+        "title": "Round-the-clock trading looms, bringing headaches and opportunities",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/us-stocks/news/round-the-clock-trading-looms-bringing-headaches-and-opportunities/articleshow/136512349.cms",
+        "published_at": "2026-12-07T07:38:32+05:30",
+        "score": 0.1,
+        "label": "neutral"
+      },
+      {
+        "id": "0876466a",
+        "title": "Asian equities are priced for disaster: Manishi Raychaudhuri",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/us-stocks/news/asian-equities-are-priced-for-disaster-manishi-raychaudhuri/articleshow/136512396.cms",
+        "published_at": "2026-12-07T07:37:59+05:30",
+        "score": -0.5,
+        "label": "negative"
+      },
+      {
+        "id": "ea536f47",
+        "title": "Dollar stands tall as traders turn to the Fed",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/forex/forex-news/dollar-stands-tall-as-traders-turn-to-the-fed/articleshow/136512361.cms",
+        "published_at": "2026-12-07T07:33:40+05:30",
+        "score": -0.3,
+        "label": "negative"
+      },
+      {
+        "id": "c72c95e0",
+        "title": "Oil slips for third session on concerns about rising supplies, US economy",
+        "source": "ET Markets",
+        "sector": "energy",
+        "url": "https://economictimes.indiatimes.com/markets/commodities/news/oil-slips-for-third-session-on-concerns-about-rising-supplies-us-economy/articleshow/136512342.cms",
+        "published_at": "2026-12-07T07:31:06+05:30",
+        "score": 0.2,
+        "label": "positive"
+      },
+      {
+        "id": "49032f9c",
+        "title": "Stock Market Live Updates: GIFT Nifty signals a positive start; Asian shares trade lower",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-adani-enterprises-iocl-share-price-07-december-2026/liveblog/136512124.cms",
+        "published_at": "2026-12-07T07:10:01+05:30",
+        "score": 0.4,
+        "label": "positive"
+      },
+      {
+        "id": "aae68b0b",
+        "title": "Global Market Today: Asian stocks erase early gains as investors assess AI bubble fears, Fed outlook",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/us-stocks/news/global-market-today-asian-shares-gain-as-investors-assess-ai-bubble-fears-fed-outlook/articleshow/136511773.cms",
+        "published_at": "2026-12-07T06:25:52+05:30",
+        "score": -0.3,
+        "label": "negative"
+      },
+      {
+        "id": "94259714",
+        "title": "Bharti Airtel, Eternal among 8 largecap stocks Axis Securities sees rising up to 23%",
+        "source": "ET Markets",
+        "sector": "it",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/bharti-airtel-eternal-among-8-largecap-stocks-axis-securities-sees-rising-up-to-23/slideshow/136496576.cms",
+        "published_at": "2026-12-06T14:19:50+05:30",
+        "score": 0.5,
+        "label": "positive"
+      },
+      {
+        "id": "54eb231a",
+        "title": "SpiceJet Q4 Results: Net loss widens to Rs 705 crore; fundraise to put airline on ‘stable footing’, says MD Ajay Singh",
+        "source": "ET Markets",
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/earnings/spicejet-posts-rs-1843-crore-net-loss-in-fy26-revenue-falls-12-yoy/articleshow/136495774.cms",
+        "published_at": "2026-12-06T13:21:41+05:30",
+        "score": -0.4,
+        "label": "negative"
+      },
+      {
+        "id": "f5509935",
+        "title": "2026 in crypto: What changed, what held up, and the road ahead for India",
+        "source": "ET Markets",
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/cryptocurrency/crypto-news/2026-in-crypto-what-changed-what-held-up-and-the-road-ahead-for-india/articleshow/136495657.cms",
+        "published_at": "2026-12-06T13:13:04+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "8781645d",
+        "title": "Bitcoin plunges below $42,000 for the first time in 3 years on AI-driven encryption fears",
+        "source": "ET Markets",
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/cryptocurrency/bitcoin-tumbles-below-42000-on-ai-driven-encryption-fears/articleshow/136493011.cms",
+        "published_at": "2026-12-06T10:10:14+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "0429f322",
+        "title": "Wall Street's 23-hour trading shift: Opportunity or a risky bet?",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/wall-streets-23-hour-trading-shift-opportunity-or-a-risky-bet/videoshow/136483222.cms",
+        "published_at": "2026-12-06T10:00:00+05:30",
+        "score": -0.1,
+        "label": "neutral"
+      },
+      {
+        "id": "f2ac329b",
+        "title": "Empower India among 4 penny stocks that crashed up to 71% in six months",
+        "source": "ET Markets",
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/empower-india-among-4-penny-stocks-that-crashed-up-to-71-in-six-months/slideshow/136493244.cms",
+        "published_at": "2026-12-06T09:57:33+05:30",
+        "score": -0.3,
+        "label": "negative"
+      },
+      {
+        "id": "002e90e3",
+        "title": "Gold, silver prices today, 7 December: How may US Fed rate hike affect gold, silver rates in India on MCX? Explained",
+        "source": "Livemint",
+        "sector": "macro",
+        "url": "https://www.livemint.com/market/commodities/gold-silver-prices-today-7-december-how-may-us-fed-rate-hike-affect-gold-silver-rates-in-india-on-mcx-explained-11796613372637.html",
+        "published_at": "2026-12-07T09:15:57+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "0423934f",
+        "title": "Bitcoin price rebounds 7.5% to $47,000 after sharp sell-off; still down 37% in one month | Will rally continue? Target",
+        "source": "Livemint",
+        "sector": "other",
+        "url": "https://www.livemint.com/market/cryptocurrency/bitcoin-price-rebounds-7-5-to-47-000-after-sharp-sell-off-still-down-37-in-one-month-will-rally-continue-target-11796611093339.html",
+        "published_at": "2026-12-07T08:42:42+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "f17f6a0f",
+        "title": "Top stocks to watch today: SpiceJet, Adani Ports, IOC, Brainbees, IEX, Vodafone Idea, and 10 others in focus on 7 Dec",
+        "source": "Livemint",
+        "sector": "macro",
+        "url": "https://www.livemint.com/market/stock-market-news/top-stocks-to-watch-today-spicejet-adani-ports-ioc-brainbees-iex-vodafone-idea-and-10-others-in-focus-on-7-dec-11796608354042.html",
+        "published_at": "2026-12-07T07:46:04+05:30",
+        "score": 0.3,
+        "label": "positive"
+      },
+      {
+        "id": "0c065282",
+        "title": "Stock market outlook today, 7 Dec:Sensex, Nifty prediction-DJIA, S&P, NASDAQ, GIFT Nifty, Kospi, Nikkei, Taiwan cues",
+        "source": "Livemint",
+        "sector": "macro",
+        "url": "https://www.livemint.com/market/stock-market-news/stock-market-outlook-today-7-dec-sensex-nifty-prediction-djia-s-p-nasdaq-gift-nifty-kospi-nikkei-taiwan-cues-11796603620913.html",
+        "published_at": "2026-12-07T06:42:00+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "bdad40ec",
+        "title": "Weak pricing power remains cement sector’s Achilles heel",
+        "source": "Livemint",
+        "sector": "other",
+        "url": "https://www.livemint.com/market/mark-to-market/cement-price-hikes-demand-in-india-11796538623074.html",
+        "published_at": "2026-12-07T06:15:30+05:30",
+        "score": -0.4,
+        "label": "negative"
+      },
+      {
+        "id": "21840608",
+        "title": "Stock recommendations for 7 December from MarketSmith India",
+        "source": "Livemint",
+        "sector": "macro",
+        "url": "https://www.livemint.com/market/stock-market-news/stock-recommendations-for-7-december-from-marketsmith-india-11796445724304.html",
+        "published_at": "2026-12-07T06:12:37+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "dbc58cfe",
+        "title": "FIIs unlikely to deepen underweight stance on India as crude eases, earnings improve: Madhu Nair",
+        "source": "Livemint",
+        "sector": "macro",
+        "url": "https://www.livemint.com/market/fiis-unlikely-to-deepen-underweight-stance-on-india-as-crude-eases-earnings-improve-madhu-nair-11796533915044.html",
+        "published_at": "2026-12-07T06:00:48+05:30",
+        "score": 0.4,
+        "label": "positive"
+      },
+      {
+        "id": "93d9082b",
+        "title": "Raja Venkatraman recommends three stocks for 7 December",
+        "source": "Livemint",
+        "sector": "macro",
+        "url": "https://www.livemint.com/market/stock-market-news/raja-venkatraman-recommends-three-stocks-for-7-december-11796447559446.html",
+        "published_at": "2026-12-07T05:55:47+05:30",
+        "score": 0.3,
+        "label": "positive"
+      },
+      {
+        "id": "58769551",
+        "title": "Gold Steadies as Traders Assess Fed’s Appetite for Rate Hikes",
+        "source": "Livemint",
+        "sector": "macro",
+        "url": "https://www.livemint.com/market/gold-steadies-as-traders-assess-fed-s-appetite-for-rate-hikes-11796603041057.html",
+        "published_at": "2026-12-07T05:54:00+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "c3a0f516",
+        "title": "Ringgit Seen Extending Slide as Chip Curbs, Fed Worries Mount",
+        "source": "Livemint",
+        "sector": "macro",
+        "url": "https://www.livemint.com/market/ringgit-seen-extending-slide-as-chip-curbs-fed-worries-mount-11796602741130.html",
+        "published_at": "2026-12-07T05:49:00+05:30",
+        "score": -0.2,
+        "label": "negative"
+      },
+      {
+        "id": "de97b9d4",
+        "title": "Japan Stocks to Rally on AI as Yen Slips More: Markets Pulse",
+        "source": "Livemint",
+        "sector": "macro",
+        "url": "https://www.livemint.com/market/japan-stocks-to-rally-on-ai-as-yen-slips-more-markets-pulse-11796602678472.html",
+        "published_at": "2026-12-07T05:47:58+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "5637c011",
+        "title": "UK watchdogs to set out rules for tokenised markets by 2028",
+        "source": "Livemint",
+        "sector": "other",
+        "url": "https://www.livemint.com/market/uk-watchdogs-to-set-out-rules-for-tokenised-markets-by-2028-11796601764830.html",
+        "published_at": "2026-12-07T05:32:44+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "752725cd",
+        "title": "Offshore Yuan Traders Boost Hedges as Rally Faces Reversal Risk",
+        "source": "Livemint",
+        "sector": "macro",
+        "url": "https://www.livemint.com/market/offshore-yuan-traders-boost-hedges-as-rally-faces-reversal-risk-11796600482977.html",
+        "published_at": "2026-12-07T05:11:22+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      }
+    ]
+  },
+  "calendar": [
+    {
+      "time": "10:00 IST",
+      "event": "RBI Monetary Policy / Liquidity Watch (Scheduled Calendar)",
+      "consensus": "6.50%",
+      "prior": "6.50%"
+    },
+    {
+      "time": "19:00 IST",
+      "event": "US Initial Jobless Claims / Macro Print",
+      "consensus": "n/a",
+      "prior": "n/a"
+    }
+  ],
+  "risks": [
+    {
+      "risk": "India 10Y G‑Sec yield data unavailable",
+      "level": "high",
+      "action": "Monitor official releases for yield moves.",
+      "generated_by": "llm"
+    },
+    {
+      "risk": "FII/DII net cash flow data unavailable",
+      "level": "medium",
+      "action": "Watch foreign flow proxies such as Nifty foreign participation.",
+      "generated_by": "llm"
+    },
+    {
+      "risk": "Potential rise in India VIX above 15.22",
+      "level": "medium",
+      "action": "Consider hedging with options to manage volatility.",
+      "generated_by": "llm"
+    }
+  ],
+  "data_gaps": [
+    "India 10Y G-Sec yield unavailable (pluggable adapter returned null)",
+    "FII/DII net cash flows unavailable (HTTP 429: Request limit exceeded. Upgrade your subscription to increase your request limit.)",
+    "NSE advance/decline breadth unavailable (pluggable adapter returned null)"
+  ]
+}
