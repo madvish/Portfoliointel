@@ -1,17 +1,17 @@
 {
   "source": "telegram-sellside",
   "channel": "EquityResearchReportsbyMWIZ",
-  "as_of": "2026-12-07T09:20:53+05:30",
+  "as_of": "2026-12-08T08:50:58+05:30",
   "freshness": "fresh",
   "reason": null,
-  "last_message_id": 24917,
+  "last_message_id": 24946,
   "stats": {
-    "scanned": 19,
+    "scanned": 29,
     "matched_stock": 0,
-    "matched_macro_sector": 1,
-    "discarded": 18,
+    "matched_macro_sector": 6,
+    "discarded": 23,
     "unreadable_pdfs": 0,
-    "lookback_days": 1
+    "lookback_days": 90
   },
   "stock_reports": [
     {
@@ -2687,6 +2687,121 @@
   ],
   "macro_reports": [
     {
+      "id": "tg-24937",
+      "message_id": 24937,
+      "filename": "2W-sector-update_Dec-26_YES-Sec.pdf",
+      "broker": "Citi",
+      "report_date": "2026-12-08",
+      "published_at": "2026-12-08T08:31:07+05:30",
+      "title": "2W sector update Dec 26 YES Sec",
+      "scope": "Sector",
+      "sectors": [],
+      "summary": "For important information about YES Securities (India) Ltd. and other disclosures, refer to the end of this material. Expert Interaction Update SECTOR UPDATE | Sector: Automobile December 4, 2026 1 Scooter, Premium MC: To outpace 2W industry >2x by 2030 We interacted with the senior 2W industry expert.",
+      "detailed_summary": "• For important information about YES Securities (India) Ltd. and other disclosures, refer to the end of this material.\n• Expert Interaction Update SECTOR UPDATE | Sector: Automobile December 4, 2026 1 Scooter, Premium MC: To outpace 2W industry >2x by 2030 We interacted with the senior 2W industry expert.\n• The KTAs are; 1) 2W industry to grow 6–8% volume CAGR through 2030 led by scooters at 15-16% CAGR (incl.\n• EVs), premium MC (~20% CAGR) and motorcycle (MC) 3-5%.\n• In addition to macro reasons, the growth will be led by; a) women riders (workforce share 42%, 2W share 12%), b) c) shortened replacement cycle to ~5 years vs 8 before & upgrades (30% of demand).\n• C) change in customer behaviour for premium SKUs with GST 2.0, the change in the government in key states like UP, Bihar, WB led by formal employment initiatives (a key demand driver post GST 2.0 along with price cuts).\n• 2) Premium MC to grow fastest led by middle weight where RE potentially can double its volumes.",
+      "key_takeaways": [
+        "For important information about YES Securities (India) Ltd. and other disclosures, refer to the end of this material.",
+        "Expert Interaction Update SECTOR UPDATE | Sector: Automobile December 4, 2026 1 Scooter, Premium MC: To outpace 2W industry >2x by 2030 We interacted with the senior 2W industry expert.",
+        "The KTAs are; 1) 2W industry to grow 6–8% volume CAGR through 2030 led by scooters at 15-16% CAGR (incl.",
+        "EVs), premium MC (~20% CAGR) and motorcycle (MC) 3-5%.",
+        "In addition to macro reasons, the growth will be led by; a) women riders (workforce share 42%, 2W share 12%), b) c) shortened replacement cycle to ~5 years vs 8 before & upgrades (30% of demand)."
+      ],
+      "market_implication": "In addition to macro reasons, the growth will be led by; a) women riders (workforce share 42%, 2W share 12%), b) c) shortened replacement cycle to ~5 years vs 8 before & upgrades (30% of demand).",
+      "ai_synthesized": false,
+      "model": null
+    },
+    {
+      "id": "tg-24927",
+      "message_id": 24927,
+      "filename": "RBI Bond Draft Framework for Banks - 06-12-26 - Systematix.pdf",
+      "broker": "Systematix",
+      "report_date": "2026-12-07",
+      "published_at": "2026-12-07T09:26:50+05:30",
+      "title": "RBI Bond Draft Framework for Banks 06 12 26 Systematix",
+      "scope": "India Macro",
+      "sectors": [],
+      "summary": "The bonds rank above AT1 and Tier 2 instruments and are pari passu with other uninsured unsecured creditors. They may be sold only to QIBs in minimum lots of Rs.",
+      "detailed_summary": "• The bonds rank above AT1 and Tier 2 instruments and are pari passu with other uninsured unsecured creditors.\n• They may be sold only to QIBs in minimum lots of Rs.\n• 10 mn, may carry a call option after three years but no put option or step-up, and cannot be linked to deposit rates.\n• They are fully exempt from SLR, and CRR applies at 3 percentage points below the bank’s normal rate; with CRR currently at 3%, the CRR on these bonds is also nil.\n• The Directions are effective from 1 April 2027.\n• Long Term Bonds (LTBs) for infrastructure and affordable housing retain the full CRR/SLR exemption and remain outside the 25% cap applicable to general-purpose bonds.\n• The minimum tenor is reduced from 7 to 5 years, eligible credit is now computed on loans with an original maturity of more than 5 years, and acquired infrastructure and affordable housing loans no longer require prior RBI approval.",
+      "key_takeaways": [
+        "The bonds rank above AT1 and Tier 2 instruments and are pari passu with other uninsured unsecured creditors.",
+        "They may be sold only to QIBs in minimum lots of Rs.",
+        "10 mn, may carry a call option after three years but no put option or step-up, and cannot be linked to deposit rates.",
+        "They are fully exempt from SLR, and CRR applies at 3 percentage points below the bank’s normal rate; with CRR currently at 3%, the CRR on these bonds is also nil.",
+        "The Directions are effective from 1 April 2027."
+      ],
+      "market_implication": "We see this as a positive step for the sector, and most useful for banks whose loan growth is running ahead of deposits.",
+      "ai_synthesized": false,
+      "model": null
+    },
+    {
+      "id": "tg-24926",
+      "message_id": 24926,
+      "filename": "India_Economy_Strategy_RBI_MPC_Review_06_12_2026_Systematix.pdf",
+      "broker": "Systematix",
+      "report_date": "2026-12-07",
+      "published_at": "2026-12-07T09:26:50+05:30",
+      "title": "India Economy Strategy RBI MPC Review 06 12 2026 Systematix",
+      "scope": "India Macro",
+      "sectors": [],
+      "summary": "1 India Economy & Strategy RBI’s Decisive Tightening Shift: From Inflation Transience to Inflation Entrenchment The RBI has dropped its incrementalism. It now admits that inflation is entrenched, and broad-based, after earlier insisting the pressures were not embedded.",
+      "detailed_summary": "• 1 India Economy & Strategy RBI’s Decisive Tightening Shift: From Inflation Transience to Inflation Entrenchment The RBI has dropped its incrementalism.\n• It now admits that inflation is entrenched, and broad-based, after earlier insisting the pressures were not embedded.\n• The 50 bp hike is a catch-up move, not the finish.\n• Real rates are still too low, so more hikes are likely over the next six months, with the repo rate possibly heading to 6.5% or higher.\n• If inflation expectations continue to remain elevated, it would reinforce the hawkish bias.\n• Strong headline growth hides a K-shaped economy.\n• Rural demand is weak, real wages are falling, and urban demand leans on higher-income households and borrowing.",
+      "key_takeaways": [
+        "1 India Economy & Strategy RBI’s Decisive Tightening Shift: From Inflation Transience to Inflation Entrenchment The RBI has dropped its incrementalism.",
+        "It now admits that inflation is entrenched, and broad-based, after earlier insisting the pressures were not embedded.",
+        "The 50 bp hike is a catch-up move, not the finish.",
+        "Real rates are still too low, so more hikes are likely over the next six months, with the repo rate possibly heading to 6.5% or higher.",
+        "If inflation expectations continue to remain elevated, it would reinforce the hawkish bias."
+      ],
+      "market_implication": "Strong headline growth hides a K-shaped economy.",
+      "ai_synthesized": false,
+      "model": null
+    },
+    {
+      "id": "tg-24925",
+      "message_id": 24925,
+      "filename": "Antique BFSI Conference 2026 sector update - 261207.pdf",
+      "broker": "Antique Stock Broking",
+      "report_date": "2026-12-07",
+      "published_at": "2026-12-07T09:26:50+05:30",
+      "title": "Antique BFSI Conference 2026 sector update 261207",
+      "scope": "Sector",
+      "sectors": [],
+      "summary": "NBFCs: Benign cycle, cautious lenders; IRDAI draft a key swing factor Across the six sessions, the common message for NBFCs was that the credit cycle remains benign but lenders are choosing caution over growth.",
+      "detailed_summary": "• NBFCs: Benign cycle, cautious lenders; IRDAI draft a key swing factor Across the six sessions, the common message for NBFCs was that the credit cycle remains benign but lenders are choosing caution over growth.\n• Drought in Maharashtra and parts of Karnataka is the main near-term watch point, with stress visible mainly in MFI collections (96-97% statewide in Maharashtra) and sub-INR 1mn micro LAP.\n• In microfinance, growth now comes from larger tickets rather than new customers, while unsecured lenders are cutting exposure to highly leveraged borrowers.\n• Falling gold prices are triggering margin calls and slowing gold loan growth.\n• The biggest common swing factor is the IRDAI insurance commission draft, which lenders plan to offset through fees, pricing and lower opex.\n• Recent equity outflows are seen as cyclical profit booking, with gross SIP flows intact.\n• AMCs are broadening their shelf through SIFs (industry AUM of ~INR500bn could reach INR4-5trn in five years), GIFT City funds and passives, with equity yields guided broadly stable.",
+      "key_takeaways": [
+        "NBFCs: Benign cycle, cautious lenders; IRDAI draft a key swing factor Across the six sessions, the common message for NBFCs was that the credit cycle remains benign but lenders are choosing caution over growth.",
+        "Drought in Maharashtra and parts of Karnataka is the main near-term watch point, with stress visible mainly in MFI collections (96-97% statewide in Maharashtra) and sub-INR 1mn micro LAP.",
+        "In microfinance, growth now comes from larger tickets rather than new customers, while unsecured lenders are cutting exposure to highly leveraged borrowers.",
+        "Falling gold prices are triggering margin calls and slowing gold loan growth.",
+        "The biggest common swing factor is the IRDAI insurance commission draft, which lenders plan to offset through fees, pricing and lower opex."
+      ],
+      "market_implication": "NBFCs: Benign cycle, cautious lenders; IRDAI draft a key swing factor Across the six sessions, the common message for NBFCs was that the credit cycle remains benign but lenders are choosing caution over growth.",
+      "ai_synthesized": false,
+      "model": null
+    },
+    {
+      "id": "tg-24918",
+      "message_id": 24918,
+      "filename": "Phillip Capital Update on Defence-.pdf",
+      "broker": "PhillipCapital",
+      "report_date": "2026-12-07",
+      "published_at": "2026-12-07T09:26:33+05:30",
+      "title": "Phillip Capital Update on Defence",
+      "scope": "Sector",
+      "sectors": [],
+      "summary": "Following full utilization of the FY26 capital allocation, we estimate FY27 revised outlay at Rs 2.30- 2.35tn, followed by a further 18-20% increase to Rs 2.72-2.82tn in FY28. The proposed step- up reflects sustained modernization requirements and the need to strengthen operational preparedness.",
+      "detailed_summary": "• Following full utilization of the FY26 capital allocation, we estimate FY27 revised outlay at Rs 2.30- 2.35tn, followed by a further 18-20% increase to Rs 2.72-2.82tn in FY28.\n• The proposed step- up reflects sustained modernization requirements and the need to strengthen operational preparedness.\n• Replenishment drives near-term procurement opportunities The heightened focus on operational readiness following Operation Sindoor is driving replenishment of ammunition, missiles, explosives and other critical inventories.\n• Emergency procurement has accelerated the induction of drones, counter-drone systems and precision weapons, while the army's long-term ammunition indigenization programme provides visibility for multi-year domestic supply contracts.\n• We believe this creates opportunities across both capital and recurring revenue procurement.\n• The army has identified 32 ammunition variants across 12 procurement cases, with a combined value of Rs 159bn.\n• Contracts worth Rs 57bn have already been placed, creating a multi-year opportunity for domestic ammunition manufacturers.",
+      "key_takeaways": [
+        "Following full utilization of the FY26 capital allocation, we estimate FY27 revised outlay at Rs 2.30- 2.35tn, followed by a further 18-20% increase to Rs 2.72-2.82tn in FY28.",
+        "The proposed step- up reflects sustained modernization requirements and the need to strengthen operational preparedness.",
+        "Replenishment drives near-term procurement opportunities The heightened focus on operational readiness following Operation Sindoor is driving replenishment of ammunition, missiles, explosives and other critical inventories.",
+        "Emergency procurement has accelerated the induction of drones, counter-drone systems and precision weapons, while the army's long-term ammunition indigenization programme provides visibility for multi-year domestic supply contracts.",
+        "We believe this creates opportunities across both capital and recurring revenue procurement."
+      ],
+      "market_implication": "Global re-armament adds an incremental growth avenue India's defence exports reached a record Rs 384.2bn in FY26, growing 63% yoy, with the private sector contributing 45% of total exports.",
+      "ai_synthesized": false,
+      "model": null
+    },
+    {
       "id": "tg-24917",
       "message_id": 24917,
       "filename": "Chemicals - Thematic Report - 07 Dec 26.pdf",
@@ -3787,29 +3902,6 @@
         "As we have discussed in previous editions of Macro Signposts, rising AI investment is already affecting inflation, labor markets, financial conditions, and the outlook for monetary policy."
       ],
       "market_implication": "The AI investment boom is reshaping the U.S. economy, with higher policy rates and tighter financial conditions slowing growth in the sectors most sensitive to borrowing costs.",
-      "ai_synthesized": false,
-      "model": null
-    },
-    {
-      "id": "tg-23082",
-      "message_id": 23082,
-      "filename": "Yes Securities Update on Automobile Channel Check.pdf",
-      "broker": "Citi",
-      "report_date": "2026-10-27",
-      "published_at": "2026-10-27T19:50:19+05:30",
-      "title": "Yes Securities Update on Automobile Channel Check",
-      "scope": "Sector",
-      "sectors": [],
-      "summary": "For important information about YES Securities (India) Ltd. and other disclosures, refer to the end of this material.",
-      "detailed_summary": "• For important information about YES Securities (India) Ltd. and other disclosures, refer to the end of this material.\n• Automobile Channel Check SECTOR UPDATE | Sector: Automobile October 26, 2026 1 Festive timing shift, high base distorts Oct’26 growth percentages Key pointers for Oct’26: 2Ws – Navratri festive pull strong but for monsoon uncertainty tempering upside.\n• PVs –Slower than expected retails in Navratri; EVs/CNG grew +2x of industry.\n• CVs – Seasonal recovery to keep 3QFY27 TIV positive YoY.\n• Tractors –Monsoon spread remains weak; Volumes sail through on Navratri festive.\n• Auto industry retail during Navratri festive remains mixed with flattish volumes in 2Ws and double-digit decline (-15%) in PVs as weak monsoon pushed inquiries and conversion to Diwali.\n• While the channel remains confident about the sharp volume swing for the Diwali festive, albeit with continued caution around monsoon uncertainty already weighing on sentiments across markets like North, East and South.",
-      "key_takeaways": [
-        "For important information about YES Securities (India) Ltd. and other disclosures, refer to the end of this material.",
-        "Automobile Channel Check SECTOR UPDATE | Sector: Automobile October 26, 2026 1 Festive timing shift, high base distorts Oct’26 growth percentages Key pointers for Oct’26: 2Ws – Navratri festive pull strong but for monsoon uncertainty tempering upside.",
-        "PVs –Slower than expected retails in Navratri; EVs/CNG grew +2x of industry.",
-        "CVs – Seasonal recovery to keep 3QFY27 TIV positive YoY.",
-        "Tractors –Monsoon spread remains weak; Volumes sail through on Navratri festive."
-      ],
-      "market_implication": "CVs – Seasonal recovery to keep 3QFY27 TIV positive YoY.",
       "ai_synthesized": false,
       "model": null
     },
