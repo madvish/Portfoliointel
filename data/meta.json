@@ -1,6 +1,6 @@
 {
   "source": "pipeline",
-  "as_of": "2026-12-08T08:52:34+05:30",
+  "as_of": "2026-12-08T10:52:36+05:30",
   "freshness": "fresh",
   "datasets": {
     "prices": {
@@ -42,9 +42,9 @@
     },
     "videos": {
       "source": "youtube-streams",
-      "as_of": "2026-12-07T09:19:51+05:30",
+      "as_of": "2026-12-08T10:52:03+05:30",
       "freshness": "fresh",
-      "count": 15
+      "count": 16
     }
   }
 }

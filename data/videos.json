@@ -1,10 +1,35 @@
 {
   "source": "youtube-streams",
   "channel": "BeSensibull",
-  "as_of": "2026-12-07T09:19:51+05:30",
+  "as_of": "2026-12-08T10:52:03+05:30",
   "freshness": "fresh",
   "reason": null,
   "videos": [
+    {
+      "video_id": "eBOszgt7YtA",
+      "url": "https://www.youtube.com/watch?v=eBOszgt7YtA",
+      "title": "NIFTY Expiry & BANK NIFTY Analysis for Tomorrow | Stock Market Outlook | 08 December 2026, Tuesday",
+      "channel": "Be Sensibull",
+      "published_date": "2026-12-08",
+      "published_at": "2026-12-08T19:00:00+05:30",
+      "duration_sec": 866,
+      "live_status": "was_live",
+      "source_type": "channel_live_stream",
+      "id": "yt-eBOszgt7YtA",
+      "tickers": [],
+      "transcript": "",
+      "transcript_chars": 0,
+      "action_points": [
+        "Captions unavailable/rate-limited on server; click 'Analyze with AI Key' (Google Gemini in Settings) to summarize this YouTube URL directly in-browser."
+      ],
+      "summary_pointers": [],
+      "sectors": [],
+      "market_implication": "",
+      "ai_synthesized": false,
+      "model": null,
+      "language": null,
+      "transcript_error": "youtube-transcript-api: RequestBlocked | yt-dlp: DownloadError"
+    },
     {
       "video_id": "9hGESEoRwmI",
       "url": "https://www.youtube.com/watch?v=9hGESEoRwmI",
