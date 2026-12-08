@@ -1,15 +1,15 @@
 {
   "source": "telegram-sellside",
   "channel": "EquityResearchReportsbyMWIZ",
-  "as_of": "2026-12-08T08:50:58+05:30",
+  "as_of": "2026-12-08T18:23:42+05:30",
   "freshness": "fresh",
   "reason": null,
-  "last_message_id": 24946,
+  "last_message_id": 24962,
   "stats": {
-    "scanned": 29,
+    "scanned": 16,
     "matched_stock": 0,
-    "matched_macro_sector": 6,
-    "discarded": 23,
+    "matched_macro_sector": 1,
+    "discarded": 15,
     "unreadable_pdfs": 0,
     "lookback_days": 90
   },
@@ -2687,6 +2687,29 @@
   ],
   "macro_reports": [
     {
+      "id": "tg-24951",
+      "message_id": 24951,
+      "filename": "Chemicals - Thematic Report - 07 Dec 26.pdf",
+      "broker": "Citi",
+      "report_date": "2026-12-08",
+      "published_at": "2026-12-08T09:10:39+05:30",
+      "title": "Chemicals Thematic Report 07 Dec 26",
+      "scope": "Sector",
+      "sectors": [],
+      "summary": "360 ONE Capital, 360 ONE Capital Research and B&K Securities are abbreviations, brand or trade names of 360 ONE WAM Ltd and 360 ONE Capital Market Private Limited (formerly Batlivala & Karani Securities India Pvt. Research Analyst SEBI Registration Number: INH300000211.",
+      "detailed_summary": "• 360 ONE Capital, 360 ONE Capital Research and B&K Securities are abbreviations, brand or trade names of 360 ONE WAM Ltd and 360 ONE Capital Market Private Limited (formerly Batlivala & Karani Securities India Pvt.\n• Research Analyst SEBI Registration Number: INH300000211.\n• Domestic battery demand is expected to rise ~33x, from 33 GWh in FY25 to 1,094 GWh by FY47E, yet almost every material inside those batteries is imported today.\n• The journey began with the battery manufacturing mission in 2019, gained momentum through incentive-led investment in 2022, and drew Indian chemical companies into Electrolyte Salts, Electrolytes and Cathode Active Materials (CAM) in 2023/24.\n• Capacities are now commercialising and customer qualifications are under way.\n• We see a multi-year growth runway serving both domestic battery cell makers and export customers looking to reduce reliance on China.\n• Even the policy support is now shifting from cell manufacturing/assembly to battery materials.",
+      "key_takeaways": [
+        "360 ONE Capital, 360 ONE Capital Research and B&K Securities are abbreviations, brand or trade names of 360 ONE WAM Ltd and 360 ONE Capital Market Private Limited (formerly Batlivala & Karani Securities India Pvt.",
+        "Research Analyst SEBI Registration Number: INH300000211.",
+        "Domestic battery demand is expected to rise ~33x, from 33 GWh in FY25 to 1,094 GWh by FY47E, yet almost every material inside those batteries is imported today.",
+        "The journey began with the battery manufacturing mission in 2019, gained momentum through incentive-led investment in 2022, and drew Indian chemical companies into Electrolyte Salts, Electrolytes and Cathode Active Materials (CAM) in 2023/24.",
+        "Capacities are now commercialising and customer qualifications are under way."
+      ],
+      "market_implication": "The journey began with the battery manufacturing mission in 2019, gained momentum through incentive-led investment in 2022, and drew Indian chemical companies into Electrolyte Salts, Electrolytes and Cathode Active Materials (CAM) in 2023/24.",
+      "ai_synthesized": false,
+      "model": null
+    },
+    {
       "id": "tg-24937",
       "message_id": 24937,
       "filename": "2W-sector-update_Dec-26_YES-Sec.pdf",
@@ -2798,29 +2821,6 @@
         "We believe this creates opportunities across both capital and recurring revenue procurement."
       ],
       "market_implication": "Global re-armament adds an incremental growth avenue India's defence exports reached a record Rs 384.2bn in FY26, growing 63% yoy, with the private sector contributing 45% of total exports.",
-      "ai_synthesized": false,
-      "model": null
-    },
-    {
-      "id": "tg-24917",
-      "message_id": 24917,
-      "filename": "Chemicals - Thematic Report - 07 Dec 26.pdf",
-      "broker": "Citi",
-      "report_date": "2026-12-07",
-      "published_at": "2026-12-07T09:13:48+05:30",
-      "title": "Chemicals Thematic Report 07 Dec 26",
-      "scope": "Sector",
-      "sectors": [],
-      "summary": "360 ONE Capital, 360 ONE Capital Research and B&K Securities are abbreviations, brand or trade names of 360 ONE WAM Ltd and 360 ONE Capital Market Private Limited (formerly Batlivala & Karani Securities India Pvt. Research Analyst SEBI Registration Number: INH300000211.",
-      "detailed_summary": "• 360 ONE Capital, 360 ONE Capital Research and B&K Securities are abbreviations, brand or trade names of 360 ONE WAM Ltd and 360 ONE Capital Market Private Limited (formerly Batlivala & Karani Securities India Pvt.\n• Research Analyst SEBI Registration Number: INH300000211.\n• Domestic battery demand is expected to rise ~33x, from 33 GWh in FY25 to 1,094 GWh by FY47E, yet almost every material inside those batteries is imported today.\n• The journey began with the battery manufacturing mission in 2019, gained momentum through incentive-led investment in 2022, and drew Indian chemical companies into Electrolyte Salts, Electrolytes and Cathode Active Materials (CAM) in 2023/24.\n• Capacities are now commercialising and customer qualifications are under way.\n• We see a multi-year growth runway serving both domestic battery cell makers and export customers looking to reduce reliance on China.\n• Even the policy support is now shifting from cell manufacturing/assembly to battery materials.",
-      "key_takeaways": [
-        "360 ONE Capital, 360 ONE Capital Research and B&K Securities are abbreviations, brand or trade names of 360 ONE WAM Ltd and 360 ONE Capital Market Private Limited (formerly Batlivala & Karani Securities India Pvt.",
-        "Research Analyst SEBI Registration Number: INH300000211.",
-        "Domestic battery demand is expected to rise ~33x, from 33 GWh in FY25 to 1,094 GWh by FY47E, yet almost every material inside those batteries is imported today.",
-        "The journey began with the battery manufacturing mission in 2019, gained momentum through incentive-led investment in 2022, and drew Indian chemical companies into Electrolyte Salts, Electrolytes and Cathode Active Materials (CAM) in 2023/24.",
-        "Capacities are now commercialising and customer qualifications are under way."
-      ],
-      "market_implication": "The journey began with the battery manufacturing mission in 2019, gained momentum through incentive-led investment in 2022, and drew Indian chemical companies into Electrolyte Salts, Electrolytes and Cathode Active Materials (CAM) in 2023/24.",
       "ai_synthesized": false,
       "model": null
     },
