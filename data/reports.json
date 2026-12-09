@@ -1,15 +1,15 @@
 {
   "source": "telegram-sellside",
   "channel": "EquityResearchReportsbyMWIZ",
-  "as_of": "2026-12-09T06:02:58+05:30",
+  "as_of": "2026-12-09T19:51:37+05:30",
   "freshness": "fresh",
   "reason": null,
-  "last_message_id": 24963,
+  "last_message_id": 24986,
   "stats": {
-    "scanned": 1,
+    "scanned": 23,
     "matched_stock": 0,
-    "matched_macro_sector": 0,
-    "discarded": 1,
+    "matched_macro_sector": 1,
+    "discarded": 22,
     "unreadable_pdfs": 0,
     "lookback_days": 90
   },
@@ -2686,6 +2686,28 @@
     }
   ],
   "macro_reports": [
+    {
+      "id": "tg-24966",
+      "message_id": 24966,
+      "filename": "Defence sector report - 261208.pdf",
+      "broker": "Antique Stock Broking",
+      "report_date": "2026-12-09",
+      "published_at": "2026-12-09T08:33:46+05:30",
+      "title": "Defence sector report 261208",
+      "scope": "Sector",
+      "sectors": [],
+      "summary": "With the GoI lining up a massive capital outlay for domestic procurement, the story is far from over. Against this backdrop, we hosted Antique's Defence Conference 5.0, attended by leading industry players and a large pool of investors, making it an astounding success yet again.",
+      "detailed_summary": "• With the GoI lining up a massive capital outlay for domestic procurement, the story is far from over.\n• Against this backdrop, we hosted Antique's Defence Conference 5.0, attended by leading industry players and a large pool of investors, making it an astounding success yet again.\n• Our top picks in the defence sector are Hindustan Aeronautics, Bharat Electronics, Mazagon Dock Shipbuilders and As tra Microwave Products.\n• Dhirendra Tiwari +91 22 6911 3436 Sanjeev Zarbade +91 22 6911 3421 Hardik Dhawan 91 22 6911 3467 VALUATION MATRIX - Defence08 Dec ‘26 DEFENCE Mcap CMP/ TP EVSalesEBITDAPATMarginEPS EPS PE EV/ EV/ DPSDiv.",
+      "key_takeaways": [
+        "With the GoI lining up a massive capital outlay for domestic procurement, the story is far from over.",
+        "Against this backdrop, we hosted Antique's Defence Conference 5.0, attended by leading industry players and a large pool of investors, making it an astounding success yet again.",
+        "Our top picks in the defence sector are Hindustan Aeronautics, Bharat Electronics, Mazagon Dock Shipbuilders and As tra Microwave Products.",
+        "Dhirendra Tiwari +91 22 6911 3436 Sanjeev Zarbade +91 22 6911 3421 Hardik Dhawan 91 22 6911 3467 VALUATION MATRIX - Defence08 Dec ‘26 DEFENCE Mcap CMP/ TP EVSalesEBITDAPATMarginEPS EPS PE EV/ EV/ DPSDiv."
+      ],
+      "market_implication": "Against this backdrop, we hosted Antique's Defence Conference 5.0, attended by leading industry players and a large pool of investors, making it an astounding success yet again.",
+      "ai_synthesized": false,
+      "model": null
+    },
     {
       "id": "tg-24951",
       "message_id": 24951,
