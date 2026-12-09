@@ -1,8 +1,269 @@
 {
   "source": "rss-aggregator",
-  "as_of": "2026-12-09T05:46:55+05:30",
+  "as_of": "2026-12-09T22:57:04+05:30",
   "freshness": "fresh",
   "articles": [
+    {
+      "id": "375b329d7eb5",
+      "title": "Market Trading Guide: Eternal, Aether Industries among 4 stocks to buy on Thursday for healthy returns",
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/market-trading-guide-eternal-aether-among-4-stocks-to-buy-on-thursday-for-healthy-returns/slideshow/136598585.cms",
+      "published_at": "2026-12-09T21:10:09+05:30",
+      "tickers": [
+        "HCLTECH"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "ET Markets",
+      "as_of": "2026-12-09T22:57:04+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "eff5e4a5fc6c",
+      "title": "Coal India (NSE:COALINDIA): Did It Win a 975 MW Solar and BESS Order? - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNWnZyY1o4U2dHcE1Db1JON0oyV0hpV3lOS09zWlJNcDkwazFzWUZORzNnZld5NVZER1ZnSHRPSEJVU01UT21wVnRFUDhicWtxS2gzYXlrM2JTRTVKREZHa3RRMXFTV05jaEhNcldjeGJpTjVTZGxRVm5MMVBaS29FeHpSMjdYa1dJQlRfMGhpbzIzYlVYS2tJUmkyM0JQTU1kbHRMVWtZZVRzcHpDcHBVdzZ3?oc=5",
+      "published_at": "2026-12-09T20:18:00+05:30",
+      "tickers": [
+        "COALINDIA"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (COALINDIA)",
+      "as_of": "2026-12-09T22:57:04+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "3952a119f07f",
+      "title": "Cholamandalam Finance (NSE:CHOLAFIN) NCD Allotment Dec 2026 - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNbWtLNnJqcEdQaUJmNHFWWDBnN2Y3MWZ4N05yZmpoeVVQaHBreHJfR2NtQmQyRkp3dXlJU0p6QzJnU2VJS1l3NXZDQ1hSMXA4Z05JZ04xQ0dQUTB5cWVxeTZSdTZVT2s5V3R4eFFnMHZLLURNbjFmOWhjSEtBOXliMXB6aWhqb0NmQl95UjNJcnV5MktuZGtvRmNJLVRXYXdfSExkYTBreHN0QXRQOHlGZjJ6cWpzSTZONWhOM3lfMUg4TzBVcG9xY21qcDZWb2FPejNCRC1DaGd0ekRXVHc?oc=5",
+      "published_at": "2026-12-09T19:11:00+05:30",
+      "tickers": [
+        "CHOLAFIN"
+      ],
+      "event_type": "USFDA",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (CHOLAFIN)",
+      "as_of": "2026-12-09T22:57:04+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "f94f39226b20",
+      "title": "Hindustan Unilever (NSE:HINDUNILVR): Has the Re-lodgement Window for Physical Shares Been Reopened? - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOOXdrdm9NT1BmQk05Q2FMcWpXR2VBdm1XUVo4UjQ0enZteTc2eUhHdWh1VUExX21zeFlxMHlDeWdFcWI2YVN3eDJpZW1vc195d0VTbzYwWWR1d1lUN1ZnQkI1TklwOXIwcTNpS3VIQjdyaEpCeDZuZWJpN3NKdEtGVTNkVG1LdVVYTzFtai1xZ05NbmRiNFAxMkY1NG1tLWJjN3JSTTFYcVp4LWhMY2JRRFZDMzlJb0NEUV9kX0Q2MW1aaXFfVU5IUmRHVjFPc09uck81YVktVVFlZw?oc=5",
+      "published_at": "2026-12-09T18:53:00+05:30",
+      "tickers": [
+        "HINDUNILVR"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (HINDUNILVR)",
+      "as_of": "2026-12-09T22:57:04+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "f9ed1d7b8284",
+      "title": "Best Stocks for SIP in India 2027: ICICI Bank, Titan, Trent and More - Univest",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5VbE40dDBLWWlMengwbENrSEp5NkNSay1QWC1ZcGY5dHQ4OGhJMjJWamRxSS1zYzRUT2gyZjYyYmtNNVhFZGxOdFVyRU9VQVAxR3d5MHY2dmctTFRrNmNONWUxWENsQQ?oc=5",
+      "published_at": "2026-12-09T17:05:00+05:30",
+      "tickers": [
+        "ICICIBANK"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (CHOLAFIN)",
+      "as_of": "2026-12-09T22:57:04+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "9acb27372cb4",
+      "title": "Best Hydro Power Stocks in India 2027: NHPC, SJVN, NTPC and More - Univest",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9Qd3hwNHJHZkpkVVpBdjFjb1hFMnNkZHdyM0sybkVZVjYxQ2xaVDdLX0hINDFIN1pUcHVuc1owbWl2VUxQMjdOQjduVG5XeTZzWUhZZ0pSRzNvY0hULTlqZk5TZmRtd1VI?oc=5",
+      "published_at": "2026-12-09T17:04:00+05:30",
+      "tickers": [
+        "NTPC"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (NTPC)",
+      "as_of": "2026-12-09T22:57:04+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "f185823652df",
+      "title": "Eicher Motors Ltd (EICHERMOT) Financials: Income Statement, Balance Sheet and Cash Flow - TechGraph",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5YcjRxVjdDbGY5dV95akRuYjlPTXl3VlNtcGZxbFp4el9QaEM0ZTN6S04zOG4wV0hCRE1LUTl5c0FZYnJoaERwaFVBdUpMYmM5eXhqQzU1RHMzUnFtQm4tM2p2OTAyMnhfX2ZfdDAwQW9nZw?oc=5",
+      "published_at": "2026-12-09T16:10:59+05:30",
+      "tickers": [
+        "EICHERMOT"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (EICHERMOT)",
+      "as_of": "2026-12-09T22:57:04+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "a9b847d18c3c",
+      "title": "HDFC Bank (NSE:HDFCBANK) Seeks Shareholder Approval for Executive and Independent Director Reappointments via Postal Ballot - Kalkine Media",
+      "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPdGlxbmpIVzRQUXZ2eEprOENWR1BGRURoRDQ5azFvSXR2OG5RelhDNEJ6R3NmTkxZbFhORU5FV1pOMDZwVXh5N2V1anNibUtBTUhGRXR0MmlqQ3JzVzJDcmpzdG9YVXZQbWNKd3pERXVvWWUtdWJGUlNUaF8ybUtsNDhEcHg4Z0puZnY0WkE2U1dpX0pZZ2pHNUZIWWRDZk1EaGhtQWx4cWtMY3VfNW5SSUNMX050RF85Z2gwcHVWWkdrRXdkY0xLMmg0aUNRWnZxZ1hFRzM0d1VFQjlVa1pFc0ZweTdnNDZOMTlxS2VLc3F3ZVBDZHlsMkVEbw?oc=5",
+      "published_at": "2026-12-09T16:08:00+05:30",
+      "tickers": [
+        "HDFCBANK"
+      ],
+      "event_type": "other",
+      "sentiment": 0.45,
+      "sentiment_method": "rules",
+      "sentiment_signals": [
+        "+approval"
+      ],
+      "source": "Google News (HDFCBANK)",
+      "as_of": "2026-12-09T22:57:04+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "203e04c5629f",
+      "title": "HDFC Bank Postal Ballot 2026: Key Resolutions Explained - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNODBFMmw0NmdZbXNCcHh4MV9xNUxQV1pOMnBaaHlQbml1YURFSDlfM0xOMEdsUGNGX09DLXJ3dERxYW5QbjY5SEctaXRxWEt5S2RQemdQRE50UkZNbjZwVmRHbTJEWGR0T1RrYkJoYlE0RmMwemRCeWFfMnh5dm1teXdKelYtekloTjBVYjExdF81ZEVxdlVMTWNzeDA5TWhobmFhb2NkaTN6VEFPT0VteHhLZFlTZmFuSGFLaW9Cd1RaLTlzWXc?oc=5",
+      "published_at": "2026-12-09T16:08:00+05:30",
+      "tickers": [
+        "HDFCBANK"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (HDFCBANK)",
+      "as_of": "2026-12-09T22:57:04+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "914499b26965",
+      "title": "Lemon Tree Hotels Opens Aurika Naldehra Resort - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNUWczSGdIcEw2WEpzbGU3RmJhQkw2V0Z4aGdhMGdsMkhTMld6NEVlYzJWbTZlTmxhN21UcmJGT0hoUDRBb1ZiY3EzN0NQcE9Ja2FrWHNaZUlvUnJZVjlqVWVQSThxN1E3ZEdiS29EMVpTYWhaUEIzNXhjMEVKUHZEMGhEWDVJazc5NWROeWxHVWlmb1hPT2xURmhUUl9RLVpZYl9paXJkcDRKMHFlTjkxc0pCM1dLR3V5dDRObzYybURqYjZkM2l3Qw?oc=5",
+      "published_at": "2026-12-09T14:22:00+05:30",
+      "tickers": [
+        "LEMONTREE"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (LEMONTREE)",
+      "as_of": "2026-12-09T22:57:04+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "774eaa738782",
+      "title": "ONGC (NSE: ONGC) : the appointment terms - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxObGRFYXo2ZGlVZWN6VTAyOTVUbVYzTTNrM1BtbVdZSFY3d2hhQkJLbkFYQ0h2Z29TU3NzOTY4VG0wTHNSSS1DNVdSalF4TnpBMEJWeWVNWWdiY3I4RlVDVGQ2Zm1qT0F1cDd2ZVZPZXFFaFdpeUJBbzg2Y1hzTlZsNUo0T0Y5a1B1b0xoNWwzRVZ6VFRXUlBNcE1RU0wzMjhRajY2OGRaSmVnQVRnZVBmdXEwZlVrQmxqSjN3?oc=5",
+      "published_at": "2026-12-09T14:13:00+05:30",
+      "tickers": [
+        "ONGC"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (ONGC)",
+      "as_of": "2026-12-09T22:57:04+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "513c78a4d9f3",
+      "title": "NSE:BHEL Chartbild von Dr_AtulGoswami - TradingView",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE85dnRaamRrSGZzX2lacDNfVExZZExmWnEyZzNSRGpqaXBQM0dnQ2lTMWdBZWlNQnhyZEEwcGh0VGNXbHdhd2ZuYzB0S05tR1E?oc=5",
+      "published_at": "2026-12-09T11:16:35+05:30",
+      "tickers": [
+        "BHEL"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (BHEL)",
+      "as_of": "2026-12-09T22:57:04+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "ebb793322e6d",
+      "title": "Stocks to buy: 7 bank bets can deliver up to 18% returns in 2027. Own any?",
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/stocks-to-buy-7-bank-bets-can-deliver-up-to-18-returns-in-2027-own-any/slideshow/136580336.cms",
+      "published_at": "2026-12-09T10:00:10+05:30",
+      "tickers": [
+        "HDFCBANK"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "ET Markets",
+      "as_of": "2026-12-09T22:57:04+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "e0eb03a6fd93",
+      "title": "Negative Breakout: These 4 stocks closed below their 200 DMA",
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/negative-breakout-these-4-stocks-closed-below-their-200-dma/slideshow/136578616.cms",
+      "published_at": "2026-12-09T08:25:27+05:30",
+      "tickers": [
+        "BEL"
+      ],
+      "event_type": "USFDA",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "ET Markets",
+      "as_of": "2026-12-09T22:57:04+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "332bcf64a98e",
+      "title": "Stock Market Highlights: Sensex rises 105 pts, Nifty ends above 25,950; HCLTech jumps 3%, Adani Ent drops 2%",
+      "url": "https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-adani-power-hudco-share-price-09-december-2026/liveblog/136577602.cms",
+      "published_at": "2026-12-09T07:27:09+05:30",
+      "tickers": [
+        "HCLTECH"
+      ],
+      "event_type": "other",
+      "sentiment": 0.05,
+      "sentiment_method": "rules",
+      "sentiment_signals": [
+        "+jumps",
+        "-drops"
+      ],
+      "source": "ET Markets",
+      "as_of": "2026-12-09T22:57:04+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "0eb3997dfa5e",
+      "title": "BEL Share Price - Upstox",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE44WFByaXRzWFpibVRlQnNwRXltYjJ0d0gzaVJ1dEVCSUJUeVFKWnpqdVNPemtrRTFoQ1ZVa2hHLUIwbkJHUWZoWXI5MmNjOXJZRXRNNmNJSXg1ejVhX201MUhiMmgwRjV4SThMaW1R?oc=5",
+      "published_at": "2026-12-09T00:15:10+05:30",
+      "tickers": [
+        "BEL"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (BEL)",
+      "as_of": "2026-12-09T22:57:04+05:30",
+      "freshness": "fresh"
+    },
     {
       "id": "8bfc3bdb9a98",
       "title": "Motherson NSE:MOTHERSON Analyst Meetings December 2026 - Kalkine India",
@@ -16,7 +277,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (MOTHERSON)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -32,7 +293,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (BANKBARODA)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -48,7 +309,23 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (HDFCBANK)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "f77c733db24a",
+      "title": "SBIN Share Price Today - State Bank of India on NSE/BSE - scanx.trade",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1aWHZ5LXcwV0pmVF9BUW1zdktZM3FabWptN3l2d0RpdXhfSm85ZGhJTWY1T0dOSnFCVjFFc05OcDNTOWo2YUpOR2tNZmdJYzRkQmVXaWNtWm53bUdvSTlVWA?oc=5",
+      "published_at": "2026-12-08T15:40:43+05:30",
+      "tickers": [
+        "SBIN"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (SBIN)",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -65,7 +342,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (TMPV)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -81,7 +358,39 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (LT)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "f2918f98df86",
+      "title": "ONGC Chairman Appointment - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNSWhEYU16LU5GNzE1WDB4Tkoyb01YcFdlU1FUaUVzVkFhcDdDT0gyTVdyRWhydGItSFRXQ04zc3ExbkRUckxEOFJfY2pPeEdaQ2twUUxWY3RHVDlRbkRPU0VhUUJjNWN5Nk1UZ0NvVFVvQlFQVDNmbXlEeFI5S3k5RTNfR25heHQ3VWxRbkRZbmpKOVBBQWVhOGdBcm8wa25zRTJGeThkNVA5S2ZGV0o2ZlZFVkNWdFcwcE8xOG5zTkp6LXdVRGc?oc=5",
+      "published_at": "2026-12-08T13:01:00+05:30",
+      "tickers": [
+        "ONGC"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (ONGC)",
+      "as_of": "2026-12-09T22:57:04+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "9449ab87db33",
+      "title": "ONGC Share Price - Upstox",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9BZndBbkF4cmU5QWRoemVsNXU2dlh6bW5yZXd6bTYyUkNFVUdTWUs1ZkV0ekhaUzl1dlpqRi1PZWlXY0VmNnV5eFUyVDlXWEFNSGNXR256NjVCZ3Zlakt5c2RVTzVBS2RfZE9Sa1Z5SC0?oc=5",
+      "published_at": "2026-12-08T09:18:57+05:30",
+      "tickers": [
+        "ONGC"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (ONGC)",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -97,7 +406,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (EICHERMOT)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -113,7 +422,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (HCLTECH)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -129,7 +438,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (CHOLAFIN)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -145,23 +454,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (HDFCBANK)",
-      "as_of": "2026-12-09T05:46:55+05:30",
-      "freshness": "fresh"
-    },
-    {
-      "id": "9449ab87db33",
-      "title": "ONGC Share Price - Upstox",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9BZndBbkF4cmU5QWRoemVsNXU2dlh6bW5yZXd6bTYyUkNFVUdTWUs1ZkV0ekhaUzl1dlpqRi1PZWlXY0VmNnV5eFUyVDlXWEFNSGNXR256NjVCZ3Zlakt5c2RVTzVBS2RfZE9Sa1Z5SC0?oc=5",
-      "published_at": "2026-12-08T01:49:33+05:30",
-      "tickers": [
-        "ONGC"
-      ],
-      "event_type": "other",
-      "sentiment": 0.0,
-      "sentiment_method": "rules",
-      "sentiment_signals": [],
-      "source": "Google News (ONGC)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -177,7 +470,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (HCLTECH)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -193,7 +486,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (HDFCBANK)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -209,25 +502,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (SBIN)",
-      "as_of": "2026-12-09T05:46:55+05:30",
-      "freshness": "fresh"
-    },
-    {
-      "id": "5e898c7d73e0",
-      "title": "Tata Sons said to seek stake sale by group firms in IPO plan",
-      "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/tata-sons-said-to-seek-stake-sale-by-group-firms-in-ipo-plan/articleshow/136528351.cms",
-      "published_at": "2026-12-07T17:37:28+05:30",
-      "tickers": [
-        "TATAPOWER",
-        "TMCV",
-        "TMPV"
-      ],
-      "event_type": "M&A",
-      "sentiment": 0.0,
-      "sentiment_method": "rules",
-      "sentiment_signals": [],
-      "source": "ET Markets",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -243,7 +518,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (CHOLAFIN)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -261,7 +536,25 @@
         "+raises"
       ],
       "source": "Google News (BANKBARODA)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "c9aec390c2c9",
+      "title": "Kotak Mahindra Bank Limited (NSE:KOTAKBANK) Receives SEBI Administrative Warning Letter - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxONzdobEd2c2dVWklBcnhjZUplMmIxV3dUT1VGVlI5ZnJ5ZTh1Qm9VYnl6dFBxSk1VWmtUYzhEZDhRaXZxbkc0am9tck9nV1lEVUo5c2FaWnBMTXF4VXpCMmtMV09xeldUQkR0R2FWamdVMm9HTDFXY1pTRDBoWjgyWlI3bVRmalhFTlVPaUZFemJBOVpud0NmVjFoNFRNT04taXhLcjdVSDVNbzVVTzVBUUE2WVBUZW03Z2p0TzNXekV0ejRqTDgxRUdjMERIUGxJa2FrNGhWNXFQNG9YZGQzRzIweFVrNHNhdHk5ZjJvSHpOcldO?oc=5",
+      "published_at": "2026-12-07T15:08:00+05:30",
+      "tickers": [
+        "KOTAKBANK"
+      ],
+      "event_type": "USFDA",
+      "sentiment": -0.65,
+      "sentiment_method": "rules",
+      "sentiment_signals": [
+        "-warning letter"
+      ],
+      "source": "Google News (KOTAKBANK)",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -277,7 +570,23 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (ICICIBANK)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "dff993fb27af",
+      "title": "Coal India and the Renewable Acquisition Question - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQajRwMUZVQnVxYkZKendSWjdWN1pzN1cwX0VLYzF1bHZkcVNYQVZCSFRoODhSRFJHYVRBMkRZZzFLTWxldmNIdkpyMzFKaXZnZ2RwTEpuM2xUOFZCc215SDg1RHg1cWlhbDNqWDk1dmJsaVRzQzIxbHdnb2Z0Mzdhblc1Rkg1MDJ2dzlsbUdZLUFTWDVRaGZLU2MzWU5xWF83ZUdrTnVUNHFfdXdIalFGelk1UmR3TktpdWJPYWVWZ18zN0lDTXZ6LUFhMA?oc=5",
+      "published_at": "2026-12-07T15:04:00+05:30",
+      "tickers": [
+        "COALINDIA"
+      ],
+      "event_type": "M&A",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (COALINDIA)",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -293,7 +602,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (TATAPOWER)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -309,7 +618,23 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (ITCHOTELS)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "33b37167255d",
+      "title": "Hindustan Unilever (NSE: HINDUNILVR): Staples Consumption and Input Costs - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQS3ktc3V3UUdtNDEzZG96dVIzU2owSnJ2ZlNvemhfZUQwNy0tZml0TVVKd3JsYkUtekVENllfcGZrcF9wRDZDS3pDVi0yaUllaGhtejNvTDBTQV9CV3AwaG1MWmxvWEROc3RuQkxRbndHMGtJX2F1Y1o4eDkxRzgza2lkaV9rNzl3WkxCNjhvV29oVVMyNGE1TnBwTlU4SnRZNThxVkx5SUY2U2QyMXdHd3VB?oc=5",
+      "published_at": "2026-12-07T14:42:00+05:30",
+      "tickers": [
+        "HINDUNILVR"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (HINDUNILVR)",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -325,7 +650,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (NTPC)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -343,24 +668,8 @@
       "sentiment_signals": [
         "+dividend"
       ],
-      "source": "ET Markets",
-      "as_of": "2026-12-09T05:46:55+05:30",
-      "freshness": "fresh"
-    },
-    {
-      "id": "fbf9208a3c1c",
-      "title": "Lemon Tree Hotels Limited (NSE:LEMONTREE) Opens Aurika Naldehra, Shimla - Kalkine India",
-      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPbG1jbGZXWXF6QVRDSkdDRHlSck4zRkx0d2plcllMQ1otOFREbHd5VkgzcGVzeGdJUngwZEpURURnSzIxemNpVkhZRDV0TlJXLXJkWWl3SnVVRTZfYk5SU3A3bDczcEU3ME9uQVdibzE2YXh1Y2lNVkxnaGNZWnNVMHVPc3RoUGpLZ2JnY2VUcU9tRUUySzVLUllIMmRpN1FheUJtVWdLME9KZjBMaG95MVl2VmctdmFlY3NiWlc3dXFrTWxCTGpObUZybThVSGd5SFFzMVMzaw?oc=5",
-      "published_at": "2026-12-07T13:51:00+05:30",
-      "tickers": [
-        "LEMONTREE"
-      ],
-      "event_type": "other",
-      "sentiment": 0.0,
-      "sentiment_method": "rules",
-      "sentiment_signals": [],
-      "source": "Google News (LEMONTREE)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "source": "ET Stocks",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -378,7 +687,23 @@
         "+approves"
       ],
       "source": "Google News (COALINDIA)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "fbf9208a3c1c",
+      "title": "Lemon Tree Hotels Limited (NSE:LEMONTREE) Opens Aurika Naldehra, Shimla - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPbG1jbGZXWXF6QVRDSkdDRHlSck4zRkx0d2plcllMQ1otOFREbHd5VkgzcGVzeGdJUngwZEpURURnSzIxemNpVkhZRDV0TlJXLXJkWWl3SnVVRTZfYk5SU3A3bDczcEU3ME9uQVdibzE2YXh1Y2lNVkxnaGNZWnNVMHVPc3RoUGpLZ2JnY2VUcU9tRUUySzVLUllIMmRpN1FheUJtVWdLME9KZjBMaG95MVl2VmctdmFlY3NiWlc3dXFrTWxCTGpObUZybThVSGd5SFFzMVMzaw?oc=5",
+      "published_at": "2026-12-07T13:51:00+05:30",
+      "tickers": [
+        "LEMONTREE"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (LEMONTREE)",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -394,7 +719,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (NTPC)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -409,8 +734,8 @@
       "sentiment": 0.0,
       "sentiment_method": "rules",
       "sentiment_signals": [],
-      "source": "ET Markets",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "source": "ET Stocks",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -426,7 +751,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (HDFCBANK)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -443,8 +768,8 @@
       "sentiment_signals": [
         "+dividend"
       ],
-      "source": "ET Markets",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "source": "ET Stocks",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -460,7 +785,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (ONGC)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -476,7 +801,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (ICICIBANK)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -491,8 +816,8 @@
       "sentiment": 0.0,
       "sentiment_method": "rules",
       "sentiment_signals": [],
-      "source": "ET Markets",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "source": "ET Stocks",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -507,8 +832,8 @@
       "sentiment": 0.0,
       "sentiment_method": "rules",
       "sentiment_signals": [],
-      "source": "ET Markets",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "source": "ET Stocks",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -524,7 +849,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "ET Stocks",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -540,7 +865,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (NATIONALUM)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -556,7 +881,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (HINDUNILVR)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -572,7 +897,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (ICICIBANK)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -588,7 +913,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (ICICIBANK)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -604,7 +929,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (SBIN)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -621,7 +946,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (TMPV)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -638,7 +963,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (TMPV)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -654,7 +979,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (ICICIBANK)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -670,7 +995,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (LEMONTREE)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -686,12 +1011,12 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (HDFCBANK)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
       "id": "9c1dde163f51",
-      "title": "Cholamandalam Investment & Finance Company Ltd Share Price, Stock Price Today - NSE/BSE Live - NDTV Profit",
+      "title": "Cholamandalam Investment & Finance Company Share Price, Stock Price Today - NSE/BSE Live - NDTV Profit",
       "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBsZnN1TnRHM3ROYVB4cnNMbXVmb0lRQ0NEVm93WFNkYXhEX2FhR0lWdHFFM09lT3Zfd3FwWmZ3SjI3TENpZW5oeUJ0c0VZNzZsV3hGWlIxc2FLYnQyMFJUeXBTZ2c3Z1J0a2VpcmVlTE5sTFRacDVN?oc=5",
       "published_at": "2026-12-05T13:30:00+05:30",
       "tickers": [
@@ -702,7 +1027,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (CHOLAFIN)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -720,7 +1045,7 @@
         "+dividend"
       ],
       "source": "ET Stocks",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -736,23 +1061,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (HINDUNILVR)",
-      "as_of": "2026-12-09T05:46:55+05:30",
-      "freshness": "fresh"
-    },
-    {
-      "id": "527142bef7bd",
-      "title": "Coal India NSE:COALINDIA Corporate Guarantee for Talcher Fertilizers - Kalkine India",
-      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNdDFndm5HYlRCclB5bGRrU1lzWTBWbGd5QlJNX2NNdWljU0dENzVwNlhlRF93blJrQnUtdkxOS1BzXzFucmVTRUhSLVNPRExRSGs4WEZmUW9rMkpIVjM5RWlxQ0tITTM5RkJuMG9HTS1TR2ZLcUdLbUZIejd4di0yLTA0bGVsUjhrSnpBTzIxUmNrLWwzS1FpRElMXzRQX2U5VGpzWFcwREdQdnRyaV9yLUxDVmFrYi1yQVJYZVJ3cjBacGZzMHc?oc=5",
-      "published_at": "2026-12-05T12:16:00+05:30",
-      "tickers": [
-        "COALINDIA"
-      ],
-      "event_type": "other",
-      "sentiment": 0.0,
-      "sentiment_method": "rules",
-      "sentiment_signals": [],
-      "source": "Google News (COALINDIA)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -768,7 +1077,23 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (COALINDIA)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "527142bef7bd",
+      "title": "Coal India NSE:COALINDIA Corporate Guarantee for Talcher Fertilizers - Kalkine India",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNdDFndm5HYlRCclB5bGRrU1lzWTBWbGd5QlJNX2NNdWljU0dENzVwNlhlRF93blJrQnUtdkxOS1BzXzFucmVTRUhSLVNPRExRSGs4WEZmUW9rMkpIVjM5RWlxQ0tITTM5RkJuMG9HTS1TR2ZLcUdLbUZIejd4di0yLTA0bGVsUjhrSnpBTzIxUmNrLWwzS1FpRElMXzRQX2U5VGpzWFcwREdQdnRyaV9yLUxDVmFrYi1yQVJYZVJ3cjBacGZzMHc?oc=5",
+      "published_at": "2026-12-05T12:16:00+05:30",
+      "tickers": [
+        "COALINDIA"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (COALINDIA)",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -784,7 +1109,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (COALINDIA)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -800,7 +1125,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (SHRIRAMFIN)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -818,7 +1143,7 @@
         "+approval"
       ],
       "source": "Google News (ONGC)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -834,7 +1159,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (PIIND)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -850,23 +1175,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (BHEL)",
-      "as_of": "2026-12-09T05:46:55+05:30",
-      "freshness": "fresh"
-    },
-    {
-      "id": "90eb8fb5c839",
-      "title": "Divis Laboratories among 4 stocks hitting 52-week highs; stock rallies up to 27% in a month",
-      "url": "https://economictimes.indiatimes.com/markets/stocks/news/divis-laboratories-among-4-stocks-hitting-52-week-highs-stock-rallies-up-to-27-in-a-month/slideshow/136454538.cms",
-      "published_at": "2026-12-04T18:13:32+05:30",
-      "tickers": [
-        "KOTAKBANK"
-      ],
-      "event_type": "other",
-      "sentiment": 0.0,
-      "sentiment_method": "rules",
-      "sentiment_signals": [],
-      "source": "ET Stocks",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -882,7 +1191,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (TATAPOWER)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -898,7 +1207,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (HINDUNILVR)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -914,7 +1223,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (ICICIBANK)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -930,7 +1239,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (ICICIBANK)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -946,7 +1255,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (PIIND)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -962,23 +1271,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (SUNPHARMA)",
-      "as_of": "2026-12-09T05:46:55+05:30",
-      "freshness": "fresh"
-    },
-    {
-      "id": "8a491210e54c",
-      "title": "Eicher Motors Ltd. Share Price Today - Eicher Motors Ltd. Stock Price Live NSE/BSE - CNBC TV18",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5zY2x4QkQ4T1R1d2xSNW53WUhVSmZaOXgxSHg0em1kSjRFMVdQSGpYc3J0Qng2WEpmeXFxTExjakFzMVM2cGpzd3ozSHd4MEp5d1FHSnR4ZnN0cWhNOHh6UjYxaFhLeFl3ZDd3YndjOVJpWnRaU2J4WHNveEQ?oc=5",
-      "published_at": "2026-12-04T15:28:00+05:30",
-      "tickers": [
-        "EICHERMOT"
-      ],
-      "event_type": "other",
-      "sentiment": 0.0,
-      "sentiment_method": "rules",
-      "sentiment_signals": [],
-      "source": "Google News (EICHERMOT)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -994,7 +1287,23 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (NATIONALUM)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "8a491210e54c",
+      "title": "Eicher Motors Ltd. Share Price Today - Eicher Motors Ltd. Stock Price Live NSE/BSE - CNBC TV18",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5zY2x4QkQ4T1R1d2xSNW53WUhVSmZaOXgxSHg0em1kSjRFMVdQSGpYc3J0Qng2WEpmeXFxTExjakFzMVM2cGpzd3ozSHd4MEp5d1FHSnR4ZnN0cWhNOHh6UjYxaFhLeFl3ZDd3YndjOVJpWnRaU2J4WHNveEQ?oc=5",
+      "published_at": "2026-12-04T15:28:00+05:30",
+      "tickers": [
+        "EICHERMOT"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (EICHERMOT)",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1010,7 +1319,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (HINDUNILVR)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1026,7 +1335,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (ICICIBANK)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1042,7 +1351,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (PIIND)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1058,7 +1367,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (HDFCBANK)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1076,7 +1385,7 @@
         "+dividend"
       ],
       "source": "Google News (COALINDIA)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1092,7 +1401,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (LEMONTREE)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1108,7 +1417,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (HDFCBANK)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1124,7 +1433,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (EICHERMOT)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1140,23 +1449,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (ICICIBANK)",
-      "as_of": "2026-12-09T05:46:55+05:30",
-      "freshness": "fresh"
-    },
-    {
-      "id": "51498297d2c0",
-      "title": "Sun Pharma Advanced Research Share Price - Live NSE: SPARC Stock Price & Chart - Upstox",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBLcWNxRnd3TGd5dHlJOXl4YWNWMW00OF84cF9PZHRWY0VRR0hocElnRERUdjA5clRYdFBvOHQ1ZmoxMEFGblRhdWpDaUxnMUhILVNVempRaDByWFdld0FjelQyUi10NlF2RkhxZlpoaFh1QQ?oc=5",
-      "published_at": "2026-12-04T13:30:00+05:30",
-      "tickers": [
-        "SUNPHARMA"
-      ],
-      "event_type": "other",
-      "sentiment": 0.0,
-      "sentiment_method": "rules",
-      "sentiment_signals": [],
-      "source": "Google News (SUNPHARMA)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1172,7 +1465,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (ONGC)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1188,7 +1481,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (HDFCBANK)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1204,7 +1497,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (HDFCBANK)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1220,7 +1513,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (MOTHERSON)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1236,7 +1529,23 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (HINDUNILVR)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "a3a588cfc258",
+      "title": "SHRIRAMFIN Outlook for the Week - Equitypandit",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1vZ3FTMVd4b3JYNW1QeHQxenFRbk1HTDBGNE42OE0zTGxrQkViMzFMM3JPS0hZNHZ1NnNZcVBVODBCODh6dEs2djRvSVZodWpGMF9mUlVvcnpMb1VNUk0tU0pSdEhvM19aR3g0TjVB?oc=5",
+      "published_at": "2026-12-04T13:30:00+05:30",
+      "tickers": [
+        "SHRIRAMFIN"
+      ],
+      "event_type": "guidance",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (SHRIRAMFIN)",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1252,7 +1561,23 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (ITCHOTELS)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
+      "freshness": "fresh"
+    },
+    {
+      "id": "51498297d2c0",
+      "title": "Sun Pharma Advanced Research Share Price - Live NSE: SPARC Stock Price & Chart - Upstox",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBLcWNxRnd3TGd5dHlJOXl4YWNWMW00OF84cF9PZHRWY0VRR0hocElnRERUdjA5clRYdFBvOHQ1ZmoxMEFGblRhdWpDaUxnMUhILVNVempRaDByWFdld0FjelQyUi10NlF2RkhxZlpoaFh1QQ?oc=5",
+      "published_at": "2026-12-04T13:30:00+05:30",
+      "tickers": [
+        "SUNPHARMA"
+      ],
+      "event_type": "other",
+      "sentiment": 0.0,
+      "sentiment_method": "rules",
+      "sentiment_signals": [],
+      "source": "Google News (SUNPHARMA)",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1268,7 +1593,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (EICHERMOT)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1284,7 +1609,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (BANKBARODA)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1300,7 +1625,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (BANKBARODA)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1316,7 +1641,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (TATAPOWER)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1332,23 +1657,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (LEMONTREE)",
-      "as_of": "2026-12-09T05:46:55+05:30",
-      "freshness": "fresh"
-    },
-    {
-      "id": "0eb3997dfa5e",
-      "title": "BEL Share Price - Upstox",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE44WFByaXRzWFpibVRlQnNwRXltYjJ0d0gzaVJ1dEVCSUJUeVFKWnpqdVNPemtrRTFoQ1ZVa2hHLUIwbkJHUWZoWXI5MmNjOXJZRXRNNmNJSXg1ejVhX201MUhiMmgwRjV4SThMaW1R?oc=5",
-      "published_at": "2026-12-04T13:30:00+05:30",
-      "tickers": [
-        "BEL"
-      ],
-      "event_type": "other",
-      "sentiment": 0.0,
-      "sentiment_method": "rules",
-      "sentiment_signals": [],
-      "source": "Google News (BEL)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1364,7 +1673,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (FORCEMOT)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1380,7 +1689,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (MOTHERSON)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1396,7 +1705,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (NATIONALUM)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1412,7 +1721,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (COALINDIA)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1428,7 +1737,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (KOTAKBANK)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1444,7 +1753,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (PIIND)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1460,7 +1769,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (BHEL)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1476,7 +1785,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (LT)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1492,7 +1801,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (LUPIN)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1508,7 +1817,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (PIIND)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1524,7 +1833,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (SHRIRAMFIN)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1540,7 +1849,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (SHRIRAMFIN)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1556,7 +1865,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (SHRIRAMFIN)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1572,7 +1881,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (TATAPOWER)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1588,7 +1897,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (KOTAKBANK)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1604,7 +1913,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (EICHERMOT)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1622,7 +1931,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (NTPC)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1638,7 +1947,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (MOTHERSON)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1654,23 +1963,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (TMCV)",
-      "as_of": "2026-12-09T05:46:55+05:30",
-      "freshness": "fresh"
-    },
-    {
-      "id": "f1b106a93b4e",
-      "title": "FIIs pare stakes in 19 midcap stocks for 4 straight quarters, shares crash up to 52% in a year",
-      "url": "https://economictimes.indiatimes.com/markets/stocks/news/fiis-pare-stakes-in-19-midcap-stocks-for-4-straight-quarters-shares-crash-up-to-52-in-a-year/slideshow/136441655.cms",
-      "published_at": "2026-12-04T10:47:16+05:30",
-      "tickers": [
-        "PIIND"
-      ],
-      "event_type": "regulatory",
-      "sentiment": 0.0,
-      "sentiment_method": "rules",
-      "sentiment_signals": [],
-      "source": "ET Stocks",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1687,7 +1980,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "ET Stocks",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1703,7 +1996,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "ET Stocks",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1719,7 +2012,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "ET Stocks",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1735,7 +2028,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "ET Stocks",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1751,7 +2044,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "ET Stocks",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1767,7 +2060,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "ET Stocks",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1783,7 +2076,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "ET Stocks",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1799,7 +2092,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "ET Stocks",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1815,7 +2108,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "ET Stocks",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1831,7 +2124,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "ET Stocks",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1847,7 +2140,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "ET Stocks",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1863,7 +2156,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "ET Stocks",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1879,7 +2172,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "ET Stocks",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1895,7 +2188,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "ET Markets",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1911,7 +2204,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (EICHERMOT)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1927,7 +2220,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (HINDUNILVR)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1943,7 +2236,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (LT)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1959,7 +2252,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (EICHERMOT)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1975,7 +2268,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (NTPC)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -1991,7 +2284,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (BHEL)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2007,7 +2300,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (PIIND)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2023,7 +2316,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (PIIND)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2039,7 +2332,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (TATAPOWER)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2055,7 +2348,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (TATAPOWER)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2071,7 +2364,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (BEL)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2087,7 +2380,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "ET Markets",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2105,7 +2398,7 @@
         "-resigns"
       ],
       "source": "Google News (KOTAKBANK)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2121,7 +2414,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (NTPC)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2137,7 +2430,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (HDFCBANK)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2153,7 +2446,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (NTPC)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2169,7 +2462,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (LUPIN)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2185,7 +2478,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (HDFCBANK)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2201,7 +2494,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "ET Stocks",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2217,7 +2510,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "ET Stocks",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2233,7 +2526,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (NTPC)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2249,7 +2542,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (SBIN)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2266,7 +2559,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (BEL)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2282,7 +2575,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (TMCV)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2298,7 +2591,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (NTPC)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2314,7 +2607,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (NTPC)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2330,7 +2623,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (NTPC)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2346,7 +2639,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (ONGC)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2362,7 +2655,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (ONGC)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2378,7 +2671,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (EICHERMOT)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2394,23 +2687,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (NTPC)",
-      "as_of": "2026-12-09T05:46:55+05:30",
-      "freshness": "fresh"
-    },
-    {
-      "id": "f77c733db24a",
-      "title": "SBIN Share Price Today - State Bank of India on NSE/BSE - scanx.trade",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1aWHZ5LXcwV0pmVF9BUW1zdktZM3FabWptN3l2d0RpdXhfSm85ZGhJTWY1T0dOSnFCVjFFc05OcDNTOWo2YUpOR2tNZmdJYzRkQmVXaWNtWm53bUdvSTlVWA?oc=5",
-      "published_at": "2026-12-02T13:42:04+05:30",
-      "tickers": [
-        "SBIN"
-      ],
-      "event_type": "other",
-      "sentiment": 0.0,
-      "sentiment_method": "rules",
-      "sentiment_signals": [],
-      "source": "Google News (SBIN)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2426,7 +2703,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (BHEL)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2442,7 +2719,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (LT)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2458,7 +2735,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (LT)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2474,7 +2751,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (BHEL)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2490,7 +2767,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (MOTHERSON)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2506,7 +2783,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (MOTHERSON)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2522,7 +2799,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (ITCHOTELS)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2538,7 +2815,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (PIIND)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2554,7 +2831,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (SBIN)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2570,7 +2847,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (HCLTECH)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2586,7 +2863,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (LEMONTREE)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2602,7 +2879,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (LT)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2618,7 +2895,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (FORCEMOT)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2634,7 +2911,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (COALINDIA)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2652,7 +2929,7 @@
         "+growth"
       ],
       "source": "Google News (COALINDIA)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2668,7 +2945,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (LEMONTREE)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2684,7 +2961,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (ITCHOTELS)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2700,7 +2977,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (HDFCBANK)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2716,7 +2993,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (BANKBARODA)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2732,7 +3009,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (NTPC)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2748,7 +3025,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (EICHERMOT)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2764,7 +3041,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (SUNPHARMA)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2780,7 +3057,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (NTPC)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2796,7 +3073,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (EICHERMOT)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2813,7 +3090,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (TMPV)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2829,7 +3106,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (TMCV)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2845,7 +3122,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (ONGC)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2861,7 +3138,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (BANKBARODA)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2877,7 +3154,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (FORCEMOT)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2893,7 +3170,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (FORCEMOT)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2909,7 +3186,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (BEL)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2925,7 +3202,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (KOTAKBANK)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2941,7 +3218,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (EICHERMOT)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2957,7 +3234,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (NTPC)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2975,7 +3252,7 @@
         "+expansion"
       ],
       "source": "Google News (SBIN)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -2991,7 +3268,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (ITCHOTELS)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3007,7 +3284,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (MOTHERSON)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3023,7 +3300,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (SHRIRAMFIN)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3039,7 +3316,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (SHRIRAMFIN)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3055,7 +3332,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (PIIND)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3073,7 +3350,7 @@
         "+expansion"
       ],
       "source": "Google News (EICHERMOT)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3089,7 +3366,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (MOTHERSON)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3105,7 +3382,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (SBIN)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3121,7 +3398,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (SBIN)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3137,7 +3414,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (SUNPHARMA)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3155,7 +3432,7 @@
         "+approval"
       ],
       "source": "Google News (LUPIN)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3171,7 +3448,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (TATAPOWER)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3187,7 +3464,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (NATIONALUM)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3203,7 +3480,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (ITCHOTELS)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3219,7 +3496,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (LT)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3235,7 +3512,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (PIIND)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3251,7 +3528,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (COALINDIA)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3267,7 +3544,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (LUPIN)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3283,7 +3560,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (HDFCBANK)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3299,7 +3576,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (NATIONALUM)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3317,7 +3594,7 @@
         "+surges"
       ],
       "source": "Google News (ONGC)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3333,7 +3610,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (NATIONALUM)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3349,7 +3626,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (ONGC)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3365,7 +3642,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (BEL)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3381,7 +3658,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (ONGC)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3397,7 +3674,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (HDFCBANK)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3413,7 +3690,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (BHEL)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3429,7 +3706,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (BHEL)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3445,7 +3722,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (ONGC)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3462,7 +3739,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (LUPIN)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3479,7 +3756,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (LUPIN)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3495,7 +3772,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (MOTHERSON)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3513,7 +3790,7 @@
         "+profit rises"
       ],
       "source": "Google News (SHRIRAMFIN)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3529,7 +3806,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (ONGC)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3546,7 +3823,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (TMPV)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3562,7 +3839,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (ONGC)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3578,7 +3855,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (TMCV)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3594,7 +3871,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (BHEL)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3610,7 +3887,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (BHEL)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3626,7 +3903,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (COALINDIA)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3642,7 +3919,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (NTPC)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3660,7 +3937,7 @@
         "+approval"
       ],
       "source": "Google News (LUPIN)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3678,7 +3955,7 @@
         "-falls"
       ],
       "source": "Google News (COALINDIA)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3694,7 +3971,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (LEMONTREE)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3710,7 +3987,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (TMCV)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3726,7 +4003,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (MOTHERSON)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3742,7 +4019,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (BANKBARODA)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3758,7 +4035,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (BANKBARODA)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3774,7 +4051,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (PIIND)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3790,7 +4067,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (TMCV)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3806,7 +4083,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (LEMONTREE)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3822,7 +4099,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (EICHERMOT)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3838,7 +4115,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (SBIN)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3854,23 +4131,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (NATIONALUM)",
-      "as_of": "2026-12-09T05:46:55+05:30",
-      "freshness": "fresh"
-    },
-    {
-      "id": "a3a588cfc258",
-      "title": "SHRIRAMFIN Outlook for the Week (November 30, 2026 – December 04, 2026) - Equitypandit",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1vZ3FTMVd4b3JYNW1QeHQxenFRbk1HTDBGNE42OE0zTGxrQkViMzFMM3JPS0hZNHZ1NnNZcVBVODBCODh6dEs2djRvSVZodWpGMF9mUlVvcnpMb1VNUk0tU0pSdEhvM19aR3g0TjVB?oc=5",
-      "published_at": "2026-11-27T13:30:00+05:30",
-      "tickers": [
-        "SHRIRAMFIN"
-      ],
-      "event_type": "guidance",
-      "sentiment": 0.0,
-      "sentiment_method": "rules",
-      "sentiment_signals": [],
-      "source": "Google News (SHRIRAMFIN)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3886,7 +4147,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (SBIN)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3902,7 +4163,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (SBIN)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3918,7 +4179,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (BANKBARODA)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3934,7 +4195,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (ICICIBANK)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3950,7 +4211,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (COALINDIA)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3966,7 +4227,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (COALINDIA)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -3982,7 +4243,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (LEMONTREE)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -4000,7 +4261,7 @@
         "+buyback"
       ],
       "source": "Google News (TMCV)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -4018,7 +4279,7 @@
         "+jump"
       ],
       "source": "Google News (HDFCBANK)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -4034,7 +4295,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (EICHERMOT)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -4052,7 +4313,7 @@
         "+approval"
       ],
       "source": "Google News (LUPIN)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -4070,7 +4331,7 @@
         "+expansion"
       ],
       "source": "Google News (LUPIN)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -4086,7 +4347,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (HINDUNILVR)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -4102,7 +4363,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (MOTHERSON)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -4118,7 +4379,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (HDFCBANK)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -4136,7 +4397,7 @@
         "+expansion"
       ],
       "source": "Google News (EICHERMOT)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     },
     {
@@ -4153,152 +4414,7 @@
       "sentiment_method": "rules",
       "sentiment_signals": [],
       "source": "Google News (TMPV)",
-      "as_of": "2026-12-09T05:46:55+05:30",
-      "freshness": "fresh"
-    },
-    {
-      "id": "6f165472184c",
-      "title": "NSE:HDFCBANK Chart Image by Mr_digeshpatel - TradingView",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1rZGFueFFFb3NKY2VHOE85amxKd242cWtrMW9xenJYVHNkUjZ5MzJJTDYzSlhoLWlFOTFoc0tieGRzbUY1NmJzaW5QRi1XdnFG?oc=5",
-      "published_at": "2026-11-25T21:14:59+05:30",
-      "tickers": [
-        "HDFCBANK"
-      ],
-      "event_type": "other",
-      "sentiment": 0.0,
-      "sentiment_method": "rules",
-      "sentiment_signals": [],
-      "source": "Google News (HDFCBANK)",
-      "as_of": "2026-12-09T05:46:55+05:30",
-      "freshness": "fresh"
-    },
-    {
-      "id": "056fe91ad848",
-      "title": "HDFC Bank Independent Director Re-Appointment November 2026 - Kalkine India",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQeXpwNWFZSHZOM1ZCS3pNRGxQU3k5WDd2YjNhaDhsWlAwb1E5V3ZoUjBPRXBGd0lTY2t0YjV1MFMyX2tubjNvYVZ1RDJMdTRsWlVFNkJJRWxHRWx5MGpGbk5VbXhKYXF6eHprbVFXbFkxNUtpeklSUDg1VGNJYWFZMWFJZ2hza0d4bEEtODl5bUFZNU94LXZaYlZDdUlPMlUxNk81WXpGejV4b25IdmN3aXVnNUVPOUxhc2Nz?oc=5",
-      "published_at": "2026-11-25T18:01:00+05:30",
-      "tickers": [
-        "HDFCBANK"
-      ],
-      "event_type": "other",
-      "sentiment": 0.0,
-      "sentiment_method": "rules",
-      "sentiment_signals": [],
-      "source": "Google News (HDFCBANK)",
-      "as_of": "2026-12-09T05:46:55+05:30",
-      "freshness": "fresh"
-    },
-    {
-      "id": "3f247a341e64",
-      "title": "Tata Motors Passenger Vehicles (NSE:TMPV) Announces 0.5% Average Price Increase - Kalkine India",
-      "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOYjQ2UTVSVm5DRmhyMFlYbmg4WTBjck1hWFFUcE9BYmt1Wl82WDByOWhpSHlJUGtqWmtVdjcxU29jM3JjUzkwZUVnNXJ6aTZ5dUs0TTlNRDAzZjVfc2lJaV9GcmF4dXRhenh4SV9BcTdNNjQwVGVyX290Z0xKeUNzb2NFLXh1UXBDbjFkSmJhdTFsWWRHcmx1VEpLRTlOeVVaT0U4cHRzVm8tWS1fV19tOFhnTmVIbUItM3k1RFFRZ1BYMG1zWlNXMmJJV0hIRUh3VkgtdUJIQkpkUEhaWFREVEtXaDFvT19Oa1pJ?oc=5",
-      "published_at": "2026-11-25T17:54:00+05:30",
-      "tickers": [
-        "TMCV",
-        "TMPV"
-      ],
-      "event_type": "other",
-      "sentiment": 0.0,
-      "sentiment_method": "rules",
-      "sentiment_signals": [],
-      "source": "Google News (TMPV)",
-      "as_of": "2026-12-09T05:46:55+05:30",
-      "freshness": "fresh"
-    },
-    {
-      "id": "180893078d52",
-      "title": "Lemon Tree Hotels (NSE:LEMONTREE) Signs Kompally Hotel in Hyderabad - Kalkine India",
-      "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOWmRuWmh3ZzBPNXBWUUZ3WlRieEJTNXMtbXZKVEdaaWFmSHRkM0hQVUJULXdnaUpQZmxSamFhaDZuMjZYeGNVeWdRVHFQdjJKVi1CWTk1T3NjNU5WeVYxTTFNSGc3cTFnVlBERGpjNUl0SXBkQ3g3YkZoQXdMLV9ONV9ab3IxZjQ0c3VfbzhoUHpDR3hGQXR6UFJLeVZpMVZpdndNZGFDS2hlTmFRc0NCLWJ3cFN3RXN2QVFUQ04xeTdDRm82eEhFclg5NnVYMHhsUk5weEc4bzBFa2VUUVQ0SnhDUW5mMWdTTWlVWXFVUGpndzk2blJJ?oc=5",
-      "published_at": "2026-11-25T17:52:00+05:30",
-      "tickers": [
-        "LEMONTREE"
-      ],
-      "event_type": "other",
-      "sentiment": 0.0,
-      "sentiment_method": "rules",
-      "sentiment_signals": [],
-      "source": "Google News (LEMONTREE)",
-      "as_of": "2026-12-09T05:46:55+05:30",
-      "freshness": "fresh"
-    },
-    {
-      "id": "97b79b8b9e26",
-      "title": "Larsen & Toubro (NSE:LT) Wins 900 MWh Battery Storage Order in Gujarat - Kalkine India",
-      "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNMXROb3R6bVptNDVvWVdDWkhGc1gwVzBXc2o0Z3QzNjBuTF9aYmZRRzg1OHZtRUJxcEhxRjVPejhGYnV3S2tJNVZ5TEtYSjZud3NJR2xmNTZLcVBFb0dkb0hqZG1WS0VjbU0wdE0yY2dhalFNcnFLNDNFQm9xNHhySGU1MGFiWFNKZUlfeEc2TjctUEhzMHhwQ0pYOHluTFViLU8yYlBDWHdNVHVkeDhYSlJWalYtLU1zay1Ba2dBTDZka0o2Y2hzWmloeUxhYnlrUVI1WE9yLS01dFo2bGdqT1Y3dw?oc=5",
-      "published_at": "2026-11-25T17:30:00+05:30",
-      "tickers": [
-        "LT"
-      ],
-      "event_type": "other",
-      "sentiment": 0.0,
-      "sentiment_method": "rules",
-      "sentiment_signals": [],
-      "source": "Google News (LT)",
-      "as_of": "2026-12-09T05:46:55+05:30",
-      "freshness": "fresh"
-    },
-    {
-      "id": "658a96ba962d",
-      "title": "Shriram Finance (NSE:SHRIRAMFIN): What Does Its Reg 74(5) Depository Certificate Confirm? - Kalkine India",
-      "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNTGEyeUNrSjhyUHZaNWJkRllLVjJhNHdTZDNLYXRZV0RCQmQxalRYUXRRbzFWcTBZTjJmai1rU2F1cmlmZ3YzSHFBRlJlV0dsMDFuNjBTcEZFU3RPcTN0em1mTXlTenJuYnZ4cGtxMmtmWHRZS3VqSjFYZmFOVGd4VWoybnFzeC11MkRxdEt6UEZad3lHUEtKX1FOMVVqY3E4cDhKYk15ZXNTeUF2eUpsNkthMThTQ2FWaG83LTdXaDkzNzJiQk9Bd0x3?oc=5",
-      "published_at": "2026-11-25T15:45:00+05:30",
-      "tickers": [
-        "SHRIRAMFIN"
-      ],
-      "event_type": "other",
-      "sentiment": 0.0,
-      "sentiment_method": "rules",
-      "sentiment_signals": [],
-      "source": "Google News (SHRIRAMFIN)",
-      "as_of": "2026-12-09T05:46:55+05:30",
-      "freshness": "fresh"
-    },
-    {
-      "id": "691ee2cea74a",
-      "title": "Larsen & Toubro Secures Rs 1,000-2,500 Crore Contract for 300 MW Battery Energy Storage System in Gujarat - Kalkine Media",
-      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQXzhLWkJGbFpNc2xUeTJtQVZCVUIxb2hlSTBRTGxJOTNWNy1PY2pacmlPX0VUSUVuNWZMbjYwSkxmNVRyUS1pVVM4MkFFb3M3NjFpajdTQzJBamZ3NHlPV0VwanZzRW5IakFHMmhCOW1pUkZXTEk4TF9WZmliVDhkVFZTTFZDNVBjQktrM20xYjRvRmthYlZkS1U0VlREOXV0QUVDWEpNeDNCQUVYWHN6bW50VTc5czRoR2gySE1laWtkdF9IUDdzVExQcGVkRldDNjdORnVpTk9iMl9ZM3lSQWhn?oc=5",
-      "published_at": "2026-11-25T13:30:00+05:30",
-      "tickers": [
-        "LT"
-      ],
-      "event_type": "other",
-      "sentiment": 0.0,
-      "sentiment_method": "rules",
-      "sentiment_signals": [],
-      "source": "Google News (LT)",
-      "as_of": "2026-12-09T05:46:55+05:30",
-      "freshness": "fresh"
-    },
-    {
-      "id": "ae2915527083",
-      "title": "State Bank of India Market Reopening and Market Performance - Kalkine India",
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPWHJoSzdIZE9SSlJnblZzTWZpY3dxaVdoMExlalVEcHVrRC1HdlFwMkFVLXBzblNkSWFLNERVeFM5cERFX0pyNnItcGdPOUVOSkhHS0hxcmY5dktWeUxjZUwtaHFCYzNTTWlvUDh2S3otMEQzajE0RTVickl1c1JTSlpvWHFWNTBsQldjbWlaQ1I4MEwyc3g3dGRJNFRudW9NUjJpZjd5aVc1bzQ1XzlRYmVFMGdfalhzNnk0ZUNyN3JVZjg1T081Y2phUGtvX3c?oc=5",
-      "published_at": "2026-11-25T12:33:00+05:30",
-      "tickers": [
-        "SBIN"
-      ],
-      "event_type": "other",
-      "sentiment": 0.0,
-      "sentiment_method": "rules",
-      "sentiment_signals": [],
-      "source": "Google News (SBIN)",
-      "as_of": "2026-12-09T05:46:55+05:30",
-      "freshness": "fresh"
-    },
-    {
-      "id": "b58298af0408",
-      "title": "BHEL NSE:BHEL Senior Management Change November 2026 - Kalkine India",
-      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPM1lFdXJicm12alZaRE1uYlRnN0x0UGMxY2Zpc1ViNjlUZ21zV1NmTlRDdmY0cGFpaHJBUEpfZ0JyRVF3U0ZnVGlSb1NoX0x0dzJSRm5XYlFORHdNWF80dm4xa08tVkVjNUJuVHFuZkNIQkwwRG9NQmpCYkd3eUdFcmJYSHF2LUh0NnFEMTVyZWJxQ2JiMVZYVFdaZTl6M25MeW15RVc0QTZlanlycTJaZHRMYWRyZlZGdEJzaWg3c2kzS0k?oc=5",
-      "published_at": "2026-11-25T09:58:00+05:30",
-      "tickers": [
-        "BHEL"
-      ],
-      "event_type": "other",
-      "sentiment": 0.0,
-      "sentiment_method": "rules",
-      "sentiment_signals": [],
-      "source": "Google News (BHEL)",
-      "as_of": "2026-12-09T05:46:55+05:30",
+      "as_of": "2026-12-09T22:57:04+05:30",
       "freshness": "fresh"
     }
   ]
