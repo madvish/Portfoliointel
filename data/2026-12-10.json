@@ -1,0 +1,584 @@
+{
+  "meta": {
+    "date": "2026-12-10",
+    "generated_at": "2026-12-10T22:36:36+05:30",
+    "data_cutoff": "2026-12-10 22:36 IST",
+    "version": "2.0.0",
+    "narrative_status": "available",
+    "narrative_note": null,
+    "model": "openai/gpt-oss-120b"
+  },
+  "regime": {
+    "tag": "Neutral/Transition",
+    "total": 3,
+    "scores": {
+      "nifty_trend": 1,
+      "vix": 0,
+      "dxy_us10y": 0,
+      "brent": 0,
+      "inr": 1,
+      "fii": 1,
+      "gold_vs_equity": 0
+    },
+    "prev_tag": "Neutral/Transition",
+    "changed": false
+  },
+  "bottom_line": [
+    "Nifty 50 slipped 0.94% to 25719.45, Sensex fell 0.64% to 83968.29 and Bank Nifty down 0.66% to 63869.55; VIX rose 0.48% to 14.52 while DXY gained 0.69% to 105.37.",
+    "Sentiment favours IT services (score 0.1) but is negative for healthcare (-0.8) and energy (-0.6); chemicals sentiment unavailable.",
+    "Watch Nifty 50 closing below 24125.24 (50DMA) or 24007.17 (200DMA) and any RBI policy surprise."
+  ],
+  "markets": [
+    {
+      "id": "^NSEI",
+      "label": "Nifty 50",
+      "group": "India Equities",
+      "unit": "%",
+      "level": 25719.45,
+      "chg_1d": -0.94,
+      "chg_1w": 0.28,
+      "chg_1m": 2.69,
+      "z_1m": -1.01,
+      "signal": "down",
+      "note": null,
+      "dma_50": 24125.24,
+      "dma_200": 24007.17
+    },
+    {
+      "id": "^BSESN",
+      "label": "Sensex",
+      "group": "India Equities",
+      "unit": "%",
+      "level": 83968.29,
+      "chg_1d": -0.64,
+      "chg_1w": 0.72,
+      "chg_1m": 3.53,
+      "z_1m": -0.68,
+      "signal": "down",
+      "note": null
+    },
+    {
+      "id": "^NSEBANK",
+      "label": "Bank Nifty",
+      "group": "India Equities",
+      "unit": "%",
+      "level": 63869.55,
+      "chg_1d": -0.66,
+      "chg_1w": 0.94,
+      "chg_1m": 6.91,
+      "z_1m": -0.6,
+      "signal": "down",
+      "note": null
+    },
+    {
+      "id": "^INDIAVIX",
+      "label": "India VIX",
+      "group": "India Volatility",
+      "unit": "%",
+      "level": 14.52,
+      "chg_1d": 0.48,
+      "chg_1w": -5.16,
+      "chg_1m": -16.65,
+      "z_1m": 0.03,
+      "signal": "up",
+      "note": null
+    },
+    {
+      "id": "^GSPC",
+      "label": "S&P 500",
+      "group": "Global Equities",
+      "unit": "%",
+      "level": 7128.28,
+      "chg_1d": -1.79,
+      "chg_1w": -3.75,
+      "chg_1m": -5.22,
+      "z_1m": -1.9,
+      "signal": "down",
+      "note": null
+    },
+    {
+      "id": "^IXIC",
+      "label": "Nasdaq Composite",
+      "group": "Global Equities",
+      "unit": "%",
+      "level": 23651.76,
+      "chg_1d": -1.71,
+      "chg_1w": -4.53,
+      "chg_1m": -5.64,
+      "z_1m": -1.27,
+      "signal": "down",
+      "note": null
+    },
+    {
+      "id": "DX-Y.NYB",
+      "label": "DXY",
+      "group": "FX & Dollar",
+      "unit": "%",
+      "level": 105.37,
+      "chg_1d": 0.69,
+      "chg_1w": 0.32,
+      "chg_1m": 3.08,
+      "z_1m": 2.03,
+      "signal": "up",
+      "note": null
+    },
+    {
+      "id": "^TNX",
+      "label": "US 10Y",
+      "group": "Rates",
+      "unit": "bps",
+      "level": 4.91,
+      "chg_1d": -2.2,
+      "chg_1w": -16.1,
+      "chg_1m": -6.8,
+      "z_1m": -0.55,
+      "signal": "down",
+      "note": null,
+      "chg_1d_bps": -2.2,
+      "chg_1w_bps": -16.1,
+      "chg_1m_bps": -6.8
+    },
+    {
+      "id": "BZ=F",
+      "label": "Brent Crude",
+      "group": "Commodities",
+      "unit": "%",
+      "level": 89.85,
+      "chg_1d": 0.17,
+      "chg_1w": -3.32,
+      "chg_1m": -1.79,
+      "z_1m": -0.01,
+      "signal": "up",
+      "note": null
+    },
+    {
+      "id": "GC=F",
+      "label": "Gold",
+      "group": "Commodities",
+      "unit": "%",
+      "level": 3759.2,
+      "chg_1d": -1.12,
+      "chg_1w": -0.31,
+      "chg_1m": -6.72,
+      "z_1m": -0.6,
+      "signal": "down",
+      "note": null
+    },
+    {
+      "id": "USDINR=X",
+      "label": "USD / INR",
+      "group": "FX & Dollar",
+      "unit": "%",
+      "level": 92.66,
+      "chg_1d": 0.12,
+      "chg_1w": -0.35,
+      "chg_1m": -1.35,
+      "z_1m": 0.24,
+      "signal": "up",
+      "note": null
+    }
+  ],
+  "score_inputs": {
+    "nifty_trend": "above_200dma",
+    "vix": "flat",
+    "dxy_us10y": "mixed",
+    "brent": "flat",
+    "inr": "appreciating",
+    "fii": "net_buyer",
+    "gold_vs_equity": "flat",
+    "nifty_50dma": 24125.24,
+    "nifty_200dma": 24007.17,
+    "india_10y": null,
+    "advance_decline": null,
+    "advances": null,
+    "declines": null,
+    "fii_net_cr": 4985.56,
+    "dii_net_cr": null,
+    "fii_as_of": "2026-12-10"
+  },
+  "divergences": [
+    {
+      "title": "USD/INR vs DXY 1M Gap",
+      "text": "USD/INR (-1.35% 1M) diverged from DXY (3.08% 1M) by -4.43 percentage points.",
+      "generated_by": "llm"
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "IT Services",
+      "driver": "Sentiment score 0.1",
+      "impact": "positive",
+      "implication": "Consider overweight IT services.",
+      "watch": "Nifty 50 closing below 24125.24 would invalidate the bullish view.",
+      "generated_by": "llm"
+    },
+    {
+      "sector": "Chemicals",
+      "driver": "Sentiment score unavailable",
+      "impact": "neutral",
+      "implication": "Maintain neutral stance on chemicals.",
+      "watch": "Nifty 50 closing below 24125.24 would invalidate the neutral view.",
+      "generated_by": "llm"
+    },
+    {
+      "sector": "Healthcare",
+      "driver": "Sentiment score -0.8",
+      "impact": "negative",
+      "implication": "Consider underweight healthcare.",
+      "watch": "Nifty 50 closing below 24125.24 would invalidate the bearish view.",
+      "generated_by": "llm"
+    },
+    {
+      "sector": "Energy",
+      "driver": "Sentiment score -0.6",
+      "impact": "negative",
+      "implication": "Consider underweight energy.",
+      "watch": "Nifty 50 closing below 24125.24 would invalidate the bearish view.",
+      "generated_by": "llm"
+    }
+  ],
+  "sentiment": {
+    "score": 0.073,
+    "n_headlines": 30,
+    "by_sector": {
+      "it": 0.1,
+      "chemicals": null,
+      "healthcare": -0.8,
+      "energy": -0.6
+    },
+    "items": [
+      {
+        "id": "ef97e893",
+        "title": "Tata Sons writes to RBI promising to list within 180 days of getting shareholder nod",
+        "source": "ET Markets",
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/tata-sons-writes-to-rbi-promising-to-list-within-180-days-of-getting-shareholder-nod/articleshow/136630300.cms",
+        "published_at": "2026-12-10T21:32:56+05:30",
+        "score": 0.6,
+        "label": "positive"
+      },
+      {
+        "id": "f8525b14",
+        "title": "Julius Baer appoints Aditya Mishra as designated CEO effective March 1, 2027",
+        "source": "ET Markets",
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/companies/julius-baer-appoints-aditya-mishra-as-designated-ceo-effective-march-1-2027/articleshow/136629502.cms",
+        "published_at": "2026-12-10T21:06:59+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "8ece6ea9",
+        "title": "Sequoia Capital, Peak XV sell $249 million worth of Groww shares in block deals",
+        "source": "ET Markets",
+        "sector": "it",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/sequoia-capital-peak-xv-sell-249-million-worth-of-groww-shares-in-block-deals/articleshow/136629383.cms",
+        "published_at": "2026-12-10T21:03:47+05:30",
+        "score": -0.5,
+        "label": "negative"
+      },
+      {
+        "id": "caf7a9fb",
+        "title": "Sebi proposes new ESG rating framework; seeks to lower entry barriers",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/sebi-proposes-new-esg-rating-framework-seeks-to-lower-entry-barriers/articleshow/136629114.cms",
+        "published_at": "2026-12-10T20:56:02+05:30",
+        "score": 0.2,
+        "label": "positive"
+      },
+      {
+        "id": "7cc8fa1d",
+        "title": "Rs 300 lakh crore wealth and a PSU comeback: Motilal Oswal Wealth Creation study sees market shifting again",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/rs-300-lakh-crore-wealth-and-a-psu-comeback-motilal-oswal-wealth-creation-study-sees-market-shifting-again/articleshow/136625723.cms",
+        "published_at": "2026-12-10T19:04:35+05:30",
+        "score": 0.5,
+        "label": "positive"
+      },
+      {
+        "id": "280f433a",
+        "title": "Dow plunges 1,000 pts as tech, AI stocks slide on Nvidia filing delay: Stock Market Live Update",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/stock-market-live-updates-dow-jones-nasdaq-sp-500-meta-adobe-tesla-nvidia-fed-rate-warsh-hike-treasury-yield-news-10th-december-2026/liveblog/136625923.cms",
+        "published_at": "2026-12-10T18:49:09+05:30",
+        "score": -0.4,
+        "label": "negative"
+      },
+      {
+        "id": "fbf399d9",
+        "title": "Ashiana Housing inks pact to build senior living homes with Rs 1k cr revenue potential in Bengaluru",
+        "source": "ET Markets",
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/digital-real-estate/realty-news/ashiana-housing-inks-pact-to-build-senior-living-homes-with-rs-1k-cr-revenue-potential-in-bengaluru/articleshow/136623813.cms",
+        "published_at": "2026-12-10T17:58:36+05:30",
+        "score": 0.4,
+        "label": "positive"
+      },
+      {
+        "id": "8ccc1072",
+        "title": "Simpliwork rents 3.5 lakh sq ft office space from Tata Realty",
+        "source": "ET Markets",
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/digital-real-estate/realty-news/simpliwork-rents-3-5-lakh-sq-ft-office-space-from-tata-realty/articleshow/136623743.cms",
+        "published_at": "2026-12-10T17:56:03+05:30",
+        "score": 0.2,
+        "label": "positive"
+      },
+      {
+        "id": "6e85dcd6",
+        "title": "Indian bonds inch lower ahead of new 10-year note supply",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/bonds/indian-bonds-inch-lower-ahead-of-new-10-year-note-supply/articleshow/136623480.cms",
+        "published_at": "2026-12-10T17:48:38+05:30",
+        "score": -0.3,
+        "label": "negative"
+      },
+      {
+        "id": "c888e8cb",
+        "title": "Inox Wind among 6 stocks hitting 52-week low; slipped up to 24% in a month",
+        "source": "ET Markets",
+        "sector": "energy",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/inox-wind-among-6-stocks-hitting-52-week-low-slipped-up-to-24-in-a-month/slideshow/136623282.cms",
+        "published_at": "2026-12-10T17:33:08+05:30",
+        "score": -0.6,
+        "label": "negative"
+      },
+      {
+        "id": "02d3b986",
+        "title": "State-run lender's strong dollar bids drag rupee, fuel RBI intervention speculation",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/forex/state-run-lenders-strong-dollar-bids-drag-rupee-fuel-rbi-intervention-speculation/articleshow/136618822.cms",
+        "published_at": "2026-12-10T15:53:12+05:30",
+        "score": -0.5,
+        "label": "negative"
+      },
+      {
+        "id": "cdfa4c90",
+        "title": "Eurozone bond yields edge lower after US Treasury yields decline",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/eurozone-bond-yields-edge-lower-after-us-treasury-yields-decline/articleshow/136618400.cms",
+        "published_at": "2026-12-10T15:33:31+05:30",
+        "score": 0.1,
+        "label": "positive"
+      },
+      {
+        "id": "b3cbc427",
+        "title": "Kitex, Gokaldas Exports, Trident among textile stocks that gained up to 33% in one month. Do you own any?",
+        "source": "ET Markets",
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/kitex-gokaldas-exports-trident-among-textile-stocks-that-gained-up-to-33-in-one-month-do-you-own-any/slideshow/136617159.cms",
+        "published_at": "2026-12-10T14:20:07+05:30",
+        "score": 0.5,
+        "label": "positive"
+      },
+      {
+        "id": "2a547e29",
+        "title": "Up to 348% upside! Analysts see the highest 12-month return potential in these 5 stocks",
+        "source": "ET Markets",
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/up-to-348-upside-analysts-see-the-highest-12-month-return-potential-in-these-5-stocks/slideshow/136616493.cms",
+        "published_at": "2026-12-10T13:49:05+05:30",
+        "score": 0.3,
+        "label": "positive"
+      },
+      {
+        "id": "c6391e7a",
+        "title": "Capital markets winners: These 9 stocks delivered gains of up to 83% in 2026; do you own any?",
+        "source": "ET Markets",
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/capital-markets-winners-these-9-stocks-delivered-gains-of-up-to-83-in-2026-do-you-own-any/slideshow/136615423.cms",
+        "published_at": "2026-12-10T13:15:48+05:30",
+        "score": 0.3,
+        "label": "positive"
+      },
+      {
+        "id": "52eff1fb",
+        "title": "From Ambani to Poonawalla: The 5 richest Indians and their fortunes",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/from-ambani-to-poonawalla-the-5-richest-indians-and-their-fortunes/slideshow/136615099.cms",
+        "published_at": "2026-12-10T13:02:09+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "70c294f2",
+        "title": "Nuvama stock picks! Top 10 small, midcap names to bet on in 2027. See full list",
+        "source": "ET Markets",
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/nuvama-stock-picks-top-10-small-midcap-names-to-bet-on-in-2027-see-full-list/slideshow/136614359.cms",
+        "published_at": "2026-12-10T11:51:39+05:30",
+        "score": 0.4,
+        "label": "positive"
+      },
+      {
+        "id": "0df842e3",
+        "title": "SEALSQ shares surge 29% on Texas Instruments deal: 7 things to know about LAES stock",
+        "source": "ET Markets",
+        "sector": "it",
+        "url": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/sealsq-shares-surge-29-on-texas-instruments-deal-7-things-to-know-about-laes-stock/slideshow/136612550.cms",
+        "published_at": "2026-12-10T11:17:48+05:30",
+        "score": 0.7,
+        "label": "positive"
+      },
+      {
+        "id": "04d3081a",
+        "title": "Inventiva stock crashes 84%: What went wrong with its MASH drug trial?",
+        "source": "ET Markets",
+        "sector": "healthcare",
+        "url": "https://economictimes.indiatimes.com/markets/us-stocks/news/inventiva-stock-crashes-84-what-went-wrong-with-its-mash-drug-trial/slideshow/136612062.cms",
+        "published_at": "2026-12-10T10:54:55+05:30",
+        "score": -0.8,
+        "label": "negative"
+      },
+      {
+        "id": "20b24b8c",
+        "title": "Indian bonds lose steam ahead of new 10-year supply",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/bonds/indian-bonds-lose-steam-ahead-of-new-10-year-supply/articleshow/136611609.cms",
+        "published_at": "2026-12-10T10:44:51+05:30",
+        "score": -0.2,
+        "label": "negative"
+      },
+      {
+        "id": "e388841c",
+        "title": "Dividend stocks: Nuvama lists 11 stocks that can offer good dividend comfort in FY28",
+        "source": "ET Markets",
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/dividend-stocks-nuvama-lists-11-stocks-that-can-offer-good-dividend-comfort-in-fy28/slideshow/136612522.cms",
+        "published_at": "2026-12-10T10:33:58+05:30",
+        "score": 0.4,
+        "label": "positive"
+      },
+      {
+        "id": "cc2f8966",
+        "title": "Rupee rises 12 paise to 92.46 against US dollar in early trade",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-rises-12-paise-to-92-46-against-us-dollar-in-early-trade/articleshow/136610686.cms",
+        "published_at": "2026-12-10T09:54:05+05:30",
+        "score": 0.3,
+        "label": "positive"
+      },
+      {
+        "id": "49b0d9c8",
+        "title": "Godrej Industries among 5 stocks showing RSI Trending Up",
+        "source": "ET Markets",
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/godrej-industries-among-5-stocks-showing-rsi-trending-up/slideshow/136610353.cms",
+        "published_at": "2026-12-10T09:19:25+05:30",
+        "score": 0.3,
+        "label": "positive"
+      },
+      {
+        "id": "1c8c677a",
+        "title": "JSW Infrastructure among 5 stocks that rose above their VWAPs",
+        "source": "ET Markets",
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/jsw-infrastructure-among-5-stocks-that-rose-above-their-vwaps/slideshow/136610182.cms",
+        "published_at": "2026-12-10T09:12:19+05:30",
+        "score": 0.3,
+        "label": "positive"
+      },
+      {
+        "id": "e44441e3",
+        "title": "Gold Silver Rate Today Live: MCX Gold slips Rs 400/10g, silver drops Rs 1,200/kg as Fed signals further rate hikes",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/live-blog/live-updates-gold-rate-today-10th-december-24k-22k-20k-18-carat-mcx-gold-silver-price-in-delhi-hyderabad-chennai-bengaluru-citywise/liveblog/136610037.cms",
+        "published_at": "2026-12-10T08:57:10+05:30",
+        "score": 0.1,
+        "label": "positive"
+      },
+      {
+        "id": "8458267d",
+        "title": "Positive breakout: These 4 stocks close above their 200 DMA",
+        "source": "ET Markets",
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/positive-breakout-these-4-stocks-close-above-their-200-dma/slideshow/136609533.cms",
+        "published_at": "2026-12-10T08:24:23+05:30",
+        "score": 0.4,
+        "label": "positive"
+      },
+      {
+        "id": "f8a14c58",
+        "title": "Rupee buoyed by flows, retreat in US yields despite hawkish Fed",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/forex/rupee-buoyed-by-flows-retreat-in-us-yields-despite-hawkish-fed/articleshow/136609171.cms",
+        "published_at": "2026-12-10T07:58:54+05:30",
+        "score": 0.4,
+        "label": "positive"
+      },
+      {
+        "id": "581764c8",
+        "title": "Gold slips from 3-week high as markets assess Fed decision",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/commodities/news/gold-slips-from-3-week-high-as-markets-assess-fed-decision/articleshow/136608934.cms",
+        "published_at": "2026-12-10T07:39:25+05:30",
+        "score": 0.1,
+        "label": "positive"
+      },
+      {
+        "id": "6e31afe1",
+        "title": "US dollar jumps against yen after Fed delivers hawkish rate hike",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/forex/forex-news/us-dollar-jumps-against-yen-after-fed-delivers-hawkish-rate-hike/articleshow/136608890.cms",
+        "published_at": "2026-12-10T07:35:38+05:30",
+        "score": -0.3,
+        "label": "negative"
+      },
+      {
+        "id": "ace2910e",
+        "title": "Sensex Today | Nifty 50 | Stock Market Highlights: Sensex tumbles 694 pts, Nifty ends below 25,750; RIL, JSW Steel fall 4% each",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-coal-india-sail-share-price-10-december-2026/liveblog/136608534.cms",
+        "published_at": "2026-12-10T07:08:03+05:30",
+        "score": -0.7,
+        "label": "negative"
+      }
+    ]
+  },
+  "calendar": [
+    {
+      "time": "10:00 IST",
+      "event": "RBI Monetary Policy / Liquidity Watch (Scheduled Calendar)",
+      "consensus": "6.50%",
+      "prior": "6.50%"
+    },
+    {
+      "time": "19:00 IST",
+      "event": "US Initial Jobless Claims / Macro Print",
+      "consensus": "n/a",
+      "prior": "n/a"
+    }
+  ],
+  "risks": [
+    {
+      "risk": "RBI policy surprise",
+      "level": "high",
+      "action": "Reduce exposure to rate-sensitive stocks.",
+      "generated_by": "llm"
+    },
+    {
+      "risk": "India 10Y G-Sec yield data gap",
+      "level": "medium",
+      "action": "Monitor for unexpected yield moves.",
+      "generated_by": "llm"
+    }
+  ],
+  "data_gaps": [
+    "India 10Y G-Sec yield unavailable (pluggable adapter returned null)",
+    "NSE advance/decline breadth unavailable (pluggable adapter returned null)"
+  ]
+}
