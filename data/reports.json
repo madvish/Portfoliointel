@@ -1,15 +1,15 @@
 {
   "source": "telegram-sellside",
   "channel": "EquityResearchReportsbyMWIZ",
-  "as_of": "2026-12-11T12:28:20+05:30",
+  "as_of": "2026-12-11T23:13:20+05:30",
   "freshness": "fresh",
   "reason": null,
-  "last_message_id": 25027,
+  "last_message_id": 25033,
   "stats": {
-    "scanned": 27,
+    "scanned": 6,
     "matched_stock": 0,
-    "matched_macro_sector": 0,
-    "discarded": 27,
+    "matched_macro_sector": 1,
+    "discarded": 5,
     "unreadable_pdfs": 0,
     "lookback_days": 90
   },
@@ -2686,6 +2686,29 @@
     }
   ],
   "macro_reports": [
+    {
+      "id": "tg-25028",
+      "message_id": 25028,
+      "filename": "FOMC_Dec-2026.pdf",
+      "broker": "Kotak Institutional Equities",
+      "report_date": "2026-12-11",
+      "published_at": "2026-12-11T20:43:37+05:30",
+      "title": "FOMC Dec 2026",
+      "scope": "India Macro",
+      "sectors": [],
+      "summary": "Dec 10, 2026 ECOLOGUE YES ECOLOGUE 1 FOMC: 2 more hikes to look ahead to into 2027 Fed’s 25-bps rate hike was a unanimous decision, bringing Fed funds rate in the range of 4.0%-4.25%.",
+      "detailed_summary": "• Dec 10, 2026 ECOLOGUE YES ECOLOGUE 1 FOMC: 2 more hikes to look ahead to into 2027 Fed’s 25-bps rate hike was a unanimous decision, bringing Fed funds rate in the range of 4.0%-4.25%.\n• The policy may be considered hawkish as the message to bring down inflation in a timely manner was clear in the dot plots almost evenly split between 2 or 3 more 25 bps hikes in 2027.\n• SEP projections point to inflation being stickier with PCE expected to average at 2.4% in 2027, 10-bps higher than earlier, core PCE expected at 2.7% from 2.5%.\n• Growth on the other hand is projected to be resilient at 2.5% for 2027 (2.4% earlier) while unemployment rate is raised higher at 4.2% from 4.1% earlier.\n• Fed Chair Kevin Warsh refrained from providing his dot plot projections but expressed a view that while financial conditions are tighter, he would be “hard-pressed to characterize overall financial conditions as tight”.\n• Read in conjunction with his characterization of inflation as “remained too high”, along with how the dollar strength is likely to bring down inflation, the leaning clearly remains for more policy tightening ahead.\n• Growth expected to stay strong: The policy statement maintained that growth is “expanding at strong pace” highlighting resilience in domestic spending.",
+      "key_takeaways": [
+        "Dec 10, 2026 ECOLOGUE YES ECOLOGUE 1 FOMC: 2 more hikes to look ahead to into 2027 Fed’s 25-bps rate hike was a unanimous decision, bringing Fed funds rate in the range of 4.0%-4.25%.",
+        "The policy may be considered hawkish as the message to bring down inflation in a timely manner was clear in the dot plots almost evenly split between 2 or 3 more 25 bps hikes in 2027.",
+        "SEP projections point to inflation being stickier with PCE expected to average at 2.4% in 2027, 10-bps higher than earlier, core PCE expected at 2.7% from 2.5%.",
+        "Growth on the other hand is projected to be resilient at 2.5% for 2027 (2.4% earlier) while unemployment rate is raised higher at 4.2% from 4.1% earlier.",
+        "Fed Chair Kevin Warsh refrained from providing his dot plot projections but expressed a view that while financial conditions are tighter, he would be “hard-pressed to characterize overall financial conditions as tight”."
+      ],
+      "market_implication": "Growth on the other hand is projected to be resilient at 2.5% for 2027 (2.4% earlier) while unemployment rate is raised higher at 4.2% from 4.1% earlier.",
+      "ai_synthesized": false,
+      "model": null
+    },
     {
       "id": "tg-24966",
       "message_id": 24966,
