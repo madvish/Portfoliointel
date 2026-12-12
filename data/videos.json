@@ -1,7 +1,7 @@
 {
   "source": "youtube-streams",
   "channel": "BeSensibull",
-  "as_of": "2026-12-11T13:41:25+05:30",
+  "as_of": "2026-12-12T13:53:31+05:30",
   "freshness": "fresh",
   "reason": null,
   "videos": [
@@ -28,7 +28,7 @@
       "ai_synthesized": false,
       "model": null,
       "language": null,
-      "transcript_error": "youtube-transcript-api: RequestBlocked | yt-dlp: DownloadError"
+      "transcript_error": "youtube-transcript-api: IpBlocked | yt-dlp: DownloadError"
     },
     {
       "video_id": "Q47mZZaTlKk",
@@ -53,7 +53,7 @@
       "ai_synthesized": false,
       "model": null,
       "language": null,
-      "transcript_error": "youtube-transcript-api: RequestBlocked | yt-dlp: DownloadError"
+      "transcript_error": "youtube-transcript-api: IpBlocked | yt-dlp: DownloadError"
     },
     {
       "video_id": "fZjdyjy99dA",
@@ -78,7 +78,7 @@
       "ai_synthesized": false,
       "model": null,
       "language": null,
-      "transcript_error": "youtube-transcript-api: RequestBlocked | yt-dlp: DownloadError"
+      "transcript_error": "youtube-transcript-api: IpBlocked | yt-dlp: DownloadError"
     },
     {
       "video_id": "eBOszgt7YtA",
@@ -103,7 +103,7 @@
       "ai_synthesized": false,
       "model": null,
       "language": null,
-      "transcript_error": "youtube-transcript-api: RequestBlocked | yt-dlp: DownloadError"
+      "transcript_error": "youtube-transcript-api: IpBlocked | yt-dlp: DownloadError"
     },
     {
       "video_id": "9hGESEoRwmI",
@@ -128,7 +128,7 @@
       "ai_synthesized": false,
       "model": null,
       "language": null,
-      "transcript_error": "youtube-transcript-api: RequestBlocked | yt-dlp: DownloadError"
+      "transcript_error": "youtube-transcript-api: IpBlocked | yt-dlp: DownloadError"
     },
     {
       "video_id": "L5Rpjz4aRbQ",
@@ -153,7 +153,7 @@
       "ai_synthesized": false,
       "model": null,
       "language": null,
-      "transcript_error": "youtube-transcript-api: RequestBlocked | yt-dlp: DownloadError"
+      "transcript_error": "youtube-transcript-api: IpBlocked | yt-dlp: DownloadError"
     },
     {
       "video_id": "dt8ZEwa24tU",
@@ -178,7 +178,7 @@
       "ai_synthesized": false,
       "model": null,
       "language": null,
-      "transcript_error": "youtube-transcript-api: RequestBlocked | yt-dlp: DownloadError"
+      "transcript_error": "youtube-transcript-api: IpBlocked | yt-dlp: DownloadError"
     },
     {
       "video_id": "MchT7ONoVI0",
@@ -203,7 +203,7 @@
       "ai_synthesized": false,
       "model": null,
       "language": null,
-      "transcript_error": "youtube-transcript-api: RequestBlocked | yt-dlp: DownloadError"
+      "transcript_error": "youtube-transcript-api: IpBlocked | yt-dlp: DownloadError"
     },
     {
       "video_id": "5ORthJIhFCY",
