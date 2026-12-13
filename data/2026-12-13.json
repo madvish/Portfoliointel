@@ -1,0 +1,584 @@
+{
+  "meta": {
+    "date": "2026-12-13",
+    "generated_at": "2026-12-13T21:54:50+05:30",
+    "data_cutoff": "2026-12-13 21:54 IST",
+    "version": "2.0.0",
+    "narrative_status": "available",
+    "narrative_note": null,
+    "model": "openai/gpt-oss-120b"
+  },
+  "regime": {
+    "tag": "Neutral/Transition",
+    "total": 2,
+    "scores": {
+      "nifty_trend": 1,
+      "vix": -1,
+      "dxy_us10y": 0,
+      "brent": 1,
+      "inr": 1,
+      "fii": 0,
+      "gold_vs_equity": 0
+    },
+    "prev_tag": "Neutral/Transition",
+    "changed": false
+  },
+  "bottom_line": [
+    "Nifty 50 up 0.79% to 25921.8, Sensex up 0.91% to 84605.19, Bank Nifty up 1.07% to 64552.9.",
+    "Positive sentiment across IT Services, Chemicals, Healthcare and Energy supports bullish positioning.",
+    "Watch Nifty 50 closing below 24008.15 (200DMA) for sector bias reversal."
+  ],
+  "markets": [
+    {
+      "id": "^NSEI",
+      "label": "Nifty 50",
+      "group": "India Equities",
+      "unit": "%",
+      "level": 25921.8,
+      "chg_1d": 0.79,
+      "chg_1w": 0.87,
+      "chg_1m": 2.64,
+      "z_1m": 0.84,
+      "signal": "up",
+      "note": null,
+      "dma_50": 24188.07,
+      "dma_200": 24008.15
+    },
+    {
+      "id": "^BSESN",
+      "label": "Sensex",
+      "group": "India Equities",
+      "unit": "%",
+      "level": 84605.19,
+      "chg_1d": 0.91,
+      "chg_1w": 0.96,
+      "chg_1m": 3.33,
+      "z_1m": 0.95,
+      "signal": "up",
+      "note": null
+    },
+    {
+      "id": "^NSEBANK",
+      "label": "Bank Nifty",
+      "group": "India Equities",
+      "unit": "%",
+      "level": 64552.9,
+      "chg_1d": 1.07,
+      "chg_1w": 0.68,
+      "chg_1m": 6.19,
+      "z_1m": 0.87,
+      "signal": "up",
+      "note": null
+    },
+    {
+      "id": "^INDIAVIX",
+      "label": "India VIX",
+      "group": "India Volatility",
+      "unit": "%",
+      "level": 14.85,
+      "chg_1d": 2.27,
+      "chg_1w": -1.39,
+      "chg_1m": -15.43,
+      "z_1m": 0.31,
+      "signal": "up",
+      "note": null
+    },
+    {
+      "id": "^GSPC",
+      "label": "S&P 500",
+      "group": "Global Equities",
+      "unit": "%",
+      "level": 7066.17,
+      "chg_1d": 0.28,
+      "chg_1w": -3.16,
+      "chg_1m": -7.26,
+      "z_1m": 0.27,
+      "signal": "up",
+      "note": null
+    },
+    {
+      "id": "^IXIC",
+      "label": "Nasdaq Composite",
+      "group": "Global Equities",
+      "unit": "%",
+      "level": 23587.96,
+      "chg_1d": 1.09,
+      "chg_1w": -2.48,
+      "chg_1m": -7.38,
+      "z_1m": 0.78,
+      "signal": "up",
+      "note": null
+    },
+    {
+      "id": "DX-Y.NYB",
+      "label": "DXY",
+      "group": "FX & Dollar",
+      "unit": "%",
+      "level": 105.51,
+      "chg_1d": -0.15,
+      "chg_1w": 0.58,
+      "chg_1m": 2.53,
+      "z_1m": -0.54,
+      "signal": "down",
+      "note": null
+    },
+    {
+      "id": "^TNX",
+      "label": "US 10Y",
+      "group": "Rates",
+      "unit": "bps",
+      "level": 4.88,
+      "chg_1d": -4.6,
+      "chg_1w": -13.9,
+      "chg_1m": -11.5,
+      "z_1m": -1.07,
+      "signal": "down",
+      "note": null,
+      "chg_1d_bps": -4.6,
+      "chg_1w_bps": -13.9,
+      "chg_1m_bps": -11.5
+    },
+    {
+      "id": "BZ=F",
+      "label": "Brent Crude",
+      "group": "Commodities",
+      "unit": "%",
+      "level": 83.04,
+      "chg_1d": -7.92,
+      "chg_1w": -9.37,
+      "chg_1m": -10.48,
+      "z_1m": -2.26,
+      "signal": "down",
+      "note": null
+    },
+    {
+      "id": "GC=F",
+      "label": "Gold",
+      "group": "Commodities",
+      "unit": "%",
+      "level": 3743.7,
+      "chg_1d": -0.06,
+      "chg_1w": -1.05,
+      "chg_1m": -6.42,
+      "z_1m": -0.01,
+      "signal": "flat",
+      "note": null
+    },
+    {
+      "id": "USDINR=X",
+      "label": "USD / INR",
+      "group": "FX & Dollar",
+      "unit": "%",
+      "level": 92.42,
+      "chg_1d": -0.35,
+      "chg_1w": -0.59,
+      "chg_1m": -1.72,
+      "z_1m": -0.77,
+      "signal": "down",
+      "note": null
+    }
+  ],
+  "score_inputs": {
+    "nifty_trend": "above_200dma",
+    "vix": "rising",
+    "dxy_us10y": "mixed",
+    "brent": "falling",
+    "inr": "appreciating",
+    "fii": "mixed",
+    "gold_vs_equity": "flat",
+    "nifty_50dma": 24188.07,
+    "nifty_200dma": 24008.15,
+    "india_10y": null,
+    "advance_decline": null,
+    "advances": null,
+    "declines": null,
+    "fii_net_cr": -444.45,
+    "dii_net_cr": 1272.32,
+    "fii_as_of": "2026-12-11"
+  },
+  "divergences": [
+    {
+      "title": "USD/INR vs DXY 1M Gap",
+      "text": "USD/INR (-1.72% 1M) diverged from DXY (2.53% 1M) by -4.25 percentage points.",
+      "generated_by": "llm"
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "IT Services",
+      "driver": "Sentiment score 0.267",
+      "impact": "positive",
+      "implication": "Consider maintaining or adding exposure.",
+      "watch": "Nifty 50 closing below 24008.15 (200DMA)",
+      "generated_by": "llm"
+    },
+    {
+      "sector": "Chemicals",
+      "driver": "Sentiment score 0.5",
+      "impact": "positive",
+      "implication": "Consider maintaining or adding exposure.",
+      "watch": "Nifty 50 closing below 24008.15 (200DMA)",
+      "generated_by": "llm"
+    },
+    {
+      "sector": "Healthcare",
+      "driver": "Sentiment score 0.6",
+      "impact": "positive",
+      "implication": "Consider maintaining or adding exposure.",
+      "watch": "Nifty 50 closing below 24008.15 (200DMA)",
+      "generated_by": "llm"
+    },
+    {
+      "sector": "Energy",
+      "driver": "Sentiment score 0.54",
+      "impact": "positive",
+      "implication": "Consider maintaining or adding exposure.",
+      "watch": "Nifty 50 closing below 24008.15 (200DMA)",
+      "generated_by": "llm"
+    }
+  ],
+  "sentiment": {
+    "score": 0.277,
+    "n_headlines": 30,
+    "by_sector": {
+      "it": 0.267,
+      "chemicals": 0.5,
+      "healthcare": 0.6,
+      "energy": 0.54
+    },
+    "items": [
+      {
+        "id": "0766adef",
+        "title": "Adani Power, HAL, Vedanta among 10 best all-round wealth creators in 5 years, up to 99% CAGR",
+        "source": "ET Markets",
+        "sector": "energy",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/adani-power-hal-vedanta-among-10-best-all-round-wealth-creators-in-5-years-up-to-99-cagr/slideshow/136698308.cms",
+        "published_at": "2026-12-13T15:08:31+05:30",
+        "score": 0.7,
+        "label": "positive"
+      },
+      {
+        "id": "fe874a30",
+        "title": "Market Outlook: Can Nifty bulls reclaim 26,300 this week?",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/market-outlook-can-nifty-bulls-reclaim-26300-this-week/articleshow/136697015.cms",
+        "published_at": "2026-12-13T14:01:16+05:30",
+        "score": 0.1,
+        "label": "neutral"
+      },
+      {
+        "id": "14a768b0",
+        "title": "Adani Power, Oil India among 10 fastest midcap wealth creators over 5 years",
+        "source": "ET Markets",
+        "sector": "energy",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/adani-power-oil-india-among-10-fastest-midcap-wealth-creators-over-5-years/slideshow/136696716.cms",
+        "published_at": "2026-12-13T13:11:18+05:30",
+        "score": 0.6,
+        "label": "positive"
+      },
+      {
+        "id": "3a0e2d81",
+        "title": "Up to 99% CAGR in 5 years. Here are the market's 10 fastest wealth creators from 2021-2026",
+        "source": "ET Markets",
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/up-to-99-cagr-in-5-years-here-are-the-markets-10-fastest-wealth-creators-from-2021-2026/slideshow/136695733.cms",
+        "published_at": "2026-12-13T11:52:35+05:30",
+        "score": 0.5,
+        "label": "positive"
+      },
+      {
+        "id": "d8de3cb8",
+        "title": "MSEDCL IPO may usher in new phase for state-owned power utilities in capital markets: Experts",
+        "source": "ET Markets",
+        "sector": "energy",
+        "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/msedcl-ipo-may-usher-in-new-phase-for-state-owned-power-utilities-in-capital-markets-experts/articleshow/136695207.cms",
+        "published_at": "2026-12-13T11:34:56+05:30",
+        "score": 0.6,
+        "label": "positive"
+      },
+      {
+        "id": "b9123327",
+        "title": "India's 10-year G-sec yield may ease to 7.1% by December-end, 6.75-7% by March 2027: SBI",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/bonds/indias-10-year-g-sec-yield-may-ease-to-7-1-by-december-end-6-75-7-by-march-2027-sbi/articleshow/136695013.cms",
+        "published_at": "2026-12-13T11:31:25+05:30",
+        "score": 0.4,
+        "label": "positive"
+      },
+      {
+        "id": "8aa32df0",
+        "title": "4 penny stocks plunge up to 73% in six months",
+        "source": "ET Markets",
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/4-penny-stocks-plunge-up-to-73-in-six-months/slideshow/136694051.cms",
+        "published_at": "2026-12-13T10:07:57+05:30",
+        "score": -0.5,
+        "label": "negative"
+      },
+      {
+        "id": "01b02067",
+        "title": "IPO rush next week: Carlsberg India, Svatantra Microfin among 8 companies launching public issues",
+        "source": "Livemint",
+        "sector": "other",
+        "url": "https://www.livemint.com/market/ipo-rush-next-week-carlsberg-india-svatantra-microfin-among-8-companies-launching-public-issues-11797175144297.html",
+        "published_at": null,
+        "score": 0.5,
+        "label": "positive"
+      },
+      {
+        "id": "a5efc912",
+        "title": "Emerging-Market Rally Has Room to Run, Wall Street Banks Say",
+        "source": "Livemint",
+        "sector": "macro",
+        "url": "https://www.livemint.com/market/emergingmarket-rally-has-room-to-run-wall-street-banks-say-11797169323634.html",
+        "published_at": null,
+        "score": 0.4,
+        "label": "positive"
+      },
+      {
+        "id": "30ea8ca7",
+        "title": "Nifty 50 hovers at 26,000: Can the benchmark reclaim its record high next week? Key resistance and support levels",
+        "source": "Livemint",
+        "sector": "macro",
+        "url": "https://www.livemint.com/market/stock-market-news/nifty-50-hovers-at-26-000-can-the-benchmark-reclaim-its-record-high-next-week-key-resistance-and-support-levels-11797168538312.html",
+        "published_at": null,
+        "score": 0.1,
+        "label": "neutral"
+      },
+      {
+        "id": "ed655f00",
+        "title": "Indian stocks eye 12th consecutive annual gain in 2027 as $814 billion rally revives market optimism",
+        "source": "Livemint",
+        "sector": "macro",
+        "url": "https://www.livemint.com/market/stock-market-news/indian-stocks-eye-12th-consecutive-annual-gain-in-2027-as-814-billion-rally-revives-market-optimism-11797164144594.html",
+        "published_at": null,
+        "score": 0.7,
+        "label": "positive"
+      },
+      {
+        "id": "98819528",
+        "title": "India-Canada massive US $50 bn trade deal: Jewellery, pharma among 6 sectors to benefit most | List, top stocks to watch",
+        "source": "Livemint",
+        "sector": "healthcare",
+        "url": "https://www.livemint.com/market/stock-market-news/indiacanada-massive-us-50-bn-trade-deal-jewellery-pharma-among-6-sectors-to-benefit-most-list-top-stocks-to-watch-11797165236028.html",
+        "published_at": null,
+        "score": 0.6,
+        "label": "positive"
+      },
+      {
+        "id": "d1fc61ec",
+        "title": "PSU stock to buy: ICICI Securities sees 27 upside potential in this energy stock - Do you own it? Check target price",
+        "source": "Livemint",
+        "sector": "energy",
+        "url": "https://www.livemint.com/market/stock-market-news/psu-stock-to-buy-icici-securities-sees-27-upside-potential-in-this-energy-stock-do-you-own-it-check-target-price-11797164951639.html",
+        "published_at": null,
+        "score": 0.6,
+        "label": "positive"
+      },
+      {
+        "id": "8014541d",
+        "title": "Nifty 50 vs Nikkei 225: Can Indian stock market replicate Japan's 12-year winning streak and deliver sustained gains?",
+        "source": "Livemint",
+        "sector": "macro",
+        "url": "https://www.livemint.com/market/stock-market-news/nifty-50-vs-nikkei-225-can-indian-stock-market-replicate-japans-12-year-winning-streak-and-deliver-sustained-gains-11797160482989.html",
+        "published_at": null,
+        "score": 0.3,
+        "label": "positive"
+      },
+      {
+        "id": "340cbdc7",
+        "title": "Tata Group stock: No return in 3 years, still LIC raises stake by 2%; should you buy shares? What market experts say",
+        "source": "Livemint",
+        "sector": "other",
+        "url": "https://www.livemint.com/market/stock-market-news/tata-group-stock-no-return-in-3-years-still-lic-raises-stake-by-2-should-you-buy-shares-what-market-experts-say-11797162624139.html",
+        "published_at": null,
+        "score": -0.2,
+        "label": "negative"
+      },
+      {
+        "id": "2f559d95",
+        "title": "Stock pick of the week: Missed Belrise Industries' 46% rally? SBI Securities sees 15% more upside - Should you buy now?",
+        "source": "Livemint",
+        "sector": "chemicals",
+        "url": "https://www.livemint.com/market/stock-market-news/stock-pick-of-the-week-missed-belrise-industries-45-rally-sbi-securities-sees-15-more-upside-should-you-buy-now-11797158766333.html",
+        "published_at": null,
+        "score": 0.5,
+        "label": "positive"
+      },
+      {
+        "id": "94a5bb2e",
+        "title": "Why ₹3,000 crore IPO-bound Muthoot FinCorp is focusing on customer acquisition; DHRP already filed",
+        "source": "Livemint",
+        "sector": "other",
+        "url": "https://www.livemint.com/market/ipo/why-rs-3-000-crore-ipo-bound-muthoot-fincorp-is-focusing-on-customer-acquisition-dhrp-already-filed-11797160072576.html",
+        "published_at": null,
+        "score": 0.5,
+        "label": "positive"
+      },
+      {
+        "id": "3cb179ee",
+        "title": "₹122 lakh crore wealth created over 2021-26! HDFC Bank, TCS, Nestle — Check top 10 most attractive stocks for investors",
+        "source": "Livemint",
+        "sector": "it",
+        "url": "https://www.livemint.com/market/stock-market-news/wealth-creation-122-lakh-crore-2021-26-hdfc-bank-tcs-nestle-check-top-10-most-attractive-stocks-investors-motilal-oswal-11797155682994.html",
+        "published_at": null,
+        "score": 0.6,
+        "label": "positive"
+      },
+      {
+        "id": "214caca6",
+        "title": "PNB Housing Finance shares rally 25% in one year- Motilal Oswal sees another 34% upside - Should you buy? Target price",
+        "source": "Livemint",
+        "sector": "other",
+        "url": "https://www.livemint.com/market/stock-market-news/pnb-housing-finance-shares-rally-25-in-one-year-motilal-oswal-sees-another-34-upside-should-you-buy-target-price-11797157250750.html",
+        "published_at": null,
+        "score": 0.6,
+        "label": "positive"
+      },
+      {
+        "id": "8d713b36",
+        "title": "Sugar stocks in focus: India extends duty-free imports; should investors watch Balrampur Chini, EID Parry on Monday?",
+        "source": "Livemint",
+        "sector": "other",
+        "url": "https://www.livemint.com/market/stock-market-news/sugar-stocks-in-focus-india-extends-duty-free-imports-should-investors-watch-balrampur-chini-eid-parry-on-monday-11797155929468.html",
+        "published_at": null,
+        "score": -0.5,
+        "label": "negative"
+      },
+      {
+        "id": "12b76d38",
+        "title": "Bought gold at its peak in 2026? History shows how long you may have to wait for gold prices to reclaim record highs",
+        "source": "Livemint",
+        "sector": "other",
+        "url": "https://www.livemint.com/market/commodities/bought-gold-at-its-peak-in-2026-history-shows-how-long-you-may-have-to-wait-for-gold-prices-to-reclaim-record-highs-11797154867681.html",
+        "published_at": null,
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "c64def21",
+        "title": "Electromech's data-centre bet faces a test as it prepares for IPO",
+        "source": "Livemint",
+        "sector": "it",
+        "url": "https://www.livemint.com/market/ipo/electromech-infraprojects-ipo-data-centre-bet-11797135784728.html",
+        "published_at": null,
+        "score": 0.4,
+        "label": "positive"
+      },
+      {
+        "id": "1e9f3786",
+        "title": "Europe’s Turbulent Week in Power Markets Is a Warning for Winter",
+        "source": "Livemint",
+        "sector": "macro",
+        "url": "https://www.livemint.com/market/europes-turbulent-week-in-power-markets-is-a-warning-for-winter-11797151564345.html",
+        "published_at": null,
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "33845618",
+        "title": "Rising dollar, 5% US bond yields challenge FPI flows: Can India's earnings growth keep foreign investors interested?",
+        "source": "Livemint",
+        "sector": "macro",
+        "url": "https://www.livemint.com/market/stock-market-news/rising-dollar-5-us-bond-yields-challenge-fpi-flows-can-indias-earnings-growth-keep-foreign-investors-interested-11797147058380.html",
+        "published_at": null,
+        "score": -0.3,
+        "label": "negative"
+      },
+      {
+        "id": "f618c7c1",
+        "title": "REC vs PFC vs NMDC: Which PSU dividend stock has delivered the biggest yield jump?",
+        "source": "Livemint",
+        "sector": "energy",
+        "url": "https://www.livemint.com/market/stock-market-news/rec-vs-pfc-vs-nmdc-which-psu-dividend-stock-has-delivered-the-biggest-yield-jump-11797150739113.html",
+        "published_at": null,
+        "score": 0.2,
+        "label": "positive"
+      },
+      {
+        "id": "e11b405a",
+        "title": "Bonus shares bonanza: Ranbir Kapoor's Ramayana producer to give extra shares - 100% return in 3 years - Do you own it?",
+        "source": "Livemint",
+        "sector": "other",
+        "url": "https://www.livemint.com/market/stock-market-news/bonus-shares-bonanza-ranbir-kapoors-ramayana-producer-to-give-extra-shares-100-return-in-3-years-do-you-own-it-11797144555948.html",
+        "published_at": null,
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "dab1b3b0",
+        "title": "Nifty 50 to hit 29,000? Macquarie flags two key drivers; bullish on banks, autos and power stocks",
+        "source": "Livemint",
+        "sector": "macro",
+        "url": "https://www.livemint.com/market/stock-market-news/nifty-50-to-hit-29-000-macquarie-flags-two-key-drivers-bullish-on-banks-autos-and-power-stocks-11797145888223.html",
+        "published_at": null,
+        "score": 0.6,
+        "label": "positive"
+      },
+      {
+        "id": "95fd569b",
+        "title": "Carlsberg India IPO timeline: Tuborg maker gears up for D-Street debut next week - Check key dates, OFS, valuation",
+        "source": "Livemint",
+        "sector": "other",
+        "url": "https://www.livemint.com/market/ipo/carlsberg-india-ipo-timeline-revealed-tuborg-maker-gears-up-for-d-street-debut-next-week-check-key-dates-ofs-details-11797138479210.html",
+        "published_at": null,
+        "score": 0.5,
+        "label": "positive"
+      },
+      {
+        "id": "c7edfe16",
+        "title": "Gold crashes 29% from 2026 peak of ₹1.8 lakh to ₹1.27 lakh: Is worst behind or will 2027 bring a golden comeback?",
+        "source": "Livemint",
+        "sector": "other",
+        "url": "https://www.livemint.com/market/commodities/gold-crashes-29-from-2026-peak-of-rs-1-8-lakh-to-rs-1-27-lakh-is-worst-behind-or-will-2027-bring-a-golden-comeback-11797088751453.html",
+        "published_at": null,
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "4604e843",
+        "title": "AI Boom’s Biggest Leveraged ETF Bet Ends in Crash and Reckoning",
+        "source": "Livemint",
+        "sector": "it",
+        "url": "https://www.livemint.com/market/ai-boom-s-biggest-leveraged-etf-bet-ends-in-crash-and-reckoning-11797121420512.html",
+        "published_at": null,
+        "score": -0.2,
+        "label": "negative"
+      }
+    ]
+  },
+  "calendar": [
+    {
+      "time": "10:00 IST",
+      "event": "RBI Monetary Policy / Liquidity Watch (Scheduled Calendar)",
+      "consensus": "6.50%",
+      "prior": "6.50%"
+    },
+    {
+      "time": "19:00 IST",
+      "event": "US Initial Jobless Claims / Macro Print",
+      "consensus": "n/a",
+      "prior": "n/a"
+    }
+  ],
+  "risks": [
+    {
+      "risk": "India 10Y G-Sec yield unavailable",
+      "level": "high",
+      "action": "Monitor RBI policy and yield releases.",
+      "generated_by": "llm"
+    },
+    {
+      "risk": "NSE advance/decline breadth unavailable",
+      "level": "medium",
+      "action": "Watch market breadth indicators when data resumes.",
+      "generated_by": "llm"
+    }
+  ],
+  "data_gaps": [
+    "India 10Y G-Sec yield unavailable (pluggable adapter returned null)",
+    "NSE advance/decline breadth unavailable (pluggable adapter returned null)"
+  ]
+}
