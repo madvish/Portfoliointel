@@ -1,15 +1,15 @@
 {
   "source": "telegram-sellside",
   "channel": "EquityResearchReportsbyMWIZ",
-  "as_of": "2026-12-14T22:26:16+05:30",
+  "as_of": "2026-12-15T16:40:52+05:30",
   "freshness": "fresh",
   "reason": null,
-  "last_message_id": 25053,
+  "last_message_id": 25085,
   "stats": {
-    "scanned": 0,
+    "scanned": 32,
     "matched_stock": 0,
-    "matched_macro_sector": 0,
-    "discarded": 0,
+    "matched_macro_sector": 1,
+    "discarded": 31,
     "unreadable_pdfs": 0,
     "lookback_days": 90
   },
@@ -2686,6 +2686,29 @@
     }
   ],
   "macro_reports": [
+    {
+      "id": "tg-25085",
+      "message_id": 25085,
+      "filename": "Metals_Mining_Monthly_Update_December_2026_Centrum_15122026.pdf",
+      "broker": "Centrum",
+      "report_date": "2026-12-15",
+      "published_at": "2026-12-15T14:55:31+05:30",
+      "title": "Metals Mining Monthly Update December 2026 Centrum 15122026",
+      "scope": "Sector",
+      "sectors": [],
+      "summary": "Domestic steel prices also showed mixed trends, with primary rebar prices declining, while hot rolled coil (HRC) prices remained largely stable. Globally, HRC prices increased in the US and Europe but declined in China.",
+      "detailed_summary": "• Domestic steel prices also showed mixed trends, with primary rebar prices declining, while hot rolled coil (HRC) prices remained largely stable.\n• Globally, HRC prices increased in the US and Europe but declined in China.\n• Global crude steel production remained broadly flat MoM but declined slightly YoY in October, with India continuing to outperform.\n• In the non- ferrous segment, aluminium and nickel prices recovered slightly MoM, but copper, zinc and lead prices remained under pressure.\n• Steelmaking inputs: Iron ore stable, coal prices soften Steelmaking input prices witnessed a mixed to weak trend in November, with iron ore prices remaining largely stable MoM, while both coking and non-coking coal prices softened.\n• Australian iron ore prices were flat MoM but declined ~12% YoY.\n• In India, NMDC's iron ore prices have remained unchanged since 9 September 2026.",
+      "key_takeaways": [
+        "Domestic steel prices also showed mixed trends, with primary rebar prices declining, while hot rolled coil (HRC) prices remained largely stable.",
+        "Globally, HRC prices increased in the US and Europe but declined in China.",
+        "Global crude steel production remained broadly flat MoM but declined slightly YoY in October, with India continuing to outperform.",
+        "In the non- ferrous segment, aluminium and nickel prices recovered slightly MoM, but copper, zinc and lead prices remained under pressure.",
+        "Steelmaking inputs: Iron ore stable, coal prices soften Steelmaking input prices witnessed a mixed to weak trend in November, with iron ore prices remaining largely stable MoM, while both coking and non-coking coal prices softened."
+      ],
+      "market_implication": "Ferrous: Prices on uneven footing Global HRC prices witnessed divergent trends in November, with US prices rising ~8% MoM, marking the thirteenth consecutive month of gains, while European prices increased ~2% MoM.",
+      "ai_synthesized": false,
+      "model": null
+    },
     {
       "id": "tg-25028",
       "message_id": 25028,
