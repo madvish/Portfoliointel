@@ -1,6 +1,6 @@
 {
   "source": "yfinance",
-  "as_of": "2026-12-15T13:26:42+05:30",
+  "as_of": "2026-12-15T16:27:27+05:30",
   "freshness": "fresh",
   "items": {
     "BEL": {
@@ -8,12 +8,12 @@
       "symbol": "BEL.NS",
       "name": "BHARAT ELECTRONICS LTD",
       "sector": "Industrials",
-      "ltp": 422.95,
-      "day_change_pct": -0.34,
+      "ltp": 426.9,
+      "day_change_pct": 0.59,
       "high_52w": 473.45,
       "low_52w": 354.55,
-      "avg_turnover_cr_20d": 479.92,
-      "market_cap_cr": 309167.1,
+      "avg_turnover_cr_20d": 489.31,
+      "market_cap_cr": 312054.45,
       "market_cap_bucket": "Large",
       "history_1y": [
         {
@@ -1002,11 +1002,11 @@
         },
         {
           "date": "2026-12-15",
-          "close": 422.95
+          "close": 426.9
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-15T13:26:42+05:30",
+      "as_of": "2026-12-15T16:27:27+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -1015,12 +1015,12 @@
       "symbol": "FORCEMOT.NS",
       "name": "FORCE MOTORS LIMITED",
       "sector": "Auto & Ancillaries",
-      "ltp": 25585.0,
-      "day_change_pct": 3.92,
+      "ltp": 25745.0,
+      "day_change_pct": 0.37,
       "high_52w": 26450.0,
       "low_52w": 16184.0,
-      "avg_turnover_cr_20d": 269.99,
-      "market_cap_cr": 33711.47,
+      "avg_turnover_cr_20d": 292.82,
+      "market_cap_cr": 33922.29,
       "market_cap_bucket": "Mid",
       "history_1y": [
         {
@@ -2004,12 +2004,16 @@
           "close": 24620.0
         },
         {
+          "date": "2026-12-14",
+          "close": 25650.0
+        },
+        {
           "date": "2026-12-15",
-          "close": 25585.0
+          "close": 25745.0
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-15T13:26:42+05:30",
+      "as_of": "2026-12-15T16:27:27+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -2018,12 +2022,12 @@
       "symbol": "GRANULES.NS",
       "name": "GRANULES INDIA LIMITED",
       "sector": "Healthcare",
-      "ltp": 862.6,
-      "day_change_pct": 2.51,
+      "ltp": 864.9,
+      "day_change_pct": 2.78,
       "high_52w": 923.65,
       "low_52w": 531.8,
-      "avg_turnover_cr_20d": 100.93,
-      "market_cap_cr": 23529.99,
+      "avg_turnover_cr_20d": 104.13,
+      "market_cap_cr": 23592.73,
       "market_cap_bucket": "Small",
       "history_1y": [
         {
@@ -3008,11 +3012,11 @@
         },
         {
           "date": "2026-12-15",
-          "close": 862.6
+          "close": 864.9
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-15T13:26:42+05:30",
+      "as_of": "2026-12-15T16:27:27+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -3021,12 +3025,12 @@
       "symbol": "CHOLAFIN.NS",
       "name": "CHOLAMANDALAM IN & FIN CO",
       "sector": "Financials",
-      "ltp": 1757.2,
-      "day_change_pct": -1.19,
+      "ltp": 1757.0,
+      "day_change_pct": -1.2,
       "high_52w": 1952.5,
       "low_52w": 1299.4,
-      "avg_turnover_cr_20d": 267.71,
-      "market_cap_cr": 150725.99,
+      "avg_turnover_cr_20d": 271.06,
+      "market_cap_cr": 150708.84,
       "market_cap_bucket": "Large",
       "history_1y": [
         {
@@ -4015,11 +4019,11 @@
         },
         {
           "date": "2026-12-15",
-          "close": 1757.2
+          "close": 1757.0
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-15T13:26:42+05:30",
+      "as_of": "2026-12-15T16:27:27+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -4028,12 +4032,12 @@
       "symbol": "BHEL.NS",
       "name": "BHEL",
       "sector": "Industrials",
-      "ltp": 434.2,
-      "day_change_pct": 1.24,
+      "ltp": 433.8,
+      "day_change_pct": 1.14,
       "high_52w": 464.0,
       "low_52w": 239.17,
-      "avg_turnover_cr_20d": 327.76,
-      "market_cap_cr": 151191.2,
+      "avg_turnover_cr_20d": 332.54,
+      "market_cap_cr": 151051.9,
       "market_cap_bucket": "Large",
       "history_1y": [
         {
@@ -5022,11 +5026,11 @@
         },
         {
           "date": "2026-12-15",
-          "close": 434.2
+          "close": 433.8
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-15T13:26:42+05:30",
+      "as_of": "2026-12-15T16:27:27+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -5035,12 +5039,12 @@
       "symbol": "SBIN.NS",
       "name": "STATE BANK OF INDIA",
       "sector": "Financials",
-      "ltp": 1123.6,
-      "day_change_pct": -0.31,
+      "ltp": 1119.4,
+      "day_change_pct": -0.68,
       "high_52w": 1234.7,
       "low_52w": 933.9,
-      "avg_turnover_cr_20d": 1467.9,
-      "market_cap_cr": 1037152.17,
+      "avg_turnover_cr_20d": 1489.54,
+      "market_cap_cr": 1033275.36,
       "market_cap_bucket": "Large",
       "history_1y": [
         {
@@ -6029,11 +6033,11 @@
         },
         {
           "date": "2026-12-15",
-          "close": 1123.6
+          "close": 1119.4
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-15T13:26:42+05:30",
+      "as_of": "2026-12-15T16:27:27+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -6042,12 +6046,12 @@
       "symbol": "EICHERMOT.NS",
       "name": "EICHER MOTORS LTD",
       "sector": "Auto & Ancillaries",
-      "ltp": 8475.5,
-      "day_change_pct": 1.77,
-      "high_52w": 8512.5,
+      "ltp": 8460.0,
+      "day_change_pct": 1.59,
+      "high_52w": 8525.0,
       "low_52w": 6442.0,
-      "avg_turnover_cr_20d": 460.29,
-      "market_cap_cr": 232692.83,
+      "avg_turnover_cr_20d": 469.68,
+      "market_cap_cr": 232267.28,
       "market_cap_bucket": "Large",
       "history_1y": [
         {
@@ -7036,11 +7040,11 @@
         },
         {
           "date": "2026-12-15",
-          "close": 8475.5
+          "close": 8460.0
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-15T13:26:42+05:30",
+      "as_of": "2026-12-15T16:27:27+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -7049,12 +7053,12 @@
       "symbol": "ICICIBANK.NS",
       "name": "ICICI BANK LTD.",
       "sector": "Financials",
-      "ltp": 1673.4,
-      "day_change_pct": -0.3,
+      "ltp": 1667.5,
+      "day_change_pct": -0.65,
       "high_52w": 1685.1,
       "low_52w": 1187.6,
-      "avg_turnover_cr_20d": 2226.05,
-      "market_cap_cr": 1202677.58,
+      "avg_turnover_cr_20d": 2285.19,
+      "market_cap_cr": 1198437.21,
       "market_cap_bucket": "Large",
       "history_1y": [
         {
@@ -8043,11 +8047,11 @@
         },
         {
           "date": "2026-12-15",
-          "close": 1673.4
+          "close": 1667.5
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-15T13:26:42+05:30",
+      "as_of": "2026-12-15T16:27:27+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -8056,12 +8060,12 @@
       "symbol": "LT.NS",
       "name": "LARSEN & TOUBRO LTD.",
       "sector": "Industrials",
-      "ltp": 4249.3,
-      "day_change_pct": 1.77,
+      "ltp": 4261.0,
+      "day_change_pct": 2.05,
       "high_52w": 4440.0,
       "low_52w": 3288.1,
-      "avg_turnover_cr_20d": 660.58,
-      "market_cap_cr": 584655.71,
+      "avg_turnover_cr_20d": 690.62,
+      "market_cap_cr": 586265.53,
       "market_cap_bucket": "Large",
       "history_1y": [
         {
@@ -9050,11 +9054,11 @@
         },
         {
           "date": "2026-12-15",
-          "close": 4249.3
+          "close": 4261.0
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-15T13:26:42+05:30",
+      "as_of": "2026-12-15T16:27:27+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -9063,12 +9067,12 @@
       "symbol": "BANKBARODA.NS",
       "name": "BANK OF BARODA",
       "sector": "Financials",
-      "ltp": 297.25,
-      "day_change_pct": 0.93,
+      "ltp": 296.45,
+      "day_change_pct": 0.66,
       "high_52w": 325.5,
       "low_52w": 223.82,
-      "avg_turnover_cr_20d": 386.98,
-      "market_cap_cr": 153718.74,
+      "avg_turnover_cr_20d": 390.91,
+      "market_cap_cr": 153305.04,
       "market_cap_bucket": "Large",
       "history_1y": [
         {
@@ -10057,11 +10061,11 @@
         },
         {
           "date": "2026-12-15",
-          "close": 297.25
+          "close": 296.45
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-15T13:26:42+05:30",
+      "as_of": "2026-12-15T16:27:27+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -10070,12 +10074,12 @@
       "symbol": "SUNPHARMA.NS",
       "name": "SUN PHARMACEUTICAL IND L",
       "sector": "Healthcare",
-      "ltp": 2008.0,
-      "day_change_pct": 0.85,
-      "high_52w": 2046.9,
+      "ltp": 2042.6,
+      "day_change_pct": 2.59,
+      "high_52w": 2047.9,
       "low_52w": 1583.7,
-      "avg_turnover_cr_20d": 414.49,
-      "market_cap_cr": 481786.46,
+      "avg_turnover_cr_20d": 434.31,
+      "market_cap_cr": 490088.16,
       "market_cap_bucket": "Large",
       "history_1y": [
         {
@@ -11064,11 +11068,11 @@
         },
         {
           "date": "2026-12-15",
-          "close": 2008.0
+          "close": 2042.6
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-15T13:26:42+05:30",
+      "as_of": "2026-12-15T16:27:27+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -11077,12 +11081,12 @@
       "symbol": "ONGC.NS",
       "name": "OIL AND NATURAL GAS CORP.",
       "sector": "Energy",
-      "ltp": 219.1,
-      "day_change_pct": -0.41,
+      "ltp": 218.0,
+      "day_change_pct": -0.91,
       "high_52w": 307.5,
       "low_52w": 217.95,
-      "avg_turnover_cr_20d": 248.02,
-      "market_cap_cr": 275633.93,
+      "avg_turnover_cr_20d": 251.16,
+      "market_cap_cr": 274250.09,
       "market_cap_bucket": "Large",
       "history_1y": [
         {
@@ -12071,11 +12075,11 @@
         },
         {
           "date": "2026-12-15",
-          "close": 219.1
+          "close": 218.0
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-15T13:26:42+05:30",
+      "as_of": "2026-12-15T16:27:27+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -12084,12 +12088,12 @@
       "symbol": "HDFCBANK.NS",
       "name": "HDFC BANK LTD",
       "sector": "Financials",
-      "ltp": 878.8,
-      "day_change_pct": 0.43,
+      "ltp": 874.2,
+      "day_change_pct": -0.09,
       "high_52w": 1006.4,
       "low_52w": 669.2,
-      "avg_turnover_cr_20d": 2853.06,
-      "market_cap_cr": 1356419.02,
+      "avg_turnover_cr_20d": 2917.86,
+      "market_cap_cr": 1349319.0,
       "market_cap_bucket": "Large",
       "history_1y": [
         {
@@ -13078,11 +13082,11 @@
         },
         {
           "date": "2026-12-15",
-          "close": 878.8
+          "close": 874.2
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-15T13:26:42+05:30",
+      "as_of": "2026-12-15T16:27:27+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -13091,12 +13095,12 @@
       "symbol": "TMCV.NS",
       "name": "TATA MOTORS LIMITED",
       "sector": "Auto & Ancillaries",
-      "ltp": 411.0,
-      "day_change_pct": -0.48,
+      "ltp": 410.3,
+      "day_change_pct": -0.65,
       "high_52w": 509.0,
       "low_52w": 357.05,
-      "avg_turnover_cr_20d": 318.57,
-      "market_cap_cr": 151364.37,
+      "avg_turnover_cr_20d": 329.23,
+      "market_cap_cr": 151106.57,
       "market_cap_bucket": "Large",
       "history_1y": [
         {
@@ -14085,11 +14089,11 @@
         },
         {
           "date": "2026-12-15",
-          "close": 411.0
+          "close": 410.3
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-15T13:26:42+05:30",
+      "as_of": "2026-12-15T16:27:27+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -14098,12 +14102,12 @@
       "symbol": "MOTHERSON.NS",
       "name": "SAMVRDHNA MTHRSN INTL LTD",
       "sector": "Auto & Ancillaries",
-      "ltp": 170.4,
-      "day_change_pct": 1.58,
+      "ltp": 169.0,
+      "day_change_pct": 0.75,
       "high_52w": 174.98,
       "low_52w": 102.82,
-      "avg_turnover_cr_20d": 331.69,
-      "market_cap_cr": 181146.12,
+      "avg_turnover_cr_20d": 344.3,
+      "market_cap_cr": 179657.84,
       "market_cap_bucket": "Large",
       "history_1y": [
         {
@@ -15092,11 +15096,11 @@
         },
         {
           "date": "2026-12-15",
-          "close": 170.4
+          "close": 169.0
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-15T13:26:42+05:30",
+      "as_of": "2026-12-15T16:27:27+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -15105,12 +15109,12 @@
       "symbol": "NATIONALUM.NS",
       "name": "NATIONAL ALUMINIUM CO LTD",
       "sector": "Metals",
-      "ltp": 298.15,
-      "day_change_pct": 0.13,
+      "ltp": 298.5,
+      "day_change_pct": 0.25,
       "high_52w": 445.15,
       "low_52w": 273.7,
-      "avg_turnover_cr_20d": 193.14,
-      "market_cap_cr": 54759.18,
+      "avg_turnover_cr_20d": 195.18,
+      "market_cap_cr": 54823.46,
       "market_cap_bucket": "Mid",
       "history_1y": [
         {
@@ -16099,11 +16103,11 @@
         },
         {
           "date": "2026-12-15",
-          "close": 298.15
+          "close": 298.5
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-15T13:26:42+05:30",
+      "as_of": "2026-12-15T16:27:27+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -16112,12 +16116,12 @@
       "symbol": "NTPC.NS",
       "name": "NTPC LTD",
       "sector": "Energy",
-      "ltp": 319.4,
-      "day_change_pct": 0.13,
+      "ltp": 319.0,
+      "day_change_pct": 0.0,
       "high_52w": 414.4,
       "low_52w": 292.05,
-      "avg_turnover_cr_20d": 333.91,
-      "market_cap_cr": 309711.51,
+      "avg_turnover_cr_20d": 339.66,
+      "market_cap_cr": 309323.65,
       "market_cap_bucket": "Large",
       "history_1y": [
         {
@@ -17106,11 +17110,11 @@
         },
         {
           "date": "2026-12-15",
-          "close": 319.4
+          "close": 319.0
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-15T13:26:42+05:30",
+      "as_of": "2026-12-15T16:27:27+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -17119,12 +17123,12 @@
       "symbol": "COALINDIA.NS",
       "name": "COAL INDIA LTD",
       "sector": "Energy",
-      "ltp": 388.1,
-      "day_change_pct": 0.09,
+      "ltp": 384.95,
+      "day_change_pct": -0.72,
       "high_52w": 491.25,
       "low_52w": 378.35,
-      "avg_turnover_cr_20d": 345.44,
-      "market_cap_cr": 239175.49,
+      "avg_turnover_cr_20d": 352.57,
+      "market_cap_cr": 237234.23,
       "market_cap_bucket": "Large",
       "history_1y": [
         {
@@ -18113,11 +18117,11 @@
         },
         {
           "date": "2026-12-15",
-          "close": 388.1
+          "close": 384.95
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-15T13:26:42+05:30",
+      "as_of": "2026-12-15T16:27:27+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -18126,12 +18130,12 @@
       "symbol": "TATAPOWER.NS",
       "name": "TATA POWER CO LTD",
       "sector": "Energy",
-      "ltp": 328.1,
-      "day_change_pct": -0.12,
+      "ltp": 324.8,
+      "day_change_pct": -1.13,
       "high_52w": 464.9,
       "low_52w": 319.1,
-      "avg_turnover_cr_20d": 222.15,
-      "market_cap_cr": 104839.09,
+      "avg_turnover_cr_20d": 226.72,
+      "market_cap_cr": 103784.62,
       "market_cap_bucket": "Mid",
       "history_1y": [
         {
@@ -19120,11 +19124,11 @@
         },
         {
           "date": "2026-12-15",
-          "close": 328.1
+          "close": 324.8
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-15T13:26:42+05:30",
+      "as_of": "2026-12-15T16:27:27+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -19133,12 +19137,12 @@
       "symbol": "TMPV.NS",
       "name": "TATA MOTORS PASS VEH LTD",
       "sector": "Auto & Ancillaries",
-      "ltp": 262.85,
-      "day_change_pct": 0.02,
+      "ltp": 261.6,
+      "day_change_pct": -0.46,
       "high_52w": 408.0,
       "low_52w": 251.5,
-      "avg_turnover_cr_20d": 315.33,
-      "market_cap_cr": 96808.84,
+      "avg_turnover_cr_20d": 319.99,
+      "market_cap_cr": 96348.46,
       "market_cap_bucket": "Mid",
       "history_1y": [
         {
@@ -20127,11 +20131,11 @@
         },
         {
           "date": "2026-12-15",
-          "close": 262.85
+          "close": 261.6
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-15T13:26:42+05:30",
+      "as_of": "2026-12-15T16:27:27+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -20140,12 +20144,12 @@
       "symbol": "HCLTECH.NS",
       "name": "HCL TECHNOLOGIES LTD",
       "sector": "IT Services",
-      "ltp": 1534.1,
-      "day_change_pct": 0.86,
+      "ltp": 1528.8,
+      "day_change_pct": 0.51,
       "high_52w": 1780.1,
       "low_52w": 1030.0,
-      "avg_turnover_cr_20d": 551.43,
-      "market_cap_cr": 415223.41,
+      "avg_turnover_cr_20d": 561.16,
+      "market_cap_cr": 413788.92,
       "market_cap_bucket": "Large",
       "history_1y": [
         {
@@ -21134,11 +21138,11 @@
         },
         {
           "date": "2026-12-15",
-          "close": 1534.1
+          "close": 1528.8
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-15T13:26:42+05:30",
+      "as_of": "2026-12-15T16:27:27+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -21147,12 +21151,12 @@
       "symbol": "LUPIN.NS",
       "name": "LUPIN LIMITED",
       "sector": "Healthcare",
-      "ltp": 2099.3,
-      "day_change_pct": 0.93,
+      "ltp": 2100.1,
+      "day_change_pct": -0.7,
       "high_52w": 2529.5,
       "low_52w": 1892.9,
-      "avg_turnover_cr_20d": 164.93,
-      "market_cap_cr": 96009.95,
+      "avg_turnover_cr_20d": 168.56,
+      "market_cap_cr": 96046.54,
       "market_cap_bucket": "Mid",
       "history_1y": [
         {
@@ -22136,12 +22140,16 @@
           "close": 2080.0
         },
         {
+          "date": "2026-12-14",
+          "close": 2115.0
+        },
+        {
           "date": "2026-12-15",
-          "close": 2099.3
+          "close": 2100.1
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-15T13:26:42+05:30",
+      "as_of": "2026-12-15T16:27:27+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -22150,12 +22158,12 @@
       "symbol": "HINDUNILVR.NS",
       "name": "HINDUSTAN UNILEVER LTD.",
       "sector": "Consumer Staples",
-      "ltp": 2181.8,
-      "day_change_pct": -0.14,
+      "ltp": 2180.0,
+      "day_change_pct": -0.22,
       "high_52w": 2479.6,
       "low_52w": 1758.2,
-      "avg_turnover_cr_20d": 491.29,
-      "market_cap_cr": 512633.83,
+      "avg_turnover_cr_20d": 502.01,
+      "market_cap_cr": 512210.9,
       "market_cap_bucket": "Large",
       "history_1y": [
         {
@@ -23144,11 +23152,11 @@
         },
         {
           "date": "2026-12-15",
-          "close": 2181.8
+          "close": 2180.0
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-15T13:26:42+05:30",
+      "as_of": "2026-12-15T16:27:27+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -23157,12 +23165,12 @@
       "symbol": "KOTAKBANK.NS",
       "name": "KOTAK MAHINDRA BANK LTD",
       "sector": "Financials",
-      "ltp": 514.85,
-      "day_change_pct": -1.45,
+      "ltp": 516.2,
+      "day_change_pct": -1.19,
       "high_52w": 537.05,
       "low_52w": 345.5,
-      "avg_turnover_cr_20d": 803.85,
-      "market_cap_cr": 512235.79,
+      "avg_turnover_cr_20d": 816.54,
+      "market_cap_cr": 513628.84,
       "market_cap_bucket": "Large",
       "history_1y": [
         {
@@ -24151,11 +24159,11 @@
         },
         {
           "date": "2026-12-15",
-          "close": 514.85
+          "close": 516.2
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-15T13:26:42+05:30",
+      "as_of": "2026-12-15T16:27:27+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -24164,12 +24172,12 @@
       "symbol": "PIIND.NS",
       "name": "PI INDUSTRIES LTD",
       "sector": "Chemicals",
-      "ltp": 1358.0,
-      "day_change_pct": 1.23,
+      "ltp": 1363.6,
+      "day_change_pct": 1.65,
       "high_52w": 3400.0,
       "low_52w": 1312.9,
-      "avg_turnover_cr_20d": 282.48,
-      "market_cap_cr": 20601.69,
+      "avg_turnover_cr_20d": 284.61,
+      "market_cap_cr": 20686.65,
       "market_cap_bucket": "Small",
       "history_1y": [
         {
@@ -25158,11 +25166,11 @@
         },
         {
           "date": "2026-12-15",
-          "close": 1358.0
+          "close": 1363.6
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-15T13:26:42+05:30",
+      "as_of": "2026-12-15T16:27:27+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -25171,12 +25179,12 @@
       "symbol": "LEMONTREE.NS",
       "name": "LEMON TREE HOTELS LTD",
       "sector": "Hospitality",
-      "ltp": 123.85,
-      "day_change_pct": -0.22,
+      "ltp": 123.29,
+      "day_change_pct": -0.61,
       "high_52w": 166.5,
       "low_52w": 99.61,
-      "avg_turnover_cr_20d": 44.09,
-      "market_cap_cr": 9807.03,
+      "avg_turnover_cr_20d": 41.47,
+      "market_cap_cr": 9762.69,
       "market_cap_bucket": "Small",
       "history_1y": [
         {
@@ -26160,12 +26168,16 @@
           "close": 124.12
         },
         {
+          "date": "2026-12-14",
+          "close": 124.05
+        },
+        {
           "date": "2026-12-15",
-          "close": 123.85
+          "close": 123.29
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-15T13:26:42+05:30",
+      "as_of": "2026-12-15T16:27:27+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -26174,12 +26186,12 @@
       "symbol": "SHRIRAMFIN.NS",
       "name": "SHRIRAM FINANCE LIMITED",
       "sector": "Financials",
-      "ltp": 897.45,
-      "day_change_pct": -0.06,
+      "ltp": 897.0,
+      "day_change_pct": -0.11,
       "high_52w": 1153.7,
       "low_52w": 810.1,
-      "avg_turnover_cr_20d": 682.68,
-      "market_cap_cr": 211184.85,
+      "avg_turnover_cr_20d": 695.15,
+      "market_cap_cr": 211078.96,
       "market_cap_bucket": "Large",
       "history_1y": [
         {
@@ -27168,11 +27180,11 @@
         },
         {
           "date": "2026-12-15",
-          "close": 897.45
+          "close": 897.0
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-15T13:26:42+05:30",
+      "as_of": "2026-12-15T16:27:27+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -27181,12 +27193,12 @@
       "symbol": "ITCHOTELS.NS",
       "name": "ITC HOTELS LIMITED",
       "sector": "Hospitality",
-      "ltp": 201.03,
-      "day_change_pct": -0.89,
+      "ltp": 201.17,
+      "day_change_pct": -0.82,
       "high_52w": 207.35,
       "low_52w": 137.3,
-      "avg_turnover_cr_20d": 224.65,
-      "market_cap_cr": 41880.7,
+      "avg_turnover_cr_20d": 225.9,
+      "market_cap_cr": 41909.87,
       "market_cap_bucket": "Mid",
       "history_1y": [
         {
@@ -28175,11 +28187,11 @@
         },
         {
           "date": "2026-12-15",
-          "close": 201.03
+          "close": 201.17
         }
       ],
       "source": "yfinance",
-      "as_of": "2026-12-15T13:26:42+05:30",
+      "as_of": "2026-12-15T16:27:27+05:30",
       "freshness": "fresh",
       "reason": null
     }
