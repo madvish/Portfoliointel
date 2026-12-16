@@ -1,13 +1,13 @@
 {
   "source": "forecast-engine-t1-t2-t3",
-  "as_of": "2026-12-16T12:16:15+05:30",
+  "as_of": "2026-12-16T20:27:14+05:30",
   "freshness": "fresh",
   "tickers": {
     "BEL": {
       "ticker": "BEL",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": 16.52,
+      "implied_upside_pct": 17.39,
       "estimates": [
         {
           "fiscal_year": "FY27E",
@@ -38,7 +38,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-16T12:16:15+05:30",
+      "as_of": "2026-12-16T20:27:14+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -46,7 +46,7 @@
       "ticker": "FORCEMOT",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": 2.07,
+      "implied_upside_pct": 0.38,
       "estimates": [
         {
           "fiscal_year": "FY27E",
@@ -77,7 +77,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-16T12:16:15+05:30",
+      "as_of": "2026-12-16T20:27:14+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -85,7 +85,7 @@
       "ticker": "GRANULES",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": 6.97,
+      "implied_upside_pct": 6.74,
       "estimates": [
         {
           "fiscal_year": "FY27E",
@@ -116,7 +116,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-16T12:16:15+05:30",
+      "as_of": "2026-12-16T20:27:14+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -124,7 +124,7 @@
       "ticker": "CHOLAFIN",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": 10.91,
+      "implied_upside_pct": 11.01,
       "estimates": [
         {
           "fiscal_year": "FY27E",
@@ -155,7 +155,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-16T12:16:15+05:30",
+      "as_of": "2026-12-16T20:27:14+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -163,7 +163,7 @@
       "ticker": "BHEL",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": -1.13,
+      "implied_upside_pct": -2.3,
       "estimates": [
         {
           "fiscal_year": "FY27E",
@@ -194,7 +194,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-16T12:16:15+05:30",
+      "as_of": "2026-12-16T20:27:14+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -202,7 +202,7 @@
       "ticker": "SBIN",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": 14.28,
+      "implied_upside_pct": 15.15,
       "estimates": [
         {
           "fiscal_year": "FY27E",
@@ -233,7 +233,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-16T12:16:15+05:30",
+      "as_of": "2026-12-16T20:27:14+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -241,7 +241,7 @@
       "ticker": "EICHERMOT",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": 2.33,
+      "implied_upside_pct": 1.91,
       "estimates": [
         {
           "fiscal_year": "FY27E",
@@ -272,7 +272,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-16T12:16:15+05:30",
+      "as_of": "2026-12-16T20:27:14+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -280,7 +280,7 @@
       "ticker": "ICICIBANK",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": 9.09,
+      "implied_upside_pct": 9.77,
       "estimates": [
         {
           "fiscal_year": "FY27E",
@@ -311,7 +311,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-16T12:16:15+05:30",
+      "as_of": "2026-12-16T20:27:14+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -319,7 +319,7 @@
       "ticker": "LT",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": 4.55,
+      "implied_upside_pct": 5.88,
       "estimates": [
         {
           "fiscal_year": "FY27E",
@@ -350,7 +350,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-16T12:16:15+05:30",
+      "as_of": "2026-12-16T20:27:14+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -358,7 +358,7 @@
       "ticker": "BANKBARODA",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": 2.83,
+      "implied_upside_pct": 2.46,
       "estimates": [
         {
           "fiscal_year": "FY27E",
@@ -389,7 +389,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-16T12:16:15+05:30",
+      "as_of": "2026-12-16T20:27:14+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -397,7 +397,7 @@
       "ticker": "SUNPHARMA",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": 2.68,
+      "implied_upside_pct": 1.1,
       "estimates": [
         {
           "fiscal_year": "FY27E",
@@ -428,7 +428,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-16T12:16:15+05:30",
+      "as_of": "2026-12-16T20:27:14+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -436,7 +436,7 @@
       "ticker": "ONGC",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": 31.82,
+      "implied_upside_pct": 33.83,
       "estimates": [
         {
           "fiscal_year": "FY27E",
@@ -467,7 +467,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-16T12:16:15+05:30",
+      "as_of": "2026-12-16T20:27:14+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -475,38 +475,38 @@
       "ticker": "HDFCBANK",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": 11.41,
+      "implied_upside_pct": 10.69,
       "estimates": [
         {
           "fiscal_year": "FY27E",
-          "revenue": 199126.93,
+          "revenue": 199105.04,
           "ebitda": null,
           "pat": null,
-          "eps": 52.99,
+          "eps": 52.96,
           "target_price": null,
-          "note": "yfinance consensus (37 analysts)"
+          "note": "yfinance consensus (36 analysts)"
         },
         {
           "fiscal_year": "FY28E",
-          "revenue": 229518.78,
+          "revenue": 229482.09,
           "ebitda": null,
           "pat": null,
-          "eps": 61.34,
-          "target_price": 970.45,
-          "note": "yfinance consensus (37 analysts)"
+          "eps": 61.29,
+          "target_price": 972.95,
+          "note": "yfinance consensus (36 analysts)"
         },
         {
           "fiscal_year": "FY29E",
-          "revenue": 264549.2,
+          "revenue": 264493.7,
           "ebitda": null,
           "pat": null,
-          "eps": 71.01,
-          "target_price": 970.45,
+          "eps": 70.93,
+          "target_price": 972.95,
           "note": "FY29E extrapolated from +1y consensus growth"
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-16T12:16:15+05:30",
+      "as_of": "2026-12-16T20:27:14+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -514,7 +514,7 @@
       "ticker": "TMCV",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": 23.28,
+      "implied_upside_pct": 23.18,
       "estimates": [
         {
           "fiscal_year": "FY27E",
@@ -545,7 +545,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-16T12:16:15+05:30",
+      "as_of": "2026-12-16T20:27:14+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -553,7 +553,7 @@
       "ticker": "MOTHERSON",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": 8.32,
+      "implied_upside_pct": 9.85,
       "estimates": [
         {
           "fiscal_year": "FY27E",
@@ -562,29 +562,29 @@
           "pat": null,
           "eps": 5.32,
           "target_price": null,
-          "note": "yfinance consensus (15 analysts)"
+          "note": "yfinance consensus (22 analysts)"
         },
         {
           "fiscal_year": "FY28E",
           "revenue": 173020.9,
           "ebitda": null,
           "pat": null,
-          "eps": 7.17,
+          "eps": 7.11,
           "target_price": 184.95,
-          "note": "yfinance consensus (15 analysts)"
+          "note": "yfinance consensus (22 analysts)"
         },
         {
           "fiscal_year": "FY29E",
           "revenue": 195197.89,
           "ebitda": null,
           "pat": null,
-          "eps": 9.66,
+          "eps": 9.5,
           "target_price": 184.95,
           "note": "FY29E extrapolated from +1y consensus growth"
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-16T12:16:15+05:30",
+      "as_of": "2026-12-16T20:27:14+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -592,7 +592,7 @@
       "ticker": "NATIONALUM",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": 30.77,
+      "implied_upside_pct": 31.96,
       "estimates": [
         {
           "fiscal_year": "FY27E",
@@ -623,7 +623,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-16T12:16:15+05:30",
+      "as_of": "2026-12-16T20:27:14+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -631,7 +631,7 @@
       "ticker": "NTPC",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": 30.79,
+      "implied_upside_pct": 31.2,
       "estimates": [
         {
           "fiscal_year": "FY27E",
@@ -662,7 +662,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-16T12:16:15+05:30",
+      "as_of": "2026-12-16T20:27:14+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -670,7 +670,7 @@
       "ticker": "COALINDIA",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": 17.82,
+      "implied_upside_pct": 18.9,
       "estimates": [
         {
           "fiscal_year": "FY27E",
@@ -701,7 +701,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-16T12:16:15+05:30",
+      "as_of": "2026-12-16T20:27:14+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -709,7 +709,7 @@
       "ticker": "TATAPOWER",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": 23.13,
+      "implied_upside_pct": 23.77,
       "estimates": [
         {
           "fiscal_year": "FY27E",
@@ -740,7 +740,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-16T12:16:15+05:30",
+      "as_of": "2026-12-16T20:27:14+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -748,7 +748,7 @@
       "ticker": "TMPV",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": 18.1,
+      "implied_upside_pct": 18.42,
       "estimates": [
         {
           "fiscal_year": "FY27E",
@@ -779,7 +779,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-16T12:16:15+05:30",
+      "as_of": "2026-12-16T20:27:14+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -787,7 +787,7 @@
       "ticker": "HCLTECH",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": -11.02,
+      "implied_upside_pct": -10.62,
       "estimates": [
         {
           "fiscal_year": "FY27E",
@@ -818,7 +818,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-16T12:16:15+05:30",
+      "as_of": "2026-12-16T20:27:14+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -826,7 +826,7 @@
       "ticker": "LUPIN",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": 7.78,
+      "implied_upside_pct": 6.32,
       "estimates": [
         {
           "fiscal_year": "FY27E",
@@ -857,7 +857,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-16T12:16:15+05:30",
+      "as_of": "2026-12-16T20:27:14+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -865,7 +865,7 @@
       "ticker": "HINDUNILVR",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": 2.64,
+      "implied_upside_pct": 2.83,
       "estimates": [
         {
           "fiscal_year": "FY27E",
@@ -896,7 +896,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-16T12:16:15+05:30",
+      "as_of": "2026-12-16T20:27:14+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -904,7 +904,7 @@
       "ticker": "KOTAKBANK",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": -1.97,
+      "implied_upside_pct": -1.06,
       "estimates": [
         {
           "fiscal_year": "FY27E",
@@ -921,7 +921,7 @@
           "ebitda": null,
           "pat": null,
           "eps": 24.75,
-          "target_price": 507.82,
+          "target_price": 511.5,
           "note": "yfinance consensus (33 analysts)"
         },
         {
@@ -930,12 +930,12 @@
           "ebitda": null,
           "pat": null,
           "eps": 29.18,
-          "target_price": 507.82,
+          "target_price": 511.5,
           "note": "FY29E extrapolated from +1y consensus growth"
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-16T12:16:15+05:30",
+      "as_of": "2026-12-16T20:27:14+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -943,7 +943,7 @@
       "ticker": "PIIND",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": 52.51,
+      "implied_upside_pct": 53.61,
       "estimates": [
         {
           "fiscal_year": "FY27E",
@@ -974,7 +974,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-16T12:16:15+05:30",
+      "as_of": "2026-12-16T20:27:14+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -982,7 +982,7 @@
       "ticker": "LEMONTREE",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": 26.32,
+      "implied_upside_pct": 26.06,
       "estimates": [
         {
           "fiscal_year": "FY27E",
@@ -1013,7 +1013,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-16T12:16:15+05:30",
+      "as_of": "2026-12-16T20:27:14+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -1021,7 +1021,7 @@
       "ticker": "SHRIRAMFIN",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": 27.5,
+      "implied_upside_pct": 26.94,
       "estimates": [
         {
           "fiscal_year": "FY27E",
@@ -1052,7 +1052,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-16T12:16:15+05:30",
+      "as_of": "2026-12-16T20:27:14+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -1060,7 +1060,7 @@
       "ticker": "ITCHOTELS",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": 7.75,
+      "implied_upside_pct": 7.77,
       "estimates": [
         {
           "fiscal_year": "FY27E",
@@ -1091,7 +1091,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-16T12:16:15+05:30",
+      "as_of": "2026-12-16T20:27:14+05:30",
       "freshness": "fresh",
       "reason": null
     }
