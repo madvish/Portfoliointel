@@ -1,15 +1,15 @@
 {
   "source": "telegram-sellside",
   "channel": "EquityResearchReportsbyMWIZ",
-  "as_of": "2026-12-17T03:32:30+05:30",
+  "as_of": "2026-12-17T13:37:33+05:30",
   "freshness": "fresh",
   "reason": null,
-  "last_message_id": 25101,
+  "last_message_id": 25119,
   "stats": {
-    "scanned": 0,
+    "scanned": 18,
     "matched_stock": 0,
-    "matched_macro_sector": 0,
-    "discarded": 0,
+    "matched_macro_sector": 2,
+    "discarded": 16,
     "unreadable_pdfs": 0,
     "lookback_days": 90
   },
@@ -2686,6 +2686,52 @@
     }
   ],
   "macro_reports": [
+    {
+      "id": "tg-25109",
+      "message_id": 25109,
+      "filename": "India_Economy_Strategy_Private_Capex_Revival_A_Reality_Check_on.pdf",
+      "broker": "Systematix",
+      "report_date": "2026-12-17",
+      "published_at": "2026-12-17T08:50:05+05:30",
+      "title": "India Economy Strategy Private Capex Revival A Reality Check on",
+      "scope": "India Macro",
+      "sectors": [],
+      "summary": "1 India Economy & Strategy Private Capex Revival: A Reality Check on Renewed Hopes Executive Summary The resurgence of optimism around India’s private investment cycle following the strong Q2FY27 GDP print warrants a reality check.",
+      "detailed_summary": "• 1 India Economy & Strategy Private Capex Revival: A Reality Check on Renewed Hopes Executive Summary The resurgence of optimism around India’s private investment cycle following the strong Q2FY27 GDP print warrants a reality check.\n• Despite nearly a decade of policy incentives, corporate tax concessions, easier financial conditions and an unprecedented public capex push, a broad-based private capex revival remains elusive.\n• The apparent acceleration in headline fixed capital formation masks a persistent structural weakness: private investment remains significantly below its pre-FY13 trajectory, while real corporate net fixed asset growth has remained subdued.\n• Our analysis of corporate financials, investment intentions and business surveys reveals a widening disconnect between profitability and productive investment.\n• Despite stronger cash flows, healthier balance sheets and lower leverage, companies continue to prioritise margin protection, deleveraging and financial investments over capacity expansion.\n• Private capex per enterprise has fallen 38% from its FY23 peak, while subdued capacity utilisation, weak sales growth and uncertain demand visibility continue to constrain fresh investment.\n• The underlying problem is therefore less about the availability or cost of capital and more about the lack of sufficiently broad-based domestic demand.",
+      "key_takeaways": [
+        "1 India Economy & Strategy Private Capex Revival: A Reality Check on Renewed Hopes Executive Summary The resurgence of optimism around India’s private investment cycle following the strong Q2FY27 GDP print warrants a reality check.",
+        "Despite nearly a decade of policy incentives, corporate tax concessions, easier financial conditions and an unprecedented public capex push, a broad-based private capex revival remains elusive.",
+        "The apparent acceleration in headline fixed capital formation masks a persistent structural weakness: private investment remains significantly below its pre-FY13 trajectory, while real corporate net fixed asset growth has remained subdued.",
+        "Our analysis of corporate financials, investment intentions and business surveys reveals a widening disconnect between profitability and productive investment.",
+        "Despite stronger cash flows, healthier balance sheets and lower leverage, companies continue to prioritise margin protection, deleveraging and financial investments over capacity expansion."
+      ],
+      "market_implication": "1 India Economy & Strategy Private Capex Revival: A Reality Check on Renewed Hopes Executive Summary The resurgence of optimism around India’s private investment cycle following the strong Q2FY27 GDP print warrants a reality check.",
+      "ai_synthesized": false,
+      "model": null
+    },
+    {
+      "id": "tg-25102",
+      "message_id": 25102,
+      "filename": "deltazen-morning-market-outlook-17-12-2026.pdf",
+      "broker": "Unknown Broker",
+      "report_date": "2026-12-17",
+      "published_at": "2026-12-17T08:40:01+05:30",
+      "title": "deltazen morning market outlook 17 12 2026",
+      "scope": "India Macro",
+      "sectors": [],
+      "summary": "Flat-to-negative start seen as Nifty tests 25,600 support Wall Street bounced on chip stocks, but GIFT Nifty points lower after Wednesday's IT and bank sell-off. Tanker attacks lifted oil; the Bank of England and ECB decide on rates today.",
+      "detailed_summary": "• Flat-to-negative start seen as Nifty tests 25,600 support Wall Street bounced on chip stocks, but GIFT Nifty points lower after Wednesday's IT and bank sell-off.\n• Tanker attacks lifted oil; the Bank of England and ECB decide on rates today.\n• D O W J O N E S +0.43% Wed close N A S D A Q +1.48% Wed close S & P 5 0 0 +1.17% Wed close N I F T Y 5 0 25,667 Wed close · GIFT 25,597 G E O P O L I T I C S Tanker attacks spread.\n• Drones hit tankers near Iraq's Basra port for a second day and a tanker sank off Djibouti with four crew missing; Iran's Revolutionary Guards said four tankers were on fire in the Strait of Hormuz.\n• The free trade agreement was signed in Brussels; the EU will remove duties on about 93% of Indian exports.\n• Read-through: Brent rose over 3% on Wednesday; more attacks would raise India's import bill and weigh on the rupee.\n• G L O B A L M A R K E T S & M A C R O Wall Street snapped its slide: Dow +0.43%, S&P 500 +1.17%, Nasdaq +1.48%, as chip stocks rallied and Micron jumped on an Apple deal.",
+      "key_takeaways": [
+        "Flat-to-negative start seen as Nifty tests 25,600 support Wall Street bounced on chip stocks, but GIFT Nifty points lower after Wednesday's IT and bank sell-off.",
+        "Tanker attacks lifted oil; the Bank of England and ECB decide on rates today.",
+        "D O W J O N E S +0.43% Wed close N A S D A Q +1.48% Wed close S & P 5 0 0 +1.17% Wed close N I F T Y 5 0 25,667 Wed close · GIFT 25,597 G E O P O L I T I C S Tanker attacks spread.",
+        "Drones hit tankers near Iraq's Basra port for a second day and a tanker sank off Djibouti with four crew missing; Iran's Revolutionary Guards said four tankers were on fire in the Strait of Hormuz.",
+        "The free trade agreement was signed in Brussels; the EU will remove duties on about 93% of Indian exports."
+      ],
+      "market_implication": "Signed a non-binding MoU with Rio Tinto for a joint venture adding about 3.75 lakh tonnes a year of smelting capacity at Mahan.",
+      "ai_synthesized": false,
+      "model": null
+    },
     {
       "id": "tg-25085",
       "message_id": 25085,
