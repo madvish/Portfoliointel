@@ -1,15 +1,15 @@
 {
   "source": "telegram-sellside",
   "channel": "EquityResearchReportsbyMWIZ",
-  "as_of": "2026-12-18T00:20:23+05:30",
+  "as_of": "2026-12-18T13:19:26+05:30",
   "freshness": "fresh",
   "reason": null,
-  "last_message_id": 25119,
+  "last_message_id": 25142,
   "stats": {
-    "scanned": 0,
+    "scanned": 23,
     "matched_stock": 0,
-    "matched_macro_sector": 0,
-    "discarded": 0,
+    "matched_macro_sector": 2,
+    "discarded": 21,
     "unreadable_pdfs": 0,
     "lookback_days": 90
   },
@@ -2686,6 +2686,52 @@
     }
   ],
   "macro_reports": [
+    {
+      "id": "tg-25141",
+      "message_id": 25141,
+      "filename": "India Strategy - Letter to investors.pdf",
+      "broker": "UBS",
+      "report_date": "2026-12-18",
+      "published_at": "2026-12-18T10:30:40+05:30",
+      "title": "India Strategy Letter to investors",
+      "scope": "India Macro",
+      "sectors": [],
+      "summary": "14 December 2026 India Strategy India Strategy: Letter to investors. Venugopal Garre +65 6326 7643 Nikhil Arela +91 226 842 1482 Dear Investors, If you’re reading this with a holiday drink in hand, congrats on making it past 2026.",
+      "detailed_summary": "• 14 December 2026 India Strategy India Strategy: Letter to investors.\n• Venugopal Garre +65 6326 7643 Nikhil Arela +91 226 842 1482 Dear Investors, If you’re reading this with a holiday drink in hand, congrats on making it past 2026.\n• If not, the good news stays: 2026 is almost over.\n• After the kind of challenging year investors have endured, that alone may be worth celebrating!\n• This letter to you revisits the year, the calls we made, arguments we challenged, and the surprises that humbled us.\n• Narratives changed faster than market forecasts, unpredictable forces dominated market direction, and geopolitics kept stealing the spotlight from fundamentals.\n• Right when someone thought he had it all figured out, the plot changed again!",
+      "key_takeaways": [
+        "14 December 2026 India Strategy India Strategy: Letter to investors.",
+        "Venugopal Garre +65 6326 7643 Nikhil Arela +91 226 842 1482 Dear Investors, If you’re reading this with a holiday drink in hand, congrats on making it past 2026.",
+        "If not, the good news stays: 2026 is almost over.",
+        "After the kind of challenging year investors have endured, that alone may be worth celebrating!",
+        "This letter to you revisits the year, the calls we made, arguments we challenged, and the surprises that humbled us."
+      ],
+      "market_implication": "Right when someone thought he had it all figured out, the plot changed again!",
+      "ai_synthesized": false,
+      "model": null
+    },
+    {
+      "id": "tg-25139",
+      "message_id": 25139,
+      "filename": "Jefferies_GREED_&_fear_China_and_the_risk_of_Fed_fighting_17122026.pdf",
+      "broker": "Jefferies",
+      "report_date": "2026-12-18",
+      "published_at": "2026-12-18T09:39:20+05:30",
+      "title": "Jefferies GREED & fear China and the risk of Fed fighting 17122026",
+      "scope": "India Macro",
+      "sectors": [],
+      "summary": "Please see analyst certifications, important disclosure information, and information regarding the status of non-US analysts at the end of this report.",
+      "detailed_summary": "• Please see analyst certifications, important disclosure information, and information regarding the status of non-US analysts at the end of this report.\n• 1 *Jefferies Hong Kong Limited 17 December 2026 China and the risk of Fed fighting Hong Kong Six months ago GREED & fear would have argued, and indeed was arguing, that the 10-year Treasury bond yield was the most important price in world financial markets.\n• While that in many respects remains the case there is no doubt that 2026 will end with massively increased focus on the Federal Reserve.\n• This remains nowhere in sight in the short term.\n• GREED & fear was published last week before the CPI inflation report.\n• Still both the subsequent CPI and PPI reports, while in line with expectations, show no sign of relief on the inflation front.\n• Headline CPI and core CPI rose by 3.7% YoY and 2.9% YoY respectively in November.",
+      "key_takeaways": [
+        "Please see analyst certifications, important disclosure information, and information regarding the status of non-US analysts at the end of this report.",
+        "1 *Jefferies Hong Kong Limited 17 December 2026 China and the risk of Fed fighting Hong Kong Six months ago GREED & fear would have argued, and indeed was arguing, that the 10-year Treasury bond yield was the most important price in world financial markets.",
+        "While that in many respects remains the case there is no doubt that 2026 will end with massively increased focus on the Federal Reserve.",
+        "This remains nowhere in sight in the short term.",
+        "GREED & fear was published last week before the CPI inflation report."
+      ],
+      "market_implication": "The extent of the more hawkish stance was again highlighted at the post-FOMC press conference last week.",
+      "ai_synthesized": false,
+      "model": null
+    },
     {
       "id": "tg-25109",
       "message_id": 25109,
