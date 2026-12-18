@@ -1,6 +1,6 @@
 {
   "source": "pipeline",
-  "as_of": "2026-12-18T13:21:54+05:30",
+  "as_of": "2026-12-18T14:06:41+05:30",
   "freshness": "fresh",
   "datasets": {
     "prices": {
@@ -29,7 +29,7 @@
     },
     "brief": {
       "source": "openai/gpt-oss-120b",
-      "as_of": "2026-12-17T14:12:22+05:30",
+      "as_of": "2026-12-18T14:06:41+05:30",
       "freshness": "fresh",
       "count": 11,
       "reason": null
