@@ -1,6 +1,6 @@
 {
   "source": "forecast-engine-t1-t2-t3",
-  "as_of": "2026-12-18T16:04:17+05:30",
+  "as_of": "2026-12-18T21:49:31+05:30",
   "freshness": "fresh",
   "tickers": {
     "BEL": {
@@ -38,7 +38,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-18T16:04:17+05:30",
+      "as_of": "2026-12-18T21:49:31+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -77,7 +77,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-18T16:04:17+05:30",
+      "as_of": "2026-12-18T21:49:31+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -116,7 +116,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-18T16:04:17+05:30",
+      "as_of": "2026-12-18T21:49:31+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -155,7 +155,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-18T16:04:17+05:30",
+      "as_of": "2026-12-18T21:49:31+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -194,7 +194,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-18T16:04:17+05:30",
+      "as_of": "2026-12-18T21:49:31+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -233,7 +233,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-18T16:04:17+05:30",
+      "as_of": "2026-12-18T21:49:31+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -272,7 +272,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-18T16:04:17+05:30",
+      "as_of": "2026-12-18T21:49:31+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -311,7 +311,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-18T16:04:17+05:30",
+      "as_of": "2026-12-18T21:49:31+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -350,7 +350,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-18T16:04:17+05:30",
+      "as_of": "2026-12-18T21:49:31+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -389,7 +389,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-18T16:04:17+05:30",
+      "as_of": "2026-12-18T21:49:31+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -428,7 +428,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-18T16:04:17+05:30",
+      "as_of": "2026-12-18T21:49:31+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -467,7 +467,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-18T16:04:17+05:30",
+      "as_of": "2026-12-18T21:49:31+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -506,7 +506,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-18T16:04:17+05:30",
+      "as_of": "2026-12-18T21:49:31+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -545,7 +545,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-18T16:04:17+05:30",
+      "as_of": "2026-12-18T21:49:31+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -553,38 +553,38 @@
       "ticker": "MOTHERSON",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": 11.44,
+      "implied_upside_pct": 11.72,
       "estimates": [
         {
           "fiscal_year": "FY27E",
-          "revenue": 153363.5,
+          "revenue": 153416.51,
           "ebitda": null,
           "pat": null,
-          "eps": 5.32,
+          "eps": 5.33,
           "target_price": null,
           "note": "yfinance consensus (22 analysts)"
         },
         {
           "fiscal_year": "FY28E",
-          "revenue": 173020.9,
+          "revenue": 173454.9,
           "ebitda": null,
           "pat": null,
           "eps": 7.11,
-          "target_price": 185.18,
+          "target_price": 185.64,
           "note": "yfinance consensus (22 analysts)"
         },
         {
           "fiscal_year": "FY29E",
-          "revenue": 195197.89,
+          "revenue": 196110.59,
           "ebitda": null,
           "pat": null,
-          "eps": 9.5,
-          "target_price": 185.18,
+          "eps": 9.48,
+          "target_price": 185.64,
           "note": "FY29E extrapolated from +1y consensus growth"
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-18T16:04:17+05:30",
+      "as_of": "2026-12-18T21:49:31+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -623,7 +623,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-18T16:04:17+05:30",
+      "as_of": "2026-12-18T21:49:31+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -662,7 +662,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-18T16:04:17+05:30",
+      "as_of": "2026-12-18T21:49:31+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -701,7 +701,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-18T16:04:17+05:30",
+      "as_of": "2026-12-18T21:49:31+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -740,7 +740,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-18T16:04:17+05:30",
+      "as_of": "2026-12-18T21:49:31+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -779,7 +779,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-18T16:04:17+05:30",
+      "as_of": "2026-12-18T21:49:31+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -818,7 +818,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-18T16:04:17+05:30",
+      "as_of": "2026-12-18T21:49:31+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -857,7 +857,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-18T16:04:17+05:30",
+      "as_of": "2026-12-18T21:49:31+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -869,34 +869,34 @@
       "estimates": [
         {
           "fiscal_year": "FY27E",
-          "revenue": 71781.26,
+          "revenue": 71770.65,
           "ebitda": null,
           "pat": null,
-          "eps": 48.27,
+          "eps": 48.26,
           "target_price": null,
-          "note": "yfinance consensus (20 analysts)"
+          "note": "yfinance consensus (21 analysts)"
         },
         {
           "fiscal_year": "FY28E",
-          "revenue": 77638.07,
+          "revenue": 77646.67,
           "ebitda": null,
           "pat": null,
-          "eps": 53.37,
+          "eps": 53.4,
           "target_price": 2236.51,
-          "note": "yfinance consensus (20 analysts)"
+          "note": "yfinance consensus (21 analysts)"
         },
         {
           "fiscal_year": "FY29E",
-          "revenue": 83972.75,
+          "revenue": 84003.77,
           "ebitda": null,
           "pat": null,
-          "eps": 59.01,
+          "eps": 59.09,
           "target_price": 2236.51,
           "note": "FY29E extrapolated from +1y consensus growth"
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-18T16:04:17+05:30",
+      "as_of": "2026-12-18T21:49:31+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -935,7 +935,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-18T16:04:17+05:30",
+      "as_of": "2026-12-18T21:49:31+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -974,7 +974,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-18T16:04:17+05:30",
+      "as_of": "2026-12-18T21:49:31+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -1013,7 +1013,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-18T16:04:17+05:30",
+      "as_of": "2026-12-18T21:49:31+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -1052,7 +1052,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-18T16:04:17+05:30",
+      "as_of": "2026-12-18T21:49:31+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -1091,7 +1091,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-18T16:04:17+05:30",
+      "as_of": "2026-12-18T21:49:31+05:30",
       "freshness": "fresh",
       "reason": null
     }
