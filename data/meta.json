@@ -1,29 +1,29 @@
 {
   "source": "pipeline",
-  "as_of": "2026-12-19T02:16:02+05:30",
+  "as_of": "2026-12-19T11:03:10+05:30",
   "freshness": "fresh",
   "datasets": {
     "prices": {
       "source": "yfinance",
-      "as_of": "2026-12-18T23:48:55+05:30",
+      "as_of": "2026-12-19T11:02:16+05:30",
       "freshness": "fresh",
       "count": 28
     },
     "macro": {
       "source": "yfinance",
-      "as_of": "2026-12-18T23:49:08+05:30",
+      "as_of": "2026-12-19T11:02:45+05:30",
       "freshness": "fresh",
       "count": 10
     },
     "news": {
       "source": "rss-aggregator",
-      "as_of": "2026-12-18T23:49:09+05:30",
+      "as_of": "2026-12-19T11:02:48+05:30",
       "freshness": "fresh",
-      "count": 276
+      "count": 280
     },
     "forecasts": {
       "source": "forecast-engine-t1-t2-t3",
-      "as_of": "2026-12-18T23:49:23+05:30",
+      "as_of": "2026-12-19T11:03:02+05:30",
       "freshness": "fresh",
       "count": 28
     },
