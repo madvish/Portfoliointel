@@ -1,6 +1,6 @@
 {
   "source": "yfinance",
-  "as_of": "2026-12-20T10:57:06+05:30",
+  "as_of": "2026-12-20T23:24:18+05:30",
   "freshness": "fresh",
   "series": {
     "^NSEI": {
@@ -291,7 +291,7 @@
         25728.55
       ],
       "source": "yfinance",
-      "as_of": "2026-12-20T10:57:06+05:30",
+      "as_of": "2026-12-20T23:24:18+05:30",
       "freshness": "fresh",
       "reason": null,
       "history_1y": [
@@ -1569,7 +1569,7 @@
         83654.4
       ],
       "source": "yfinance",
-      "as_of": "2026-12-20T10:57:06+05:30",
+      "as_of": "2026-12-20T23:24:18+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -1860,7 +1860,7 @@
         13.39
       ],
       "source": "yfinance",
-      "as_of": "2026-12-20T10:57:06+05:30",
+      "as_of": "2026-12-20T23:24:18+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -2157,7 +2157,7 @@
         7301.33
       ],
       "source": "yfinance",
-      "as_of": "2026-12-20T10:57:06+05:30",
+      "as_of": "2026-12-20T23:24:18+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -2454,7 +2454,7 @@
         24888.18
       ],
       "source": "yfinance",
-      "as_of": "2026-12-20T10:57:06+05:30",
+      "as_of": "2026-12-20T23:24:18+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -2750,7 +2750,7 @@
         106.29
       ],
       "source": "yfinance",
-      "as_of": "2026-12-20T10:57:06+05:30",
+      "as_of": "2026-12-20T23:24:18+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -3048,7 +3048,7 @@
         4.98
       ],
       "source": "yfinance",
-      "as_of": "2026-12-20T10:57:06+05:30",
+      "as_of": "2026-12-20T23:24:18+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -3344,7 +3344,7 @@
         87.8
       ],
       "source": "yfinance",
-      "as_of": "2026-12-20T10:57:06+05:30",
+      "as_of": "2026-12-20T23:24:18+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -3640,17 +3640,17 @@
         3677.9
       ],
       "source": "yfinance",
-      "as_of": "2026-12-20T10:57:06+05:30",
+      "as_of": "2026-12-20T23:24:18+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "USDINR=X": {
       "symbol": "USDINR=X",
       "label": "USD / INR",
-      "last": 92.31,
-      "change_1d_pct": 0.01,
-      "change_1m_pct": -1.05,
-      "change_1y_pct": 2.1,
+      "last": 92.29,
+      "change_1d_pct": -0.01,
+      "change_1m_pct": -1.07,
+      "change_1y_pct": 2.08,
       "sparkline": [
         93.95,
         93.93,
@@ -3681,7 +3681,7 @@
         92.01,
         92.1,
         92.3,
-        92.31
+        92.29
       ],
       "sparkline_1y": [
         90.41,
@@ -3944,10 +3944,10 @@
         92.01,
         92.1,
         92.3,
-        92.31
+        92.29
       ],
       "source": "yfinance",
-      "as_of": "2026-12-20T10:57:06+05:30",
+      "as_of": "2026-12-20T23:24:18+05:30",
       "freshness": "fresh",
       "reason": null
     }
