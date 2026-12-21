@@ -1,15 +1,15 @@
 {
   "source": "telegram-sellside",
   "channel": "EquityResearchReportsbyMWIZ",
-  "as_of": "2026-12-20T23:38:53+05:30",
+  "as_of": "2026-12-21T13:59:21+05:30",
   "freshness": "fresh",
   "reason": null,
-  "last_message_id": 25165,
+  "last_message_id": 25186,
   "stats": {
-    "scanned": 2,
+    "scanned": 21,
     "matched_stock": 0,
-    "matched_macro_sector": 0,
-    "discarded": 2,
+    "matched_macro_sector": 2,
+    "discarded": 19,
     "unreadable_pdfs": 0,
     "lookback_days": 90
   },
@@ -2686,6 +2686,52 @@
     }
   ],
   "macro_reports": [
+    {
+      "id": "tg-25178",
+      "message_id": 25178,
+      "filename": "deltazen-morning-market-outlook-21-12-2026.pdf",
+      "broker": "Kotak Institutional Equities",
+      "report_date": "2026-12-21",
+      "published_at": "2026-12-21T08:54:26+05:30",
+      "title": "deltazen morning market outlook 21 12 2026",
+      "scope": "India Macro",
+      "sectors": [],
+      "summary": "Flat-to-positive start seen; Nifty faces 25,800 hurdle Wall Street's AI-led rally and FII buying support sentiment, but fresh tanker attacks keep oil firm and US inflation data looms in a holiday-shortened week.",
+      "detailed_summary": "• Flat-to-positive start seen; Nifty faces 25,800 hurdle Wall Street's AI-led rally and FII buying support sentiment, but fresh tanker attacks keep oil firm and US inflation data looms in a holiday-shortened week.\n• D O W J O N E S +1.23% Fri close N A S D A Q +1.92% Fri close S & P 5 0 0 +1.46% Fri close N I F T Y 5 0 25,729 Fri close · GIFT 25,807 G E O P O L I T I C S Hormuz.\n• Two more vessels were struck in the Strait of Hormuz, the UK maritime agency UKMTO said, with fires reported.\n• A Houthi drone hit a gas storage company in Jeddah, and the group threatened all Saudi Red Sea ports.\n• Read-through: Brent jumped 6% last week.\n• India's oil import bill rose $38 billion between March and November for the same crude volume.\n• G L O B A L M A R K E T S & M A C R O Wall Street rallied on Friday on renewed AI optimism: Dow +1.23%, S&P 500 +1.46%, Nasdaq +1.92%.",
+      "key_takeaways": [
+        "Flat-to-positive start seen; Nifty faces 25,800 hurdle Wall Street's AI-led rally and FII buying support sentiment, but fresh tanker attacks keep oil firm and US inflation data looms in a holiday-shortened week.",
+        "D O W J O N E S +1.23% Fri close N A S D A Q +1.92% Fri close S & P 5 0 0 +1.46% Fri close N I F T Y 5 0 25,729 Fri close · GIFT 25,807 G E O P O L I T I C S Hormuz.",
+        "Two more vessels were struck in the Strait of Hormuz, the UK maritime agency UKMTO said, with fires reported.",
+        "A Houthi drone hit a gas storage company in Jeddah, and the group threatened all Saudi Red Sea ports.",
+        "Read-through: Brent jumped 6% last week."
+      ],
+      "market_implication": "Flat-to-positive start seen; Nifty faces 25,800 hurdle Wall Street's AI-led rally and FII buying support sentiment, but fresh tanker attacks keep oil firm and US inflation data looms in a holiday-shortened week.",
+      "ai_synthesized": false,
+      "model": null
+    },
+    {
+      "id": "tg-25166",
+      "message_id": 25166,
+      "filename": "MUFG Capital Markets Strategy - Late Cycle Dispersion (1).pdf",
+      "broker": "Goldman Sachs",
+      "report_date": "2026-12-21",
+      "published_at": "2026-12-21T08:31:37+05:30",
+      "title": "MUFG Capital Markets Strategy Late Cycle Dispersion 1",
+      "scope": "India Macro",
+      "sectors": [],
+      "summary": "RESEARCH REPORT Telegram channel CLICK AND JOIN JOIN TODAY New reports. RECENT REPORTS FROM IDOS | MUFG | DBS | EASTSPRING | IMF GOLDMAN SACHS | BROOKINGS | OECD | WEF GLOBAL Research from the world's top institutions FRESH New PDFs added regularly EASY No sign-up forms needed.",
+      "detailed_summary": "• RESEARCH REPORT Telegram channel CLICK AND JOIN JOIN TODAY New reports.\n• RECENT REPORTS FROM IDOS | MUFG | DBS | EASTSPRING | IMF GOLDMAN SACHS | BROOKINGS | OECD | WEF GLOBAL Research from the world's top institutions FRESH New PDFs added regularly EASY No sign-up forms needed.\n• Supply Shocks & Deficits Driving Term Premia 3.\n• Strong Yield Seeking Technical Demand 4.\n• Megadeals, Scale Capital & Blended Execution Strategies 7.\n• Chip Financing Emerging as Its Own Asset Class 8.\n• Underneath headline resilience, however, performance will remain sharply uneven across regions, industry sectors and income tiers.",
+      "key_takeaways": [
+        "RESEARCH REPORT Telegram channel CLICK AND JOIN JOIN TODAY New reports.",
+        "RECENT REPORTS FROM IDOS | MUFG | DBS | EASTSPRING | IMF GOLDMAN SACHS | BROOKINGS | OECD | WEF GLOBAL Research from the world's top institutions FRESH New PDFs added regularly EASY No sign-up forms needed.",
+        "Supply Shocks & Deficits Driving Term Premia 3.",
+        "Strong Yield Seeking Technical Demand 4.",
+        "Megadeals, Scale Capital & Blended Execution Strategies 7."
+      ],
+      "market_implication": "Strong Yield Seeking Technical Demand 4.",
+      "ai_synthesized": false,
+      "model": null
+    },
     {
       "id": "tg-25141",
       "message_id": 25141,
