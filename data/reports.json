@@ -1,15 +1,15 @@
 {
   "source": "telegram-sellside",
   "channel": "EquityResearchReportsbyMWIZ",
-  "as_of": "2026-12-22T14:01:40+05:30",
+  "as_of": "2026-12-23T01:43:04+05:30",
   "freshness": "fresh",
   "reason": null,
-  "last_message_id": 25273,
+  "last_message_id": 25304,
   "stats": {
-    "scanned": 80,
+    "scanned": 31,
     "matched_stock": 0,
-    "matched_macro_sector": 6,
-    "discarded": 74,
+    "matched_macro_sector": 5,
+    "discarded": 26,
     "unreadable_pdfs": 0,
     "lookback_days": 90
   },
@@ -2686,6 +2686,121 @@
     }
   ],
   "macro_reports": [
+    {
+      "id": "tg-25302",
+      "message_id": 25302,
+      "filename": "DCO - Digital Economy Trends 2027.pdf",
+      "broker": "Goldman Sachs",
+      "report_date": "2026-12-22",
+      "published_at": "2026-12-22T22:53:38+05:30",
+      "title": "DCO Digital Economy Trends 2027",
+      "scope": "India Macro",
+      "sectors": [],
+      "summary": "DIGITAL ECONOMY TRENDS 2027 The following legal disclaimer (“Disclaimer”) applies to this document (“Document”) and by accessing or using the Document, you (“User” or “Reader”) acknowledge and agree to be bound by this Disclaimer. If you do not agree to this Disclaimer, please refrain from using the Document.",
+      "detailed_summary": "• DIGITAL ECONOMY TRENDS 2027 The following legal disclaimer (“Disclaimer”) applies to this document (“Document”) and by accessing or using the Document, you (“User” or “Reader”) acknowledge and agree to be bound by this Disclaimer.\n• If you do not agree to this Disclaimer, please refrain from using the Document.\n• This Document has been prepared by the Digital Cooperation Organization (DCO).\n• This Document and any map included herein are without prejudice to the status of or sovereignty over any territory, to the delimitation of international frontiers and boundaries and to the name of any territory, city, or area.\n• The information provided in this Document is intended for general informational purposes only and should not be considered as professional advice.\n• DCO disclaims any liability for any actions taken or not taken based on the information provided in this Document.\n• DCO reserves the right to update, modify, or remove content from this Document without prior notice.",
+      "key_takeaways": [
+        "DIGITAL ECONOMY TRENDS 2027 The following legal disclaimer (“Disclaimer”) applies to this document (“Document”) and by accessing or using the Document, you (“User” or “Reader”) acknowledge and agree to be bound by this Disclaimer.",
+        "If you do not agree to this Disclaimer, please refrain from using the Document.",
+        "This Document has been prepared by the Digital Cooperation Organization (DCO).",
+        "This Document and any map included herein are without prejudice to the status of or sovereignty over any territory, to the delimitation of international frontiers and boundaries and to the name of any territory, city, or area.",
+        "The information provided in this Document is intended for general informational purposes only and should not be considered as professional advice."
+      ],
+      "market_implication": "As public services, supply chains, and institutions lean ever more on digital systems, a society’s capacity to absorb disruption mirrors the quality of its digital foundations.",
+      "ai_synthesized": false,
+      "model": null
+    },
+    {
+      "id": "tg-25290",
+      "message_id": 25290,
+      "filename": "Intesa Sanpaolo - Forex Flash.pdf",
+      "broker": "Goldman Sachs",
+      "report_date": "2026-12-22",
+      "published_at": "2026-12-22T22:53:36+05:30",
+      "title": "Intesa Sanpaolo Forex Flash",
+      "scope": "India Macro",
+      "sectors": [],
+      "summary": "The week was dominated by the US dollar, which reached a 21-month high before pulling back on Friday, in a week marked by no fewer than three decisions by G10 central banks and divergent macroeconomic data on either side of the Atlantic.",
+      "detailed_summary": "• The week was dominated by the US dollar, which reached a 21-month high before pulling back on Friday, in a week marked by no fewer than three decisions by G10 central banks and divergent macroeconomic data on either side of the Atlantic.\n• The week crystallised the theme of divergence amongst central banks: a Fed that remains aggressive and is set for further rate rises in 2027, an ECB that may be nearing the peak of its cycle, and a BoE that has opted for a pause.\n• With Friday’s rate rise, the BoJ has aligned itself with the camp favouring monetary tightening, but the spread with US rates remains wide.\n• The median 1-month consensus forecasts point to EUR/USD at 1.10 and GBP/USD at 1.32, representing significant upside potential from current levels of around +2.6 per cent and +3.2 per cent respectively.\n• As at 18 December, EUR/USD was trading at 1.0720 and GBP/USD at 1.2787, both close to multi- month lows, whilst USD/JPY was hovering around 161.29.\n• The final tally for the year for the G10 central banks shows 22 rate rises in 2026, all of 25 basis points, for a cumulative total of 550 basis points.\n• 2027 looks set to be a much more fragmented year: futures are pricing in further rate rises by the Fed (+50 bp) and the BoE (+50 bp), but possible cuts by the RBA (-50 bp).",
+      "key_takeaways": [
+        "The week was dominated by the US dollar, which reached a 21-month high before pulling back on Friday, in a week marked by no fewer than three decisions by G10 central banks and divergent macroeconomic data on either side of the Atlantic.",
+        "The week crystallised the theme of divergence amongst central banks: a Fed that remains aggressive and is set for further rate rises in 2027, an ECB that may be nearing the peak of its cycle, and a BoE that has opted for a pause.",
+        "With Friday’s rate rise, the BoJ has aligned itself with the camp favouring monetary tightening, but the spread with US rates remains wide.",
+        "The median 1-month consensus forecasts point to EUR/USD at 1.10 and GBP/USD at 1.32, representing significant upside potential from current levels of around +2.6 per cent and +3.2 per cent respectively.",
+        "As at 18 December, EUR/USD was trading at 1.0720 and GBP/USD at 1.2787, both close to multi- month lows, whilst USD/JPY was hovering around 161.29."
+      ],
+      "market_implication": "The median 1-month consensus forecasts point to EUR/USD at 1.10 and GBP/USD at 1.32, representing significant upside potential from current levels of around +2.6 per cent and +3.2 per cent respectively.",
+      "ai_synthesized": false,
+      "model": null
+    },
+    {
+      "id": "tg-25289",
+      "message_id": 25289,
+      "filename": "CBA - Global economic outlook 2027.pdf",
+      "broker": "UBS",
+      "report_date": "2026-12-22",
+      "published_at": "2026-12-22T22:53:36+05:30",
+      "title": "CBA Global economic outlook 2027",
+      "scope": "India Macro",
+      "sectors": [],
+      "summary": "Economic Insights Global Economic & Markets Research International Economics Selected Issues 15 December 2026 Joseph Capurso Head of Foreign Exchange, International & Geoeconomics T. Kristina Clifton Senior Economist and Senior Currency Strategist T.",
+      "detailed_summary": "• Economic Insights Global Economic & Markets Research International Economics Selected Issues 15 December 2026 Joseph Capurso Head of Foreign Exchange, International & Geoeconomics T.\n• Kristina Clifton Senior Economist and Senior Currency Strategist T.\n• Madison Cartwright Senior Geo-Economics Analyst T.\n• Samara Hammoud International Economist and Currency Strategist T.\n• This report is published, approved and distributed by Commonwealth Bank of Australia ABN 48 123 123 124 AFSL 234945.\n• Global economic outlook: Solid growth, sticky inflation, rising cyber risks ◼ We expect the world economy to expand by a solid 2.8% in 2027 before growth decelerates to 2.6% in 2028. ◼ Oil prices will fall significantly.\n• But sticky core inflation means few central banks will cut their policy interest rate in 2027. ◼ AI is a double-edged sword.",
+      "key_takeaways": [
+        "Economic Insights Global Economic & Markets Research International Economics Selected Issues 15 December 2026 Joseph Capurso Head of Foreign Exchange, International & Geoeconomics T.",
+        "Kristina Clifton Senior Economist and Senior Currency Strategist T.",
+        "Madison Cartwright Senior Geo-Economics Analyst T.",
+        "Samara Hammoud International Economist and Currency Strategist T.",
+        "This report is published, approved and distributed by Commonwealth Bank of Australia ABN 48 123 123 124 AFSL 234945."
+      ],
+      "market_implication": "Summary We expect the world economy to expand by a solid 2.8% (from 2.7% previously) in 2027 before growth decelerates to 2.6% in 2028.",
+      "ai_synthesized": false,
+      "model": null
+    },
+    {
+      "id": "tg-25282",
+      "message_id": 25282,
+      "filename": "Commonwealth Bank of Australia - FX Strategy.pdf",
+      "broker": "Centrum",
+      "report_date": "2026-12-22",
+      "published_at": "2026-12-22T22:53:36+05:30",
+      "title": "Commonwealth Bank of Australia FX Strategy",
+      "scope": "India Macro",
+      "sectors": [],
+      "summary": "Research Global Economic & Markets Research Foreign Exchange Strategy FX Strategy - Macro Commentary 21 December 2026 Samara Hammoud International Economist and Currency Strategist T. This report is published, approved and distributed by Commonwealth Bank of Australia ABN 48 123 123 124 AFSL 234945.",
+      "detailed_summary": "• Research Global Economic & Markets Research Foreign Exchange Strategy FX Strategy - Macro Commentary 21 December 2026 Samara Hammoud International Economist and Currency Strategist T.\n• This report is published, approved and distributed by Commonwealth Bank of Australia ABN 48 123 123 124 AFSL 234945.\n• RBA and RBNZ: More ammunition, but will they intervene? ◼ The RBA and RBNZ have increased their foreign exchange (FX) intervention capacity significantly in recent years.\n• However, larger FX reserves do not necessarily signal a greater willingness to intervene. ◼ The build-up in FX reserves is arguably another manifestation of the new economic era.\n• Greater geopolitical tensions and more frequent economic and financial market disruptions increase the benefits of holding larger buffers. ◼ We do not expect either central bank to intervene to support its currency at current levels.\n• However, the RBA places greater emphasis on market functioning, while the RBNZ has more explicit criteria for intervening to influence the level of the exchange rate.\n• We have argued for some time that we are in a new economic era characterised by greater geopolitical tensions, more frequent economic shocks and higher financial market volatility (see here).",
+      "key_takeaways": [
+        "Research Global Economic & Markets Research Foreign Exchange Strategy FX Strategy - Macro Commentary 21 December 2026 Samara Hammoud International Economist and Currency Strategist T.",
+        "This report is published, approved and distributed by Commonwealth Bank of Australia ABN 48 123 123 124 AFSL 234945.",
+        "RBA and RBNZ: More ammunition, but will they intervene? ◼ The RBA and RBNZ have increased their foreign exchange (FX) intervention capacity significantly in recent years.",
+        "However, larger FX reserves do not necessarily signal a greater willingness to intervene. ◼ The build-up in FX reserves is arguably another manifestation of the new economic era.",
+        "Greater geopolitical tensions and more frequent economic and financial market disruptions increase the benefits of holding larger buffers. ◼ We do not expect either central bank to intervene to support its currency at current levels."
+      ],
+      "market_implication": "RBA and RBNZ: More ammunition, but will they intervene? ◼ The RBA and RBNZ have increased their foreign exchange (FX) intervention capacity significantly in recent years.",
+      "ai_synthesized": false,
+      "model": null
+    },
+    {
+      "id": "tg-25274",
+      "message_id": 25274,
+      "filename": "Standard Chartered - India Market Outlook 2027.pdf",
+      "broker": "Goldman Sachs",
+      "report_date": "2026-12-22",
+      "published_at": "2026-12-22T22:53:35+05:30",
+      "title": "Standard Chartered India Market Outlook 2027",
+      "scope": "India Macro",
+      "sectors": [],
+      "summary": "16 December 2026 India Market Outlook 2027 Reflationary backdrop for Indian equities We expect India’s macroeconomic backdrop to remain in an ‘inflationary growth’ regime in 2027, supporting India equity outperformance. We are overweight equities tied to strong earnings, attractive valuations and potential global portfolio reallocation.",
+      "detailed_summary": "• 16 December 2026 India Market Outlook 2027 Reflationary backdrop for Indian equities We expect India’s macroeconomic backdrop to remain in an ‘inflationary growth’ regime in 2027, supporting India equity outperformance.\n• We are overweight equities tied to strong earnings, attractive valuations and potential global portfolio reallocation.\n• We prefer Bonds to Cash, given higher absolute yields due to tight liquidity, rate hikes and continued funding stress.\n• We have downgraded gold from an Overweight to a Neutral allocation, as monetary tightening and US dollar (USD) strength are likely to limit near-term upside.\n• 01 Strategy Investment Strategy:Reflationary backdrop for Indian equities 03 Foundation: Our tactical asset allocation 06 Opportunistic ideas 07 Asset Allocation insights: How to position investments during latter part of the rate hike cycle?\n• RESEARCH REPORT Telegram channel CLICK AND JOIN JOIN TODAY New reports.\n• RECENT REPORTS FROM IDOS | MUFG | DBS | EASTSPRING | IMF GOLDMAN SACHS | BROOKINGS | OECD | WEF GLOBAL Research from the world's top institutions FRESH New PDFs added regularly EASY No sign-up forms needed.",
+      "key_takeaways": [
+        "16 December 2026 India Market Outlook 2027 Reflationary backdrop for Indian equities We expect India’s macroeconomic backdrop to remain in an ‘inflationary growth’ regime in 2027, supporting India equity outperformance.",
+        "We are overweight equities tied to strong earnings, attractive valuations and potential global portfolio reallocation.",
+        "We prefer Bonds to Cash, given higher absolute yields due to tight liquidity, rate hikes and continued funding stress.",
+        "We have downgraded gold from an Overweight to a Neutral allocation, as monetary tightening and US dollar (USD) strength are likely to limit near-term upside.",
+        "01 Strategy Investment Strategy:Reflationary backdrop for Indian equities 03 Foundation: Our tactical asset allocation 06 Opportunistic ideas 07 Asset Allocation insights: How to position investments during latter part of the rate hike cycle?"
+      ],
+      "market_implication": "16 December 2026 India Market Outlook 2027 Reflationary backdrop for Indian equities We expect India’s macroeconomic backdrop to remain in an ‘inflationary growth’ regime in 2027, supporting India equity outperformance.",
+      "ai_synthesized": false,
+      "model": null
+    },
     {
       "id": "tg-25267",
       "message_id": 25267,
