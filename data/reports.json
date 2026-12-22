@@ -1,15 +1,15 @@
 {
   "source": "telegram-sellside",
   "channel": "EquityResearchReportsbyMWIZ",
-  "as_of": "2026-12-22T03:26:42+05:30",
+  "as_of": "2026-12-22T14:01:40+05:30",
   "freshness": "fresh",
   "reason": null,
-  "last_message_id": 25193,
+  "last_message_id": 25273,
   "stats": {
-    "scanned": 5,
+    "scanned": 80,
     "matched_stock": 0,
-    "matched_macro_sector": 0,
-    "discarded": 5,
+    "matched_macro_sector": 6,
+    "discarded": 74,
     "unreadable_pdfs": 0,
     "lookback_days": 90
   },
@@ -2686,6 +2686,98 @@
     }
   ],
   "macro_reports": [
+    {
+      "id": "tg-25267",
+      "message_id": 25267,
+      "filename": "Apollo - European Macro 2027.pdf",
+      "broker": "Goldman Sachs",
+      "report_date": "2026-12-22",
+      "published_at": "2026-12-22T13:50:31+05:30",
+      "title": "Apollo European Macro 2027",
+      "scope": "India Macro",
+      "sectors": [],
+      "summary": "Now its appetite for investment is growing just as the global competition for capital is intensifying. A key tension in 2026 was between extraordinary earnings growth, driven by the capex boom, set against higher energy costs and fiscal pressures.",
+      "detailed_summary": "• Now its appetite for investment is growing just as the global competition for capital is intensifying.\n• A key tension in 2026 was between extraordinary earnings growth, driven by the capex boom, set against higher energy costs and fiscal pressures.\n• For the most part, heady enthusiasm about that growth trumped concerns about higher costs and fiscal constraints.\n• But as the year progressed, the market was asking increasingly hard questions about whether the rate of change of the AI buildout was slowing, what the return on investment would be, and whether the headwinds would start to bite more.\n• As we head into 2027, this framing will remain useful, and the tug of war between growth against cost and fiscal pressures will likely continue.\n• Rather than debate whether the consensus is right about the forecast for the year ahead, Torsten Slok, Apollo's Chief Economist and I find it more useful to ask what could go right as often as what could go wrong.\n• Changes at the margin could shift markets and narratives profoundly.",
+      "key_takeaways": [
+        "Now its appetite for investment is growing just as the global competition for capital is intensifying.",
+        "A key tension in 2026 was between extraordinary earnings growth, driven by the capex boom, set against higher energy costs and fiscal pressures.",
+        "For the most part, heady enthusiasm about that growth trumped concerns about higher costs and fiscal constraints.",
+        "But as the year progressed, the market was asking increasingly hard questions about whether the rate of change of the AI buildout was slowing, what the return on investment would be, and whether the headwinds would start to bite more.",
+        "As we head into 2027, this framing will remain useful, and the tug of war between growth against cost and fiscal pressures will likely continue."
+      ],
+      "market_implication": "As we head into 2027, this framing will remain useful, and the tug of war between growth against cost and fiscal pressures will likely continue.",
+      "ai_synthesized": false,
+      "model": null
+    },
+    {
+      "id": "tg-25260",
+      "message_id": 25260,
+      "filename": "Elara_Securities_Thematic_Report_on_Capital_Goods_261221_170943.pdf",
+      "broker": "Elara Capital",
+      "report_date": "2026-12-22",
+      "published_at": "2026-12-22T10:31:38+05:30",
+      "title": "Elara Securities Thematic Report on Capital Goods 261221 170943",
+      "scope": "Sector",
+      "sectors": [],
+      "summary": "We expect this share to surge, as modern military platforms become more unconventional and as unmanned, AI - enabled autonomous , and stealth platforms proliferate .",
+      "detailed_summary": "• We expect this share to surge, as modern military platforms become more unconventional and as unmanned, AI - enabled autonomous , and stealth platforms proliferate .\n• In India, we expect private defence companies to outpac e defense public sector undertakings ( DPSU ) , led by defence electronics , as they evolve from subsystems suppliers to full - scale system integrators, along with dedicated government efforts .\n• We initiate on Data Patterns (DATAPATT IN) with a Accumulate rating and TP of INR 5,815 and Axiscades Technologies ( AXET IN) with a Buy rating and TP of INR 2,500.\n• Global rearmament -- multi-year spending upcycle: Rising geopolitical tensions pushed global defence spending to a record USD 2.9tn in CY25 .\n• Asymmetric warfare is shifting demand from traditional large platforms to smart, connected and electronics - intensive weapons .\n• W e expect a domestic order pipeline of INR 19tn in the next decade.\n• A s the government opens up core technologies to help clear the production backlog , we expect private firms to lead growth .",
+      "key_takeaways": [
+        "We expect this share to surge, as modern military platforms become more unconventional and as unmanned, AI - enabled autonomous , and stealth platforms proliferate .",
+        "In India, we expect private defence companies to outpac e defense public sector undertakings ( DPSU ) , led by defence electronics , as they evolve from subsystems suppliers to full - scale system integrators, along with dedicated government efforts .",
+        "We initiate on Data Patterns (DATAPATT IN) with a Accumulate rating and TP of INR 5,815 and Axiscades Technologies ( AXET IN) with a Buy rating and TP of INR 2,500.",
+        "Global rearmament -- multi-year spending upcycle: Rising geopolitical tensions pushed global defence spending to a record USD 2.9tn in CY25 .",
+        "Asymmetric warfare is shifting demand from traditional large platforms to smart, connected and electronics - intensive weapons ."
+      ],
+      "market_implication": "W e expect a domestic order pipeline of INR 19tn in the next decade.",
+      "ai_synthesized": false,
+      "model": null
+    },
+    {
+      "id": "tg-25209",
+      "message_id": 25209,
+      "filename": "J.P. Morgan - Trust in the Agentic Economy.pdf",
+      "broker": "Goldman Sachs",
+      "report_date": "2026-12-22",
+      "published_at": "2026-12-22T08:34:44+05:30",
+      "title": "J P Morgan Trust in the Agentic Economy",
+      "scope": "India Macro",
+      "sectors": [],
+      "summary": "Agents change what is transacted, gives rise to a new category of high-frequency, micro-value \"enablement payments\" that agents make in order to do their work. Trust and security in agents is built in layers: who the agent is, what it is authorized to do, whether each action is checked before value moves and a record of what happened.",
+      "detailed_summary": "• Agents change what is transacted, gives rise to a new category of high-frequency, micro-value \"enablement payments\" that agents make in order to do their work.\n• Trust and security in agents is built in layers: who the agent is, what it is authorized to do, whether each action is checked before value moves and a record of what happened.\n• A proof of concept with Hyundai Card shows the framework is buildable today: an AI treasury agent, with a veriﬁed identity and a principal-approved mandate, executed FX funding transactions through bank-enforced controls and full traceability.\n• The binding constraint is agreement on common standards, not technical feasibility.\n• More fundamentally, agents change how any action must be governed.\n• Delegated authority is not new, but consequence should still fall on the principal, not the AI agent.\n• Trust and security infrastructure is therefore paramount to protect the principal by keeping agent actions within the authority granted, and giving institutions the means to better govern agents and safeguard for unintended actions.",
+      "key_takeaways": [
+        "Agents change what is transacted, gives rise to a new category of high-frequency, micro-value \"enablement payments\" that agents make in order to do their work.",
+        "Trust and security in agents is built in layers: who the agent is, what it is authorized to do, whether each action is checked before value moves and a record of what happened.",
+        "A proof of concept with Hyundai Card shows the framework is buildable today: an AI treasury agent, with a veriﬁed identity and a principal-approved mandate, executed FX funding transactions through bank-enforced controls and full traceability.",
+        "The binding constraint is agreement on common standards, not technical feasibility.",
+        "More fundamentally, agents change how any action must be governed."
+      ],
+      "market_implication": "Agents change what is transacted, gives rise to a new category of high-frequency, micro-value \"enablement payments\" that agents make in order to do their work.",
+      "ai_synthesized": false,
+      "model": null
+    },
+    {
+      "id": "tg-25195",
+      "message_id": 25195,
+      "filename": "Sky_Gold-Dec21_2026.pdf",
+      "broker": "Motilal Oswal",
+      "report_date": "2026-12-22",
+      "published_at": "2026-12-22T08:34:17+05:30",
+      "title": "Sky Gold Dec21 2026",
+      "scope": "India Macro",
+      "sectors": [],
+      "summary": "Strong demand outlook emerging growth prospects support Sky Gold’s FY30 revenue and PAT growth target. Sky Gold has earned Rs. 1,701 crores from strategic investors, it is considering further acquisitions to boost growth, while keeping ROIC above 30%.",
+      "detailed_summary": "• Strong demand outlook emerging growth prospects support Sky Gold’s FY30 revenue and PAT growth target.\n• Sky Gold has earned Rs. 1,701 crores from strategic investors, it is considering further acquisitions to boost growth, while keeping ROIC above 30%.\n• Management aims to become India’s largest jewellery manufacturer over the next 2–3 years, by targeting rapid growth rather than short-term cash flow generation.\n• At CMP, Sky Gold & Diamonds trades at a 16x/12x multiple on FY28E/FY29E EPS, we maintain our Buy rating with revised PT of Rs.\n• Key overview A bright growth plan: In FY30, Sky Gold aims to earn Rs 33,300 crore in revenue and Rs 1,800 crore in PAT, resulting in a PAT margin of ~5.4%.\n• It is now prioritising growth above cash flow and debt reduction, while maintaining ROIC above 30%.\n• Thus, the company has cautioned that operating cash flows may fall in the near term.",
+      "key_takeaways": [
+        "Strong demand outlook emerging growth prospects support Sky Gold’s FY30 revenue and PAT growth target.",
+        "Sky Gold has earned Rs. 1,701 crores from strategic investors, it is considering further acquisitions to boost growth, while keeping ROIC above 30%.",
+        "Management aims to become India’s largest jewellery manufacturer over the next 2–3 years, by targeting rapid growth rather than short-term cash flow generation.",
+        "At CMP, Sky Gold & Diamonds trades at a 16x/12x multiple on FY28E/FY29E EPS, we maintain our Buy rating with revised PT of Rs.",
+        "Key overview A bright growth plan: In FY30, Sky Gold aims to earn Rs 33,300 crore in revenue and Rs 1,800 crore in PAT, resulting in a PAT margin of ~5.4%."
+      ],
+      "market_implication": "Strong demand outlook emerging growth prospects support Sky Gold’s FY30 revenue and PAT growth target.",
+      "ai_synthesized": false,
+      "model": null
+    },
     {
       "id": "tg-25178",
       "message_id": 25178,
