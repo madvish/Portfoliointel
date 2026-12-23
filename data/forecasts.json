@@ -1,44 +1,44 @@
 {
   "source": "forecast-engine-t1-t2-t3",
-  "as_of": "2026-12-23T16:59:41+05:30",
+  "as_of": "2026-12-23T22:55:21+05:30",
   "freshness": "fresh",
   "tickers": {
     "BEL": {
       "ticker": "BEL",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": 17.18,
+      "implied_upside_pct": 16.72,
       "estimates": [
         {
           "fiscal_year": "FY27E",
-          "revenue": 32141.07,
+          "revenue": 32095.67,
           "ebitda": null,
           "pat": null,
-          "eps": 9.57,
+          "eps": 9.56,
           "target_price": null,
-          "note": "yfinance consensus (21 analysts)"
+          "note": "yfinance consensus (19 analysts)"
         },
         {
           "fiscal_year": "FY28E",
-          "revenue": 37376.52,
+          "revenue": 37233.33,
           "ebitda": null,
           "pat": null,
-          "eps": 11.18,
-          "target_price": 496.78,
-          "note": "yfinance consensus (21 analysts)"
+          "eps": 11.11,
+          "target_price": 494.83,
+          "note": "yfinance consensus (19 analysts)"
         },
         {
           "fiscal_year": "FY29E",
-          "revenue": 43464.77,
+          "revenue": 43193.39,
           "ebitda": null,
           "pat": null,
-          "eps": 13.06,
-          "target_price": 496.78,
+          "eps": 12.91,
+          "target_price": 494.83,
           "note": "FY29E extrapolated from +1y consensus growth"
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-23T16:59:41+05:30",
+      "as_of": "2026-12-23T22:55:21+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -77,7 +77,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-23T16:59:41+05:30",
+      "as_of": "2026-12-23T22:55:21+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -116,7 +116,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-23T16:59:41+05:30",
+      "as_of": "2026-12-23T22:55:21+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -155,7 +155,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-23T16:59:41+05:30",
+      "as_of": "2026-12-23T22:55:21+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -194,7 +194,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-23T16:59:41+05:30",
+      "as_of": "2026-12-23T22:55:21+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -233,7 +233,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-23T16:59:41+05:30",
+      "as_of": "2026-12-23T22:55:21+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -241,7 +241,7 @@
       "ticker": "EICHERMOT",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": 2.23,
+      "implied_upside_pct": 2.31,
       "estimates": [
         {
           "fiscal_year": "FY27E",
@@ -254,25 +254,25 @@
         },
         {
           "fiscal_year": "FY28E",
-          "revenue": 33324.15,
+          "revenue": 33325.74,
           "ebitda": null,
           "pat": null,
-          "eps": 275.9,
-          "target_price": 8591.0,
+          "eps": 275.92,
+          "target_price": 8598.5,
           "note": "yfinance consensus (33 analysts)"
         },
         {
           "fiscal_year": "FY29E",
-          "revenue": 38252.2,
+          "revenue": 38255.85,
           "ebitda": null,
           "pat": null,
-          "eps": 325.55,
-          "target_price": 8591.0,
+          "eps": 325.6,
+          "target_price": 8598.5,
           "note": "FY29E extrapolated from +1y consensus growth"
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-23T16:59:41+05:30",
+      "as_of": "2026-12-23T22:55:21+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -311,7 +311,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-23T16:59:41+05:30",
+      "as_of": "2026-12-23T22:55:21+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -350,7 +350,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-23T16:59:41+05:30",
+      "as_of": "2026-12-23T22:55:21+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -389,7 +389,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-23T16:59:41+05:30",
+      "as_of": "2026-12-23T22:55:21+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -428,7 +428,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-23T16:59:41+05:30",
+      "as_of": "2026-12-23T22:55:21+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -436,14 +436,14 @@
       "ticker": "ONGC",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": 31.75,
+      "implied_upside_pct": 31.19,
       "estimates": [
         {
           "fiscal_year": "FY27E",
           "revenue": 826367.7,
           "ebitda": null,
           "pat": null,
-          "eps": 45.0,
+          "eps": 45.02,
           "target_price": null,
           "note": "yfinance consensus (20 analysts)"
         },
@@ -453,7 +453,7 @@
           "ebitda": null,
           "pat": null,
           "eps": 41.34,
-          "target_price": 287.07,
+          "target_price": 285.86,
           "note": "yfinance consensus (20 analysts)"
         },
         {
@@ -461,13 +461,13 @@
           "revenue": 722059.02,
           "ebitda": null,
           "pat": null,
-          "eps": 37.98,
-          "target_price": 287.07,
+          "eps": 37.96,
+          "target_price": 285.86,
           "note": "FY29E extrapolated from +1y consensus growth"
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-23T16:59:41+05:30",
+      "as_of": "2026-12-23T22:55:21+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -506,7 +506,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-23T16:59:41+05:30",
+      "as_of": "2026-12-23T22:55:21+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -545,7 +545,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-23T16:59:41+05:30",
+      "as_of": "2026-12-23T22:55:21+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -584,7 +584,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-23T16:59:41+05:30",
+      "as_of": "2026-12-23T22:55:21+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -623,7 +623,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-23T16:59:41+05:30",
+      "as_of": "2026-12-23T22:55:21+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -662,7 +662,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-23T16:59:41+05:30",
+      "as_of": "2026-12-23T22:55:21+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -674,7 +674,7 @@
       "estimates": [
         {
           "fiscal_year": "FY27E",
-          "revenue": 184914.72,
+          "revenue": 183316.23,
           "ebitda": null,
           "pat": null,
           "eps": 55.08,
@@ -692,7 +692,7 @@
         },
         {
           "fiscal_year": "FY29E",
-          "revenue": 196935.29,
+          "revenue": 198652.54,
           "ebitda": null,
           "pat": null,
           "eps": 57.51,
@@ -701,7 +701,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-23T16:59:41+05:30",
+      "as_of": "2026-12-23T22:55:21+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -740,7 +740,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-23T16:59:41+05:30",
+      "as_of": "2026-12-23T22:55:21+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -748,38 +748,38 @@
       "ticker": "TMPV",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": 20.51,
+      "implied_upside_pct": 20.36,
       "estimates": [
         {
           "fiscal_year": "FY27E",
-          "revenue": 401122.79,
+          "revenue": 400935.23,
           "ebitda": null,
           "pat": null,
-          "eps": 16.02,
+          "eps": 15.97,
           "target_price": null,
           "note": "yfinance consensus (18 analysts)"
         },
         {
           "fiscal_year": "FY28E",
-          "revenue": 442629.93,
+          "revenue": 442373.84,
           "ebitda": null,
           "pat": null,
           "eps": 37.41,
-          "target_price": 304.88,
+          "target_price": 304.5,
           "note": "yfinance consensus (18 analysts)"
         },
         {
           "fiscal_year": "FY29E",
-          "revenue": 488432.12,
+          "revenue": 488095.33,
           "ebitda": null,
           "pat": null,
           "eps": 50.5,
-          "target_price": 304.88,
+          "target_price": 304.5,
           "note": "FY29E extrapolated from +1y consensus growth"
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-23T16:59:41+05:30",
+      "as_of": "2026-12-23T22:55:21+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -791,16 +791,16 @@
       "estimates": [
         {
           "fiscal_year": "FY27E",
-          "revenue": 143534.88,
+          "revenue": 143476.63,
           "ebitda": null,
           "pat": null,
-          "eps": 74.03,
+          "eps": 73.99,
           "target_price": null,
           "note": "yfinance consensus (40 analysts)"
         },
         {
           "fiscal_year": "FY28E",
-          "revenue": 151193.58,
+          "revenue": 151143.6,
           "ebitda": null,
           "pat": null,
           "eps": 80.1,
@@ -809,16 +809,16 @@
         },
         {
           "fiscal_year": "FY29E",
-          "revenue": 159260.93,
+          "revenue": 159220.27,
           "ebitda": null,
           "pat": null,
-          "eps": 86.67,
+          "eps": 86.71,
           "target_price": 1306.77,
           "note": "FY29E extrapolated from +1y consensus growth"
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-23T16:59:41+05:30",
+      "as_of": "2026-12-23T22:55:21+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -857,7 +857,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-23T16:59:41+05:30",
+      "as_of": "2026-12-23T22:55:21+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -896,7 +896,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-23T16:59:41+05:30",
+      "as_of": "2026-12-23T22:55:21+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -935,7 +935,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-23T16:59:41+05:30",
+      "as_of": "2026-12-23T22:55:21+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -974,7 +974,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-23T16:59:41+05:30",
+      "as_of": "2026-12-23T22:55:21+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -1013,7 +1013,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-23T16:59:41+05:30",
+      "as_of": "2026-12-23T22:55:21+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -1052,7 +1052,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-23T16:59:41+05:30",
+      "as_of": "2026-12-23T22:55:21+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -1091,7 +1091,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-23T16:59:41+05:30",
+      "as_of": "2026-12-23T22:55:21+05:30",
       "freshness": "fresh",
       "reason": null
     }
