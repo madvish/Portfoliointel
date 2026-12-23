@@ -1,15 +1,15 @@
 {
   "source": "telegram-sellside",
   "channel": "EquityResearchReportsbyMWIZ",
-  "as_of": "2026-12-23T13:54:24+05:30",
+  "as_of": "2026-12-24T01:16:44+05:30",
   "freshness": "fresh",
   "reason": null,
-  "last_message_id": 25324,
+  "last_message_id": 25348,
   "stats": {
-    "scanned": 16,
+    "scanned": 24,
     "matched_stock": 0,
-    "matched_macro_sector": 0,
-    "discarded": 16,
+    "matched_macro_sector": 2,
+    "discarded": 22,
     "unreadable_pdfs": 0,
     "lookback_days": 90
   },
@@ -2687,12 +2687,12 @@
   ],
   "macro_reports": [
     {
-      "id": "tg-25302",
-      "message_id": 25302,
+      "id": "tg-25343",
+      "message_id": 25343,
       "filename": "DCO - Digital Economy Trends 2027.pdf",
       "broker": "Goldman Sachs",
-      "report_date": "2026-12-22",
-      "published_at": "2026-12-22T22:53:38+05:30",
+      "report_date": "2026-12-23",
+      "published_at": "2026-12-23T14:10:19+05:30",
       "title": "DCO Digital Economy Trends 2027",
       "scope": "India Macro",
       "sectors": [],
@@ -2706,6 +2706,29 @@
         "The information provided in this Document is intended for general informational purposes only and should not be considered as professional advice."
       ],
       "market_implication": "As public services, supply chains, and institutions lean ever more on digital systems, a society’s capacity to absorb disruption mirrors the quality of its digital foundations.",
+      "ai_synthesized": false,
+      "model": null
+    },
+    {
+      "id": "tg-25330",
+      "message_id": 25330,
+      "filename": "Elara_Securities_Thematic_Report_on_Capital_Goods_261221_170943.pdf",
+      "broker": "Elara Capital",
+      "report_date": "2026-12-23",
+      "published_at": "2026-12-23T14:10:17+05:30",
+      "title": "Elara Securities Thematic Report on Capital Goods 261221 170943",
+      "scope": "Sector",
+      "sectors": [],
+      "summary": "We expect this share to surge, as modern military platforms become more unconventional and as unmanned, AI - enabled autonomous , and stealth platforms proliferate .",
+      "detailed_summary": "• We expect this share to surge, as modern military platforms become more unconventional and as unmanned, AI - enabled autonomous , and stealth platforms proliferate .\n• In India, we expect private defence companies to outpac e defense public sector undertakings ( DPSU ) , led by defence electronics , as they evolve from subsystems suppliers to full - scale system integrators, along with dedicated government efforts .\n• We initiate on Data Patterns (DATAPATT IN) with a Accumulate rating and TP of INR 5,815 and Axiscades Technologies ( AXET IN) with a Buy rating and TP of INR 2,500.\n• Global rearmament -- multi-year spending upcycle: Rising geopolitical tensions pushed global defence spending to a record USD 2.9tn in CY25 .\n• Asymmetric warfare is shifting demand from traditional large platforms to smart, connected and electronics - intensive weapons .\n• W e expect a domestic order pipeline of INR 19tn in the next decade.\n• A s the government opens up core technologies to help clear the production backlog , we expect private firms to lead growth .",
+      "key_takeaways": [
+        "We expect this share to surge, as modern military platforms become more unconventional and as unmanned, AI - enabled autonomous , and stealth platforms proliferate .",
+        "In India, we expect private defence companies to outpac e defense public sector undertakings ( DPSU ) , led by defence electronics , as they evolve from subsystems suppliers to full - scale system integrators, along with dedicated government efforts .",
+        "We initiate on Data Patterns (DATAPATT IN) with a Accumulate rating and TP of INR 5,815 and Axiscades Technologies ( AXET IN) with a Buy rating and TP of INR 2,500.",
+        "Global rearmament -- multi-year spending upcycle: Rising geopolitical tensions pushed global defence spending to a record USD 2.9tn in CY25 .",
+        "Asymmetric warfare is shifting demand from traditional large platforms to smart, connected and electronics - intensive weapons ."
+      ],
+      "market_implication": "W e expect a domestic order pipeline of INR 19tn in the next decade.",
       "ai_synthesized": false,
       "model": null
     },
@@ -2821,29 +2844,6 @@
         "As we head into 2027, this framing will remain useful, and the tug of war between growth against cost and fiscal pressures will likely continue."
       ],
       "market_implication": "As we head into 2027, this framing will remain useful, and the tug of war between growth against cost and fiscal pressures will likely continue.",
-      "ai_synthesized": false,
-      "model": null
-    },
-    {
-      "id": "tg-25260",
-      "message_id": 25260,
-      "filename": "Elara_Securities_Thematic_Report_on_Capital_Goods_261221_170943.pdf",
-      "broker": "Elara Capital",
-      "report_date": "2026-12-22",
-      "published_at": "2026-12-22T10:31:38+05:30",
-      "title": "Elara Securities Thematic Report on Capital Goods 261221 170943",
-      "scope": "Sector",
-      "sectors": [],
-      "summary": "We expect this share to surge, as modern military platforms become more unconventional and as unmanned, AI - enabled autonomous , and stealth platforms proliferate .",
-      "detailed_summary": "• We expect this share to surge, as modern military platforms become more unconventional and as unmanned, AI - enabled autonomous , and stealth platforms proliferate .\n• In India, we expect private defence companies to outpac e defense public sector undertakings ( DPSU ) , led by defence electronics , as they evolve from subsystems suppliers to full - scale system integrators, along with dedicated government efforts .\n• We initiate on Data Patterns (DATAPATT IN) with a Accumulate rating and TP of INR 5,815 and Axiscades Technologies ( AXET IN) with a Buy rating and TP of INR 2,500.\n• Global rearmament -- multi-year spending upcycle: Rising geopolitical tensions pushed global defence spending to a record USD 2.9tn in CY25 .\n• Asymmetric warfare is shifting demand from traditional large platforms to smart, connected and electronics - intensive weapons .\n• W e expect a domestic order pipeline of INR 19tn in the next decade.\n• A s the government opens up core technologies to help clear the production backlog , we expect private firms to lead growth .",
-      "key_takeaways": [
-        "We expect this share to surge, as modern military platforms become more unconventional and as unmanned, AI - enabled autonomous , and stealth platforms proliferate .",
-        "In India, we expect private defence companies to outpac e defense public sector undertakings ( DPSU ) , led by defence electronics , as they evolve from subsystems suppliers to full - scale system integrators, along with dedicated government efforts .",
-        "We initiate on Data Patterns (DATAPATT IN) with a Accumulate rating and TP of INR 5,815 and Axiscades Technologies ( AXET IN) with a Buy rating and TP of INR 2,500.",
-        "Global rearmament -- multi-year spending upcycle: Rising geopolitical tensions pushed global defence spending to a record USD 2.9tn in CY25 .",
-        "Asymmetric warfare is shifting demand from traditional large platforms to smart, connected and electronics - intensive weapons ."
-      ],
-      "market_implication": "W e expect a domestic order pipeline of INR 19tn in the next decade.",
       "ai_synthesized": false,
       "model": null
     },
