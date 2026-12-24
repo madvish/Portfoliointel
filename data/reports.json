@@ -1,19 +1,101 @@
 {
   "source": "telegram-sellside",
   "channel": "EquityResearchReportsbyMWIZ",
-  "as_of": "2026-12-24T13:52:35+05:30",
+  "as_of": "2026-12-25T01:16:26+05:30",
   "freshness": "fresh",
   "reason": null,
-  "last_message_id": 25412,
+  "last_message_id": 25435,
   "stats": {
-    "scanned": 64,
-    "matched_stock": 0,
-    "matched_macro_sector": 7,
-    "discarded": 57,
+    "scanned": 23,
+    "matched_stock": 2,
+    "matched_macro_sector": 1,
+    "discarded": 20,
     "unreadable_pdfs": 0,
     "lookback_days": 90
   },
   "stock_reports": [
+    {
+      "id": "tg-25431",
+      "message_id": 25431,
+      "filename": "Axis Securities sees 17% UPSIDE in Hindustan Unilever Ltd..pdf",
+      "tickers": [
+        "HINDUNILVR"
+      ],
+      "broker": "Axis Securities",
+      "report_date": "2026-12-24",
+      "published_at": "2026-12-24T14:20:09+05:30",
+      "title": "Axis Securities sees 17% UPSIDE in Hindustan Unilever Ltd",
+      "rating": "BUY",
+      "target_price": 2560.0,
+      "cmp_in_report": null,
+      "valuation_basis": "",
+      "summary": "Company Update 22nd December, 2026 BUY Target Price 2,560 Hindustan Unilever Ltd. The company’s growth recovery is gaining traction, with underlying volume growth improving to 7% in Q2FY27 from 5% in Q1FY27, while underlying sales growth accelerated to 15% YoY from 10%.",
+      "detailed_summary": "• Company Update 22nd December, 2026 BUY Target Price 2,560 Hindustan Unilever Ltd.\n• The company’s growth recovery is gaining traction, with underlying volume growth improving to 7% in Q2FY27 from 5% in Q1FY27, while underlying sales growth accelerated to 15% YoY from 10%.\n• We believe the improvement reflects a gradual revival in consumer demand, supported by focused brand investments, portfolio premiumisation and improved channel execution.\n• Further, increasing traction in quick commerce, expansion in health & beauty and deeper penetration in traditional trade provide additional growth levers.\n• We expect these initiatives to support stronger revenue growth and earnings visibility over the medium to long-term.\n• Improving Volume Growth Signals Sustainable Recovery: HUL’s growth trajectory has improved meaningfully over the past few quarters, with volume growth accelerating from 4% in Q3FY26 to 6% in Q4FY26, moderating to 5% in Q1FY27 before improving to 7% in Q2FY27.\n• Underlying sales growth also strengthened to 15% from 10% over the same period.",
+      "financial_highlights": [
+        "The company’s growth recovery is gaining traction, with underlying volume growth improving to 7% in Q2FY27 from 5% in Q1FY27, while underlying sales growth accelerated to 15% YoY from 10%.",
+        "We expect these initiatives to support stronger revenue growth and earnings visibility over the medium to long-term.",
+        "Improving Volume Growth Signals Sustainable Recovery: HUL’s growth trajectory has improved meaningfully over the past few quarters, with volume growth accelerating from 4% in Q3FY26 to 6% in Q4FY26, moderating to 5% in Q1FY27 before improving to 7% in Q2FY27.",
+        "The improvement suggests that growth is increasingly being driven by underlying consumption and volume expansion rather than pricing alone."
+      ],
+      "key_points": [
+        "Company Update 22nd December, 2026 BUY Target Price 2,560 Hindustan Unilever Ltd.",
+        "The company’s growth recovery is gaining traction, with underlying volume growth improving to 7% in Q2FY27 from 5% in Q1FY27, while underlying sales growth accelerated to 15% YoY from 10%.",
+        "We believe the improvement reflects a gradual revival in consumer demand, supported by focused brand investments, portfolio premiumisation and improved channel execution.",
+        "Further, increasing traction in quick commerce, expansion in health & beauty and deeper penetration in traditional trade provide additional growth levers.",
+        "We expect these initiatives to support stronger revenue growth and earnings visibility over the medium to long-term."
+      ],
+      "catalysts": [
+        "The company’s growth recovery is gaining traction, with underlying volume growth improving to 7% in Q2FY27 from 5% in Q1FY27, while underlying sales growth accelerated to 15% YoY from 10%.",
+        "Further, increasing traction in quick commerce, expansion in health & beauty and deeper penetration in traditional trade provide additional growth levers.",
+        "We expect these initiatives to support stronger revenue growth and earnings visibility over the medium to long-term."
+      ],
+      "risks": [
+        "While elevated input costs remain a key concern for margins, we expect improving volumes, favourable product mix and operational efficiencies to support earnings growth."
+      ],
+      "ai_synthesized": false,
+      "model": null
+    },
+    {
+      "id": "tg-25429",
+      "message_id": 25429,
+      "filename": "Axis Securities sees 15% UPSIDE in HDFC Bank Ltd..pdf",
+      "tickers": [
+        "HDFCBANK"
+      ],
+      "broker": "Axis Securities",
+      "report_date": "2026-12-24",
+      "published_at": "2026-12-24T14:20:09+05:30",
+      "title": "Axis Securities sees 15% UPSIDE in HDFC Bank Ltd",
+      "rating": "BUY",
+      "target_price": 1000.0,
+      "cmp_in_report": null,
+      "valuation_basis": "",
+      "summary": "Company Update 22nd December, 2026 BUY Target Price 1,000 HDFC Bank Ltd. BFSI - Banks 1 Back on the Growth Track; Operating Momentum Strengthens HDFC Bank is entering a phase of improving operating momentum, with the rate hike cycle providing a fillip to NIMs and credit growth showing encouraging signs of recovery.",
+      "detailed_summary": "• Company Update 22nd December, 2026 BUY Target Price 1,000 HDFC Bank Ltd.\n• BFSI - Banks 1 Back on the Growth Track; Operating Momentum Strengthens HDFC Bank is entering a phase of improving operating momentum, with the rate hike cycle providing a fillip to NIMs and credit growth showing encouraging signs of recovery.\n• Asset Quality has been one of the strongest for HDFCB across cycles, and apart from any near-term weather-related challenges (if any), we expect asset quality trends to remain largely stable.\n• The appointment of Mr Anup Bagchi as MD & CEO addresses the leadership overhang; however, his strategic direction and execution, particularly on retail growth and deposit mobilisation, will be key to sustaining the bank’s re-rating.\n• However, churn at senior management level, if any post the appointment of the new CEO remains a key monitorable.\n• We reiterate our BUY recommendation on the stock with a revised target price of Rs 1,000/share, implying an upside of 15% from the CMP, valuing the core book at 1.8x Sep’28E ABV and assigning a value of Rs 133/share to subsidiaries.\n• However, it would be fair to say that margins appear to have bottomed in Q2.",
+      "financial_highlights": [
+        "BFSI - Banks 1 Back on the Growth Track; Operating Momentum Strengthens HDFC Bank is entering a phase of improving operating momentum, with the rate hike cycle providing a fillip to NIMs and credit growth showing encouraging signs of recovery.",
+        "However, it would be fair to say that margins appear to have bottomed in Q2.",
+        "While the full-quarter cost of FCNR(B) deposits should keep Q3 NIM trajectory stable to marginally positive, we expect margin trajectory reversing from Q4FY27 onwards and sustaining into FY28, largely aided by the ~70% floating rate portfolio.",
+        "We expect NIMs to range between 3.4-3.5% over FY28-29E vs 3.3% in FY27E."
+      ],
+      "key_points": [
+        "Company Update 22nd December, 2026 BUY Target Price 1,000 HDFC Bank Ltd.",
+        "BFSI - Banks 1 Back on the Growth Track; Operating Momentum Strengthens HDFC Bank is entering a phase of improving operating momentum, with the rate hike cycle providing a fillip to NIMs and credit growth showing encouraging signs of recovery.",
+        "Asset Quality has been one of the strongest for HDFCB across cycles, and apart from any near-term weather-related challenges (if any), we expect asset quality trends to remain largely stable.",
+        "The appointment of Mr Anup Bagchi as MD & CEO addresses the leadership overhang; however, his strategic direction and execution, particularly on retail growth and deposit mobilisation, will be key to sustaining the bank’s re-rating.",
+        "However, churn at senior management level, if any post the appointment of the new CEO remains a key monitorable."
+      ],
+      "catalysts": [
+        "BFSI - Banks 1 Back on the Growth Track; Operating Momentum Strengthens HDFC Bank is entering a phase of improving operating momentum, with the rate hike cycle providing a fillip to NIMs and credit growth showing encouraging signs of recovery.",
+        "The appointment of Mr Anup Bagchi as MD & CEO addresses the leadership overhang; however, his strategic direction and execution, particularly on retail growth and deposit mobilisation, will be key to sustaining the bank’s re-rating.",
+        "We reiterate our BUY recommendation on the stock with a revised target price of Rs 1,000/share, implying an upside of 15% from the CMP, valuing the core book at 1.8x Sep’28E ABV and assigning a value of Rs 133/share to subsidiaries."
+      ],
+      "risks": [
+        "Asset Quality has been one of the strongest for HDFCB across cycles, and apart from any near-term weather-related challenges (if any), we expect asset quality trends to remain largely stable."
+      ],
+      "ai_synthesized": false,
+      "model": null
+    },
     {
       "id": "tg-24633",
       "message_id": 24633,
@@ -2687,12 +2769,12 @@
   ],
   "macro_reports": [
     {
-      "id": "tg-25407",
-      "message_id": 25407,
+      "id": "tg-25414",
+      "message_id": 25414,
       "filename": "BofA Securities - 10 Key Macro and Strategy Views for 2027.pdf",
       "broker": "BofA Securities",
       "report_date": "2026-12-24",
-      "published_at": "2026-12-24T12:46:00+05:30",
+      "published_at": "2026-12-24T14:19:57+05:30",
       "title": "BofA Securities 10 Key Macro and Strategy Views for 2027",
       "scope": "India Macro",
       "sectors": [],
