@@ -1,70 +1,29 @@
 {
   "source": "telegram-sellside",
   "channel": "EquityResearchReportsbyMWIZ",
-  "as_of": "2026-12-25T14:09:20+05:30",
+  "as_of": "2026-12-26T01:04:08+05:30",
   "freshness": "fresh",
   "reason": null,
-  "last_message_id": 25478,
+  "last_message_id": 25541,
   "stats": {
-    "scanned": 43,
-    "matched_stock": 0,
-    "matched_macro_sector": 6,
-    "discarded": 37,
+    "scanned": 63,
+    "matched_stock": 2,
+    "matched_macro_sector": 3,
+    "discarded": 58,
     "unreadable_pdfs": 0,
     "lookback_days": 90
   },
   "stock_reports": [
     {
-      "id": "tg-25431",
-      "message_id": 25431,
-      "filename": "Axis Securities sees 17% UPSIDE in Hindustan Unilever Ltd..pdf",
-      "tickers": [
-        "HINDUNILVR"
-      ],
-      "broker": "Axis Securities",
-      "report_date": "2026-12-24",
-      "published_at": "2026-12-24T14:20:09+05:30",
-      "title": "Axis Securities sees 17% UPSIDE in Hindustan Unilever Ltd",
-      "rating": "BUY",
-      "target_price": 2560.0,
-      "cmp_in_report": null,
-      "valuation_basis": "",
-      "summary": "Company Update 22nd December, 2026 BUY Target Price 2,560 Hindustan Unilever Ltd. The company’s growth recovery is gaining traction, with underlying volume growth improving to 7% in Q2FY27 from 5% in Q1FY27, while underlying sales growth accelerated to 15% YoY from 10%.",
-      "detailed_summary": "• Company Update 22nd December, 2026 BUY Target Price 2,560 Hindustan Unilever Ltd.\n• The company’s growth recovery is gaining traction, with underlying volume growth improving to 7% in Q2FY27 from 5% in Q1FY27, while underlying sales growth accelerated to 15% YoY from 10%.\n• We believe the improvement reflects a gradual revival in consumer demand, supported by focused brand investments, portfolio premiumisation and improved channel execution.\n• Further, increasing traction in quick commerce, expansion in health & beauty and deeper penetration in traditional trade provide additional growth levers.\n• We expect these initiatives to support stronger revenue growth and earnings visibility over the medium to long-term.\n• Improving Volume Growth Signals Sustainable Recovery: HUL’s growth trajectory has improved meaningfully over the past few quarters, with volume growth accelerating from 4% in Q3FY26 to 6% in Q4FY26, moderating to 5% in Q1FY27 before improving to 7% in Q2FY27.\n• Underlying sales growth also strengthened to 15% from 10% over the same period.",
-      "financial_highlights": [
-        "The company’s growth recovery is gaining traction, with underlying volume growth improving to 7% in Q2FY27 from 5% in Q1FY27, while underlying sales growth accelerated to 15% YoY from 10%.",
-        "We expect these initiatives to support stronger revenue growth and earnings visibility over the medium to long-term.",
-        "Improving Volume Growth Signals Sustainable Recovery: HUL’s growth trajectory has improved meaningfully over the past few quarters, with volume growth accelerating from 4% in Q3FY26 to 6% in Q4FY26, moderating to 5% in Q1FY27 before improving to 7% in Q2FY27.",
-        "The improvement suggests that growth is increasingly being driven by underlying consumption and volume expansion rather than pricing alone."
-      ],
-      "key_points": [
-        "Company Update 22nd December, 2026 BUY Target Price 2,560 Hindustan Unilever Ltd.",
-        "The company’s growth recovery is gaining traction, with underlying volume growth improving to 7% in Q2FY27 from 5% in Q1FY27, while underlying sales growth accelerated to 15% YoY from 10%.",
-        "We believe the improvement reflects a gradual revival in consumer demand, supported by focused brand investments, portfolio premiumisation and improved channel execution.",
-        "Further, increasing traction in quick commerce, expansion in health & beauty and deeper penetration in traditional trade provide additional growth levers.",
-        "We expect these initiatives to support stronger revenue growth and earnings visibility over the medium to long-term."
-      ],
-      "catalysts": [
-        "The company’s growth recovery is gaining traction, with underlying volume growth improving to 7% in Q2FY27 from 5% in Q1FY27, while underlying sales growth accelerated to 15% YoY from 10%.",
-        "Further, increasing traction in quick commerce, expansion in health & beauty and deeper penetration in traditional trade provide additional growth levers.",
-        "We expect these initiatives to support stronger revenue growth and earnings visibility over the medium to long-term."
-      ],
-      "risks": [
-        "While elevated input costs remain a key concern for margins, we expect improving volumes, favourable product mix and operational efficiencies to support earnings growth."
-      ],
-      "ai_synthesized": false,
-      "model": null
-    },
-    {
-      "id": "tg-25429",
-      "message_id": 25429,
+      "id": "tg-25507",
+      "message_id": 25507,
       "filename": "Axis Securities sees 15% UPSIDE in HDFC Bank Ltd..pdf",
       "tickers": [
         "HDFCBANK"
       ],
       "broker": "Axis Securities",
-      "report_date": "2026-12-24",
-      "published_at": "2026-12-24T14:20:09+05:30",
+      "report_date": "2026-12-26",
+      "published_at": "2026-12-26T00:43:53+05:30",
       "title": "Axis Securities sees 15% UPSIDE in HDFC Bank Ltd",
       "rating": "BUY",
       "target_price": 1000.0,
@@ -92,6 +51,47 @@
       ],
       "risks": [
         "Asset Quality has been one of the strongest for HDFCB across cycles, and apart from any near-term weather-related challenges (if any), we expect asset quality trends to remain largely stable."
+      ],
+      "ai_synthesized": false,
+      "model": null
+    },
+    {
+      "id": "tg-25505",
+      "message_id": 25505,
+      "filename": "Axis Securities sees 17% UPSIDE in Hindustan Unilever Ltd..pdf",
+      "tickers": [
+        "HINDUNILVR"
+      ],
+      "broker": "Axis Securities",
+      "report_date": "2026-12-26",
+      "published_at": "2026-12-26T00:43:52+05:30",
+      "title": "Axis Securities sees 17% UPSIDE in Hindustan Unilever Ltd",
+      "rating": "BUY",
+      "target_price": 2560.0,
+      "cmp_in_report": null,
+      "valuation_basis": "",
+      "summary": "Company Update 22nd December, 2026 BUY Target Price 2,560 Hindustan Unilever Ltd. The company’s growth recovery is gaining traction, with underlying volume growth improving to 7% in Q2FY27 from 5% in Q1FY27, while underlying sales growth accelerated to 15% YoY from 10%.",
+      "detailed_summary": "• Company Update 22nd December, 2026 BUY Target Price 2,560 Hindustan Unilever Ltd.\n• The company’s growth recovery is gaining traction, with underlying volume growth improving to 7% in Q2FY27 from 5% in Q1FY27, while underlying sales growth accelerated to 15% YoY from 10%.\n• We believe the improvement reflects a gradual revival in consumer demand, supported by focused brand investments, portfolio premiumisation and improved channel execution.\n• Further, increasing traction in quick commerce, expansion in health & beauty and deeper penetration in traditional trade provide additional growth levers.\n• We expect these initiatives to support stronger revenue growth and earnings visibility over the medium to long-term.\n• Improving Volume Growth Signals Sustainable Recovery: HUL’s growth trajectory has improved meaningfully over the past few quarters, with volume growth accelerating from 4% in Q3FY26 to 6% in Q4FY26, moderating to 5% in Q1FY27 before improving to 7% in Q2FY27.\n• Underlying sales growth also strengthened to 15% from 10% over the same period.",
+      "financial_highlights": [
+        "The company’s growth recovery is gaining traction, with underlying volume growth improving to 7% in Q2FY27 from 5% in Q1FY27, while underlying sales growth accelerated to 15% YoY from 10%.",
+        "We expect these initiatives to support stronger revenue growth and earnings visibility over the medium to long-term.",
+        "Improving Volume Growth Signals Sustainable Recovery: HUL’s growth trajectory has improved meaningfully over the past few quarters, with volume growth accelerating from 4% in Q3FY26 to 6% in Q4FY26, moderating to 5% in Q1FY27 before improving to 7% in Q2FY27.",
+        "The improvement suggests that growth is increasingly being driven by underlying consumption and volume expansion rather than pricing alone."
+      ],
+      "key_points": [
+        "Company Update 22nd December, 2026 BUY Target Price 2,560 Hindustan Unilever Ltd.",
+        "The company’s growth recovery is gaining traction, with underlying volume growth improving to 7% in Q2FY27 from 5% in Q1FY27, while underlying sales growth accelerated to 15% YoY from 10%.",
+        "We believe the improvement reflects a gradual revival in consumer demand, supported by focused brand investments, portfolio premiumisation and improved channel execution.",
+        "Further, increasing traction in quick commerce, expansion in health & beauty and deeper penetration in traditional trade provide additional growth levers.",
+        "We expect these initiatives to support stronger revenue growth and earnings visibility over the medium to long-term."
+      ],
+      "catalysts": [
+        "The company’s growth recovery is gaining traction, with underlying volume growth improving to 7% in Q2FY27 from 5% in Q1FY27, while underlying sales growth accelerated to 15% YoY from 10%.",
+        "Further, increasing traction in quick commerce, expansion in health & beauty and deeper penetration in traditional trade provide additional growth levers.",
+        "We expect these initiatives to support stronger revenue growth and earnings visibility over the medium to long-term."
+      ],
+      "risks": [
+        "While elevated input costs remain a key concern for margins, we expect improving volumes, favourable product mix and operational efficiencies to support earnings growth."
       ],
       "ai_synthesized": false,
       "model": null
@@ -2769,6 +2769,75 @@
   ],
   "macro_reports": [
     {
+      "id": "tg-25534",
+      "message_id": 25534,
+      "filename": "SBI Securities Weekly Wrap_24-12-2026.pdf",
+      "broker": "SBI Securities",
+      "report_date": "2026-12-26",
+      "published_at": "2026-12-26T00:44:00+05:30",
+      "title": "SBI Securities Weekly Wrap 24 12 2026",
+      "scope": "India Macro",
+      "sectors": [],
+      "summary": "Domestic equities witnessed broad-based selling, particularly across FMCG, IT, Power, Capital Goods and Metals counters while weakness in the broader markets further weighed on investor sentiment.",
+      "detailed_summary": "• Domestic equities witnessed broad-based selling, particularly across FMCG, IT, Power, Capital Goods and Metals counters while weakness in the broader markets further weighed on investor sentiment.\n• Foreign institutional investor activity remained subdued with FIIs recording net outflows of Rs 3,192 cr during the truncated week, compared with domestic institutional inflows of nearly Rs 11,147 cr between 21st to 23rd December.\n• Global equity markets were volatile during the week largely driven by developments surrounding US-China trade relations and the outlook for interest rates.\n• Semiconductor stocks faced sharp selling pressure after the US Congress approved legislation proposing tighter restrictions on advanced AI chip exports and semiconductor manufacturing equipment to China.\n• The proposed measures raised concerns over reduced access to the Chinese market, potential supply-chain disruptions and retaliatory restrictions on critical minerals.\n• Consequently, Nvidia and AMD declined 4.6% and 5.8%, respectively on Tuesday.\n• However, Wall Street recovered on Wednesday following the announcement of a six- month extension of the US-China trade truce until July 10, 2027, alongside expectations that President Donald Trump might not approve the proposed semiconductor restrictions.",
+      "key_takeaways": [
+        "Domestic equities witnessed broad-based selling, particularly across FMCG, IT, Power, Capital Goods and Metals counters while weakness in the broader markets further weighed on investor sentiment.",
+        "Foreign institutional investor activity remained subdued with FIIs recording net outflows of Rs 3,192 cr during the truncated week, compared with domestic institutional inflows of nearly Rs 11,147 cr between 21st to 23rd December.",
+        "Global equity markets were volatile during the week largely driven by developments surrounding US-China trade relations and the outlook for interest rates.",
+        "Semiconductor stocks faced sharp selling pressure after the US Congress approved legislation proposing tighter restrictions on advanced AI chip exports and semiconductor manufacturing equipment to China.",
+        "The proposed measures raised concerns over reduced access to the Chinese market, potential supply-chain disruptions and retaliatory restrictions on critical minerals."
+      ],
+      "market_implication": "However, prices subsequently retreated towards US$90/bbl after US indicated that immediate military action against Iran was unlikely.",
+      "ai_synthesized": false,
+      "model": null
+    },
+    {
+      "id": "tg-25524",
+      "message_id": 25524,
+      "filename": "India Unshaken - Market Outlook 2027.pdf",
+      "broker": "Goldman Sachs",
+      "report_date": "2026-12-26",
+      "published_at": "2026-12-26T00:43:54+05:30",
+      "title": "India Unshaken Market Outlook 2027",
+      "scope": "India Macro",
+      "sectors": [],
+      "summary": "2026 was - and remains - a year of unusual volatility and markets are adapting much faster to the nearly ever-changing investment climate over the past few years. However, this leaves investors little time to recalibrate their portfolios - what once took months, now occur in weeks.",
+      "detailed_summary": "• 2026 was - and remains - a year of unusual volatility and markets are adapting much faster to the nearly ever-changing investment climate over the past few years.\n• However, this leaves investors little time to recalibrate their portfolios - what once took months, now occur in weeks.\n• Therefore, waiting for affirmative signals would prove a costly strategy and investors would do well to keep their portfolios continuously aligned with the evolving fundamentals.\n• It all began with the Middle East war in February.\n• It exposed the global economy to unprecedented energy and commodity price risks, with India bearing a much severe brunt, given the dependence on imported energy.\n• Higher crude oil prices, rising inflation risks and pressure on the external account drove up the perceived risks to the Indian economy and markets immediately priced that in by falling sharply in Mar’26.\n• Subsequently, the market see-sawed throughout the year until Nov’26, when the Nifty50 recovered sharply from October lows, due to a reversal in FPI outflows, aided by improving corporate earnings and healthy GDP growth.",
+      "key_takeaways": [
+        "2026 was - and remains - a year of unusual volatility and markets are adapting much faster to the nearly ever-changing investment climate over the past few years.",
+        "However, this leaves investors little time to recalibrate their portfolios - what once took months, now occur in weeks.",
+        "Therefore, waiting for affirmative signals would prove a costly strategy and investors would do well to keep their portfolios continuously aligned with the evolving fundamentals.",
+        "It all began with the Middle East war in February.",
+        "It exposed the global economy to unprecedented energy and commodity price risks, with India bearing a much severe brunt, given the dependence on imported energy."
+      ],
+      "market_implication": "Subsequently, the market see-sawed throughout the year until Nov’26, when the Nifty50 recovered sharply from October lows, due to a reversal in FPI outflows, aided by improving corporate earnings and healthy GDP growth.",
+      "ai_synthesized": false,
+      "model": null
+    },
+    {
+      "id": "tg-25480",
+      "message_id": 25480,
+      "filename": "Elara Securities Thematic Report on Capital Goods (1).pdf",
+      "broker": "Elara Capital",
+      "report_date": "2026-12-26",
+      "published_at": "2026-12-26T00:43:51+05:30",
+      "title": "Elara Securities Thematic Report on Capital Goods 1",
+      "scope": "Sector",
+      "sectors": [],
+      "summary": "We expect this share to surge, as modern military platforms become more unconventional and as unmanned, AI - enabled autonomous , and stealth platforms proliferate .",
+      "detailed_summary": "• We expect this share to surge, as modern military platforms become more unconventional and as unmanned, AI - enabled autonomous , and stealth platforms proliferate .\n• In India, we expect private defence companies to outpac e defense public sector undertakings ( DPSU ) , led by defence electronics , as they evolve from subsystems suppliers to full - scale system integrators, along with dedicated government efforts .\n• We initiate on Data Patterns (DATAPATT IN) with a Accumulate rating and TP of INR 5,815 and Axiscades Technologies ( AXET IN) with a Buy rating and TP of INR 2,500.\n• Global rearmament -- multi-year spending upcycle: Rising geopolitical tensions pushed global defence spending to a record USD 2.9tn in CY25 .\n• Asymmetric warfare is shifting demand from traditional large platforms to smart, connected and electronics - intensive weapons .\n• W e expect a domestic order pipeline of INR 19tn in the next decade.\n• A s the government opens up core technologies to help clear the production backlog , we expect private firms to lead growth .",
+      "key_takeaways": [
+        "We expect this share to surge, as modern military platforms become more unconventional and as unmanned, AI - enabled autonomous , and stealth platforms proliferate .",
+        "In India, we expect private defence companies to outpac e defense public sector undertakings ( DPSU ) , led by defence electronics , as they evolve from subsystems suppliers to full - scale system integrators, along with dedicated government efforts .",
+        "We initiate on Data Patterns (DATAPATT IN) with a Accumulate rating and TP of INR 5,815 and Axiscades Technologies ( AXET IN) with a Buy rating and TP of INR 2,500.",
+        "Global rearmament -- multi-year spending upcycle: Rising geopolitical tensions pushed global defence spending to a record USD 2.9tn in CY25 .",
+        "Asymmetric warfare is shifting demand from traditional large platforms to smart, connected and electronics - intensive weapons ."
+      ],
+      "market_implication": "W e expect a domestic order pipeline of INR 19tn in the next decade.",
+      "ai_synthesized": false,
+      "model": null
+    },
+    {
       "id": "tg-25476",
       "message_id": 25476,
       "filename": "FII_&_CCAF_Open_Source_in_Government_to_Person_Payments.pdf",
@@ -2903,29 +2972,6 @@
         "Read-through: Brent fell more than 3% on Wednesday after Mr Trump played down new strikes on Iran."
       ],
       "market_implication": "The company has won additional orders worth ₹1,035 crore since 10 December.",
-      "ai_synthesized": false,
-      "model": null
-    },
-    {
-      "id": "tg-25351",
-      "message_id": 25351,
-      "filename": "Elara_Securities_Thematic_Report_on_Capital_Goods_261221_170943.pdf",
-      "broker": "Elara Capital",
-      "report_date": "2026-12-24",
-      "published_at": "2026-12-24T08:18:10+05:30",
-      "title": "Elara Securities Thematic Report on Capital Goods 261221 170943",
-      "scope": "Sector",
-      "sectors": [],
-      "summary": "We expect this share to surge, as modern military platforms become more unconventional and as unmanned, AI - enabled autonomous , and stealth platforms proliferate .",
-      "detailed_summary": "• We expect this share to surge, as modern military platforms become more unconventional and as unmanned, AI - enabled autonomous , and stealth platforms proliferate .\n• In India, we expect private defence companies to outpac e defense public sector undertakings ( DPSU ) , led by defence electronics , as they evolve from subsystems suppliers to full - scale system integrators, along with dedicated government efforts .\n• We initiate on Data Patterns (DATAPATT IN) with a Accumulate rating and TP of INR 5,815 and Axiscades Technologies ( AXET IN) with a Buy rating and TP of INR 2,500.\n• Global rearmament -- multi-year spending upcycle: Rising geopolitical tensions pushed global defence spending to a record USD 2.9tn in CY25 .\n• Asymmetric warfare is shifting demand from traditional large platforms to smart, connected and electronics - intensive weapons .\n• W e expect a domestic order pipeline of INR 19tn in the next decade.\n• A s the government opens up core technologies to help clear the production backlog , we expect private firms to lead growth .",
-      "key_takeaways": [
-        "We expect this share to surge, as modern military platforms become more unconventional and as unmanned, AI - enabled autonomous , and stealth platforms proliferate .",
-        "In India, we expect private defence companies to outpac e defense public sector undertakings ( DPSU ) , led by defence electronics , as they evolve from subsystems suppliers to full - scale system integrators, along with dedicated government efforts .",
-        "We initiate on Data Patterns (DATAPATT IN) with a Accumulate rating and TP of INR 5,815 and Axiscades Technologies ( AXET IN) with a Buy rating and TP of INR 2,500.",
-        "Global rearmament -- multi-year spending upcycle: Rising geopolitical tensions pushed global defence spending to a record USD 2.9tn in CY25 .",
-        "Asymmetric warfare is shifting demand from traditional large platforms to smart, connected and electronics - intensive weapons ."
-      ],
-      "market_implication": "W e expect a domestic order pipeline of INR 19tn in the next decade.",
       "ai_synthesized": false,
       "model": null
     },
