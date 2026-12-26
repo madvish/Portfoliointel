@@ -1,6 +1,6 @@
 {
   "source": "forecast-engine-t1-t2-t3",
-  "as_of": "2026-12-26T11:54:16+05:30",
+  "as_of": "2026-12-26T23:48:03+05:30",
   "freshness": "fresh",
   "tickers": {
     "BEL": {
@@ -38,7 +38,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-26T11:54:16+05:30",
+      "as_of": "2026-12-26T23:48:03+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -77,7 +77,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-26T11:54:16+05:30",
+      "as_of": "2026-12-26T23:48:03+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -116,7 +116,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-26T11:54:16+05:30",
+      "as_of": "2026-12-26T23:48:03+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -155,7 +155,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-26T11:54:16+05:30",
+      "as_of": "2026-12-26T23:48:03+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -194,7 +194,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-26T11:54:16+05:30",
+      "as_of": "2026-12-26T23:48:03+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -233,7 +233,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-26T11:54:16+05:30",
+      "as_of": "2026-12-26T23:48:03+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -272,7 +272,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-26T11:54:16+05:30",
+      "as_of": "2026-12-26T23:48:03+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -311,7 +311,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-26T11:54:16+05:30",
+      "as_of": "2026-12-26T23:48:03+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -350,7 +350,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-26T11:54:16+05:30",
+      "as_of": "2026-12-26T23:48:03+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -389,7 +389,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-26T11:54:16+05:30",
+      "as_of": "2026-12-26T23:48:03+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -428,7 +428,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-26T11:54:16+05:30",
+      "as_of": "2026-12-26T23:48:03+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -436,7 +436,7 @@
       "ticker": "ONGC",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": 32.01,
+      "implied_upside_pct": 31.29,
       "estimates": [
         {
           "fiscal_year": "FY27E",
@@ -445,29 +445,29 @@
           "pat": null,
           "eps": 45.02,
           "target_price": null,
-          "note": "yfinance consensus (20 analysts)"
+          "note": "yfinance consensus (19 analysts)"
         },
         {
           "fiscal_year": "FY28E",
-          "revenue": 772454.69,
+          "revenue": 773637.06,
           "ebitda": null,
           "pat": null,
-          "eps": 41.34,
-          "target_price": 285.86,
-          "note": "yfinance consensus (20 analysts)"
+          "eps": 41.52,
+          "target_price": 284.29,
+          "note": "yfinance consensus (19 analysts)"
         },
         {
           "fiscal_year": "FY29E",
-          "revenue": 722059.02,
+          "revenue": 724271.17,
           "ebitda": null,
           "pat": null,
-          "eps": 37.96,
-          "target_price": 285.86,
+          "eps": 38.29,
+          "target_price": 284.29,
           "note": "FY29E extrapolated from +1y consensus growth"
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-26T11:54:16+05:30",
+      "as_of": "2026-12-26T23:48:03+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -506,7 +506,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-26T11:54:16+05:30",
+      "as_of": "2026-12-26T23:48:03+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -545,7 +545,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-26T11:54:16+05:30",
+      "as_of": "2026-12-26T23:48:03+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -584,7 +584,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-26T11:54:16+05:30",
+      "as_of": "2026-12-26T23:48:03+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -623,7 +623,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-26T11:54:16+05:30",
+      "as_of": "2026-12-26T23:48:03+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -662,7 +662,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-26T11:54:16+05:30",
+      "as_of": "2026-12-26T23:48:03+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -701,7 +701,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-26T11:54:16+05:30",
+      "as_of": "2026-12-26T23:48:03+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -740,7 +740,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-26T11:54:16+05:30",
+      "as_of": "2026-12-26T23:48:03+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -779,7 +779,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-26T11:54:16+05:30",
+      "as_of": "2026-12-26T23:48:03+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -818,7 +818,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-26T11:54:16+05:30",
+      "as_of": "2026-12-26T23:48:03+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -839,7 +839,7 @@
         },
         {
           "fiscal_year": "FY28E",
-          "revenue": 32243.96,
+          "revenue": 32243.95,
           "ebitda": null,
           "pat": null,
           "eps": 96.99,
@@ -848,7 +848,7 @@
         },
         {
           "fiscal_year": "FY29E",
-          "revenue": 34203.83,
+          "revenue": 34203.81,
           "ebitda": null,
           "pat": null,
           "eps": 99.61,
@@ -857,7 +857,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-26T11:54:16+05:30",
+      "as_of": "2026-12-26T23:48:03+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -896,7 +896,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-26T11:54:16+05:30",
+      "as_of": "2026-12-26T23:48:03+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -935,7 +935,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-26T11:54:16+05:30",
+      "as_of": "2026-12-26T23:48:03+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -974,7 +974,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-26T11:54:16+05:30",
+      "as_of": "2026-12-26T23:48:03+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -1013,7 +1013,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-26T11:54:16+05:30",
+      "as_of": "2026-12-26T23:48:03+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -1052,7 +1052,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-26T11:54:16+05:30",
+      "as_of": "2026-12-26T23:48:03+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -1091,7 +1091,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-26T11:54:16+05:30",
+      "as_of": "2026-12-26T23:48:03+05:30",
       "freshness": "fresh",
       "reason": null
     }
