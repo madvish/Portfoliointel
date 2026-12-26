@@ -1,14 +1,20 @@
 [
   {
+    "date": "2026-12-24",
+    "fii_net_cr": -1855.15,
+    "dii_net_cr": 2211.2,
+    "source": "fincrux:/api/market/fii+dii"
+  },
+  {
     "date": "2026-12-23",
     "fii_net_cr": 14.33,
-    "dii_net_cr": null,
+    "dii_net_cr": 160.5,
     "source": "fincrux:/api/market/fii+dii"
   },
   {
     "date": "2026-12-22",
     "fii_net_cr": -2534.31,
-    "dii_net_cr": null,
+    "dii_net_cr": 3331.44,
     "source": "fincrux:/api/market/fii+dii"
   },
   {
@@ -171,12 +177,6 @@
     "date": "2026-11-12",
     "fii_net_cr": 7830.6,
     "dii_net_cr": -6331.17,
-    "source": "fincrux:/api/market/fii+dii"
-  },
-  {
-    "date": "2026-11-11",
-    "fii_net_cr": 12563.33,
-    "dii_net_cr": -8434.53,
     "source": "fincrux:/api/market/fii+dii"
   }
 ]
