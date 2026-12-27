@@ -1,6 +1,6 @@
 {
   "source": "yfinance",
-  "as_of": "2026-12-27T11:43:52+05:30",
+  "as_of": "2026-12-28T00:04:46+05:30",
   "freshness": "fresh",
   "series": {
     "^NSEI": {
@@ -291,7 +291,7 @@
         25280.4
       ],
       "source": "yfinance",
-      "as_of": "2026-12-27T11:43:52+05:30",
+      "as_of": "2026-12-28T00:04:46+05:30",
       "freshness": "fresh",
       "reason": null,
       "history_1y": [
@@ -1569,7 +1569,7 @@
         82179.2
       ],
       "source": "yfinance",
-      "as_of": "2026-12-27T11:43:52+05:30",
+      "as_of": "2026-12-28T00:04:46+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -1860,7 +1860,7 @@
         12.66
       ],
       "source": "yfinance",
-      "as_of": "2026-12-27T11:43:52+05:30",
+      "as_of": "2026-12-28T00:04:46+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -2157,7 +2157,7 @@
         7430.93
       ],
       "source": "yfinance",
-      "as_of": "2026-12-27T11:43:52+05:30",
+      "as_of": "2026-12-28T00:04:46+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -2454,7 +2454,7 @@
         25187.15
       ],
       "source": "yfinance",
-      "as_of": "2026-12-27T11:43:52+05:30",
+      "as_of": "2026-12-28T00:04:46+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -2750,7 +2750,7 @@
         106.06
       ],
       "source": "yfinance",
-      "as_of": "2026-12-27T11:43:52+05:30",
+      "as_of": "2026-12-28T00:04:46+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -3048,17 +3048,17 @@
         5.03
       ],
       "source": "yfinance",
-      "as_of": "2026-12-27T11:43:52+05:30",
+      "as_of": "2026-12-28T00:04:46+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "BZ=F": {
       "symbol": "BZ=F",
       "label": "Brent Crude",
-      "last": 87.94,
-      "change_1d_pct": -2.99,
-      "change_1m_pct": -3.79,
-      "change_1y_pct": 41.98,
+      "last": 88.22,
+      "change_1d_pct": -2.68,
+      "change_1m_pct": -3.48,
+      "change_1y_pct": 42.43,
       "sparkline": [
         95.82,
         95.84,
@@ -3089,7 +3089,7 @@
         90.61,
         93.9,
         90.65,
-        87.94
+        88.22
       ],
       "sparkline_1y": [
         61.94,
@@ -3341,20 +3341,20 @@
         90.61,
         93.9,
         90.65,
-        87.94
+        88.22
       ],
       "source": "yfinance",
-      "as_of": "2026-12-27T11:43:52+05:30",
+      "as_of": "2026-12-28T00:04:46+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "GC=F": {
       "symbol": "GC=F",
       "label": "Gold",
-      "last": 3646.7,
-      "change_1d_pct": 0.78,
-      "change_1m_pct": 2.38,
-      "change_1y_pct": -16.04,
+      "last": 3651.5,
+      "change_1d_pct": 0.91,
+      "change_1m_pct": 2.52,
+      "change_1y_pct": -15.93,
       "sparkline": [
         3885.3,
         3886.3,
@@ -3385,7 +3385,7 @@
         3635.9,
         3607.3,
         3618.6,
-        3646.7
+        3651.5
       ],
       "sparkline_1y": [
         4343.6,
@@ -3637,10 +3637,10 @@
         3635.9,
         3607.3,
         3618.6,
-        3646.7
+        3651.5
       ],
       "source": "yfinance",
-      "as_of": "2026-12-27T11:43:52+05:30",
+      "as_of": "2026-12-28T00:04:46+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -3946,7 +3946,7 @@
         92.93
       ],
       "source": "yfinance",
-      "as_of": "2026-12-27T11:43:52+05:30",
+      "as_of": "2026-12-28T00:04:46+05:30",
       "freshness": "fresh",
       "reason": null
     }
