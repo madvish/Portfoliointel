@@ -1,10 +1,35 @@
 {
   "source": "youtube-streams",
   "channel": "BeSensibull",
-  "as_of": "2026-12-27T01:48:28+05:30",
+  "as_of": "2026-12-28T02:25:23+05:30",
   "freshness": "fresh",
   "reason": null,
   "videos": [
+    {
+      "video_id": "plikFLHm3VY",
+      "url": "https://www.youtube.com/watch?v=plikFLHm3VY",
+      "title": "NIFTY & BANK NIFTY Analysis for Tomorrow | Stock Market Outlook | 28 December 2026, Monday",
+      "channel": "Be Sensibull",
+      "published_date": "2026-12-28",
+      "published_at": "2026-12-28T19:00:00+05:30",
+      "duration_sec": 947,
+      "live_status": "was_live",
+      "source_type": "channel_live_stream",
+      "id": "yt-plikFLHm3VY",
+      "tickers": [],
+      "transcript": "",
+      "transcript_chars": 0,
+      "action_points": [
+        "Captions unavailable/rate-limited on server; click 'Analyze with AI Key' (Google Gemini in Settings) to summarize this YouTube URL directly in-browser."
+      ],
+      "summary_pointers": [],
+      "sectors": [],
+      "market_implication": "",
+      "ai_synthesized": false,
+      "model": null,
+      "language": null,
+      "transcript_error": "youtube-transcript-api: RequestBlocked | yt-dlp: DownloadError"
+    },
     {
       "video_id": "28Awjfnxw4Y",
       "url": "https://www.youtube.com/watch?v=28Awjfnxw4Y",
@@ -28,7 +53,7 @@
       "ai_synthesized": false,
       "model": null,
       "language": null,
-      "transcript_error": "youtube-transcript-api: IpBlocked | yt-dlp: DownloadError"
+      "transcript_error": "youtube-transcript-api: RequestBlocked | yt-dlp: DownloadError"
     },
     {
       "video_id": "Vr4i49dQtis",
@@ -53,7 +78,7 @@
       "ai_synthesized": false,
       "model": null,
       "language": null,
-      "transcript_error": "youtube-transcript-api: IpBlocked | yt-dlp: DownloadError"
+      "transcript_error": "youtube-transcript-api: RequestBlocked | yt-dlp: DownloadError"
     },
     {
       "video_id": "y_g1FL-wyfk",
@@ -78,7 +103,7 @@
       "ai_synthesized": false,
       "model": null,
       "language": null,
-      "transcript_error": "youtube-transcript-api: IpBlocked | yt-dlp: DownloadError"
+      "transcript_error": "youtube-transcript-api: RequestBlocked | yt-dlp: DownloadError"
     },
     {
       "video_id": "WhffVZfUDxw",
@@ -103,7 +128,7 @@
       "ai_synthesized": false,
       "model": null,
       "language": null,
-      "transcript_error": "youtube-transcript-api: IpBlocked | yt-dlp: DownloadError"
+      "transcript_error": "youtube-transcript-api: RequestBlocked | yt-dlp: DownloadError"
     },
     {
       "video_id": "cUnYgV2Gptk",
@@ -128,7 +153,7 @@
       "ai_synthesized": false,
       "model": null,
       "language": null,
-      "transcript_error": "youtube-transcript-api: IpBlocked | yt-dlp: DownloadError"
+      "transcript_error": "youtube-transcript-api: RequestBlocked | yt-dlp: DownloadError"
     },
     {
       "video_id": "cx2DtI_LKmM",
@@ -153,7 +178,7 @@
       "ai_synthesized": false,
       "model": null,
       "language": null,
-      "transcript_error": "youtube-transcript-api: IpBlocked | yt-dlp: DownloadError"
+      "transcript_error": "youtube-transcript-api: RequestBlocked | yt-dlp: DownloadError"
     },
     {
       "video_id": "LA6NvkW0htQ",
@@ -178,7 +203,7 @@
       "ai_synthesized": false,
       "model": null,
       "language": null,
-      "transcript_error": "youtube-transcript-api: IpBlocked | yt-dlp: DownloadError"
+      "transcript_error": "youtube-transcript-api: RequestBlocked | yt-dlp: DownloadError"
     },
     {
       "video_id": "G5_avZ_pQb8",
