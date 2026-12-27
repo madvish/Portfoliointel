@@ -1,8 +1,8 @@
 {
   "meta": {
-    "date": "2026-12-26",
-    "generated_at": "2026-12-26T14:24:06+05:30",
-    "data_cutoff": "2026-12-26 14:24 IST",
+    "date": "2026-12-27",
+    "generated_at": "2026-12-27T14:40:43+05:30",
+    "data_cutoff": "2026-12-27 14:40 IST",
     "version": "2.0.0",
     "narrative_status": "available",
     "narrative_note": null,
@@ -24,9 +24,9 @@
     "changed": false
   },
   "bottom_line": [
-    "Nifty 50 slipped to 25280.4 (-0.96%) and Sensex fell to 82179.2 (-0.95%) while the India VIX eased to 12.66.",
-    "Given the neutral/transition regime and positive sentiment in IT Services and Energy, consider overweighting IT and Energy and staying neutral on Chemicals and Healthcare.",
-    "Watch Nifty 50DMA at 24746.33, Nifty 200DMA at 24016.73, Brent Crude at 90.8 and any RBI policy surprise."
+    "Nifty 50 slipped 0.96% to 25280.4 and Sensex fell 0.95% to 82179.2; India VIX eased 3.14% to 12.66.",
+    "Maintain a modest bias toward IT Services and Chemicals given positive sentiment, while staying cautious on Healthcare and Energy.",
+    "Watch for Nifty closing below 24746.33 (50DMA) or 24016.73 (200DMA) as invalidation triggers."
   ],
   "markets": [
     {
@@ -118,7 +118,7 @@
       "chg_1d": -0.29,
       "chg_1w": 0.01,
       "chg_1m": 2.17,
-      "z_1m": -0.96,
+      "z_1m": -0.95,
       "signal": "down",
       "note": null
     },
@@ -143,12 +143,12 @@
       "label": "Brent Crude",
       "group": "Commodities",
       "unit": "%",
-      "level": 90.8,
-      "chg_1d": 0.17,
-      "chg_1w": 1.27,
-      "chg_1m": -0.66,
-      "z_1m": -0.02,
-      "signal": "up",
+      "level": 87.94,
+      "chg_1d": -2.99,
+      "chg_1w": -1.92,
+      "chg_1m": -3.79,
+      "z_1m": -0.88,
+      "signal": "down",
       "note": null
     },
     {
@@ -156,11 +156,11 @@
       "label": "Gold",
       "group": "Commodities",
       "unit": "%",
-      "level": 3646.7,
-      "chg_1d": 0.78,
-      "chg_1w": -2.35,
-      "chg_1m": 2.38,
-      "z_1m": 0.46,
+      "level": 3651.5,
+      "chg_1d": 0.91,
+      "chg_1w": -2.23,
+      "chg_1m": 2.52,
+      "z_1m": 0.53,
       "signal": "up",
       "note": null
     },
@@ -206,346 +206,346 @@
   "sectors": [
     {
       "sector": "IT Services",
-      "driver": "Sentiment score 0.58",
+      "driver": "Sentiment score 0.5",
       "impact": "positive",
-      "implication": "Potential upside; consider overweighting IT Services.",
-      "watch": "Nifty 50DMA 24746.33",
+      "implication": "Potential upside; consider overweighting IT services.",
+      "watch": "Nifty closing below 24746.33 (50DMA) invalidates bullish case.",
       "generated_by": "llm"
     },
     {
       "sector": "Chemicals",
-      "driver": "Sentiment unavailable",
-      "impact": "neutral",
-      "implication": "No clear directional bias; maintain current exposure.",
-      "watch": "close below 200DMA 24016.73",
+      "driver": "Sentiment score 0.5",
+      "impact": "positive",
+      "implication": "Favourable sentiment supports a bullish stance on chemicals.",
+      "watch": "Nifty closing below 24746.33 (50DMA) invalidates bullish case.",
       "generated_by": "llm"
     },
     {
       "sector": "Healthcare",
-      "driver": "Sentiment unavailable",
+      "driver": "Sentiment score unavailable",
       "impact": "neutral",
-      "implication": "No clear directional bias; maintain current exposure.",
-      "watch": "RBI policy surprise",
+      "implication": "No clear directional bias; stay flat on healthcare.",
+      "watch": "Nifty closing below 24016.73 (200DMA) would confirm weakness.",
       "generated_by": "llm"
     },
     {
       "sector": "Energy",
-      "driver": "Sentiment score 0.367",
+      "driver": "Sentiment score 0.4",
       "impact": "positive",
-      "implication": "Energy outlook supported by modest Brent rally; consider modest overweight.",
-      "watch": "Brent Crude 90.8",
+      "implication": "Modest bullish sentiment; consider selective exposure to energy.",
+      "watch": "Nifty closing below 24746.33 (50DMA) would negate positive view.",
       "generated_by": "llm"
     }
   ],
   "sentiment": {
-    "score": 0.15,
+    "score": 0.177,
     "n_headlines": 30,
     "by_sector": {
-      "it": 0.58,
-      "chemicals": null,
+      "it": 0.5,
+      "chemicals": 0.5,
       "healthcare": null,
-      "energy": 0.367
+      "energy": 0.4
     },
     "items": [
       {
-        "id": "30f9b8c2",
-        "title": "Concurrent Gainers: 4 stocks gain for 5 days in a row",
+        "id": "06c60e03",
+        "title": "After a forgettable 2026 for Nifty, 10 ways investors could make money in 2027",
         "source": "ET Markets",
         "sector": "macro",
-        "url": "https://economictimes.indiatimes.com/markets/stocks/news/concurrent-gainers-4-stocks-gain-for-5-days-in-a-row/slideshow/137056066.cms",
-        "published_at": "2026-12-26T12:30:41+05:30",
-        "score": 0.3,
-        "label": "positive"
-      },
-      {
-        "id": "63eb3ecf",
-        "title": "Worst Nifty losers of 2026: Infosys, HDFC Bank, 8 others that dragged the benchmark lower. See full list",
-        "source": "ET Markets",
-        "sector": "macro",
-        "url": "https://economictimes.indiatimes.com/markets/stocks/news/worst-nifty-losers-of-2026-infosys-hdfc-bank-8-others-that-dragged-the-benchmark-lower-see-full-list/slideshow/137053980.cms",
-        "published_at": "2026-12-26T10:22:06+05:30",
-        "score": -0.6,
-        "label": "negative"
-      },
-      {
-        "id": "c6b5f506",
-        "title": "Adani Group steals the Dalal Street show, leaves Tata and Reliance behind in 2026",
-        "source": "ET Markets",
-        "sector": "energy",
-        "url": "https://economictimes.indiatimes.com/markets/stocks/news/adani-group-steals-the-dalal-street-show-leaves-tata-and-reliance-behind-in-2026/slideshow/137053682.cms",
-        "published_at": "2026-12-26T09:50:11+05:30",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/after-a-forgettable-2026-for-nifty-10-ways-investors-could-make-money-in-2027/slideshow/137078531.cms",
+        "published_at": "2026-12-27T14:16:22+05:30",
         "score": 0.4,
         "label": "positive"
       },
       {
-        "id": "480b0712",
-        "title": "EM stocks, currencies gain as US-China trade truce extended",
+        "id": "dcb9875a",
+        "title": "Flat market, wild year: The lesson 2026 offers for 2027",
         "source": "ET Markets",
         "sector": "macro",
-        "url": "https://economictimes.indiatimes.com/markets/us-stocks/news/us-china-trade-truce-lifts-emerging-market-stocks/articleshow/137052406.cms",
-        "published_at": "2026-12-26T08:38:11+05:30",
-        "score": 0.5,
-        "label": "positive"
-      },
-      {
-        "id": "cfa2ae1b",
-        "title": "A year of market shocks leaves Wall Street split on 2027 trades",
-        "source": "ET Markets",
-        "sector": "macro",
-        "url": "Lu Wang",
-        "published_at": "2026-12-26T08:29:32+05:30",
-        "score": 0.0,
-        "label": "neutral"
-      },
-      {
-        "id": "e4d170e3",
-        "title": "Cyberattacks surge: Can Wipro, HCLTech turn rising cyber threats into revenue growth? Experts decode opportunity",
-        "source": "Livemint",
-        "sector": "it",
-        "url": "https://www.livemint.com/market/stock-market-news/cyberattacks-surge-can-wipro-hcltech-turn-rising-cyber-threats-into-revenue-growth-experts-decode-opportunity-11798270890755.html",
-        "published_at": "2026-12-26T14:02:27+05:30",
-        "score": 0.6,
-        "label": "positive"
-      },
-      {
-        "id": "c365be5c",
-        "title": "Nifty prediction for Monday: Experts see further downside towards 25,000; check support and resistance levels next week",
-        "source": "Livemint",
-        "sector": "macro",
-        "url": "https://www.livemint.com/market/stock-market-news/nifty-prediction-for-monday-experts-see-further-downside-towards-25-000-check-support-and-resistance-levels-next-week-11798267489775.html",
-        "published_at": "2026-12-26T12:27:07+05:30",
-        "score": -0.5,
-        "label": "negative"
-      },
-      {
-        "id": "9496b054",
-        "title": "717% rally in 5 yrs: Karur Vysya Bank stock in focus due mobile banking app services news - Here's what happened",
-        "source": "Livemint",
-        "sector": "other",
-        "url": "https://www.livemint.com/market/stock-market-news/717-rally-in-5-yrs-karur-vysya-bank-stock-in-focus-due-mobile-banking-app-services-news-heres-what-happened-11798262889483.html",
-        "published_at": "2026-12-26T11:35:10+05:30",
-        "score": 0.5,
-        "label": "positive"
-      },
-      {
-        "id": "8dc2b619",
-        "title": "Transline Technologies IPO opens soon: Key dates, price band, review, other news as AI company cash flow turns positive",
-        "source": "Livemint",
-        "sector": "it",
-        "url": "https://www.livemint.com/market/ipo/transline-technologies-ipo-opens-soon-key-dates-price-band-review-other-news-as-ai-company-cash-flow-turns-positive-11798262533274.html",
-        "published_at": "2026-12-26T11:21:55+05:30",
-        "score": 0.4,
-        "label": "positive"
-      },
-      {
-        "id": "7788405a",
-        "title": "Can Greg Abel recreate Buffett's market-bottom signal? What Berkshire's $357 billion cash pile tells investors",
-        "source": "Livemint",
-        "sector": "macro",
-        "url": "https://www.livemint.com/market/stock-market-news/can-greg-abel-recreate-buffetts-market-bottom-signal-what-berkshires-357-billion-cash-pile-tells-investors-11798258116779.html",
-        "published_at": "2026-12-26T10:49:46+05:30",
-        "score": 0.0,
-        "label": "neutral"
-      },
-      {
-        "id": "a1c6f45a",
-        "title": "Upcoming IPOs next week, Dec 28-Jan 1 : 5 new issues to open, 9 listing- Check price band, issue size, and other details",
-        "source": "Livemint",
-        "sector": "other",
-        "url": "https://www.livemint.com/market/ipo/upcoming-ipos-next-week-dec-28-jan-1-5-new-issues-to-open-9-listing-check-price-band-issue-size-and-other-details-11798259195052.html",
-        "published_at": "2026-12-26T10:32:58+05:30",
-        "score": 0.3,
-        "label": "positive"
-      },
-      {
-        "id": "c53e5846",
-        "title": "Stocks to buy under ₹200: Mehul Kothari of Anand Rathi recommends three shares — PNB, Samvardhana Motherson, Sintercom",
-        "source": "Livemint",
-        "sector": "other",
-        "url": "https://www.livemint.com/market/stock-market-news/stocks-to-buy-under-rs-200-mehul-kothari-of-anand-rathi-recommends-three-shares-pnb-samvardhana-motherson-sintercom-11798257123014.html",
-        "published_at": "2026-12-26T09:57:13+05:30",
-        "score": 0.4,
-        "label": "positive"
-      },
-      {
-        "id": "48047985",
-        "title": "Gold outlook 2027: Wall Street sees 20% rebound; why Goldman Sachs, UBS, BofA expect prices to hit $5,000",
-        "source": "Livemint",
-        "sector": "macro",
-        "url": "https://www.livemint.com/market/commodities/gold-outlook-2027-wall-street-sees-20-rebound-why-goldman-sachs-ubs-bofa-expect-prices-to-hit-5000-11798254824669.html",
-        "published_at": "2026-12-26T09:18:09+05:30",
-        "score": 0.0,
-        "label": "neutral"
-      },
-      {
-        "id": "ee849bc7",
-        "title": "US Markets: Could slowing down AI make Anthropic billions? Why its 2027 safety bet could be a major business opportunity",
-        "source": "Livemint",
-        "sector": "macro",
-        "url": "https://www.livemint.com/market/stock-market-news/us-markets-could-slowing-down-ai-make-anthropic-billions-why-its-2027-safety-bet-could-be-a-major-business-opportunity-11798251440932.html",
-        "published_at": "2026-12-26T08:41:16+05:30",
-        "score": 0.0,
-        "label": "neutral"
-      },
-      {
-        "id": "a8b259ab",
-        "title": "US Markets: Michael Burry dumps Nvidia for Broadcom in 2027; Why JPMorgan, Bernstein and Jefferies see upside",
-        "source": "Livemint",
-        "sector": "macro",
-        "url": "https://www.livemint.com/market/stock-market-news/us-markets-michael-burry-dumps-nvidia-for-broadcom-in-2027-why-jpmorgan-bernstein-and-jefferies-see-upside-11798248141171.html",
-        "published_at": "2026-12-26T07:29:53+05:30",
-        "score": 0.0,
-        "label": "neutral"
-      },
-      {
-        "id": "7a2b9ee8",
-        "title": "US markets today: Anthropic vs Nvidia vs Broadcom vs AMD: Which AI chip stock to buy amid Santa rally? Experts' views",
-        "source": "Livemint",
-        "sector": "macro",
-        "url": "https://www.livemint.com/market/stock-market-news/us-markets-today-anthropic-vs-nvidia-vs-broadcom-vs-amd-which-ai-chip-stock-to-buy-amid-santa-rally-experts-views-11798184828695.html",
-        "published_at": "2026-12-26T06:30:19+05:30",
-        "score": 0.0,
-        "label": "neutral"
-      },
-      {
-        "id": "a40b029e",
-        "title": "The near 94,000-crore cushion to India's FPI sell-off",
-        "source": "Livemint",
-        "sector": "macro",
-        "url": "https://www.livemint.com/market/foreign-investors-fpi-stock-exchanges-equity-primary-market-ipo-11798179539536.html",
-        "published_at": "2026-12-26T06:00:19+05:30",
-        "score": 0.5,
-        "label": "positive"
-      },
-      {
-        "id": "29dcf20a",
-        "title": "RR Kabel shares fall 38% in 3 months - Is cable stock a value buy now? Choice sees 50% returns; check target price",
-        "source": "Livemint",
-        "sector": "other",
-        "url": "https://www.livemint.com/market/stock-market-news/rr-kabel-shares-fall-38-in-3-months-is-cable-stock-a-value-buy-now-choice-sees-50-returns-check-target-price-11798214784818.html",
-        "published_at": "2026-12-25T21:39:02+05:30",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/flat-market-wild-year-the-lesson-2026-offers-for-2027/articleshow/137074927.cms",
+        "published_at": "2026-12-27T10:00:00+05:30",
         "score": -0.2,
-        "label": "neutral"
+        "label": "negative"
       },
       {
-        "id": "c4af5916",
-        "title": "Upcoming PSU dividend record dates next week, Dec 28-Jan 1 : Indian Oil, IRCON, RVNL and IRCTC - Amount, stock returns",
-        "source": "Livemint",
-        "sector": "energy",
-        "url": "https://www.livemint.com/market/stock-market-news/upcoming-psu-dividend-record-dates-next-week-dec-28-jan-1-indian-oil-ircon-rvnl-and-irctc-amount-stock-returns-11798213348877.html",
-        "published_at": "2026-12-25T21:15:13+05:30",
-        "score": 0.4,
-        "label": "positive"
-      },
-      {
-        "id": "ad09d037",
-        "title": "Michael Burry has found an AI winner, and it's his wager on what comes after Nvidia's reign",
-        "source": "Livemint",
-        "sector": "macro",
-        "url": "https://www.livemint.com/market/big-short-investor-michael-burry-is-buying-broadcom-betting-it-will-thrive-as-nvidias-ai-dominance-fades-11798211420574.html",
-        "published_at": "2026-12-25T21:03:47+05:30",
-        "score": 0.0,
-        "label": "neutral"
-      },
-      {
-        "id": "fdb5dec7",
-        "title": "Stock market holidays in 2027: No extra day off for investors as 9 trading holidays fall on weekends | Check full list",
-        "source": "Livemint",
-        "sector": "macro",
-        "url": "https://www.livemint.com/market/stock-market-news/stock-market-holidays-in-2027-no-extra-day-off-for-investors-as-9-trading-holidays-fall-on-weekends-check-full-list-11798209590273.html",
-        "published_at": "2026-12-25T20:15:06+05:30",
-        "score": 0.0,
-        "label": "neutral"
-      },
-      {
-        "id": "103fd544",
-        "title": "Ashish Kacholia portfolio shares: Ace investor adds these 4 new stocks in 2026 - Do you own? Check returns",
-        "source": "Livemint",
+        "id": "1b2ccd98",
+        "title": "4 penny stocks plunge up to 71% in six months. Do you own any?",
+        "source": "ET Markets",
         "sector": "other",
-        "url": "https://www.livemint.com/market/stock-market-news/ashish-kacholia-portfolio-ace-investor-adds-4-new-stocks-in-2026-asian-energy-to-esds-check-returns-holdings-11798203151947.html",
-        "published_at": "2026-12-25T18:26:52+05:30",
-        "score": 0.4,
-        "label": "positive"
-      },
-      {
-        "id": "3cf156ac",
-        "title": "Banking cyber attack: Bank of Maharashtra, Indian Bank, CSB, Bank of India; stocks to watch when market opens on Monday",
-        "source": "Livemint",
-        "sector": "other",
-        "url": "https://www.livemint.com/market/stock-market-news/banking-cyber-attack-bank-of-maharashtra-indian-bank-csb-bank-of-india-stocks-to-watch-when-market-opens-on-monday-11798197675883.html",
-        "published_at": "2026-12-25T17:50:42+05:30",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/4-penny-stocks-plunge-up-to-71-in-six-months-do-you-own-any/slideshow/137074900.cms",
+        "published_at": "2026-12-27T09:50:35+05:30",
         "score": -0.5,
         "label": "negative"
       },
       {
-        "id": "2e828c96",
-        "title": "456% return in 1 year: Sterlite Tech bags ₹906 cr hyperscaler order - Will optical fibre demand drive growth in 2027?",
-        "source": "Livemint",
-        "sector": "it",
-        "url": "https://www.livemint.com/market/stock-market-news/456-return-in-1-year-sterlite-tech-bags-rs-906-cr-hyperscaler-order-will-optical-fibre-demand-drive-growth-in-2027-11798197852374.html",
-        "published_at": "2026-12-25T16:58:09+05:30",
+        "id": "371f2913",
+        "title": "Multibaggers of 2026: 7 largecap stocks rally up to 286% in 1 year despite overall market weakness",
+        "source": "ET Markets",
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/multibaggers-of-2026-7-largecap-stocks-rally-up-to-286-in-1-year-despite-overall-market-weakness/slideshow/137074829.cms",
+        "published_at": "2026-12-27T09:42:20+05:30",
         "score": 0.6,
         "label": "positive"
       },
       {
-        "id": "20134b2d",
-        "title": "KKR-backed Vertis InvIT files draft papers for public offer",
-        "source": "Livemint",
-        "sector": "energy",
-        "url": "https://www.livemint.com/market/ipo/kkrbacked-vertis-invit-files-draft-papers-for-public-offer-11798191125122.html",
-        "published_at": "2026-12-25T16:32:15+05:30",
+        "id": "fc03d54f",
+        "title": "Adani Beats Tata & Reliance in 2026: What Went Right?",
+        "source": "ET Markets",
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/adani-beats-tata-reliance-in-2026-what-went-right/videoshow/137062071.cms",
+        "published_at": "2026-12-26T17:56:00+05:30",
         "score": 0.3,
         "label": "positive"
       },
       {
-        "id": "d97ff879",
-        "title": "Stock to buy for long term: 5 reasons why Jefferies is bullish on AU Small Finance Bank; check target price",
-        "source": "Livemint",
+        "id": "7a6f587a",
+        "title": "Cheers to the new year! 3 alcohol stocks to buy before welcoming 2027",
+        "source": "ET Markets",
         "sector": "other",
-        "url": "https://www.livemint.com/market/stock-market-news/stock-to-buy-for-long-term-5-reasons-why-jefferies-is-bullish-on-au-small-finance-bank-check-target-price-11798195368981.html",
-        "published_at": "2026-12-25T16:24:12+05:30",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/cheers-to-the-new-year-3-alcohol-stocks-to-buy-before-welcoming-2027/slideshow/137059253.cms",
+        "published_at": "2026-12-26T15:30:42+05:30",
         "score": 0.5,
         "label": "positive"
       },
       {
-        "id": "f6a907d5",
-        "title": "Mint Explainer | Inside CBI’s investigation involving a Sebi official",
+        "id": "2e94a466",
+        "title": "Dalal Street Week Ahead: Can bulls regain control in final week of 2026?",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/dalal-street-week-ahead-can-bulls-regain-control-in-final-week-of-2026/articleshow/137056695.cms",
+        "published_at": "2026-12-26T15:07:44+05:30",
+        "score": 0.1,
+        "label": "positive"
+      },
+      {
+        "id": "63c17d01",
+        "title": "Stocks to watch tomorrow Monday, 28 December: Why RailTel, Data Patterns, SpiceJet, CIAN Agro, other shares are in focus",
+        "source": "Livemint",
+        "sector": "other",
+        "url": "https://www.livemint.com/market/stock-market-news/stocks-to-watch-tomorrow-monday-28-december-why-railtel-data-patterns-spicejet-cian-agro-other-stocks-in-focus-11798358411642.html",
+        "published_at": "2026-12-27T14:05:44+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "86859de9",
+        "title": "FPIs turn cautious after record November buying; what will drive 2027 flows as Nifty falls 3.2% in 2026?",
         "source": "Livemint",
         "sector": "macro",
-        "url": "https://www.livemint.com/market/mint-explainer-inside-the-c2c-sebi-corruption-case-11798187475192.html",
-        "published_at": "2026-12-25T16:23:48+05:30",
+        "url": "https://www.livemint.com/market/stock-market-news/fpis-turn-cautious-after-record-november-buying-what-will-drive-2027-flows-as-nifty-falls-3-2-in-2026-11798352460156.html",
+        "published_at": "2026-12-27T13:08:41+05:30",
         "score": -0.4,
         "label": "negative"
       },
       {
-        "id": "95de0c21",
-        "title": "Best IT stocks to buy in 2027: TCS, Infosys, HCL Tech, Coforge, others — experts suggest 10 shares for up to 16% returns",
+        "id": "c3505542",
+        "title": "10 high dividend yield stocks for 2027: Coal India, REC, PTL Enterprises, Indian Oil and others to watch | List",
         "source": "Livemint",
-        "sector": "it",
-        "url": "https://www.livemint.com/market/stock-market-news/best-it-stocks-to-buy-in-2027-tcs-infosys-hcl-tech-coforge-others-experts-suggest-10-shares-for-up-to-16-returns-11798190516810.html",
-        "published_at": "2026-12-25T16:19:48+05:30",
-        "score": 0.7,
+        "sector": "energy",
+        "url": "https://www.livemint.com/market/stock-market-news/10-high-dividend-yield-stocks-for-2027-coal-india-rec-ptl-enterprises-indian-oil-and-others-to-watch-list-11798349094508.html",
+        "published_at": "2026-12-27T11:31:51+05:30",
+        "score": 0.4,
         "label": "positive"
       },
       {
-        "id": "7ccfb01f",
-        "title": "Stock split: 24% return in 7 days, 4 upper circuits - Smallcap IT stock on fire ahead of record date | Do you own it?",
+        "id": "2abfddb0",
+        "title": "Stocks to buy under ₹100: Paisalo Digital, Inox Wind, Ujjivan Small Finance Bank by Sumeet Bagadia | Targets, stoploss",
         "source": "Livemint",
-        "sector": "it",
-        "url": "https://www.livemint.com/market/stock-market-news/stock-split-24-return-in-7-days-4-upper-circuits-smallcap-it-stock-on-fire-ahead-of-record-date-do-you-own-it-11798190287153.html",
-        "published_at": "2026-12-25T15:24:32+05:30",
-        "score": 0.6,
+        "sector": "other",
+        "url": "https://www.livemint.com/market/stock-market-news/stocks-to-buy-under-rs-100-paisalo-digital-inox-wind-ujjivan-small-finance-bank-by-sumeet-bagadia-targets-stoploss-11798347146519.html",
+        "published_at": "2026-12-27T10:43:38+05:30",
+        "score": 0.3,
         "label": "positive"
       },
       {
-        "id": "fdfb879a",
-        "title": "Bank Nifty prediction: Index crashes 1,000 points this week, falls below 20-DMA; check support, resistance levels",
+        "id": "9740cbb5",
+        "title": "Gold, silver price prediction forecast 2027: Experts forecast rates for New Year as bullion rises before 2026 ends",
+        "source": "Livemint",
+        "sector": "other",
+        "url": "https://www.livemint.com/market/commodities/gold-silver-price-forecast-bullion-rises-ahead-of-new-year-will-precious-metals-shine-brighter-in-2027-experts-view-11798345915117.html",
+        "published_at": "2026-12-27T10:31:47+05:30",
+        "score": 0.2,
+        "label": "positive"
+      },
+      {
+        "id": "fc1733ad",
+        "title": "US markets today: NVIDIA, Meta to Tesla — how Magnificent seven stocks performed in 2026 amid AI scrutiny",
+        "source": "Livemint",
+        "sector": "other",
+        "url": "https://www.livemint.com/market/stock-market-news/us-markets-today-nvidia-meta-to-tesla-how-magnificent-seven-stocks-performed-in-2026-amid-ai-scrutiny-11798294896688.html",
+        "published_at": "2026-12-27T10:17:13+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "ea23f09d",
+        "title": "Best 3 stocks to buy: Ganesh Dongre of Anand Rathi recommends PNB, Reliance, Ashok Leyland shares | Target, stop-loss",
+        "source": "Livemint",
+        "sector": "other",
+        "url": "https://www.livemint.com/market/stock-market-news/best-3-stocks-to-buy-ganesh-dongre-of-anand-rathi-recommends-pnb-reliance-ashok-leyland-shares-target-stoploss-11798344253466.html",
+        "published_at": "2026-12-27T10:02:58+05:30",
+        "score": 0.5,
+        "label": "positive"
+      },
+      {
+        "id": "4a56e6a5",
+        "title": "Micron, SK hynix, Sandisk: After a 2026-27 rally, why memory stocks could face a tough year in 2028",
+        "source": "Livemint",
+        "sector": "other",
+        "url": "https://www.livemint.com/market/stock-market-news/micron-sk-hynix-sandisk-after-a-2026-27-rally-why-memory-stocks-could-face-a-tough-year-in-2028-11798336474312.html",
+        "published_at": "2026-12-27T08:36:18+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "5300b624",
+        "title": "Stocks to buy this week for short term: Gokaldas Exports, Natco Pharma, Engineers India, Adani Power",
+        "source": "Livemint",
+        "sector": "other",
+        "url": "https://www.livemint.com/market/stock-market-news/stocks-to-buy-this-week-for-short-term-gokaldas-exports-natco-pharma-engineers-india-adani-power-11798338198064.html",
+        "published_at": "2026-12-27T08:23:21+05:30",
+        "score": 0.4,
+        "label": "positive"
+      },
+      {
+        "id": "c1dd67ec",
+        "title": "US Markets: Nvidia stock has fallen 27% in 2026, but Wall Street sees 69% upside | Why are 40 analysts still bullish?",
+        "source": "Livemint",
+        "sector": "other",
+        "url": "https://www.livemint.com/market/stock-market-news/us-markets-nvidia-stock-has-fallen-27-in-2026-but-wall-street-sees-69-upside-why-are-40-analysts-still-bullish-11798333713768.html",
+        "published_at": "2026-12-27T07:18:09+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "3a7c8b90",
+        "title": "India's forex reserves fall by $1.17 billion: Why gold holdings dragged down the RBI's kitty",
         "source": "Livemint",
         "sector": "macro",
-        "url": "https://www.livemint.com/market/stock-market-news/bank-nifty-prediction-index-crashes-1-000-points-this-week-falls-below-20-dma-check-support-resistance-levels-11798191506579.html",
-        "published_at": "2026-12-25T15:22:03+05:30",
-        "score": -0.7,
+        "url": "https://www.livemint.com/market/commodities/indias-forex-reserves-fall-by-1-17-billion-why-gold-holdings-dragged-down-the-rbis-kitty-11798301626467.html",
+        "published_at": "2026-12-26T21:51:29+05:30",
+        "score": -0.3,
         "label": "negative"
+      },
+      {
+        "id": "1c23cc36",
+        "title": "Stock split: Sunil Singhania's Abakkus portfolio stock to split into 5 shares, up 40% in 1 yr - Check record date, ratio",
+        "source": "Livemint",
+        "sector": "other",
+        "url": "https://www.livemint.com/market/stock-market-news/stock-split-sunil-singhanias-abakkus-portfolio-stock-to-split-into-5-shares-up-40-in-1-yr-check-record-date-ratio-11798291556714.html",
+        "published_at": "2026-12-26T19:32:18+05:30",
+        "score": 0.2,
+        "label": "positive"
+      },
+      {
+        "id": "deb45557",
+        "title": "Gold vs Silver in 2027: Which precious metal could outperform as interest rates stay high and growth slows?",
+        "source": "Livemint",
+        "sector": "other",
+        "url": "https://www.livemint.com/market/commodities/gold-vs-silver-in-2027-which-precious-metal-could-outperform-as-interest-rates-stay-high-and-growth-slows-11798288601262.html",
+        "published_at": "2026-12-26T19:28:50+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "f5cb66c2",
+        "title": "US markets today: Anti-AI stock Xerox jumps 138%, Kodak rises 25% in 6 straight sessions; will rally continue? Explained",
+        "source": "Livemint",
+        "sector": "other",
+        "url": "https://www.livemint.com/market/stock-market-news/us-markets-today-anti-ai-stock-xerox-jumps-138-kodak-rises-25-in-6-straight-sessions-will-rally-continue-explained-11798288984688.html",
+        "published_at": "2026-12-26T19:03:50+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "fad8c938",
+        "title": "32% rally in one month: JM Financial sees up to 22% upside in specialty chemical stock - Check returns, target price",
+        "source": "Livemint",
+        "sector": "chemicals",
+        "url": "https://www.livemint.com/market/stock-market-news/32-rally-in-one-month-jm-financial-sees-up-to-22-upside-in-specialty-chemical-stock-check-returns-target-price-11798290756489.html",
+        "published_at": "2026-12-26T18:46:29+05:30",
+        "score": 0.5,
+        "label": "positive"
+      },
+      {
+        "id": "683eb53a",
+        "title": "Ashish Dhawan portfolio stock down 21% in 3 months but Motilal Oswal sees 37% returns ahead - Do you own? Target price",
+        "source": "Livemint",
+        "sector": "other",
+        "url": "https://www.livemint.com/market/stock-market-news/ashish-dhawan-portfolio-stock-down-21-in-3-months-but-motilal-oswal-sees-37-returns-ahead-do-you-own-target-price-11798285562756.html",
+        "published_at": "2026-12-26T18:20:55+05:30",
+        "score": 0.3,
+        "label": "positive"
+      },
+      {
+        "id": "46e60ebd",
+        "title": "Stock to buy under ₹100: Up 65% in 6 months! Highway Infra share retraces 14% from 52-week high; opportunity to buy?",
+        "source": "Livemint",
+        "sector": "other",
+        "url": "https://www.livemint.com/market/stock-market-news/stock-to-buy-under-rs-100-up-65-in-6-months-highway-infra-share-retraces-14-from-52-week-high-opportunity-to-buy-11798286120442.html",
+        "published_at": "2026-12-26T18:03:30+05:30",
+        "score": 0.4,
+        "label": "positive"
+      },
+      {
+        "id": "2a8ea228",
+        "title": "Top 3 stocks to buy: Chola Finance, Hindustan Zinc, Divi's Lab by Sumeet Bagadia | Targets, stop-loss, market prediction",
+        "source": "Livemint",
+        "sector": "other",
+        "url": "https://www.livemint.com/market/stock-market-news/top-3-stocks-to-buy-chola-finance-hindustan-zinc-divis-lab-by-sumeet-bagadia-targets-stop-loss-market-prediction-11798283018799.html",
+        "published_at": "2026-12-26T17:12:35+05:30",
+        "score": 0.4,
+        "label": "positive"
+      },
+      {
+        "id": "d05b1684",
+        "title": "Reliance to acquire 52% stake in Hathway: How has the cable and broadband stock performed over years? Check returns",
+        "source": "Livemint",
+        "sector": "it",
+        "url": "https://www.livemint.com/market/stock-market-news/reliance-to-acquire-52-stake-in-hathway-how-has-the-cable-and-broadband-stock-performed-over-years-check-returns-11798281544848.html",
+        "published_at": "2026-12-26T16:51:48+05:30",
+        "score": 0.5,
+        "label": "positive"
+      },
+      {
+        "id": "43a7db83",
+        "title": "D-street's dividend darlings: 10 stocks that haven't missed a payout in 10 years - TCS, ITC, ONGC, NTPC, to Coal India",
+        "source": "Livemint",
+        "sector": "other",
+        "url": "https://www.livemint.com/market/stock-market-news/dstreets-dividend-darlings-10-stocks-that-havent-missed-a-payout-in-10-years-tcs-itc-ongc-ntpc-to-coal-india-11798277222908.html",
+        "published_at": "2026-12-26T15:17:48+05:30",
+        "score": null,
+        "label": "n/a"
+      },
+      {
+        "id": "e4d4992d",
+        "title": "High dividend paying stock: Maharashtra Scooters name changed; check new scrip symbol on NSE",
+        "source": "Livemint",
+        "sector": "other",
+        "url": "https://www.livemint.com/market/stock-market-news/high-dividend-paying-stock-maharashtra-scooters-name-changed-check-new-scrip-symbol-on-nse-11798276389682.html",
+        "published_at": "2026-12-26T14:52:50+05:30",
+        "score": null,
+        "label": "n/a"
+      },
+      {
+        "id": "afbf8982",
+        "title": "SpiceJet denies fund diversion allegations, says Ajay Singh pumped in ₹500 crore for revival - Fortune India",
+        "source": "Google News Business (IN)",
+        "sector": "other",
+        "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNbHU0T0UxWXB2bkU1dGdmRjV1aG9xY0FCcHN1SHhHenFTeEcyTUxXSE9FbVdScUdhczFrYnZ5ZG9xYTZuMTV3SWRfWHlfTkw0bXBGdU1TdWdfS0dqYU9ERTJtSmNaVUZUV2FiQmJoekZnc3N2NkhGMTdLVTNkZkRFMWVXRE12UWpXbW04Z1NOMFZTSHZaNXhvQzlReEMwQ0ZCb2VITXRnbjVCU3hKWUNIT1NBVEc3WlJRNnBVcGxuMGRxeEc1VmZidE9zbFlqMGxrN2p3TnF2a9IB5AFBVV95cUxQZG9mRGRfcFU2VE5VU08tWDVTVnFlRmF6bkZId0xzSVdfWnh6S25FakJHRDRWWFM2NTAxYWlJTFF1V0lnbUR0QnE5a3NWOG9BeDl3bHVOM01ZZENhZDF4R2VyMThiR0NMeDd2Z19wNGFWWklLemZseTNIdEszTFJlZThUVHA2b25EUHNhNHFNYWZidjBvYXpRSkhORUdZdk9jZU5NVkUzU0FLeFlyVWNpR3MzWDBtTFBYNVQ4bjNGUndVX3A4b2Q3TkpveGNVQ24zTnRhQl9hbnFzQVVLSzhHUE1qYWM?oc=5",
+        "published_at": "2026-12-26T19:22:32+05:30",
+        "score": null,
+        "label": "n/a"
+      },
+      {
+        "id": "9eca3a06",
+        "title": "Sensex, Nifty enter final trading week of 2026 after sharp losses: 7 key triggers to watch - Moneycontrol.com",
+        "source": "Google News Business (IN)",
+        "sector": "other",
+        "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNb1UxcmpKX0w5VUhsdTRUenQ1ZXNvXzh5anRNZEc1NVYxbHd5LWlSUF9NbDFweWtKWUJQVTAteTFGZktEU2M4N2hLbGFQMjhtRURNWG5XQWhxWVlxQVFvbVdMV3BOOS0ySEw1VUJYTzA0WmpSWl84Y2J2YUJzamFJRWd5T3ZWVU5xdERXTkJnNzZxX3I1SXVMbW84VzhGdUFzSHRubTFDaFV0c1hjUGVqMXYwLXBSQ3JYa3JrYmU0V0gwWmZUTG9kZkpicjV3MDladmhqMWJ1cUVSTmgwQ3N6dzZHS2wwbVZo0gHuAUFVX3lxTE9CSTV6ZzJZMEFBaVpmLXROelhCcDJqYVBsVEptQmZ0MzFoTjMyei1QTGFCRk9YT1hhT1NUNWRZMkhkVFlQNUV4Rmg5Wks1VU1PaDlPdllta0M1LTNBSEVBakd3MXZ1eUNUYkR4bExuOENUN0U2T19PNlE4ZlNtcUhVTTBSckdQaDRDMjRyZnpWNE9NMWQ1ajJIc0pGbmFqNW56ZDNXdFVkM2xpVEVwX0ttd1d1dGdRUUhYNXdWdmpIZWc2SEVTYUxwRGJ3cWQ3ZUZOZGlwQnpCR09FbVFZVTZnSndlb1pJU19ta1RGeWc?oc=5",
+        "published_at": "2026-12-27T11:16:39+05:30",
+        "score": null,
+        "label": "n/a"
       }
     ]
   },
@@ -565,15 +565,15 @@
   ],
   "risks": [
     {
-      "risk": "Further Nifty decline below 200DMA",
-      "level": "high",
-      "action": "Reduce equity exposure and increase defensive holdings.",
+      "risk": "India 10Y G-Sec yield unavailable",
+      "level": "medium",
+      "action": "Monitor RBI policy and any yield announcements for rate outlook.",
       "generated_by": "llm"
     },
     {
-      "risk": "Unexpected RBI policy shift",
+      "risk": "NSE advance/decline breadth unavailable",
       "level": "medium",
-      "action": "Reassess sector allocations, especially Chemicals and Healthcare.",
+      "action": "Use proxy indicators such as volume or sector breadth to gauge market health.",
       "generated_by": "llm"
     }
   ],
