@@ -1,15 +1,15 @@
 {
   "source": "telegram-sellside",
   "channel": "EquityResearchReportsbyMWIZ",
-  "as_of": "2026-12-28T00:12:29+05:30",
+  "as_of": "2026-12-28T14:55:28+05:30",
   "freshness": "fresh",
   "reason": null,
-  "last_message_id": 25593,
+  "last_message_id": 25644,
   "stats": {
-    "scanned": 0,
+    "scanned": 47,
     "matched_stock": 0,
-    "matched_macro_sector": 0,
-    "discarded": 0,
+    "matched_macro_sector": 4,
+    "discarded": 43,
     "unreadable_pdfs": 0,
     "lookback_days": 90
   },
@@ -2769,6 +2769,98 @@
   ],
   "macro_reports": [
     {
+      "id": "tg-25623",
+      "message_id": 25623,
+      "filename": "deltazen-morning-market-outlook-28-12-2026.pdf",
+      "broker": "Citi",
+      "report_date": "2026-12-28",
+      "published_at": "2026-12-28T08:53:43+05:30",
+      "title": "deltazen morning market outlook 28 12 2026",
+      "scope": "India Macro",
+      "sectors": [],
+      "summary": "Flat to positive start likely; 25,250 is key support Oil is below $90 and Wall Street rose before Christmas, but tankers are still being attacked near Hormuz and Nifty has just had its worst week in nearly two months.",
+      "detailed_summary": "• Flat to positive start likely; 25,250 is key support Oil is below $90 and Wall Street rose before Christmas, but tankers are still being attacked near Hormuz and Nifty has just had its worst week in nearly two months.\n• D O W J O N E S +0.86% Thu close N A S D A Q +0.63% Thu close S & P 5 0 0 +0.71% Thu close N I F T Y 5 0 25,280 Thu close · GIFT 25,404 G E O P O L I T I C S Iran.\n• The US has reportedly sought direct talks, but Iran shows no sign of accepting.\n• The UK maritime agency UKMTO said a projectile had struck another tanker in the Strait of Hormuz.\n• Read-through: Brent is below $90 despite the attacks, which helps India's import bill.\n• A failure of diplomacy could reverse that quickly.\n• G L O B A L M A R K E T S & M A C R O Wall Street rose in Thursday's short session: Dow +0.86%, S&P 500 +0.71%, Nasdaq +0.63%.",
+      "key_takeaways": [
+        "Flat to positive start likely; 25,250 is key support Oil is below $90 and Wall Street rose before Christmas, but tankers are still being attacked near Hormuz and Nifty has just had its worst week in nearly two months.",
+        "D O W J O N E S +0.86% Thu close N A S D A Q +0.63% Thu close S & P 5 0 0 +0.71% Thu close N I F T Y 5 0 25,280 Thu close · GIFT 25,404 G E O P O L I T I C S Iran.",
+        "The US has reportedly sought direct talks, but Iran shows no sign of accepting.",
+        "The UK maritime agency UKMTO said a projectile had struck another tanker in the Strait of Hormuz.",
+        "Read-through: Brent is below $90 despite the attacks, which helps India's import bill."
+      ],
+      "market_implication": "Flat to positive start likely; 25,250 is key support Oil is below $90 and Wall Street rose before Christmas, but tankers are still being attacked near Hormuz and Nifty has just had its worst week in nearly two months.",
+      "ai_synthesized": false,
+      "model": null
+    },
+    {
+      "id": "tg-25604",
+      "message_id": 25604,
+      "filename": "World_Economic_Forum_Global_Saving_and_Investing_Report_2026.pdf",
+      "broker": "Goldman Sachs",
+      "report_date": "2026-12-28",
+      "published_at": "2026-12-28T08:30:50+05:30",
+      "title": "World Economic Forum Global Saving and Investing Report 2026",
+      "scope": "India Macro",
+      "sectors": [],
+      "summary": "Global Saving and Investing Report Insight Report December 2026 In collaboration with Boston Consulting Group Contents © 2026 World Economic Forum. No part of this publication may be reproduced or transmitted in any form or by any means, including photocopying and recording, or by any information storage and retrieval system.",
+      "detailed_summary": "• Global Saving and Investing Report Insight Report December 2026 In collaboration with Boston Consulting Group Contents © 2026 World Economic Forum.\n• No part of this publication may be reproduced or transmitted in any form or by any means, including photocopying and recording, or by any information storage and retrieval system.\n• Disclaimer This document is published by the World Economic Forum as a contribution to a project, insight area or interaction.\n• RESEARCH REPORT Telegram channel CLICK AND JOIN JOIN TODAY New reports.\n• RECENT REPORTS FROM IDOS | MUFG | DBS | EASTSPRING | IMF GOLDMAN SACHS | BROOKINGS | OECD | WEF GLOBAL Research from the world's top institutions FRESH New PDFs added regularly EASY No sign-up forms needed.\n• The answer was unambiguous: retail investors have become a permanent feature of capital markets.\n• In 2026 we wanted to focus not only on understanding participation but also, more importantly, on how to deliver better outcomes for individuals.",
+      "key_takeaways": [
+        "Global Saving and Investing Report Insight Report December 2026 In collaboration with Boston Consulting Group Contents © 2026 World Economic Forum.",
+        "No part of this publication may be reproduced or transmitted in any form or by any means, including photocopying and recording, or by any information storage and retrieval system.",
+        "Disclaimer This document is published by the World Economic Forum as a contribution to a project, insight area or interaction.",
+        "RESEARCH REPORT Telegram channel CLICK AND JOIN JOIN TODAY New reports.",
+        "RECENT REPORTS FROM IDOS | MUFG | DBS | EASTSPRING | IMF GOLDMAN SACHS | BROOKINGS | OECD | WEF GLOBAL Research from the world's top institutions FRESH New PDFs added regularly EASY No sign-up forms needed."
+      ],
+      "market_implication": "Better retail investing ecosystems can kick-start a flywheel with positive effects across economies.",
+      "ai_synthesized": false,
+      "model": null
+    },
+    {
+      "id": "tg-25601",
+      "message_id": 25601,
+      "filename": "Marsh - 2027 economics and market outlook.pdf",
+      "broker": "Goldman Sachs",
+      "report_date": "2026-12-28",
+      "published_at": "2026-12-28T08:30:50+05:30",
+      "title": "Marsh 2027 economics and market outlook",
+      "scope": "India Macro",
+      "sectors": [],
+      "summary": "RESEARCH REPORT Telegram channel CLICK AND JOIN JOIN TODAY New reports. RECENT REPORTS FROM IDOS | MUFG | DBS | EASTSPRING | IMF GOLDMAN SACHS | BROOKINGS | OECD | WEF GLOBAL Research from the world's top institutions FRESH New PDFs added regularly EASY No sign-up forms needed.",
+      "detailed_summary": "• RESEARCH REPORT Telegram channel CLICK AND JOIN JOIN TODAY New reports.\n• RECENT REPORTS FROM IDOS | MUFG | DBS | EASTSPRING | IMF GOLDMAN SACHS | BROOKINGS | OECD | WEF GLOBAL Research from the world's top institutions FRESH New PDFs added regularly EASY No sign-up forms needed.\n• However, there is a good chance that it could turn out to be the most consequential technology of our lifetime, or even since the industrial revolution.\n• It remains to be seen what will be possible in 10, 20, or 50 years.\n• It seems pretty likely that there will be driverless cars and taxis in the not-too-distant future.\n• But will we be telling our humanoid robots to paint the outside of our houses in 10 or 20 years — or perhaps never?\n• Will AI lead to extraordinary discoveries in healthcare or education?",
+      "key_takeaways": [
+        "RESEARCH REPORT Telegram channel CLICK AND JOIN JOIN TODAY New reports.",
+        "RECENT REPORTS FROM IDOS | MUFG | DBS | EASTSPRING | IMF GOLDMAN SACHS | BROOKINGS | OECD | WEF GLOBAL Research from the world's top institutions FRESH New PDFs added regularly EASY No sign-up forms needed.",
+        "However, there is a good chance that it could turn out to be the most consequential technology of our lifetime, or even since the industrial revolution.",
+        "It remains to be seen what will be possible in 10, 20, or 50 years.",
+        "It seems pretty likely that there will be driverless cars and taxis in the not-too-distant future."
+      ],
+      "market_implication": "In terms of GDP growth, the winners so far have been those most involved in the building of the AI infrastructure — principally the US, Taiwan, and South Korea.",
+      "ai_synthesized": false,
+      "model": null
+    },
+    {
+      "id": "tg-25594",
+      "message_id": 25594,
+      "filename": "Macro Brief 27th December 2026 - Front Wave Research.pdf",
+      "broker": "Unknown Broker",
+      "report_date": "2026-12-28",
+      "published_at": "2026-12-28T08:30:49+05:30",
+      "title": "Macro Brief 27th December 2026 Front Wave Research",
+      "scope": "India Macro",
+      "sectors": [],
+      "summary": "The US 10 year yield returns above 5%, which supports the Dollar. In India, companies buy Dollars before year-end and the Rupee touches 93.",
+      "detailed_summary": "• The US 10 year yield returns above 5%, which supports the Dollar.\n• In India, companies buy Dollars before year-end and the Rupee touches 93.\n• Nifty falls 1.7% to a six- week low, led by IT and FMCG stocks.\n• RBI's bulletin puts growth at 7.9% but warns that inflation is spreading, so we still expect one more RBI rise by April 2027.\n• Stocks are named only to explain market moves and are not recommendations.\n• FRONT WAVE RESEARCH | THE MACRO BRIEF, WEEKLY EDITION Page 02 of 10 | 27 DECEMBER 2026 AT A GLANCE Rate Fears Pull Nifty and Rupee Lower The week's story runs from US inflation to the Fed, the Dollar, the Rupee and Indian stocks.\n• Closes are for Thursday 24 December against Friday 18 December.",
+      "key_takeaways": [
+        "The US 10 year yield returns above 5%, which supports the Dollar.",
+        "In India, companies buy Dollars before year-end and the Rupee touches 93.",
+        "Nifty falls 1.7% to a six- week low, led by IT and FMCG stocks.",
+        "RBI's bulletin puts growth at 7.9% but warns that inflation is spreading, so we still expect one more RBI rise by April 2027.",
+        "Stocks are named only to explain market moves and are not recommendations."
+      ],
+      "market_implication": "RBI's bulletin puts growth at 7.9% but warns that inflation is spreading, so we still expect one more RBI rise by April 2027.",
+      "ai_synthesized": false,
+      "model": null
+    },
+    {
       "id": "tg-25588",
       "message_id": 25588,
       "filename": "BofA Securities - 10 Key Macro and Strategy Views for 2027.pdf",
@@ -3156,29 +3248,6 @@
         "Read-through: Brent jumped 6% last week."
       ],
       "market_implication": "Flat-to-positive start seen; Nifty faces 25,800 hurdle Wall Street's AI-led rally and FII buying support sentiment, but fresh tanker attacks keep oil firm and US inflation data looms in a holiday-shortened week.",
-      "ai_synthesized": false,
-      "model": null
-    },
-    {
-      "id": "tg-25166",
-      "message_id": 25166,
-      "filename": "MUFG Capital Markets Strategy - Late Cycle Dispersion (1).pdf",
-      "broker": "Goldman Sachs",
-      "report_date": "2026-12-21",
-      "published_at": "2026-12-21T08:31:37+05:30",
-      "title": "MUFG Capital Markets Strategy Late Cycle Dispersion 1",
-      "scope": "India Macro",
-      "sectors": [],
-      "summary": "RESEARCH REPORT Telegram channel CLICK AND JOIN JOIN TODAY New reports. RECENT REPORTS FROM IDOS | MUFG | DBS | EASTSPRING | IMF GOLDMAN SACHS | BROOKINGS | OECD | WEF GLOBAL Research from the world's top institutions FRESH New PDFs added regularly EASY No sign-up forms needed.",
-      "detailed_summary": "• RESEARCH REPORT Telegram channel CLICK AND JOIN JOIN TODAY New reports.\n• RECENT REPORTS FROM IDOS | MUFG | DBS | EASTSPRING | IMF GOLDMAN SACHS | BROOKINGS | OECD | WEF GLOBAL Research from the world's top institutions FRESH New PDFs added regularly EASY No sign-up forms needed.\n• Supply Shocks & Deficits Driving Term Premia 3.\n• Strong Yield Seeking Technical Demand 4.\n• Megadeals, Scale Capital & Blended Execution Strategies 7.\n• Chip Financing Emerging as Its Own Asset Class 8.\n• Underneath headline resilience, however, performance will remain sharply uneven across regions, industry sectors and income tiers.",
-      "key_takeaways": [
-        "RESEARCH REPORT Telegram channel CLICK AND JOIN JOIN TODAY New reports.",
-        "RECENT REPORTS FROM IDOS | MUFG | DBS | EASTSPRING | IMF GOLDMAN SACHS | BROOKINGS | OECD | WEF GLOBAL Research from the world's top institutions FRESH New PDFs added regularly EASY No sign-up forms needed.",
-        "Supply Shocks & Deficits Driving Term Premia 3.",
-        "Strong Yield Seeking Technical Demand 4.",
-        "Megadeals, Scale Capital & Blended Execution Strategies 7."
-      ],
-      "market_implication": "Strong Yield Seeking Technical Demand 4.",
       "ai_synthesized": false,
       "model": null
     },

@@ -1,6 +1,6 @@
 {
   "source": "pipeline",
-  "as_of": "2026-12-28T02:25:52+05:30",
+  "as_of": "2026-12-28T14:59:25+05:30",
   "freshness": "fresh",
   "datasets": {
     "prices": {
@@ -36,9 +36,9 @@
     },
     "reports": {
       "source": "telegram-sellside",
-      "as_of": "2026-12-28T00:12:29+05:30",
+      "as_of": "2026-12-28T14:55:28+05:30",
       "freshness": "fresh",
-      "count": 156
+      "count": 159
     },
     "videos": {
       "source": "youtube-streams",
