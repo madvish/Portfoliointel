@@ -1,0 +1,584 @@
+{
+  "meta": {
+    "date": "2026-12-28",
+    "generated_at": "2026-12-28T15:36:28+05:30",
+    "data_cutoff": "2026-12-28 15:36 IST",
+    "version": "2.0.0",
+    "narrative_status": "available",
+    "narrative_note": null,
+    "model": "openai/gpt-oss-120b"
+  },
+  "regime": {
+    "tag": "Neutral/Transition",
+    "total": 0,
+    "scores": {
+      "nifty_trend": 1,
+      "vix": -1,
+      "dxy_us10y": -1,
+      "brent": 1,
+      "inr": -1,
+      "fii": 0,
+      "gold_vs_equity": 1
+    },
+    "prev_tag": "Neutral/Transition",
+    "changed": false
+  },
+  "bottom_line": [
+    "Nifty 50 edged higher to 25352.0, up 0.28% as global equities rose and US 10Y held at 5.03.",
+    "IT services and healthcare show positive sentiment; consider overweight while monitoring Nifty DMA levels.",
+    "Watch Nifty 200DMA at 24021.09 and Brent Crude at 88.58 for sector direction today."
+  ],
+  "markets": [
+    {
+      "id": "^NSEI",
+      "label": "Nifty 50",
+      "group": "India Equities",
+      "unit": "%",
+      "level": 25352.0,
+      "chg_1d": 0.28,
+      "chg_1w": -1.46,
+      "chg_1m": -2.06,
+      "z_1m": 0.31,
+      "signal": "up",
+      "note": null,
+      "dma_50": 24798.93,
+      "dma_200": 24021.09
+    },
+    {
+      "id": "^BSESN",
+      "label": "Sensex",
+      "group": "India Equities",
+      "unit": "%",
+      "level": 82179.2,
+      "chg_1d": 0.0,
+      "chg_1w": -1.76,
+      "chg_1m": -2.55,
+      "z_1m": 0.01,
+      "signal": "flat",
+      "note": null
+    },
+    {
+      "id": "^NSEBANK",
+      "label": "Bank Nifty",
+      "group": "India Equities",
+      "unit": "%",
+      "level": 63344.6,
+      "chg_1d": 0.58,
+      "chg_1w": -0.88,
+      "chg_1m": -0.3,
+      "z_1m": 0.46,
+      "signal": "up",
+      "note": null
+    },
+    {
+      "id": "^INDIAVIX",
+      "label": "India VIX",
+      "group": "India Volatility",
+      "unit": "%",
+      "level": 12.93,
+      "chg_1d": 2.13,
+      "chg_1w": -3.44,
+      "chg_1m": -23.22,
+      "z_1m": 0.29,
+      "signal": "up",
+      "note": null
+    },
+    {
+      "id": "^GSPC",
+      "label": "S&P 500",
+      "group": "Global Equities",
+      "unit": "%",
+      "level": 7430.93,
+      "chg_1d": 0.71,
+      "chg_1w": 3.26,
+      "chg_1m": 3.19,
+      "z_1m": 0.68,
+      "signal": "up",
+      "note": null
+    },
+    {
+      "id": "^IXIC",
+      "label": "Nasdaq Composite",
+      "group": "Global Equities",
+      "unit": "%",
+      "level": 25187.15,
+      "chg_1d": 0.63,
+      "chg_1w": 3.14,
+      "chg_1m": 6.12,
+      "z_1m": 0.43,
+      "signal": "up",
+      "note": null
+    },
+    {
+      "id": "DX-Y.NYB",
+      "label": "DXY",
+      "group": "FX & Dollar",
+      "unit": "%",
+      "level": 106.35,
+      "chg_1d": 0.27,
+      "chg_1w": 0.06,
+      "chg_1m": 2.58,
+      "z_1m": 0.71,
+      "signal": "up",
+      "note": null
+    },
+    {
+      "id": "^TNX",
+      "label": "US 10Y",
+      "group": "Rates",
+      "unit": "bps",
+      "level": 5.03,
+      "chg_1d": 0.0,
+      "chg_1w": 5.7,
+      "chg_1m": 12.4,
+      "z_1m": -0.08,
+      "signal": "flat",
+      "note": null,
+      "chg_1d_bps": 0.0,
+      "chg_1w_bps": 5.7,
+      "chg_1m_bps": 12.4
+    },
+    {
+      "id": "BZ=F",
+      "label": "Brent Crude",
+      "group": "Commodities",
+      "unit": "%",
+      "level": 88.58,
+      "chg_1d": -2.44,
+      "chg_1w": -1.6,
+      "chg_1m": -6.37,
+      "z_1m": -0.73,
+      "signal": "down",
+      "note": null
+    },
+    {
+      "id": "GC=F",
+      "label": "Gold",
+      "group": "Commodities",
+      "unit": "%",
+      "level": 3617.7,
+      "chg_1d": -0.8,
+      "chg_1w": -1.64,
+      "chg_1m": 2.32,
+      "z_1m": -0.4,
+      "signal": "down",
+      "note": null
+    },
+    {
+      "id": "USDINR=X",
+      "label": "USD / INR",
+      "group": "FX & Dollar",
+      "unit": "%",
+      "level": 93.5,
+      "chg_1d": 0.7,
+      "chg_1w": 1.3,
+      "chg_1m": 1.36,
+      "z_1m": 1.43,
+      "signal": "up",
+      "note": null
+    }
+  ],
+  "score_inputs": {
+    "nifty_trend": "above_200dma",
+    "vix": "rising",
+    "dxy_us10y": "both_rising",
+    "brent": "falling",
+    "inr": "depreciating",
+    "fii": "mixed",
+    "gold_vs_equity": "gold_down_equity_up",
+    "nifty_50dma": 24798.93,
+    "nifty_200dma": 24021.09,
+    "india_10y": null,
+    "advance_decline": null,
+    "advances": null,
+    "declines": null,
+    "fii_net_cr": -1855.15,
+    "dii_net_cr": 2211.2,
+    "fii_as_of": "2026-12-24"
+  },
+  "divergences": [
+    {
+      "title": "Equities Up vs Tightening Dollar/Rates",
+      "text": "Equities rose (Nifty 1D 0.28%, S&P 500 1D 0.71%) even while DXY (1W 0.06%) and US 10Y (1W 5.7 bps) both moved higher.",
+      "generated_by": "llm"
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "IT Services",
+      "driver": "RBI measures on debt to draw foreign money and lower borrowing costs boost corporate outlook; IT picks highlight Eternal as a short‑term buy.",
+      "impact": "positive",
+      "implication": "Consider overweight IT services given upbeat sentiment and supportive policy backdrop.",
+      "watch": "Nifty above 50DMA (24798.93)",
+      "generated_by": "llm"
+    },
+    {
+      "sector": "Chemicals",
+      "driver": "Brent Crude fell 2.44% to 88.58, easing input cost pressures for chemicals.",
+      "impact": "neutral",
+      "implication": "Maintain current exposure; no strong directional bias.",
+      "watch": "Brent below 88.58",
+      "generated_by": "llm"
+    },
+    {
+      "sector": "Healthcare",
+      "driver": "Sector sentiment score of 0.5 indicates strong investor confidence in healthcare.",
+      "impact": "positive",
+      "implication": "Add to healthcare exposure as sentiment remains robust.",
+      "watch": "Nifty above 200DMA (24021.09)",
+      "generated_by": "llm"
+    },
+    {
+      "sector": "Energy",
+      "driver": "Brent Crude at 88.58 after a 2.44% decline reflects mixed signals for energy earnings.",
+      "impact": "neutral",
+      "implication": "Hold energy positions and watch oil price movements for clarity.",
+      "watch": "Brent at 88.58",
+      "generated_by": "llm"
+    }
+  ],
+  "sentiment": {
+    "score": 0.053,
+    "n_headlines": 30,
+    "by_sector": {
+      "it": 0.067,
+      "chemicals": 0.0,
+      "healthcare": 0.5,
+      "energy": 0.4
+    },
+    "items": [
+      {
+        "id": "16c73977",
+        "title": "RBI measures on debt to draw foreign money, lower borrowing costs for firms: Report",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/bonds/rbi-measures-on-debt-to-draw-foreign-money-lower-borrowing-costs-for-firms-report/articleshow/137104017.cms",
+        "published_at": "2026-12-28T14:30:23+05:30",
+        "score": 0.6,
+        "label": "positive"
+      },
+      {
+        "id": "ea445cf2",
+        "title": "Year-end lull, oil risks curb India bond moves",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/bonds/year-end-lull-oil-risks-curb-india-bond-moves/articleshow/137098667.cms",
+        "published_at": "2026-12-28T11:22:12+05:30",
+        "score": -0.3,
+        "label": "negative"
+      },
+      {
+        "id": "e4cd5485",
+        "title": "IPO mobilisation hits record Rs 1.97 lakh cr in 2026; Rs 3.56 lakh cr in pipeline for 2027",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/ipo-mobilisation-hits-record-rs-1-97-lakh-cr-in-2026-rs-3-56-lakh-cr-in-pipeline-for-2027/articleshow/137098601.cms",
+        "published_at": "2026-12-28T11:17:35+05:30",
+        "score": 0.5,
+        "label": "positive"
+      },
+      {
+        "id": "535f6869",
+        "title": "South Korea shares slip on chip export curbs",
+        "source": "ET Markets",
+        "sector": "it",
+        "url": "https://economictimes.indiatimes.com/markets/us-stocks/news/south-korea-shares-slip-on-chip-export-curbs/articleshow/137096454.cms",
+        "published_at": "2026-12-28T10:22:44+05:30",
+        "score": -0.2,
+        "label": "negative"
+      },
+      {
+        "id": "eed6f82b",
+        "title": "GMDC among 4 stocks showing RSI Trending Up. Own any?",
+        "source": "ET Markets",
+        "sector": "chemicals",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/gmdc-among-4-stocks-showing-rsi-trending-up-own-any/slideshow/137097206.cms",
+        "published_at": "2026-12-28T10:11:45+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "e7c84a20",
+        "title": "Rupee falls 9 paise to 93.10 against US dollar in early trade",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-falls-9-paise-to-93-10-against-us-dollar-in-early-trade/articleshow/137097127.cms",
+        "published_at": "2026-12-28T10:10:26+05:30",
+        "score": -0.4,
+        "label": "negative"
+      },
+      {
+        "id": "c9933d8d",
+        "title": "Tech picks: Eternal among 4 stocks to buy for healthy returns in short term",
+        "source": "ET Markets",
+        "sector": "healthcare",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/tech-picks-eternal-among-4-stocks-to-buy-for-healthy-returns-in-short-term/slideshow/137097054.cms",
+        "published_at": "2026-12-28T09:49:37+05:30",
+        "score": 0.5,
+        "label": "positive"
+      },
+      {
+        "id": "cf5bffb4",
+        "title": "Bosch among 4 stocks close crossing below VWAP. Do you own any?",
+        "source": "ET Markets",
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/bosch-among-4-stocks-close-crossing-below-vwap-do-you-own-any/slideshow/137096882.cms",
+        "published_at": "2026-12-28T09:41:06+05:30",
+        "score": -0.3,
+        "label": "negative"
+      },
+      {
+        "id": "95a828bd",
+        "title": "Negative Breakout: These 6 stocks closed below their 200-DMAs",
+        "source": "ET Markets",
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/negative-breakout-these-6-stocks-closed-below-their-200-dmas/slideshow/137095728.cms",
+        "published_at": "2026-12-28T08:35:47+05:30",
+        "score": -0.5,
+        "label": "negative"
+      },
+      {
+        "id": "65b1bb4b",
+        "title": "D-Street's decade-long winning run at risk as AI hedge fades",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/d-streets-decade-long-winning-run-at-risk-as-ai-hedge-fades/articleshow/137095047.cms",
+        "published_at": "2026-12-28T08:05:01+05:30",
+        "score": -0.4,
+        "label": "negative"
+      },
+      {
+        "id": "b167045b",
+        "title": "Euro set for worst year since 2015; yen on intervention watch",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/forex/euro-set-for-worst-year-since-2015-yen-on-intervention-watch/articleshow/137094842.cms",
+        "published_at": "2026-12-28T07:46:15+05:30",
+        "score": -0.3,
+        "label": "negative"
+      },
+      {
+        "id": "0accc372",
+        "title": "Rupee, bonds eye quiet end to tumultuous year; oil in focus",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/forex/rupee-bonds-eye-quiet-end-to-tumultuous-year-oil-in-focus/articleshow/137094760.cms",
+        "published_at": "2026-12-28T07:42:39+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "02575498",
+        "title": "Gold slips as Fed rate-hike bets dampen appeal",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/commodities/news/gold-slips-as-fed-rate-hike-bets-dampen-appeal/articleshow/137094790.cms",
+        "published_at": "2026-12-28T07:41:51+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "6c48c152",
+        "title": "Stock Market Live Updates: Sensex gains over 300 pts, Nifty above 25,350; IT, bank stocks rally",
+        "source": "ET Markets",
+        "sector": "it",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-tcs-eicher-motors-share-price-28-december-2026/liveblog/137094554.cms",
+        "published_at": "2026-12-28T07:18:19+05:30",
+        "score": 0.7,
+        "label": "positive"
+      },
+      {
+        "id": "2be98365",
+        "title": "Rupee likely to navigate global storms with resilience in 2027",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/forex/rupee-likely-to-navigate-global-storms-with-resilience-in-2027/articleshow/137094292.cms",
+        "published_at": "2026-12-28T07:09:02+05:30",
+        "score": 0.4,
+        "label": "positive"
+      },
+      {
+        "id": "6133d5a3",
+        "title": "Bullion braces for choppy holiday trade; focus on Fed rate outlook",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/commodities/bullion-braces-for-choppy-holiday-trade-focus-on-fed-rate-outlook/articleshow/137094234.cms",
+        "published_at": "2026-12-28T07:01:49+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "628175ca",
+        "title": "China market players seek coordinated support: Report",
+        "source": "ET Markets",
+        "sector": "macro",
+        "url": "https://economictimes.indiatimes.com/markets/us-stocks/news/china-market-players-seek-coordinated-support-report/articleshow/137094137.cms",
+        "published_at": "2026-12-28T06:54:28+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "fa27a265",
+        "title": "Four blind spots for investors in Indian stocks in 2027",
+        "source": "ET Markets",
+        "sector": "other",
+        "url": "https://economictimes.indiatimes.com/markets/stocks/news/four-blind-spots-for-investors-in-indian-stocks-in-2027/articleshow/137094161.cms",
+        "published_at": "2026-12-28T06:50:48+05:30",
+        "score": -0.2,
+        "label": "negative"
+      },
+      {
+        "id": "4865aedc",
+        "title": "Global stocks hesitant as US bill to curb China's chip access casts shadow",
+        "source": "ET Markets",
+        "sector": "it",
+        "url": "https://economictimes.indiatimes.com/markets/us-stocks/news/global-stocks-hesitant-as-us-bill-to-curb-chinas-chip-access-casts-shadow/articleshow/137094114.cms",
+        "published_at": "2026-12-28T06:43:04+05:30",
+        "score": -0.3,
+        "label": "negative"
+      },
+      {
+        "id": "b6ca70c2",
+        "title": "HDFC Bank shares set to end 12-year winning streak in 2026 despite 26% rebound from year's low: What went wrong?",
+        "source": "Livemint",
+        "sector": "other",
+        "url": "https://www.livemint.com/market/stock-market-news/hdfc-bank-shares-set-to-end-12-year-winning-streak-in-2026-despite-26-rebound-from-years-low-what-went-wrong-11798449793341.html",
+        "published_at": "2026-12-28T15:17:25+05:30",
+        "score": -0.6,
+        "label": "negative"
+      },
+      {
+        "id": "49074b8b",
+        "title": "Top 10 stocks to buy in 2027: Motilal Oswal sees up to 37% upside in these shares; check target prices",
+        "source": "Livemint",
+        "sector": "other",
+        "url": "https://www.livemint.com/market/stock-market-news/top-10-stocks-to-buy-in-2027-motilal-oswal-sees-up-to-37-upside-in-these-shares-check-target-prices-11798447041062.html",
+        "published_at": "2026-12-28T15:14:12+05:30",
+        "score": 0.6,
+        "label": "positive"
+      },
+      {
+        "id": "43ec68a0",
+        "title": "US markets today: Will Santa rally continue in Xerox, Kodak shares amid AI-powered cyberattacks? Experts' views, targets",
+        "source": "Livemint",
+        "sector": "other",
+        "url": "https://www.livemint.com/market/stock-market-news/us-markets-today-will-santa-rally-continue-in-xerox-kodak-shares-amid-ai-powered-cyberattacks-experts-views-targets-11798446562583.html",
+        "published_at": "2026-12-28T14:53:19+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "80665149",
+        "title": "Small-cap stock under ₹50 with 1:10 stock split history jumps 10% following Sensex, Nifty rebound; do you own?",
+        "source": "Livemint",
+        "sector": "other",
+        "url": "https://www.livemint.com/market/stock-market-news/smallcap-stock-under-rs-50-with-1-10-stock-split-history-jumps-10-following-sensex-nifty-rebound-do-you-own-11798445844385.html",
+        "published_at": "2026-12-28T14:42:37+05:30",
+        "score": 0.5,
+        "label": "positive"
+      },
+      {
+        "id": "e6e7f9bb",
+        "title": "Park Medi World shares rise despite muted trends on Dalal Street; Equirus Securities sees 37% more gains | Target, SL",
+        "source": "Livemint",
+        "sector": "healthcare",
+        "url": "https://www.livemint.com/market/stock-market-news/park-medi-world-shares-rise-despite-muted-trends-on-dalal-street-equirus-securities-sees-37-more-gains-target-sl-11798445427488.html",
+        "published_at": "2026-12-28T14:14:06+05:30",
+        "score": 0.5,
+        "label": "positive"
+      },
+      {
+        "id": "d6c46164",
+        "title": "Suzlon Energy share price jumps 7%; renewable energy stock down 40% in 2026: Should you buy or sell? Outlook for 2027",
+        "source": "Livemint",
+        "sector": "energy",
+        "url": "https://www.livemint.com/market/stock-market-news/suzlon-energy-share-price-jumps-7-renewable-energy-stock-down-40-in-2026-should-you-buy-or-sell-outlook-for-2027-11798446835953.html",
+        "published_at": "2026-12-28T14:12:58+05:30",
+        "score": 0.4,
+        "label": "positive"
+      },
+      {
+        "id": "0e606d19",
+        "title": "AJAX Engineering Share Price: Stock gains 37% in 6 months; What is fuelling the rally? Check brokerage target price",
+        "source": "Livemint",
+        "sector": "other",
+        "url": "https://www.livemint.com/market/stock-market-news/ajax-engineering-share-price-stock-gains-37-in-6-months-what-is-fuelling-the-rally-check-brokerage-target-price-11798441508766.html",
+        "published_at": "2026-12-28T14:03:58+05:30",
+        "score": 0.5,
+        "label": "positive"
+      },
+      {
+        "id": "b623356d",
+        "title": "Stock market outlook for 2027: Will crude oil at $70 trigger a broader rally? Axis MF bets on these sectors",
+        "source": "Livemint",
+        "sector": "macro",
+        "url": "https://www.livemint.com/market/stock-market-news/stock-market-outlook-for-2027-will-crude-oil-at-usd-70-trigger-a-broader-rally-axis-mf-bets-on-these-sectors-11798445004859.html",
+        "published_at": "2026-12-28T13:56:17+05:30",
+        "score": 0.3,
+        "label": "positive"
+      },
+      {
+        "id": "9a15d458",
+        "title": "Why this newly listed stock fell over 6% after hitting 52-week high today amid weak market | Do you own?",
+        "source": "Livemint",
+        "sector": "other",
+        "url": "https://www.livemint.com/market/stock-market-news/newly-listed-stock-appl-containers-fell-over-6-after-hitting-52-week-high-today-amid-weak-market-do-you-own-11798441991066.html",
+        "published_at": "2026-12-28T13:31:46+05:30",
+        "score": -0.4,
+        "label": "negative"
+      },
+      {
+        "id": "fb4c96e3",
+        "title": "From Eternal, Titan to SBI: Which Nifty stock delivered the highest returns for Indian stock market investors in 2026?",
+        "source": "Livemint",
+        "sector": "other",
+        "url": "https://www.livemint.com/market/stock-market-news/from-eternal-titan-to-sbi-which-nifty-stock-delivered-the-highest-returns-for-indian-stock-market-investors-in-2026-11798442233205.html",
+        "published_at": "2026-12-28T13:19:17+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      },
+      {
+        "id": "bdd6dc9d",
+        "title": "Gold price prediction 2027: MCX rate 8% down in 2026! ₹1 lakh or ₹1.50 lakh? Where will it go next year? Explained",
+        "source": "Livemint",
+        "sector": "macro",
+        "url": "https://www.livemint.com/market/commodities/gold-price-prediction-2027-mcx-rate-8-down-in-2026-rs-1-lakh-or-rs-1-50-lakh-where-will-it-go-next-year-explained-11798435730941.html",
+        "published_at": "2026-12-28T12:55:05+05:30",
+        "score": 0.0,
+        "label": "neutral"
+      }
+    ]
+  },
+  "calendar": [
+    {
+      "time": "10:00 IST",
+      "event": "RBI Monetary Policy / Liquidity Watch (Scheduled Calendar)",
+      "consensus": "6.50%",
+      "prior": "6.50%"
+    },
+    {
+      "time": "19:00 IST",
+      "event": "US Initial Jobless Claims / Macro Print",
+      "consensus": "n/a",
+      "prior": "n/a"
+    }
+  ],
+  "risks": [
+    {
+      "risk": "Rising India VIX to 12.93",
+      "level": "medium",
+      "action": "Tighten stop‑losses and reduce discretionary exposure.",
+      "generated_by": "llm"
+    },
+    {
+      "risk": "Depreciating INR at 93.5",
+      "level": "medium",
+      "action": "Monitor currency impact on import‑heavy stocks and hedge if necessary.",
+      "generated_by": "llm"
+    }
+  ],
+  "data_gaps": [
+    "India 10Y G-Sec yield unavailable (pluggable adapter returned null)",
+    "NSE advance/decline breadth unavailable (pluggable adapter returned null)"
+  ]
+}
