@@ -1,19 +1,105 @@
 {
   "source": "telegram-sellside",
   "channel": "EquityResearchReportsbyMWIZ",
-  "as_of": "2026-12-29T14:40:25+05:30",
+  "as_of": "2026-12-30T02:33:32+05:30",
   "freshness": "fresh",
   "reason": null,
-  "last_message_id": 25694,
+  "last_message_id": 25724,
   "stats": {
-    "scanned": 48,
-    "matched_stock": 0,
-    "matched_macro_sector": 5,
-    "discarded": 43,
+    "scanned": 30,
+    "matched_stock": 2,
+    "matched_macro_sector": 0,
+    "discarded": 28,
     "unreadable_pdfs": 0,
     "lookback_days": 90
   },
   "stock_reports": [
+    {
+      "id": "tg-25709",
+      "message_id": 25709,
+      "filename": "SBI_Securities_Pick_of_the_Week_LT_Foods_Ltd_,_with__TP_472_.pdf",
+      "tickers": [
+        "LT"
+      ],
+      "broker": "SBI Securities",
+      "report_date": "2026-12-29",
+      "published_at": "2026-12-29T22:00:17+05:30",
+      "title": "SBI Securities Pick of the Week LT Foods Ltd with TP 472",
+      "rating": "Not Rated",
+      "target_price": null,
+      "cmp_in_report": null,
+      "valuation_basis": "",
+      "summary": "PICK OF THE WEEK Retail Research 27th December 2026 LT Foods Ltd. dssd LT Foods Ltd. is an Indian origin global FMCG company in the consumer food space. It is a leading player globally in the specialty rice and rice-based foods business for more than last 75 years.",
+      "detailed_summary": "• PICK OF THE WEEK Retail Research 27th December 2026 LT Foods Ltd. dssd LT Foods Ltd. is an Indian origin global FMCG company in the consumer food space.\n• It is a leading player globally in the specialty rice and rice-based foods business for more than last 75 years.\n• The company’s business segments are divided into - Basmati & Other Specialty Rice, Organic Food & Ingredients and Ready-to-Heat (RTH)/Ready-to-Eat (RTE) segments.\n• It has market leading power brands such as Daawat, Royal, Golden Star, 817 Elephant, etc.\n• Key Investment Rationale:  Resilient business model with strong global distribution network: The company has an end-to-end integrated business model (unique farm-to-fork model) and is present across all the aspects of value chain.\n• It has a well-established sourcing network and global supply chain hubs backed by automated state-of-the-art and strategically located processing/packaging units in India, the US and Europe.\n• Its global distribution network comprises of 2,000+ distributors and supplies its products to 85+ countries across the globe such as the US, UK, Middle East, Far East and Rest of the World (RoW).",
+      "financial_highlights": [
+        "International business contributed ~71% of the 1HFY27 revenues with North America, Europe, Middle East & RoW accounting for 50%/12%/9% respectively.",
+        "1 jasmine rice brand in the US with a 19% value share.  Strong 1HFY27 performance despite geopolitical headwinds: The company’s Revenue/EBITDA/PAT grew 22.1%/20.6%/9.4% YoY to Rs 6,386 cr/Rs 693 cr/Rs 364 cr respectively in 1HFY27.",
+        "The core basmati and specialty rice business recorded healthy volume/value growth of 11%/24% YoY respectively.",
+        "EBITDA margin moderated ~15 bps YoY to 10.9% primarily due to elevated freight costs amid ongoing Middle East tensions, supply chain disruptions and higher brand investments."
+      ],
+      "key_points": [
+        "PICK OF THE WEEK Retail Research 27th December 2026 LT Foods Ltd. dssd LT Foods Ltd. is an Indian origin global FMCG company in the consumer food space.",
+        "It is a leading player globally in the specialty rice and rice-based foods business for more than last 75 years.",
+        "The company’s business segments are divided into - Basmati & Other Specialty Rice, Organic Food & Ingredients and Ready-to-Heat (RTH)/Ready-to-Eat (RTE) segments.",
+        "It has market leading power brands such as Daawat, Royal, Golden Star, 817 Elephant, etc.",
+        "Key Investment Rationale:  Resilient business model with strong global distribution network: The company has an end-to-end integrated business model (unique farm-to-fork model) and is present across all the aspects of value chain."
+      ],
+      "catalysts": [
+        "Key Investment Rationale:  Resilient business model with strong global distribution network: The company has an end-to-end integrated business model (unique farm-to-fork model) and is present across all the aspects of value chain.",
+        "The core basmati and specialty rice business recorded healthy volume/value growth of 11%/24% YoY respectively.",
+        "Further, India's trade agreements with key partners, including the US, UK and EU, could enhance export competitiveness, improve market access and support international growth over the medium term."
+      ],
+      "risks": [
+        "1 jasmine rice brand in the US with a 19% value share.  Strong 1HFY27 performance despite geopolitical headwinds: The company’s Revenue/EBITDA/PAT grew 22.1%/20.6%/9.4% YoY to Rs 6,386 cr/Rs 693 cr/Rs 364 cr respectively in 1HFY27.",
+        "EBITDA margin moderated ~15 bps YoY to 10.9% primarily due to elevated freight costs amid ongoing Middle East tensions, supply chain disruptions and higher brand investments.",
+        "Management has undertaken alternative routing, cost optimization and pricing initiatives to mitigate shipping cost pressures."
+      ],
+      "ai_synthesized": false,
+      "model": null
+    },
+    {
+      "id": "tg-25708",
+      "message_id": 25708,
+      "filename": "Pick of the Week_LT Foods Ltd..pdf",
+      "tickers": [
+        "LT"
+      ],
+      "broker": "ICICI Securities",
+      "report_date": "2026-12-29",
+      "published_at": "2026-12-29T22:00:17+05:30",
+      "title": "Pick of the Week LT Foods Ltd",
+      "rating": "Not Rated",
+      "target_price": null,
+      "cmp_in_report": null,
+      "valuation_basis": "",
+      "summary": "PICK OF THE WEEK Retail Research 27th December 2026 LT Foods Ltd. dssd LT Foods Ltd. is an Indian origin global FMCG company in the consumer food space. It is a leading player globally in the specialty rice and rice-based foods business for more than last 75 years.",
+      "detailed_summary": "• PICK OF THE WEEK Retail Research 27th December 2026 LT Foods Ltd. dssd LT Foods Ltd. is an Indian origin global FMCG company in the consumer food space.\n• It is a leading player globally in the specialty rice and rice-based foods business for more than last 75 years.\n• The company’s business segments are divided into - Basmati & Other Specialty Rice, Organic Food & Ingredients and Ready-to-Heat (RTH)/Ready-to-Eat (RTE) segments.\n• It has market leading power brands such as Daawat, Royal, Golden Star, 817 Elephant, etc.\n• Key Investment Rationale:  Resilient business model with strong global distribution network: The company has an end-to-end integrated business model (unique farm-to-fork model) and is present across all the aspects of value chain.\n• It has a well-established sourcing network and global supply chain hubs backed by automated state-of-the-art and strategically located processing/packaging units in India, the US and Europe.\n• Its global distribution network comprises of 2,000+ distributors and supplies its products to 85+ countries across the globe such as the US, UK, Middle East, Far East and Rest of the World (RoW).",
+      "financial_highlights": [
+        "International business contributed ~71% of the 1HFY27 revenues with North America, Europe, Middle East & RoW accounting for 50%/12%/9% respectively.",
+        "1 jasmine rice brand in the US with a 19% value share.  Strong 1HFY27 performance despite geopolitical headwinds: The company’s Revenue/EBITDA/PAT grew 22.1%/20.6%/9.4% YoY to Rs 6,386 cr/Rs 693 cr/Rs 364 cr respectively in 1HFY27.",
+        "The core basmati and specialty rice business recorded healthy volume/value growth of 11%/24% YoY respectively.",
+        "EBITDA margin moderated ~15 bps YoY to 10.9% primarily due to elevated freight costs amid ongoing Middle East tensions, supply chain disruptions and higher brand investments."
+      ],
+      "key_points": [
+        "PICK OF THE WEEK Retail Research 27th December 2026 LT Foods Ltd. dssd LT Foods Ltd. is an Indian origin global FMCG company in the consumer food space.",
+        "It is a leading player globally in the specialty rice and rice-based foods business for more than last 75 years.",
+        "The company’s business segments are divided into - Basmati & Other Specialty Rice, Organic Food & Ingredients and Ready-to-Heat (RTH)/Ready-to-Eat (RTE) segments.",
+        "It has market leading power brands such as Daawat, Royal, Golden Star, 817 Elephant, etc.",
+        "Key Investment Rationale:  Resilient business model with strong global distribution network: The company has an end-to-end integrated business model (unique farm-to-fork model) and is present across all the aspects of value chain."
+      ],
+      "catalysts": [
+        "Key Investment Rationale:  Resilient business model with strong global distribution network: The company has an end-to-end integrated business model (unique farm-to-fork model) and is present across all the aspects of value chain.",
+        "The core basmati and specialty rice business recorded healthy volume/value growth of 11%/24% YoY respectively.",
+        "Further, India's trade agreements with key partners, including the US, UK and EU, could enhance export competitiveness, improve market access and support international growth over the medium term."
+      ],
+      "risks": [
+        "1 jasmine rice brand in the US with a 19% value share.  Strong 1HFY27 performance despite geopolitical headwinds: The company’s Revenue/EBITDA/PAT grew 22.1%/20.6%/9.4% YoY to Rs 6,386 cr/Rs 693 cr/Rs 364 cr respectively in 1HFY27.",
+        "EBITDA margin moderated ~15 bps YoY to 10.9% primarily due to elevated freight costs amid ongoing Middle East tensions, supply chain disruptions and higher brand investments.",
+        "Management has undertaken alternative routing, cost optimization and pricing initiatives to mitigate shipping cost pressures."
+      ],
+      "ai_synthesized": false,
+      "model": null
+    },
     {
       "id": "tg-25507",
       "message_id": 25507,
