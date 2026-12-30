@@ -52,4 +52,4 @@ Each stock is scored transparently from **0 to 100** as a weighted sum of six co
 
 ## 4. Portfolio Consolidation Discipline (38 → 15–20 Names)
 
-- Rank holdings bottom-up by Conviction Score, inspect overlapping correlated pairs (`r > 0.80`), trim/exit low-conviction or redundant positions, and compare before-vs-after sector weights, Top-5 concentration, HHI, portfolio beta, net factor exposures, and weighted 3-year implied return.
+- Rank holdings bottom-up by Conviction Score, inspect overlapping correlated pairs (`r > 0.80`), trim/exit low-conviction or redundant positions, and compare before-vs-after sector weights, Top-5 concentration, HHI, portfolio beta, net factor exposures, and weighted implied upside to target (T2 consensus targets are ~12-month analyst views, not 3-year forecasts).

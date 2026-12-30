@@ -171,3 +171,35 @@ def test_finbert_failure_falls_back_gracefully_to_rules(tmp_path: Path) -> None:
     art = res["articles"][0]
     assert art["sentiment_method"] == "rules"
     assert art["sentiment"] > 0
+
+
+@pytest.mark.parametrize(
+    ("title", "expected"),
+    [
+        ("Tata Motors Share Price - Live NSE: TMCV Stock Price & Chart - Upstox", True),
+        ("HDFC Bank Limited (HDFCBANK.NS) Stock Price, News, Quote & History - Yahoo! Finance Canada", True),
+        ("Shriram Finance Limited Market Cap \u2013 NSE:SHRIRAMFIN - TradingView", True),
+        ("BHEL Share Price - Upstox", True),
+        ("NSE:SBIN Chartbild von SANJAYPATIDAR_ - TradingView", True),
+        ("Hindustan Unilever Share Price Falls 2.02% on Weak Trade - Univest", False),
+        ("Sun Pharma share price today: stock jumps 4% on USFDA nod", False),
+        ("BEL receives orders worth Rs 1,035 crore", False),
+    ],
+)
+def test_quote_pages_are_not_news(title: str, expected: bool) -> None:
+    assert fetch_news.is_quote_page(title) is expected
+
+
+def test_event_keywords_match_whole_words() -> None:
+    assert score_news.classify_event_type("Cholamandalam Investment QIP: Equity Shares Issued") == "other"
+    assert score_news.classify_event_type("Tata Motors to train their loan staff") == "other"
+    assert score_news.classify_event_type("Samvardhana Motherson Postal Ballot Notice Published") == "other"
+    assert score_news.classify_event_type("Lupin gets ANDA approval") == "USFDA"
+    assert score_news.classify_event_type("BHEL Q3FY27 numbers due") == "results"
+
+
+def test_match_tickers_ignores_similarly_named_companies() -> None:
+    aliases = fetch_news.load_aliases()
+    assert fetch_news.match_tickers("L&T Technology Services stock forecast", aliases) == []
+    assert fetch_news.match_tickers("NTPC Green Energy update", aliases) == []
+    assert fetch_news.match_tickers("NTPC and NTPC Green Energy sign pact", aliases) == ["NTPC"]

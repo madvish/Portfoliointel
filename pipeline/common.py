@@ -4,8 +4,10 @@ import concurrent.futures
 import json
 import math
 import os
+import re
 import time
 from datetime import datetime
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, Callable, TypeVar
 from zoneinfo import ZoneInfo
@@ -34,6 +36,19 @@ def load_json_safe(path: Path, default: T) -> T:
         return json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         return default
+
+
+@lru_cache(maxsize=1)
+def _alias_exclusions() -> dict[str, list[str]]:
+    raw = load_json_safe(CONFIG_DIR / "alias_exclusions.json", {})
+    return {str(k).upper(): [str(v) for v in vals] for k, vals in raw.items() if isinstance(vals, list)}
+
+
+def mask_other_companies(text: str, ticker: str) -> str:
+    """Blank out similarly named companies (e.g. LT Foods for LT) before matching a ticker."""
+    for phrase in _alias_exclusions().get(ticker.upper(), []):
+        text = re.sub(rf"(?<![a-z0-9]){re.escape(phrase)}(?![a-z0-9])", " ", text, flags=re.I)
+    return text
 
 
 def write_json_atomic(path: Path, payload: Any) -> None:

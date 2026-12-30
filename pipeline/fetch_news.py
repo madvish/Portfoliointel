@@ -18,6 +18,7 @@ from pipeline.common import (
     DATA_DIR,
     IST,
     load_json_safe,
+    mask_other_companies,
     now_ist_iso,
     update_meta,
     with_retries,
@@ -209,9 +210,10 @@ def fetch_rss_feed(url: str, feed_name: str, fallback_iso: str) -> list[dict[str
 
 def match_tickers(text: str, aliases: dict[str, list[str]]) -> list[str]:
     """Return sorted watchlist tickers whose aliases appear in text with safe boundaries."""
-    lowered = f" {html.unescape(text).lower()} "
+    unescaped = f" {html.unescape(text)} "
     matched: list[str] = []
     for ticker, terms in aliases.items():
+        lowered = mask_other_companies(unescaped, ticker).lower()
         for term in terms:
             escaped = re.escape(term)
             pattern = rf"(?<![a-z0-9]){escaped}(?![a-z0-9])"
@@ -219,6 +221,28 @@ def match_tickers(text: str, aliases: dict[str, list[str]]) -> list[str]:
                 matched.append(ticker)
                 break
     return sorted(matched)
+
+
+# Quote/chart/profile pages that Google News indexes as articles; they carry no news.
+_QUOTE_PAGE_RE = re.compile(
+    r"\b(?:share|stock) price(?:\s*$|\s*[-,:|(]|\s+(?:today|live|forecast|quote|chart|and chart|&))"
+    r"|\boption chain\b|\bincome statement, balance sheet\b"
+    r"|\bmarket cap\s*(?:$|[-–—|])"
+    r"|\bchartbild\b|\bholding history\b|\bstock analysis\s*(?:$|[-|])"
+    r"|\bstock forecast & analyst\b|\bcorporate actions: latest\b",
+    re.I,
+)
+_PRICE_MOVE_RE = re.compile(
+    r"\b(?:falls?|fell|drops?|slips?|slumps?|tumbles?|sinks?|declines?|down|lower|rises?|rose|gains?|jumps?|surges?"
+    r"|soars?|rall(?:y|ies)|climbs?|up|higher|hits?)\b",
+    re.I,
+)
+
+
+def is_quote_page(title: str) -> bool:
+    """True for evergreen price/quote pages, unless the headline reports an actual move."""
+    text = re.sub(r"\s+", " ", html.unescape(title)).strip()
+    return bool(_QUOTE_PAGE_RE.search(text)) and not _PRICE_MOVE_RE.search(text)
 
 
 def _google_news_rss_url(query: str) -> str:
@@ -244,7 +268,7 @@ def deduplicate_and_retain(
     for art in raw_articles:
         title = str(art.get("title", "")).strip()
         url = canonical_url(str(art.get("url", "")))
-        if not title or not url:
+        if not title or not url or is_quote_page(title):
             continue
 
         norm = normalize_title(title)

@@ -261,3 +261,49 @@ def test_run_fetch_reports_fail_soft_and_mocked_scan(
     meta = json.loads((data_dir / "meta.json").read_text(encoding="utf-8"))
     assert meta["datasets"]["reports"]["freshness"] == "fresh"
     assert meta["datasets"]["reports"]["count"] == 2
+
+
+@pytest.mark.parametrize(
+    ("filename", "expected"),
+    [
+        ("Pick of the Week_LT Foods Ltd..pdf", []),
+        ("Motherson_Sumi_Wiring_Ltd_Q2FY27_Result_Update.pdf", []),
+        ("ICICI_Direct_sees_3%_DOWNSIDE_in_Tata_Motors_Passenger_Vehicles.pdf", ["TMPV"]),
+        ("202611 - Tata Motors PV (Dolat).pdf", ["TMPV"]),
+        ("Tata_Motors-Oct26_2026.pdf", ["TMCV"]),
+        ("Emkay sees 21% UPSIDE in Larsen & Toubro-.pdf", ["LT"]),
+    ],
+)
+def test_similarly_named_companies_are_not_matched(filename: str, expected: list[str]) -> None:
+    matchers = fetch_reports.load_watchlist_matchers()
+    assert fetch_reports.classify_report_filename(filename, matchers, [], [])["tickers"] == expected
+
+
+@pytest.mark.parametrize(
+    ("filename", "text", "expected"),
+    [
+        ("Axis Securities sees 34 UPSIDE in ICICI Bank Ltd..pdf", "", "Axis Securities"),
+        ("Axis Securities sees 28 UPSIDE in Kotak Mahindra Bank Ltd..pdf", "", "Axis Securities"),
+        ("ICICI Direct sees 24% UPSIDE in Eicher Motors.pdf", "", "ICICI Direct"),
+        ("HDFC-Bank-Q2FY27.pdf", "The subsidiary has capacity in tier-2 cities and central India.", "Unknown Broker"),
+        ("BEL-Nov04_2026.pdf", "Kotak Institutional Equities. Kotak estimates.", "Kotak Institutional Equities"),
+    ],
+)
+def test_broker_is_not_taken_from_covered_company(filename: str, text: str, expected: str) -> None:
+    assert fetch_reports.infer_broker_from_filename(filename, text) == expected
+
+
+def test_stored_reports_are_repaired_on_next_run() -> None:
+    matchers = fetch_reports.load_watchlist_matchers()
+    rows = [
+        {"id": "1", "filename": "Pick of the Week_LT Foods Ltd..pdf", "tickers": ["LT"], "broker": "ICICI Securities"},
+        {"id": "2", "filename": "Tata Motors PV.pdf", "tickers": ["TMCV", "TMPV"], "broker": "Dolat Capital"},
+        {"id": "3", "filename": "HDFC-Bank-Q2FY27.pdf", "tickers": ["HDFCBANK"], "broker": "UBS"},
+        {"id": "4", "filename": "old.pdf", "tickers": ["REMOVEDCO"], "broker": "Emkay Global"},
+    ]
+    out = fetch_reports._repair_stored_reports(rows, matchers)
+    assert [(r["id"], r["tickers"], r["broker"]) for r in out] == [
+        ("2", ["TMPV"], "Dolat Capital"),
+        ("3", ["HDFCBANK"], "Unknown Broker"),
+        ("4", ["REMOVEDCO"], "Emkay Global"),
+    ]

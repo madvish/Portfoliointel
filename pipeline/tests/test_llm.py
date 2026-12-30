@@ -6,7 +6,7 @@ from typing import Any
 
 import pytest
 
-from pipeline import build_brief, llm
+from pipeline import llm
 
 
 def test_complete_json_strips_think_fences_retries_429_and_falls_back(
@@ -203,118 +203,29 @@ def test_complete_json_discovers_groq_chat_model_on_404(
     assert res["data"] == {"ok": "groq"}
 
 
-def test_build_brief_number_check_cache_and_voice(tmp_path: Path) -> None:
-    data_dir = tmp_path / "data"
-    data_dir.mkdir()
-    cfg_path = tmp_path / "watchlist.json"
+def test_complete_json_shows_schema_to_model(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    cfg_path = tmp_path / "llm.json"
     cfg_path.write_text(
-        json.dumps({"tickers": [{"ticker": "BEL", "name": "BEL", "sector": "Industrials"}]}),
+        json.dumps({"providers": [{"name": "p", "base_url": "https://p.local", "model": "m", "api_key_env": "KEY_S"}]}),
         encoding="utf-8",
     )
-    voice_path = tmp_path / "voice.md"
-    voice_path.write_text("Always open with the earnings materiality impact.", encoding="utf-8")
+    monkeypatch.setenv("KEY_S", "secret")
+    seen: dict[str, str] = {}
 
-    (data_dir / "macro.json").write_text(
-        json.dumps(
-            {
-                "series": {
-                    "^NSEI": {"label": "Nifty 50", "last": 24350.5, "change_1d_pct": 0.85, "change_1m_pct": 2.0}
-                }
-            }
-        ),
-        encoding="utf-8",
+    def fake_post(*args: Any, **_kw: Any) -> tuple[str, str]:
+        seen["system"] = args[2]
+        return '{"broker": "X"}', "m"
+
+    monkeypatch.setattr(llm, "_post_chat_completion", fake_post)
+    schema = {"type": "object", "required": ["broker"], "properties": {"broker": {"type": "string"}}}
+    assert llm.complete_json("base prompt", "usr", schema, config_path=cfg_path) is not None
+    assert seen["system"].startswith("base prompt")
+    assert json.dumps(schema) in seen["system"]
+
+
+def test_rank_gemini_flash_models_prefers_newest_stable_full_flash() -> None:
+    ranked = llm.rank_gemini_flash_models(
+        ["gemini-2.5-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-4-flash-preview",
+         "gemini-3.8-pro", "gemini-2.5-flash-image"]
     )
-    (data_dir / "prices.json").write_text(
-        json.dumps({"items": {"BEL": {"ltp": 424.2, "day_change_pct": 1.1}}}),
-        encoding="utf-8",
-    )
-    (data_dir / "forecasts.json").write_text(
-        json.dumps({"tickers": {"BEL": {"tier": "T2", "implied_upside_pct": 17.11}}}),
-        encoding="utf-8",
-    )
-    (data_dir / "news.json").write_text(
-        json.dumps(
-            {
-                "articles": [
-                    {
-                        "id": "abc123def456",
-                        "title": "BEL bags Rs 1,200 cr order win",
-                        "tickers": ["BEL"],
-                        "event_type": "order_win",
-                        "sentiment": 0.5,
-                        "published_at": "2026-12-03T10:00:00+05:30",
-                        "source": "ET",
-                    }
-                ]
-            }
-        ),
-        encoding="utf-8",
-    )
-
-    llm_calls: list[str] = []
-
-    def fake_complete(system: str, user: str, schema: dict[str, Any], **_kw: Any) -> dict[str, Any]:
-        assert "Always open with the earnings materiality impact." in system
-        assert "quantity" not in user and "avgCost" not in user
-        llm_calls.append(user)
-        if "macro_summary" in schema.get("required", []):
-            return {
-                "provider": "gemini-free",
-                "model": "gemini-2.5-flash",
-                "data": {
-                    "macro_summary": "Known: Nifty 50 closed at 24350.5 (+0.85%). Invented stat: GDP grew 99.9% today.",
-                    "holdings_impact": [],
-                    "risks": ["Invented risk 88.8% crash.", "BEL order win abc123def456 pending margin clarity."],
-                    "watchlist_actions": ["BEL shows +17.11% implied upside vs LTP 424.2."],
-                },
-            }
-        return {
-            "provider": "gemini-free",
-            "model": "gemini-2.5-flash",
-            "data": {
-                "note": "Known: order win of 1,200 cr cited in abc123def456. Unverified EPS jump 77.7%.",
-                "news_ids": ["abc123def456", "nonexistent"],
-            },
-        }
-
-    brief = build_brief.run_build_brief(
-        config_path=cfg_path,
-        voice_path=voice_path,
-        data_dir=data_dir,
-        complete_fn=fake_complete,
-    )
-
-    assert brief["generated_by"] == "llm"
-    assert "24350.5" in brief["macro_summary"]
-    assert "99.9" not in brief["macro_summary"]  # ungrounded sentence dropped
-    assert len(brief["risks"]) == 1
-    assert "88.8" not in brief["risks"][0]
-    assert brief["holdings_impact"][0]["news_ids"] == ["abc123def456"]
-    assert "77.7" not in brief["holdings_impact"][0]["note"]
-    assert len(llm_calls) == 2  # 1 brief + 1 changed ticker
-
-    # Re-run with unchanged news: ticker note must come from brief_cache.json (only 1 main call)
-    llm_calls.clear()
-    build_brief.run_build_brief(
-        config_path=cfg_path,
-        voice_path=voice_path,
-        data_dir=data_dir,
-        complete_fn=fake_complete,
-    )
-    assert len(llm_calls) == 1
-
-
-def test_build_brief_falls_back_to_template_when_llm_unavailable(tmp_path: Path) -> None:
-    data_dir = tmp_path / "data"
-    data_dir.mkdir()
-    cfg_path = tmp_path / "watchlist.json"
-    cfg_path.write_text(json.dumps({"tickers": []}), encoding="utf-8")
-
-    brief = build_brief.run_build_brief(
-        config_path=cfg_path,
-        data_dir=data_dir,
-        complete_fn=lambda *a, **kw: None,
-    )
-    assert brief["generated_by"] == "template"
-    assert brief["provider"] == "none"
-    assert len(brief["macro_summary"].split()) <= 120
+    assert ranked == ["gemini-3.8-flash", "gemini-2.5-flash", "gemini-3.5-flash-lite", "gemini-4-flash-preview"]

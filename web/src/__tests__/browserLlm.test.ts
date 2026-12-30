@@ -49,7 +49,7 @@ describe("askStockWithBrowserKey", () => {
     expect(calledModels).toEqual([
       "gemini-2.5-flash",
       "gemini-2.5-flash",
-      "gemini-2.5-flash-lite",
+      "gemini-flash-lite-latest",
     ]);
     expect(fetchMock).toHaveBeenCalledTimes(3);
   });

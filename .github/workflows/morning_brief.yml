@@ -2,8 +2,13 @@ name: Morning Analyst Brief
 
 on:
   schedule:
-    # 08:00 IST (02:30 UTC) daily (all days Sun-Sat)
-    - cron: "30 2 * * *"
+    # Target: a pre-open brief. GitHub has been starting these jobs 6-7 hours late, so queue several
+    # attempts; --once-daily publishes on the first one that starts at or after 06:00 IST.
+    - cron: "17 20 * * *"   # 01:47 IST
+    - cron: "47 21 * * *"   # 03:17 IST
+    - cron: "17 23 * * *"   # 04:47 IST
+    - cron: "47 0 * * *"    # 06:17 IST
+    - cron: "17 2 * * *"    # 07:47 IST
   workflow_dispatch:
     inputs:
       dry_run:
@@ -44,6 +49,8 @@ jobs:
         run: |
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
             python scripts/build_brief.py --dry-run
+          elif [ "${{ github.event_name }}" = "schedule" ]; then
+            python scripts/build_brief.py --respect-holidays --once-daily
           else
             python scripts/build_brief.py --respect-holidays
           fi

@@ -16,12 +16,15 @@ from pipeline.common import (
     DATA_DIR,
     IST,
     load_json_safe,
+    mask_other_companies,
     now_ist_iso,
     update_meta,
     write_json_atomic,
 )
 from pipeline.fetch_reports import extract_action_pointers, load_watchlist_matchers
 from pipeline.llm import complete_json
+
+GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta"
 
 VIDEO_ANALYSIS_SCHEMA: dict[str, Any] = {
     "type": "object",
@@ -340,12 +343,13 @@ def tag_watchlist_tickers(
     watchlist_matchers: dict[str, list[str]],
 ) -> list[str]:
     raw = f"{title}\n{transcript[:12000]}"
-    low = raw.lower()
     matched: list[str] = []
     for ticker, terms in watchlist_matchers.items():
         hit = False
+        scoped = mask_other_companies(raw, ticker)
+        low = scoped.lower()
         if len(ticker) <= 3:
-            if re.search(rf"(?<![A-Za-z0-9]){re.escape(ticker)}(?![A-Za-z0-9])", raw):
+            if re.search(rf"(?<![A-Za-z0-9]){re.escape(ticker)}(?![A-Za-z0-9])", scoped):
                 hit = True
         elif re.search(rf"(?<![a-z0-9]){re.escape(ticker.lower())}(?![a-z0-9])", low):
             hit = True
@@ -362,6 +366,33 @@ def tag_watchlist_tickers(
     return sorted(set(matched))
 
 
+def _gemini_video_models(api_key: str) -> list[str]:
+    """Models to try for video input: the rolling alias first, then what this key can list, newest first."""
+    import requests
+    from pipeline.llm import rank_gemini_flash_models
+
+    models = ["gemini-flash-latest"]
+    try:
+        resp = requests.get(
+            f"{GEMINI_API_BASE}/models",
+            headers={"x-goog-api-key": api_key},
+            params={"pageSize": 200},
+            timeout=15,
+        )
+        if resp.ok:
+            listed = [
+                str(m.get("name", "")).removeprefix("models/")
+                for m in resp.json().get("models", [])
+                if "generateContent" in (m.get("supportedGenerationMethods") or [])
+            ]
+            models += rank_gemini_flash_models(listed)
+        else:
+            print(f"[fetch_videos] gemini model list HTTP {resp.status_code}")
+    except Exception as exc:  # noqa: BLE001
+        print(f"[fetch_videos] gemini model list error: {exc.__class__.__name__}")
+    return list(dict.fromkeys(models))[:4]
+
+
 def _analyze_youtube_url_with_gemini(
     *,
     api_key: str,
@@ -370,7 +401,7 @@ def _analyze_youtube_url_with_gemini(
 ) -> dict[str, Any] | None:
     """Ask Google Gemini directly via file_uri (bypasses server IP blocks on YouTube captions)."""
     import requests
-    from pipeline.llm import clean_model_output
+    from pipeline.llm import _extract_error_detail, clean_model_output
 
     prompt_text = (
         f"You are an institutional Indian equity & macro strategist. Watch this public YouTube video "
@@ -397,15 +428,16 @@ def _analyze_youtube_url_with_gemini(
         "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json"},
     }
 
-    for model in ("gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"):
-        endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+    headers = {"x-goog-api-key": api_key}
+    for model in _gemini_video_models(api_key):
+        endpoint = f"{GEMINI_API_BASE}/models/{model}:generateContent"
         try:
-            resp = requests.post(endpoint, json=body, timeout=90)
+            resp = requests.post(endpoint, headers=headers, json=body, timeout=90)
             if resp.status_code in (429, 503):
                 time.sleep(2.0)
-                resp = requests.post(endpoint, json=body, timeout=90)
+                resp = requests.post(endpoint, headers=headers, json=body, timeout=90)
             if not resp.ok:
-                print(f"[fetch_videos] gemini direct ({model}) HTTP {resp.status_code}")
+                print(f"[fetch_videos] gemini direct ({model}) HTTP {resp.status_code} {_extract_error_detail(resp)}")
                 continue
             payload = resp.json()
             cands = payload.get("candidates") or []
@@ -615,13 +647,21 @@ def run_fetch_videos(
             analyzed["transcript_error"] = cap_res.get("error")
             incoming.append(analyzed)
 
+        usable = sum(1 for v in incoming if v.get("transcript") or v.get("ai_synthesized"))
+        # Listing titles alone is not a successful sync: surface it as stale instead of "fresh"
+        freshness = "fresh" if usable else "stale"
+        reason = (
+            None
+            if usable == len(incoming) and incoming
+            else f"No transcript or AI summary for {len(incoming) - usable} of {len(incoming)} latest videos"
+        )
         merged = _merge_videos(list(existing.get("videos", [])), incoming, cap=max(max_streams * 2, 30))
         payload = {
             "source": "youtube-streams",
             "channel": channel or str(existing.get("channel", "")),
             "as_of": as_of,
-            "freshness": "fresh",
-            "reason": None,
+            "freshness": freshness,
+            "reason": reason,
             "videos": merged,
         }
         write_json_atomic(videos_path, payload)
@@ -629,9 +669,9 @@ def run_fetch_videos(
             "videos",
             source="youtube-streams",
             as_of=as_of,
-            freshness="fresh",
+            freshness=freshness,
             count=len(merged),
-            reason=None,
+            reason=reason,
             data_dir=data_dir,
         )
         return payload

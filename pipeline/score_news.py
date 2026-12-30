@@ -49,7 +49,6 @@ EVENT_RULES: list[tuple[str, tuple[str, ...]]] = [
             "raises target",
             "cuts forecast",
             "capex plan",
-            "fy2",
         ),
     ),
     (
@@ -64,6 +63,7 @@ EVENT_RULES: list[tuple[str, tuple[str, ...]]] = [
             "letter of award",
             "work order",
             "order book",
+            "receives order",
             "secured order",
         ),
     ),
@@ -121,7 +121,10 @@ EVENT_RULES: list[tuple[str, tuple[str, ...]]] = [
             "gst",
             "penalty",
             "fine ",
-            "notice",
+            "show cause notice",
+            "demand notice",
+            "penalty notice",
+            "tax demand",
             "compliance",
             "regulator",
             "tribunal",
@@ -157,6 +160,15 @@ POSITIVE_TERMS: dict[str, float] = {
     "growth": 0.25,
     "dividend": 0.25,
     "buyback": 0.35,
+    "gains": 0.3,
+    "rises": 0.3,
+    "rallies": 0.4,
+    "soars": 0.45,
+    "climbs": 0.3,
+    "wins": 0.35,
+    "secures": 0.35,
+    "receives order": 0.45,
+    "52 week high": 0.4,
 }
 
 NEGATIVE_TERMS: dict[str, float] = {
@@ -190,14 +202,40 @@ NEGATIVE_TERMS: dict[str, float] = {
     "recall": -0.5,
     "weak": -0.3,
     "decline": -0.3,
+    "declines": -0.3,
+    "tumbles": -0.45,
+    "sinks": -0.45,
+    "slips": -0.3,
+    "slipped": -0.3,
+    "lower": -0.2,
+    "52 week low": -0.4,
+    "gst demand": -0.35,
+    "data leak": -0.45,
+    "fraud": -0.6,
+    "default": -0.5,
 }
+
+
+def _keyword_pattern(keyword: str) -> str:
+    """Match whole words; short acronyms also need a right boundary ("anda" is not in "Cholamandalam")."""
+    kw = keyword.strip()
+    if re.fullmatch(r"q[1-4]", kw):
+        return rf"(?<![a-z0-9]){kw}(?![0-9])"
+    tail = "" if len(kw) > 4 else "(?![a-z0-9])"
+    return rf"(?<![a-z0-9]){re.escape(kw)}{tail}"
+
+
+_EVENT_PATTERNS = [
+    (event_type, re.compile("|".join(_keyword_pattern(kw) for kw in keywords)))
+    for event_type, keywords in EVENT_RULES
+]
 
 
 def classify_event_type(title: str) -> str:
     """Classify a headline into one of the 9 canonical event types."""
     lowered = f" {title.lower()} "
-    for event_type, keywords in EVENT_RULES:
-        if any(kw in lowered for kw in keywords):
+    for event_type, pattern in _EVENT_PATTERNS:
+        if pattern.search(lowered):
             return event_type
     return "other"
 

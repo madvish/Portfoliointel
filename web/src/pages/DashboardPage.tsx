@@ -230,7 +230,7 @@ export function DashboardPage({
                   <th className="px-3 py-2.5 text-right">1D %</th>
                   <th className="px-3 py-2.5 text-right">52W Low</th>
                   <th className="px-3 py-2.5 text-right">52W High</th>
-                  <th className="px-3 py-2.5 text-right">3Y Upside</th>
+                  <th className="px-3 py-2.5 text-right">Target Upside</th>
                   <th className="px-3 py-2.5">Tier</th>
                   <th className="px-3 py-2.5">1Y Trend</th>
                   <th className="px-4 py-2.5">Freshness</th>

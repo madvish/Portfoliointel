@@ -568,7 +568,7 @@ export function DailyBriefCard({
             Macro &amp; Policy Calendar
           </h3>
           {brief.calendar.length === 0 ? (
-            <div className="text-slate-500 dark:text-[#A0AEC0]">No scheduled events in data/calendar.json.</div>
+            <div className="text-slate-500 dark:text-[#A0AEC0]">No upcoming events in data/calendar.json.</div>
           ) : (
             <table className="w-full border-collapse text-left text-xs">
               <thead>
@@ -582,7 +582,7 @@ export function DailyBriefCard({
               <tbody className="divide-y divide-slate-200 dark:divide-[#263149]">
                 {brief.calendar.map((cal, idx) => (
                   <tr key={`${idx}-${cal.event}`}>
-                    <td className="py-1.5 pr-2 font-medium text-slate-700 dark:text-[#E8EDF5] num-tabular">{cal.time}</td>
+                    <td className="py-1.5 pr-2 font-medium text-slate-700 dark:text-[#E8EDF5] num-tabular">{[cal.date, cal.time].filter(Boolean).join(" · ")}</td>
                     <td className="py-1.5 pr-2 font-normal text-slate-700 dark:text-[#E8EDF5]">{cal.event}</td>
                     <td className="py-1.5 pr-2 text-right font-semibold text-slate-600 dark:text-[#A0AEC0] num-tabular">
                       {cal.consensus ?? "n/a"}

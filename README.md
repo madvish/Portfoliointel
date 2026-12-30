@@ -24,7 +24,7 @@ A personal, static-only portfolio intelligence dashboard and Python data pipelin
 ```text
 .github/workflows/
   data-refresh.yml      # NSE 30-min market-hours cron + post-close run (UTC)
-  morning_brief.yml     # 08:00 IST (02:30 UTC) weekday Morning Analyst Brief build
+  morning_brief.yml     # Morning Analyst Brief: several overnight attempts, publishes once after 06:00 IST
   deploy.yml            # Builds web/dist and deploys to GitHub Pages
 docs/
   methodology.md        # GAMMA PI™ + Conviction Score + Consolidation discipline
@@ -34,7 +34,7 @@ scripts/
   build_brief.py        # Deterministic metrics, regime scorecard, RSS + Groq brief generator
   requirements.txt      # Minimal dependencies (requests, pandas, yfinance, feedparser, jsonschema)
 pipeline/
-  config/               # watchlist.json, aliases.json, factor_map.json, llm.json
+  config/               # watchlist.json, aliases.json, factor_map.json, llm.json, alias_exclusions.json (similar company names to ignore)
   fetch_prices.py       # yfinance NSE (.NS) LTP, 1D%, 52W, 20D turnover, 1Y closes
   fetch_macro.py        # Nifty, Sensex, VIX, SPX, Nasdaq, DXY, US10Y, Brent, Gold, USDINR (+ optional FRED)
   fetch_news.py         # Google News + ET Markets + Moneycontrol RSS (14d, max 30/ticker, deduped)
@@ -115,8 +115,8 @@ If serving `web/dist/` directly with Python (`python -m http.server 4173 --direc
    - `FRED_API_KEY` — optional key for `pipeline/fetch_macro.py` US Treasury/Fed Funds series.
 4. **Customizing the Morning Analyst Brief**:
    - **Symbols & RSS Feeds**: Edit `MARKET_SYMBOLS` and `RSS_FEEDS` in `scripts/config.py`.
-   - **Groq Model**: Default is `llama-3.3-70b-versatile` (`GROQ_MODEL` in `scripts/config.py`). Verify active model availability in the Groq console before changing.
-   - **Catalyst Calendar**: Edit `data/calendar.json` (upcoming central bank meetings, macro prints, earnings dates). Past entries are automatically filtered out.
+   - **Groq Model**: Default is `openai/gpt-oss-120b` (`GROQ_MODEL` in `scripts/config.py`). Verify active model availability in the Groq console before changing.
+   - **Catalyst Calendar**: Edit `data/calendar.json` (upcoming central bank meetings, macro prints, earnings dates). Each entry needs a `date` (`YYYY-MM-DD`) and `event`; undated and past entries are left out of the brief.
    - **Pluggable Adapters (`India 10Y`, `FII/DII Flows`, `Advance/Decline`)**: `fetch_fii_dii_flows()` in `scripts/config.py` reads daily FII/DII cash flows from Fincrux (`api.fincrux.org`) when `FINCRUX_API_KEY` is configured and persists rolling history in `data/fii_history.json` for 3-day seller classification. `fetch_india_10y()` and `fetch_advance_decline()` return `None` by default unless wired to a licensed feed (avoid scraping sites that block automated bots). While returning `None`, they appear as `n/a` and are listed in `data_gaps`.
    - **Holiday Calendar**: `INDIA_HOLIDAYS` in `scripts/config.py` is a simplified list checked when `--respect-holidays` is passed in `morning_brief.yml`. Update annually; US vs. India holiday differences can temporarily cause prior-session carry-over in US/commodity series.
    - **Verification & AI Limitations**: All arithmetic (1D/1W/1M changes, 1Y z-scores, moving averages, 7-factor regime score, sentiment averages) runs deterministically in Python (`scripts/build_brief.py`, mirrored in `web/src/lib/analytics/morningBriefRegime.ts`). Narrative cards carry `"AI-drafted, verify before use"` and are rejected cleanly if numeric traceability against the computed payload fails.
