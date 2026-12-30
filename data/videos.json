@@ -1,10 +1,35 @@
 {
   "source": "youtube-streams",
   "channel": "BeSensibull",
-  "as_of": "2026-12-30T03:50:48+05:30",
+  "as_of": "2026-12-31T03:51:51+05:30",
   "freshness": "fresh",
   "reason": null,
   "videos": [
+    {
+      "video_id": "ywjPCawGWwA",
+      "url": "https://www.youtube.com/watch?v=ywjPCawGWwA",
+      "title": "NIFTY & BANK NIFTY Analysis for Tomorrow | Stock Market Outlook | 31 December 2026, Thursday",
+      "channel": "Be Sensibull",
+      "published_date": "2026-12-31",
+      "published_at": "2026-12-31T19:00:00+05:30",
+      "duration_sec": 1266,
+      "live_status": "was_live",
+      "source_type": "channel_live_stream",
+      "id": "yt-ywjPCawGWwA",
+      "tickers": [],
+      "transcript": "",
+      "transcript_chars": 0,
+      "action_points": [
+        "Captions unavailable/rate-limited on server; click 'Analyze with AI Key' (Google Gemini in Settings) to summarize this YouTube URL directly in-browser."
+      ],
+      "summary_pointers": [],
+      "sectors": [],
+      "market_implication": "",
+      "ai_synthesized": false,
+      "model": null,
+      "language": null,
+      "transcript_error": "youtube-transcript-api: RequestBlocked | yt-dlp: DownloadError"
+    },
     {
       "video_id": "vvRsnj7qGBw",
       "url": "https://www.youtube.com/watch?v=vvRsnj7qGBw",
@@ -716,31 +741,6 @@
       "live_status": "was_live",
       "source_type": "channel_live_stream",
       "id": "yt-Y-oLYjUugcQ",
-      "tickers": [],
-      "transcript": "",
-      "transcript_chars": 0,
-      "action_points": [
-        "Transcript captions unavailable for this stream; open Video Intel and paste transcript or use Gemini URL mode."
-      ],
-      "summary_pointers": [],
-      "sectors": [],
-      "market_implication": "",
-      "ai_synthesized": false,
-      "model": null,
-      "language": null,
-      "transcript_error": "youtube-transcript-api: IpBlocked | yt-dlp: DownloadError"
-    },
-    {
-      "video_id": "QmzWKMsiVBM",
-      "url": "https://www.youtube.com/watch?v=QmzWKMsiVBM",
-      "title": "NIFTY & BANK NIFTY Analysis for Tomorrow | Stock Market Outlook | 13 November 2026, Friday",
-      "channel": "Be Sensibull",
-      "published_date": "2026-11-13",
-      "published_at": "2026-11-13T19:00:00+05:30",
-      "duration_sec": 860,
-      "live_status": "was_live",
-      "source_type": "channel_live_stream",
-      "id": "yt-QmzWKMsiVBM",
       "tickers": [],
       "transcript": "",
       "transcript_chars": 0,
