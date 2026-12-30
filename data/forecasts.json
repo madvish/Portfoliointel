@@ -1,6 +1,6 @@
 {
   "source": "forecast-engine-t1-t2-t3",
-  "as_of": "2026-12-30T17:24:19+05:30",
+  "as_of": "2026-12-30T23:13:10+05:30",
   "freshness": "fresh",
   "tickers": {
     "BEL": {
@@ -38,7 +38,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-30T17:24:19+05:30",
+      "as_of": "2026-12-30T23:13:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -77,7 +77,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-30T17:24:19+05:30",
+      "as_of": "2026-12-30T23:13:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -116,7 +116,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-30T17:24:19+05:30",
+      "as_of": "2026-12-30T23:13:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -124,7 +124,7 @@
       "ticker": "CHOLAFIN",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": 13.09,
+      "implied_upside_pct": 13.27,
       "estimates": [
         {
           "fiscal_year": "FY27E",
@@ -141,7 +141,7 @@
           "ebitda": null,
           "pat": null,
           "eps": 97.29,
-          "target_price": 1936.17,
+          "target_price": 1939.17,
           "note": "yfinance consensus (29 analysts)"
         },
         {
@@ -150,12 +150,12 @@
           "ebitda": null,
           "pat": null,
           "eps": 113.4,
-          "target_price": 1936.17,
+          "target_price": 1939.17,
           "note": "FY29E extrapolated from +1y consensus growth"
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-30T17:24:19+05:30",
+      "as_of": "2026-12-30T23:13:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -194,7 +194,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-30T17:24:19+05:30",
+      "as_of": "2026-12-30T23:13:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -233,7 +233,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-30T17:24:19+05:30",
+      "as_of": "2026-12-30T23:13:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -272,7 +272,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-30T17:24:19+05:30",
+      "as_of": "2026-12-30T23:13:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -311,7 +311,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-30T17:24:19+05:30",
+      "as_of": "2026-12-30T23:13:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -323,7 +323,7 @@
       "estimates": [
         {
           "fiscal_year": "FY27E",
-          "revenue": 318503.63,
+          "revenue": 318239.39,
           "ebitda": null,
           "pat": null,
           "eps": 150.99,
@@ -341,7 +341,7 @@
         },
         {
           "fiscal_year": "FY29E",
-          "revenue": 432073.93,
+          "revenue": 432432.69,
           "ebitda": null,
           "pat": null,
           "eps": 215.44,
@@ -350,7 +350,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-30T17:24:19+05:30",
+      "as_of": "2026-12-30T23:13:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -358,7 +358,7 @@
       "ticker": "BANKBARODA",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": 0.14,
+      "implied_upside_pct": 0.59,
       "estimates": [
         {
           "fiscal_year": "FY27E",
@@ -375,7 +375,7 @@
           "ebitda": null,
           "pat": null,
           "eps": 44.07,
-          "target_price": 294.26,
+          "target_price": 295.59,
           "note": "yfinance consensus (29 analysts)"
         },
         {
@@ -384,12 +384,12 @@
           "ebitda": null,
           "pat": null,
           "eps": 52.31,
-          "target_price": 294.26,
+          "target_price": 295.59,
           "note": "FY29E extrapolated from +1y consensus growth"
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-30T17:24:19+05:30",
+      "as_of": "2026-12-30T23:13:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -428,7 +428,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-30T17:24:19+05:30",
+      "as_of": "2026-12-30T23:13:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -467,7 +467,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-30T17:24:19+05:30",
+      "as_of": "2026-12-30T23:13:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -475,7 +475,7 @@
       "ticker": "HDFCBANK",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": 16.97,
+      "implied_upside_pct": 17.21,
       "estimates": [
         {
           "fiscal_year": "FY27E",
@@ -492,7 +492,7 @@
           "ebitda": null,
           "pat": null,
           "eps": 61.39,
-          "target_price": 972.95,
+          "target_price": 974.95,
           "note": "yfinance consensus (35 analysts)"
         },
         {
@@ -501,12 +501,12 @@
           "ebitda": null,
           "pat": null,
           "eps": 71.11,
-          "target_price": 972.95,
+          "target_price": 974.95,
           "note": "FY29E extrapolated from +1y consensus growth"
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-30T17:24:19+05:30",
+      "as_of": "2026-12-30T23:13:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -545,7 +545,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-30T17:24:19+05:30",
+      "as_of": "2026-12-30T23:13:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -584,7 +584,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-30T17:24:19+05:30",
+      "as_of": "2026-12-30T23:13:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -623,7 +623,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-30T17:24:19+05:30",
+      "as_of": "2026-12-30T23:13:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -662,7 +662,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-30T17:24:19+05:30",
+      "as_of": "2026-12-30T23:13:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -701,7 +701,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-30T17:24:19+05:30",
+      "as_of": "2026-12-30T23:13:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -740,7 +740,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-30T17:24:19+05:30",
+      "as_of": "2026-12-30T23:13:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -779,7 +779,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-30T17:24:19+05:30",
+      "as_of": "2026-12-30T23:13:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -818,7 +818,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-30T17:24:19+05:30",
+      "as_of": "2026-12-30T23:13:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -857,7 +857,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-30T17:24:19+05:30",
+      "as_of": "2026-12-30T23:13:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -896,7 +896,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-30T17:24:19+05:30",
+      "as_of": "2026-12-30T23:13:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -904,7 +904,7 @@
       "ticker": "KOTAKBANK",
       "tier": "T2",
       "confidence_label": "consensus",
-      "implied_upside_pct": 1.03,
+      "implied_upside_pct": 1.44,
       "estimates": [
         {
           "fiscal_year": "FY27E",
@@ -921,7 +921,7 @@
           "ebitda": null,
           "pat": null,
           "eps": 24.75,
-          "target_price": 511.5,
+          "target_price": 513.61,
           "note": "yfinance consensus (33 analysts)"
         },
         {
@@ -930,12 +930,12 @@
           "ebitda": null,
           "pat": null,
           "eps": 29.18,
-          "target_price": 511.5,
+          "target_price": 513.61,
           "note": "FY29E extrapolated from +1y consensus growth"
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-30T17:24:19+05:30",
+      "as_of": "2026-12-30T23:13:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -974,7 +974,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-30T17:24:19+05:30",
+      "as_of": "2026-12-30T23:13:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -1013,7 +1013,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-30T17:24:19+05:30",
+      "as_of": "2026-12-30T23:13:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -1034,25 +1034,25 @@
         },
         {
           "fiscal_year": "FY28E",
-          "revenue": 40211.26,
+          "revenue": 40157.96,
           "ebitda": null,
           "pat": null,
-          "eps": 70.66,
+          "eps": 70.63,
           "target_price": 1127.12,
           "note": "yfinance consensus (33 analysts)"
         },
         {
           "fiscal_year": "FY29E",
-          "revenue": 46351.47,
+          "revenue": 46228.67,
           "ebitda": null,
           "pat": null,
-          "eps": 76.08,
+          "eps": 76.01,
           "target_price": 1127.12,
           "note": "FY29E extrapolated from +1y consensus growth"
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-30T17:24:19+05:30",
+      "as_of": "2026-12-30T23:13:10+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -1091,7 +1091,7 @@
         }
       ],
       "source": "yfinance-consensus",
-      "as_of": "2026-12-30T17:24:19+05:30",
+      "as_of": "2026-12-30T23:13:10+05:30",
       "freshness": "fresh",
       "reason": null
     }
