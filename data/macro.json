@@ -1,6 +1,6 @@
 {
   "source": "yfinance",
-  "as_of": "2026-12-30T23:12:51+05:30",
+  "as_of": "2026-12-30T23:31:08+05:30",
   "freshness": "fresh",
   "series": {
     "^NSEI": {
@@ -291,7 +291,7 @@
         25078.65
       ],
       "source": "yfinance",
-      "as_of": "2026-12-30T23:12:51+05:30",
+      "as_of": "2026-12-30T23:31:08+05:30",
       "freshness": "fresh",
       "reason": null,
       "history_1y": [
@@ -1569,7 +1569,7 @@
         81642.69
       ],
       "source": "yfinance",
-      "as_of": "2026-12-30T23:12:51+05:30",
+      "as_of": "2026-12-30T23:31:08+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -1860,17 +1860,17 @@
         13.39
       ],
       "source": "yfinance",
-      "as_of": "2026-12-30T23:12:51+05:30",
+      "as_of": "2026-12-30T23:31:08+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "^GSPC": {
       "symbol": "^GSPC",
       "label": "S&P 500",
-      "last": 7341.29,
-      "change_1d_pct": -0.7,
-      "change_1m_pct": -0.05,
-      "change_1y_pct": 6.45,
+      "last": 7336.21,
+      "change_1d_pct": -0.77,
+      "change_1m_pct": -0.12,
+      "change_1y_pct": 6.38,
       "sparkline": [
         7340.53,
         7323.63,
@@ -1901,7 +1901,7 @@
         7430.93,
         7418.97,
         7393.4,
-        7341.29
+        7336.21
       ],
       "sparkline_1y": [
         6896.24,
@@ -2155,20 +2155,20 @@
         7430.93,
         7418.97,
         7393.4,
-        7341.29
+        7336.21
       ],
       "source": "yfinance",
-      "as_of": "2026-12-30T23:12:51+05:30",
+      "as_of": "2026-12-30T23:31:08+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "^IXIC": {
       "symbol": "^IXIC",
       "label": "Nasdaq Composite",
-      "last": 24744.78,
-      "change_1d_pct": -0.77,
-      "change_1m_pct": 1.08,
-      "change_1y_pct": 5.66,
+      "last": 24711.16,
+      "change_1d_pct": -0.9,
+      "change_1m_pct": 0.95,
+      "change_1y_pct": 5.52,
       "sparkline": [
         24328.38,
         24429.88,
@@ -2199,7 +2199,7 @@
         25187.15,
         25090.63,
         24936.33,
-        24744.78
+        24711.16
       ],
       "sparkline_1y": [
         23419.08,
@@ -2453,20 +2453,20 @@
         25187.15,
         25090.63,
         24936.33,
-        24744.78
+        24711.16
       ],
       "source": "yfinance",
-      "as_of": "2026-12-30T23:12:51+05:30",
+      "as_of": "2026-12-30T23:31:08+05:30",
       "freshness": "fresh",
       "reason": null
     },
     "DX-Y.NYB": {
       "symbol": "DX-Y.NYB",
       "label": "US Dollar Index (DXY)",
-      "last": 106.97,
-      "change_1d_pct": 0.15,
-      "change_1m_pct": 2.47,
-      "change_1y_pct": 8.89,
+      "last": 106.93,
+      "change_1d_pct": 0.11,
+      "change_1m_pct": 2.43,
+      "change_1y_pct": 8.85,
       "sparkline": [
         103.49,
         103.86,
@@ -2497,7 +2497,7 @@
         106.06,
         106.4,
         106.81,
-        106.97
+        106.93
       ],
       "sparkline_1y": [
         98.24,
@@ -2751,10 +2751,10 @@
         106.06,
         106.4,
         106.81,
-        106.97
+        106.93
       ],
       "source": "yfinance",
-      "as_of": "2026-12-30T23:12:51+05:30",
+      "as_of": "2026-12-30T23:31:08+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -3052,7 +3052,7 @@
         5.06
       ],
       "source": "yfinance",
-      "as_of": "2026-12-30T23:12:51+05:30",
+      "as_of": "2026-12-30T23:31:08+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -3350,7 +3350,7 @@
         84.94
       ],
       "source": "yfinance",
-      "as_of": "2026-12-30T23:12:51+05:30",
+      "as_of": "2026-12-30T23:31:08+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -3648,7 +3648,7 @@
         3529.5
       ],
       "source": "yfinance",
-      "as_of": "2026-12-30T23:12:51+05:30",
+      "as_of": "2026-12-30T23:31:08+05:30",
       "freshness": "fresh",
       "reason": null
     },
@@ -3954,7 +3954,7 @@
         93.68
       ],
       "source": "yfinance",
-      "as_of": "2026-12-30T23:12:51+05:30",
+      "as_of": "2026-12-30T23:31:08+05:30",
       "freshness": "fresh",
       "reason": null
     }
