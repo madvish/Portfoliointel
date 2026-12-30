@@ -1,17 +1,17 @@
 {
   "source": "telegram-sellside",
   "channel": "EquityResearchReportsbyMWIZ",
-  "as_of": "2026-12-30T14:30:54+05:30",
+  "as_of": "2026-12-30T18:37:18+05:30",
   "freshness": "fresh",
   "reason": null,
   "last_message_id": 25756,
   "stats": {
-    "scanned": 32,
-    "matched_stock": 0,
-    "matched_macro_sector": 3,
-    "discarded": 29,
+    "scanned": 641,
+    "matched_stock": 6,
+    "matched_macro_sector": 53,
+    "discarded": 582,
     "unreadable_pdfs": 0,
-    "lookback_days": 90
+    "lookback_days": 14
   },
   "stock_reports": [
     {
