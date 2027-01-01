@@ -1,15 +1,15 @@
 {
   "source": "telegram-sellside",
   "channel": "EquityResearchReportsbyMWIZ",
-  "as_of": "2027-01-01T14:53:09+05:30",
+  "as_of": "2027-01-02T02:39:40+05:30",
   "freshness": "fresh",
   "reason": null,
-  "last_message_id": 25910,
+  "last_message_id": 25930,
   "stats": {
-    "scanned": 16,
+    "scanned": 20,
     "matched_stock": 0,
-    "matched_macro_sector": 0,
-    "discarded": 16,
+    "matched_macro_sector": 1,
+    "discarded": 19,
     "unreadable_pdfs": 0,
     "lookback_days": 90
   },
@@ -2855,6 +2855,29 @@
   ],
   "macro_reports": [
     {
+      "id": "tg-25913",
+      "message_id": 25913,
+      "filename": "S&P Global - Top 10 economic insights for 2027 (1).pdf",
+      "broker": "Goldman Sachs",
+      "report_date": "2027-01-01",
+      "published_at": "2027-01-01T16:41:14+05:30",
+      "title": "S&P Global Top 10 economic insights for 2027 1",
+      "scope": "India Macro",
+      "sectors": [],
+      "summary": "S&P GLOBAL | MARKET INTELLIGENCE TOP 10 ECONOMIC INSIGHTS FOR 2027 S&P GLOBAL MARKET INTELLIGENCE. TOP 10 ECONOMIC INSIGHTS 2027 Top 10 economic insights for 2027 What's next for the global economy as growth drivers shift and risks mount?",
+      "detailed_summary": "• S&P GLOBAL | MARKET INTELLIGENCE TOP 10 ECONOMIC INSIGHTS FOR 2027 S&P GLOBAL MARKET INTELLIGENCE.\n• TOP 10 ECONOMIC INSIGHTS 2027 Top 10 economic insights for 2027 What's next for the global economy as growth drivers shift and risks mount?\n• Research by Ken Wattret, Ben Herzon, Diego Iscaro, Hanna Luchnikava-Schorsch, Rafael Amiel, Ronel Oberholzer, Thea Fourie, Yating Xu .\n• US growth remained solid in 2026, despite headwinds including elevated tariff rates, high energy prices and rising real interest rates.\n• Factors supporting growth included rising contributions from AI-related investment, which has not proved sensitive to higher borrowing costs, and elevated equity valuations of AI-related companies, which support consumer spending through wealth effects.\n• We expect US growth to remain resilient in 2027.\n• AI-related investment will remain supportive, but a larger tailwind is expected from an inventory cycle.",
+      "key_takeaways": [
+        "S&P GLOBAL | MARKET INTELLIGENCE TOP 10 ECONOMIC INSIGHTS FOR 2027 S&P GLOBAL MARKET INTELLIGENCE.",
+        "TOP 10 ECONOMIC INSIGHTS 2027 Top 10 economic insights for 2027 What's next for the global economy as growth drivers shift and risks mount?",
+        "Research by Ken Wattret, Ben Herzon, Diego Iscaro, Hanna Luchnikava-Schorsch, Rafael Amiel, Ronel Oberholzer, Thea Fourie, Yating Xu .",
+        "US growth remained solid in 2026, despite headwinds including elevated tariff rates, high energy prices and rising real interest rates.",
+        "Factors supporting growth included rising contributions from AI-related investment, which has not proved sensitive to higher borrowing costs, and elevated equity valuations of AI-related companies, which support consumer spending through wealth effects."
+      ],
+      "market_implication": "We expect US growth to remain resilient in 2027.",
+      "ai_synthesized": false,
+      "model": null
+    },
+    {
       "id": "tg-25879",
       "message_id": 25879,
       "filename": "FOMC Mins December 8-9, 2026.pdf",
@@ -2989,29 +3012,6 @@
         "Still, the recent de-rating of the S&P 500 suggests the gap has narrowed be- tween the productivity gains — and hence extra revenues — that AI adoption is likely to deliver and those implied in valuations."
       ],
       "market_implication": "Still, the recent de-rating of the S&P 500 suggests the gap has narrowed be- tween the productivity gains — and hence extra revenues — that AI adoption is likely to deliver and those implied in valuations.",
-      "ai_synthesized": false,
-      "model": null
-    },
-    {
-      "id": "tg-25833",
-      "message_id": 25833,
-      "filename": "S&P Global - Top 10 economic insights for 2027.pdf",
-      "broker": "Goldman Sachs",
-      "report_date": "2026-12-31",
-      "published_at": "2026-12-31T08:32:26+05:30",
-      "title": "S&P Global Top 10 economic insights for 2027",
-      "scope": "India Macro",
-      "sectors": [],
-      "summary": "S&P GLOBAL | MARKET INTELLIGENCE TOP 10 ECONOMIC INSIGHTS FOR 2027 S&P GLOBAL MARKET INTELLIGENCE. TOP 10 ECONOMIC INSIGHTS 2027 Top 10 economic insights for 2027 What's next for the global economy as growth drivers shift and risks mount?",
-      "detailed_summary": "• S&P GLOBAL | MARKET INTELLIGENCE TOP 10 ECONOMIC INSIGHTS FOR 2027 S&P GLOBAL MARKET INTELLIGENCE.\n• TOP 10 ECONOMIC INSIGHTS 2027 Top 10 economic insights for 2027 What's next for the global economy as growth drivers shift and risks mount?\n• Research by Ken Wattret, Ben Herzon, Diego Iscaro, Hanna Luchnikava-Schorsch, Rafael Amiel, Ronel Oberholzer, Thea Fourie, Yating Xu .\n• US growth remained solid in 2026, despite headwinds including elevated tariff rates, high energy prices and rising real interest rates.\n• Factors supporting growth included rising contributions from AI-related investment, which has not proved sensitive to higher borrowing costs, and elevated equity valuations of AI-related companies, which support consumer spending through wealth effects.\n• We expect US growth to remain resilient in 2027.\n• AI-related investment will remain supportive, but a larger tailwind is expected from an inventory cycle.",
-      "key_takeaways": [
-        "S&P GLOBAL | MARKET INTELLIGENCE TOP 10 ECONOMIC INSIGHTS FOR 2027 S&P GLOBAL MARKET INTELLIGENCE.",
-        "TOP 10 ECONOMIC INSIGHTS 2027 Top 10 economic insights for 2027 What's next for the global economy as growth drivers shift and risks mount?",
-        "Research by Ken Wattret, Ben Herzon, Diego Iscaro, Hanna Luchnikava-Schorsch, Rafael Amiel, Ronel Oberholzer, Thea Fourie, Yating Xu .",
-        "US growth remained solid in 2026, despite headwinds including elevated tariff rates, high energy prices and rising real interest rates.",
-        "Factors supporting growth included rising contributions from AI-related investment, which has not proved sensitive to higher borrowing costs, and elevated equity valuations of AI-related companies, which support consumer spending through wealth effects."
-      ],
-      "market_implication": "We expect US growth to remain resilient in 2027.",
       "ai_synthesized": false,
       "model": null
     },
