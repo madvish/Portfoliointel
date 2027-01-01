@@ -132,8 +132,8 @@ describe("consolidation analytics", () => {
     expect(lowRow?.postWeightPct).toBe(0);
 
     expect(analysis.after.hhi!).toBeGreaterThan(analysis.before.hhi!);
-    expect(analysis.after.weighted3yImpliedReturnPct!).toBeGreaterThan(
-      analysis.before.weighted3yImpliedReturnPct!,
+    expect(analysis.after.weightedImpliedUpsidePct!).toBeGreaterThan(
+      analysis.before.weightedImpliedUpsidePct!,
     );
     expect(analysis.redundantPairs.some((p) => p.a === "HIGH" && p.b === "TWIN" && p.bothActive)).toBe(
       true,

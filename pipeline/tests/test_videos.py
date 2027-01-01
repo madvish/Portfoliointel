@@ -131,3 +131,50 @@ def test_synthesize_video_analysis_falls_back_to_gemini_url_when_captions_blocke
     assert "Watch 25,200 Nifty support" in out["action_points"]
     assert out["tickers"] == ["HDFCBANK"]
     assert "25,200" in out["transcript"]
+
+
+def test_run_fetch_videos_is_stale_when_nothing_was_transcribed(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    meta = {
+        "video_id": "xyz98765432",
+        "url": "https://www.youtube.com/watch?v=xyz98765432",
+        "title": "Nifty outlook",
+        "channel": "Be Sensibull",
+        "published_date": "2026-12-06",
+        "published_at": "2026-12-06T19:00:00+05:30",
+    }
+    monkeypatch.setattr(fetch_videos, "list_channel_live_streams", lambda *_a, **_k: [meta])
+    monkeypatch.setattr(
+        fetch_videos, "fetch_video_transcript", lambda *_a, **_k: {"transcript": "", "language": None, "error": "blocked"}
+    )
+    out = fetch_videos.run_fetch_videos(data_dir=tmp_path, channel_override="BeSensibull")
+    assert out["freshness"] == "stale"
+    assert "1 of 1" in out["reason"]
+    assert len(out["videos"]) == 1
+
+
+def test_gemini_video_models_puts_latest_alias_first_and_hides_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    import requests
+
+    class FakeResp:
+        ok = True
+
+        def json(self) -> Any:
+            return {
+                "models": [
+                    {"name": "models/gemini-2.5-flash", "supportedGenerationMethods": ["generateContent"]},
+                    {"name": "models/gemini-3.8-flash", "supportedGenerationMethods": ["generateContent"]},
+                    {"name": "models/gemini-9-flash", "supportedGenerationMethods": ["embedContent"]},
+                ]
+            }
+
+    def fake_get(url: str, **kwargs: Any) -> FakeResp:
+        assert "secret" not in url and kwargs["headers"]["x-goog-api-key"] == "secret"
+        return FakeResp()
+
+    monkeypatch.setattr(requests, "get", fake_get)
+    assert fetch_videos._gemini_video_models("secret") == [
+        "gemini-flash-latest", "gemini-3.8-flash", "gemini-2.5-flash",
+    ]

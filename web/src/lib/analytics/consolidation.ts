@@ -30,7 +30,7 @@ export interface SnapshotMetrics {
   top5ConcentrationPct: number | null;
   hhi: number | null;
   portfolioBeta: number | null;
-  weighted3yImpliedReturnPct: number | null;
+  weightedImpliedUpsidePct: number | null;
   impliedReturnCoveragePct: number;
   sectorWeights: Array<{ sector: string; weightPct: number }>;
   factorExposures: PortfolioFactorExposureRow[];
@@ -67,7 +67,7 @@ function computeSnapshotMetrics(
       top5ConcentrationPct: null,
       hhi: null,
       portfolioBeta: null,
-      weighted3yImpliedReturnPct: null,
+      weightedImpliedUpsidePct: null,
       impliedReturnCoveragePct: 0,
       sectorWeights: [],
       factorExposures: [],
@@ -91,7 +91,7 @@ function computeSnapshotMetrics(
   }
   const portfolioBeta = betaDen > 0 ? Number((betaNum / betaDen).toFixed(2)) : null;
 
-  // Weighted 3Y Implied Return (over positions with valid target upside)
+  // Weighted implied upside to target (over positions with valid target upside)
   let retNum = 0;
   let retDen = 0;
   for (const { row, w } of active) {
@@ -100,7 +100,7 @@ function computeSnapshotMetrics(
       retDen += w;
     }
   }
-  const weighted3yImpliedReturnPct = retDen > 0 ? Number((retNum / retDen).toFixed(2)) : null;
+  const weightedImpliedUpsidePct = retDen > 0 ? Number((retNum / retDen).toFixed(2)) : null;
 
   // Sector weights
   const sectorMap = new Map<string, number>();
@@ -132,7 +132,7 @@ function computeSnapshotMetrics(
     top5ConcentrationPct,
     hhi,
     portfolioBeta,
-    weighted3yImpliedReturnPct,
+    weightedImpliedUpsidePct,
     impliedReturnCoveragePct: Number(retDen.toFixed(1)),
     sectorWeights,
     factorExposures,

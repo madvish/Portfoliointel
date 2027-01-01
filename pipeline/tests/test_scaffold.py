@@ -16,8 +16,6 @@ REQUIRED_DATA_FILES = [
     "macro.json",
     "news.json",
     "forecasts.json",
-    "brief.json",
-    "brief_cache.json",
 ]
 
 VALID_FRESHNESS = {"fresh", "stale", "error"}

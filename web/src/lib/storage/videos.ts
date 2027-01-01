@@ -107,7 +107,7 @@ async function analyzeWithGeminiDirect(
   promptText: string,
 ): Promise<{ parsed: Record<string, unknown>; model: string }> {
   const candidates = Array.from(
-    new Set([preferredModel, "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"].filter(Boolean)),
+    new Set([preferredModel, "gemini-flash-latest", "gemini-flash-lite-latest", "gemini-2.5-flash"].filter(Boolean)),
   );
   let lastStatus = 0;
   let lastErr = "";

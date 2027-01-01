@@ -21,7 +21,7 @@ SCHEMA_VERSION = "2.0.0"
 # Groq OpenAI-compatible API settings (key read exclusively from GROQ_API_KEY env var).
 # Always verify active model IDs against the Groq Console if deprecations occur.
 GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
-GROQ_MODEL = "llama-3.3-70b-versatile"
+GROQ_MODEL = "openai/gpt-oss-120b"
 GROQ_TEMPERATURE = 0.1
 GROQ_TIMEOUT_SEC = 25.0
 GROQ_MAX_RETRIES = 1
@@ -100,6 +100,17 @@ INDIA_HOLIDAYS: set[str] = {
     "2026-11-10",
     "2026-11-24",
     "2026-12-25",
+    # 2027 weekday holidays per NSE circular NSE/CMTR/78111 (22 Dec 2026)
+    "2027-01-26",
+    "2027-03-10",
+    "2027-03-22",
+    "2027-03-26",
+    "2027-04-14",
+    "2027-04-15",
+    "2027-04-19",
+    "2027-05-17",
+    "2027-06-16",
+    "2027-10-29",
 }
 
 # Single source of truth for Regime Scoring (mirrored identically in web/src/lib/analytics/morningBriefRegime.ts)

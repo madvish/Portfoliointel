@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -98,7 +99,7 @@ def test_numeric_traceability_check() -> None:
 
 def test_dry_run_schema_validation_and_archive(tmp_path: Path) -> None:
     (tmp_path / "calendar.json").write_text(
-        json.dumps([{"time": "10:00 IST", "event": "RBI Watch", "consensus": "6.50%", "prior": "6.50%"}]),
+        json.dumps([{"date": "2099-01-01", "time": "10:00 IST", "event": "RBI Watch", "consensus": None, "prior": None}]),
         encoding="utf-8",
     )
     res = build_brief.run_build_brief(data_dir=tmp_path, dry_run=True)
@@ -186,6 +187,7 @@ def test_fincrux_fii_dii_adapter_and_3d_streak(
 
 
 def test_groq_model_fallback_on_404(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(config, "GROQ_MODEL", "retired-model")
     calls: list[str] = []
 
     class FakeResp:
@@ -211,8 +213,8 @@ def test_groq_model_fallback_on_404(monkeypatch: pytest.MonkeyPatch) -> None:
 
     out = build_brief._call_groq_json("return json", "hello", "test-key")
     assert out == {"items": [{"id": "h1"}]}
-    assert calls == [config.GROQ_MODEL, "openai/gpt-oss-120b"]
-    assert build_brief._LAST_GROQ_MODEL == "openai/gpt-oss-120b"
+    assert calls == ["retired-model", "openai/gpt-oss-20b"]
+    assert build_brief._LAST_GROQ_MODEL == "openai/gpt-oss-20b"
 
 
 def test_narrative_retries_once_on_traceability_rejection(
@@ -252,3 +254,39 @@ def test_narrative_retries_once_on_traceability_rejection(
     assert res["meta"]["narrative_status"] == "available"
     assert step["i"] == 3
     assert res["bottom_line"] == ["Watch Nifty trend relative to 200DMA."]
+
+
+def test_wrong_weekday_is_untraceable() -> None:
+    facts = {"weekday": "Wednesday", "sentiment": {"top_headlines": ["Fed minutes due Friday"]}}
+    assert build_brief.find_untraceable_facts({"bottom_line": ["Equities fell on Thursday."]}, facts) == ["Thursday"]
+    assert build_brief.find_untraceable_facts({"bottom_line": ["Fell Wednesday; Fed on Friday."]}, facts) == []
+
+
+def test_calendar_keeps_only_dated_upcoming_events() -> None:
+    raw = [
+        {"time": "10:00 IST", "event": "Undated placeholder", "consensus": "6.50%"},
+        {"date": "2026-12-04", "event": "Past"},
+        {"date": "2027-02-05", "event": "Later"},
+        {"date": "2026-12-30", "event": "Today"},
+    ]
+    assert [c["event"] for c in build_brief.upcoming_calendar(raw, "2026-12-30")] == ["Today", "Later"]
+
+
+def test_once_daily_skips_early_and_repeat_runs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    def fail() -> None:
+        raise AssertionError("should have skipped before fetching")
+
+    monkeypatch.setattr(build_brief, "fetch_live_markets", fail)
+    monkeypatch.setattr(build_brief, "now_ist", lambda: datetime(2026, 12, 30, 3, 0))
+    assert build_brief.run_build_brief(data_dir=tmp_path, once_daily=True) is None
+
+    monkeypatch.setattr(build_brief, "now_ist", lambda: datetime(2026, 12, 30, 7, 0))
+    (tmp_path / "2026-12-30.json").write_text("{}", encoding="utf-8")
+    assert build_brief.run_build_brief(data_dir=tmp_path, once_daily=True) is None
+
+
+def test_india_session_states() -> None:
+    assert build_brief.india_session(datetime(2026, 12, 30, 8, 0)) == "pre_open"
+    assert build_brief.india_session(datetime(2026, 12, 30, 15, 11)) == "in_progress"
+    assert build_brief.india_session(datetime(2026, 12, 30, 16, 0)) == "closed_for_day"
+    assert build_brief.india_session(datetime(2026, 12, 27, 11, 0)) == "market_closed"

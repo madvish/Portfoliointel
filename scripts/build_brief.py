@@ -383,6 +383,49 @@ def find_untraceable_numbers(narrative_obj: Any, input_payload: Any) -> list[str
     return untraceable
 
 
+_WEEKDAY_RE = re.compile(r"\b(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day\b", re.I)
+
+
+def find_untraceable_facts(narrative_obj: Any, input_payload: Any) -> list[str]:
+    """Numbers plus weekday names in the narrative that the supplied facts do not contain."""
+    known_days = {d.lower() for d in _WEEKDAY_RE.findall(json.dumps(input_payload, ensure_ascii=False))}
+    named_days = _WEEKDAY_RE.findall(json.dumps(narrative_obj, ensure_ascii=False))
+    wrong_days = [d for d in dict.fromkeys(named_days) if d.lower() not in known_days]
+    return find_untraceable_numbers(narrative_obj, input_payload) + wrong_days
+
+
+EARLIEST_BRIEF_HOUR_IST = 6
+
+
+def india_session(now: datetime) -> str:
+    """NSE cash session state at `now` (IST)."""
+    if now.weekday() >= 5 or now.strftime("%Y-%m-%d") in config.INDIA_HOLIDAYS:
+        return "market_closed"
+    clock = now.strftime("%H:%M")
+    if clock < "09:15":
+        return "pre_open"
+    return "in_progress" if clock < "15:30" else "closed_for_day"
+
+
+def upcoming_calendar(raw: Any, today_str: str) -> list[dict[str, Any]]:
+    """Dated entries from calendar.json that have not passed yet, soonest first. Undated rows are ignored."""
+    rows = [
+        {
+            "date": str(c["date"]),
+            "time": str(c.get("time") or ""),
+            "event": str(c["event"]),
+            "consensus": c.get("consensus"),
+            "prior": c.get("prior"),
+        }
+        for c in (raw if isinstance(raw, list) else [])
+        if isinstance(c, dict)
+        and c.get("event")
+        and re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(c.get("date", "")))
+        and str(c["date"]) >= today_str
+    ]
+    return sorted(rows, key=lambda r: (r["date"], r["time"]))
+
+
 # ---------------------------------------------------------------------------
 # Data Fetchers (yfinance + RSS) & Dry-Run Fixtures
 # ---------------------------------------------------------------------------
@@ -584,7 +627,7 @@ def _call_groq_json(system_prompt: str, user_prompt: str, api_key: str) -> dict[
         "Content-Type": "application/json",
         "User-Agent": "PortfolioIntel-Brief/2.0",
     }
-    candidates = [config.GROQ_MODEL, "openai/gpt-oss-120b", "openai/gpt-oss-20b"]
+    candidates = [config.GROQ_MODEL, "openai/gpt-oss-20b"]
     # Preserve order without duplicates
     queue = list(dict.fromkeys(candidates))
     tried: set[str] = set()
@@ -812,6 +855,7 @@ def run_build_brief(
     data_dir: Path = config.DATA_DIR,
     dry_run: bool = False,
     respect_holidays: bool = False,
+    once_daily: bool = False,
 ) -> dict[str, Any] | None:
     now = now_ist()
     today_str = now.strftime("%Y-%m-%d")
@@ -819,6 +863,15 @@ def run_build_brief(
     if respect_holidays and not dry_run and today_str in config.INDIA_HOLIDAYS:
         print(f"Skipping Morning Analyst Brief: {today_str} is an Indian market holiday.")
         return None
+
+    if once_daily and not dry_run:
+        # The workflow queues several early attempts because GitHub starts scheduled jobs hours late.
+        if now.hour < EARLIEST_BRIEF_HOUR_IST:
+            print(f"Skipping Morning Analyst Brief: {now:%H:%M} IST is before {EARLIEST_BRIEF_HOUR_IST:02d}:00 IST.")
+            return None
+        if (data_dir / f"{today_str}.json").exists():
+            print(f"Skipping Morning Analyst Brief: {today_str} is already published.")
+            return None
 
     data_gaps: list[str] = []
     if dry_run:
@@ -906,6 +959,8 @@ def run_build_brief(
     # Step B: Narrative (Call 2) + numeric traceability check
     facts_payload = {
         "date": today_str,
+        "weekday": now.strftime("%A"),
+        "india_session": india_session(now),
         "markets": markets,
         "regime": regime,
         "score_inputs": score_inputs,
@@ -938,6 +993,8 @@ def run_build_brief(
             "Every numeric figure in your text MUST match an exact number present in the supplied JSON. "
             "Cover ONLY these sectors in `sectors`: IT Services, Chemicals, Healthcare, Energy. Every view MUST state an invalidation "
             "trigger in `watch` using ONLY exact supplied levels (such as Nifty 50DMA/200DMA) or qualitative events (e.g., 'close below 200DMA' or 'RBI policy surprise'). "
+            "If you name a day of the week, use ONLY `weekday`. When `india_session` is `in_progress`, describe Indian "
+            "index moves as intraday; when `pre_open` or `market_closed`, describe them as the last session's. "
             "`impact` must be one of positive|negative|neutral. Output strict JSON with keys: "
             "bottom_line (max 3 strings: what happened, positioning implication, what to watch today), "
             "divergences ([{title, text}]), sectors ([{sector, driver, impact, implication, watch}]), risks ([{risk, level, action}])."
@@ -945,11 +1002,11 @@ def run_build_brief(
         facts_json = json.dumps(facts_payload, ensure_ascii=False)
         try:
             raw_narrative = _call_groq_json(sys_narr, facts_json, groq_key)
-            bad_nums = find_untraceable_numbers(raw_narrative, facts_payload)
+            bad_nums = find_untraceable_facts(raw_narrative, facts_payload)
             if bad_nums:
                 retry_prompt = (
                     f"{facts_json}\n\n"
-                    f"CORRECTION REQUIRED: Your previous draft was rejected because these numbers are NOT in the facts above: {bad_nums[:8]}. "
+                    f"CORRECTION REQUIRED: Your previous draft was rejected because these numbers or weekdays are NOT in the facts above: {bad_nums[:8]}. "
                     "Rewrite strictly using ONLY numbers literally present in the facts JSON above, or describe triggers qualitatively without invented round numbers."
                 )
                 raw_narrative = _call_groq_json(sys_narr, retry_prompt, groq_key)
@@ -965,7 +1022,7 @@ def run_build_brief(
         narrative_note = "GROQ_API_KEY missing; published quantitative brief only"
 
     if raw_narrative is not None:
-        bad_nums = find_untraceable_numbers(raw_narrative, facts_payload)
+        bad_nums = find_untraceable_facts(raw_narrative, facts_payload)
         if bad_nums:
             narrative_status = "unavailable"
             narrative_note = f"Narrative rejected by numeric traceability check: {bad_nums[:5]}"
@@ -1009,16 +1066,10 @@ def run_build_brief(
 
     # Merge manually maintained calendar
     cal_raw = load_json_safe(data_dir / "calendar.json", [])
-    calendar_out = [
-        {
-            "time": str(c.get("time", "")),
-            "event": str(c.get("event", "")),
-            "consensus": c.get("consensus"),
-            "prior": c.get("prior"),
-        }
-        for c in cal_raw
-        if isinstance(c, dict) and c.get("event")
-    ]
+    calendar_out = upcoming_calendar(cal_raw, today_str)
+
+    if not dry_run and india_session(now) == "in_progress":
+        data_gaps.append(f"Generated at {now:%H:%M} IST with NSE open; Indian index levels are intraday, not closing")
 
     brief_payload: dict[str, Any] = {
         "meta": {
@@ -1079,6 +1130,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Build daily static Morning Analyst Brief JSON.")
     parser.add_argument("--dry-run", action="store_true", help="Use cached sample data and stub LLM.")
     parser.add_argument("--respect-holidays", action="store_true", help="Exit cleanly on Indian market holidays.")
+    parser.add_argument(
+        "--once-daily",
+        action="store_true",
+        help="Skip if today's brief exists or it is too early (used by the repeated scheduled attempts).",
+    )
     parser.add_argument("--data-dir", type=Path, default=config.DATA_DIR, help="Output data directory.")
     args = parser.parse_args()
 
@@ -1086,6 +1142,7 @@ def main() -> None:
         data_dir=args.data_dir,
         dry_run=args.dry_run,
         respect_holidays=args.respect_holidays,
+        once_daily=args.once_daily,
     )
     if result is not None:
         print(

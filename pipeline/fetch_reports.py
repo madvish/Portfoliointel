@@ -17,6 +17,7 @@ from pipeline.common import (
     DATA_DIR,
     IST,
     load_json_safe,
+    mask_other_companies,
     now_ist_iso,
     update_meta,
     write_json_atomic,
@@ -27,6 +28,7 @@ DEFAULT_CHANNEL = "EquityResearchReportsbyMWIZ"
 
 KNOWN_BROKERS: tuple[tuple[str, str], ...] = (
     ("motilal", "Motilal Oswal"),
+    ("mofsl", "Motilal Oswal"),
     ("mofs", "Motilal Oswal"),
     ("kotak", "Kotak Institutional Equities"),
     ("kie", "Kotak Institutional Equities"),
@@ -43,6 +45,7 @@ KNOWN_BROKERS: tuple[tuple[str, str], ...] = (
     ("bofa", "BofA Securities"),
     ("jpmorgan", "J.P. Morgan"),
     ("jp morgan", "J.P. Morgan"),
+    ("citigroup", "Citi"),
     ("citi", "Citi"),
     ("ubs", "UBS"),
     ("clsa", "CLSA"),
@@ -80,7 +83,7 @@ KNOWN_BROKERS: tuple[tuple[str, str], ...] = (
     ("phillip", "PhillipCapital"),
     ("philip", "PhillipCapital"),
     ("iiflcap", "IIFL Securities"),
-    ("centr", "Centrum"),
+    ("centrum", "Centrum"),
     ("investec", "Investec"),
 )
 
@@ -213,16 +216,27 @@ def load_watchlist_matchers(
     return terms_by_ticker
 
 
+_UNRELIABLE_TEXT_BROKERS = {"UBS", "Citi", "Centrum", "ICICI Securities", "Kotak Institutional Equities"}
+_COVERED_COMPANY_RE = re.compile(
+    r"\b(?:icici (?:bank|prudential|lombard)|icicibank|kotak (?:mahindra )?bank|kotak mahindra|kotakbank"
+    r"|hdfc (?:bank|life|amc)|hdfcbank|axis bank|sbi (?:cards?|life))\b"
+)
+
+
 def infer_broker_from_filename(filename: str, pdf_text: str = "") -> str:
-    low_fn = re.sub(r"[_\-\.\+]+", " ", filename.lower())
-    for needle, display in KNOWN_BROKERS:
-        if needle in low_fn:
-            return display
-    if pdf_text:
-        low_txt = re.sub(r"[_\-\.\+]+", " ", pdf_text[:8000].lower())
+    """Name the publishing broker, ignoring covered companies whose names contain a broker name."""
+    for raw in (filename, pdf_text[:8000]):
+        low = re.sub(r"[_\-\.\+\s]+", " ", raw.lower())
+        low = _COVERED_COMPANY_RE.sub(" ", low)
+        counts: dict[str, int] = {}
         for needle, display in KNOWN_BROKERS:
-            if needle in low_txt:
-                return display
+            # Short names need a right boundary too ("citi" vs "cities"); all need a left one ("subsidiary" vs "ubs")
+            tail = "(?![a-z0-9])" if len(needle) <= 4 else ""
+            hits = len(re.findall(rf"(?<![a-z0-9]){re.escape(needle)}{tail}", low))
+            if hits:
+                counts[display] = max(counts.get(display, 0), hits)
+        if counts:
+            return max(counts, key=lambda name: counts[name])
     return "Unknown Broker"
 
 
@@ -253,13 +267,15 @@ def classify_report_filename(
 
     for ticker, terms in watchlist_matchers.items():
         hit = False
+        raw_scoped = mask_other_companies(raw_clean, ticker)
+        low_scoped = raw_scoped.lower()
         # Exact ticker symbol check: short <=3 char symbols require uppercase token boundaries
         if len(ticker) <= 3:
-            if re.search(rf"(?<![A-Za-z0-9]){re.escape(ticker)}(?![A-Za-z0-9])", raw_clean):
+            if re.search(rf"(?<![A-Za-z0-9]){re.escape(ticker)}(?![A-Za-z0-9])", raw_scoped):
                 hit = True
                 matched_terms.append(ticker)
         else:
-            if re.search(rf"(?<![a-z0-9]){re.escape(ticker.lower())}(?![a-z0-9])", low_clean):
+            if re.search(rf"(?<![a-z0-9]){re.escape(ticker.lower())}(?![a-z0-9])", low_scoped):
                 hit = True
                 matched_terms.append(ticker)
 
@@ -269,7 +285,7 @@ def classify_report_filename(
                 if len(t_low) <= 3:
                     # Skip ambiguous lowercase <=3-char aliases unless exact uppercase ticker matched above
                     continue
-                if re.search(rf"(?<![a-z0-9]){re.escape(t_low)}(?![a-z0-9])", low_clean):
+                if re.search(rf"(?<![a-z0-9]){re.escape(t_low)}(?![a-z0-9])", low_scoped):
                     hit = True
                     matched_terms.append(term)
                     break
@@ -943,6 +959,34 @@ def _content_fingerprint(item: dict[str, Any]) -> str:
     return f"{tickers}|{broker}|{fn_alpha}|{item.get('report_date', '')}"
 
 
+def _repair_stored_reports(
+    items: list[dict[str, Any]],
+    watchlist_matchers: dict[str, list[str]],
+) -> list[dict[str, Any]]:
+    """Re-check stored rows against current matching rules: drop wrong tickers and unsupported brokers."""
+    repaired: list[dict[str, Any]] = []
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        filename = str(item.get("filename", ""))
+        fixed = dict(item)
+        if "tickers" in item:
+            valid = set(classify_report_filename(filename, watchlist_matchers, [], [])["tickers"])
+            tickers = [t for t in item["tickers"] if t in valid or t not in watchlist_matchers]
+            if not tickers:
+                continue
+            fixed["tickers"] = tickers
+        if not item.get("ai_synthesized"):
+            broker = infer_broker_from_filename(filename)
+            if broker != "Unknown Broker":
+                fixed["broker"] = broker
+            elif item.get("broker") in _UNRELIABLE_TEXT_BROKERS:
+                # Older rows matched these inside other words or bank names, and the PDF text is not kept
+                fixed["broker"] = "Unknown Broker"
+        repaired.append(fixed)
+    return repaired
+
+
 def _merge_reports(
     existing: list[dict[str, Any]],
     incoming: list[dict[str, Any]],
@@ -994,7 +1038,9 @@ def reprocess_existing_reports(
         fn = str(item.get("filename", ""))
         raw_text = str(item.get("detailed_summary") or item.get("summary") or "")
         match = classify_report_filename(fn, watchlist_matchers, macro_kw, sector_kw)
-        tickers = match["tickers"] if match["category"] == "stock" else list(item.get("tickers", []))
+        if match["category"] != "stock":
+            continue
+        tickers = match["tickers"]
 
         if item.get("ai_synthesized"):
             pts = [str(x).strip() for x in item.get("key_points", []) if str(x).strip()]
@@ -1174,12 +1220,12 @@ def run_fetch_reports(
         return payload
 
     merged_stock = _merge_reports(
-        list(existing.get("stock_reports", [])),
+        _repair_stored_reports(existing.get("stock_reports", []), watchlist_matchers),
         scan["stock_reports"],
         int(cfg.get("max_stock_reports", 250)),
     )
     merged_macro = _merge_reports(
-        list(existing.get("macro_reports", [])),
+        _repair_stored_reports(existing.get("macro_reports", []), watchlist_matchers),
         scan["macro_reports"],
         int(cfg.get("max_macro_reports", 100)),
     )

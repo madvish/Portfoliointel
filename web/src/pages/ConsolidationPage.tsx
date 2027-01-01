@@ -197,9 +197,9 @@ export function ConsolidationPage({
   }
 
   const returnDelta =
-    analysis.before.weighted3yImpliedReturnPct !== null &&
-    analysis.after.weighted3yImpliedReturnPct !== null
-      ? analysis.after.weighted3yImpliedReturnPct - analysis.before.weighted3yImpliedReturnPct
+    analysis.before.weightedImpliedUpsidePct !== null &&
+    analysis.after.weightedImpliedUpsidePct !== null
+      ? analysis.after.weightedImpliedUpsidePct - analysis.before.weightedImpliedUpsidePct
       : null;
 
   return (
@@ -337,12 +337,12 @@ export function ConsolidationPage({
 
             <div className="saas-card p-4">
               <div className="saas-eyebrow">
-                Wtd 3Y Implied Return
+                Wtd Upside to Target
               </div>
               <div className="mt-1.5 text-base font-semibold text-slate-900 dark:text-[#E8EDF5] num-tabular">
-                {formatSignedPct(analysis.before.weighted3yImpliedReturnPct)} →{" "}
+                {formatSignedPct(analysis.before.weightedImpliedUpsidePct)} →{" "}
                 <span className={returnDelta !== null ? deltaTone(returnDelta) : "text-[#8585F5]"}>
-                  {formatSignedPct(analysis.after.weighted3yImpliedReturnPct)}
+                  {formatSignedPct(analysis.after.weightedImpliedUpsidePct)}
                 </span>
               </div>
             </div>
@@ -379,7 +379,7 @@ export function ConsolidationPage({
                   <th className="px-3 py-2.5">{blindTest ? "Blind ID" : "Ticker"}</th>
                   <th className="px-3 py-2.5">Sector</th>
                   <th className="px-3 py-2.5 text-right">Conviction</th>
-                  <th className="px-3 py-2.5 text-right">3Y Upside</th>
+                  <th className="px-3 py-2.5 text-right">Target Upside</th>
                   <th className="px-3 py-2.5 text-right">Beta</th>
                   <th className="px-3 py-2.5 text-right">Before Wt</th>
                   <th className="px-3 py-2.5">Decision</th>

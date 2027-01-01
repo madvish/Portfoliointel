@@ -179,7 +179,8 @@ def _extract_yf_consensus(ticker: str) -> dict[str, Any] | None:
                 "ebitda": None,
                 "pat": None,
                 "eps": eps_2y,
-                "target_price": target_mean,
+                # Analyst mean targets are ~12-month views, so they are not repeated for FY29E
+                "target_price": None,
                 "note": "FY29E extrapolated from +1y consensus growth",
             },
         ],

@@ -199,6 +199,7 @@ export interface MorningBriefSentiment {
 }
 
 export interface MorningBriefCalendarItem {
+  date?: string;
   time: string;
   event: string;
   consensus: string | null;

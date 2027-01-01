@@ -51,11 +51,10 @@ export const BROWSER_LLM_PRESETS: Record<
   gemini: {
     label: "Google Gemini (Free Backup)",
     baseUrl: "https://generativelanguage.googleapis.com/v1beta/openai",
-    defaultModel: "gemini-2.5-flash",
+    defaultModel: "gemini-flash-latest",
     fallbackModels: [
-      "gemini-2.5-flash-lite",
-      "gemini-2.0-flash",
-      "gemini-flash-latest",
+      "gemini-flash-lite-latest",
+      "gemini-2.5-flash",
     ],
     requiresKey: true,
     note: "Google AI Studio free tier (~15 RPM). Can occasionally return 503 during peak demand.",

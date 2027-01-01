@@ -100,6 +100,19 @@ def _extract_error_detail(resp: requests.Response) -> str:
     return ""
 
 
+def rank_gemini_flash_models(model_ids: list[str]) -> list[str]:
+    """Order Gemini Flash chat models newest-first, preferring full Flash over Lite and stable over preview."""
+    blocked = ("image", "tts", "audio", "live", "embed")
+    flash = [m for m in model_ids if "flash" in m.lower() and not any(b in m.lower() for b in blocked)]
+
+    def _key(model_id: str) -> tuple[bool, bool, float]:
+        low = model_id.lower()
+        version = re.search(r"gemini-(\d+(?:\.\d+)?)", low)
+        return ("preview" in low or "exp" in low, "lite" in low, -float(version.group(1)) if version else 0.0)
+
+    return sorted(flash, key=_key)
+
+
 def _discover_fallback_model(
     base_url: str,
     api_key: str,
@@ -125,13 +138,9 @@ def _discover_fallback_model(
             and str(m.get("id", "")) != exclude_model
             and not any(bad in str(m.get("id", "")).lower() for bad in blocked_terms)
         ]
-        for cand in ids:
-            low = cand.lower()
-            if "flash" in low and "lite" not in low:
-                return cand
-        for cand in ids:
-            if "flash" in cand.lower():
-                return cand
+        flash = rank_gemini_flash_models(ids)
+        if flash:
+            return flash[0]
         for keyword in ("gpt-oss-120b", "gpt-oss", "llama", "qwen", "deepseek"):
             for cand in ids:
                 if keyword in cand.lower():
@@ -239,6 +248,11 @@ def complete_json(
     providers = cfg.get("providers", [])
     timeout_sec = float(cfg.get("timeout_sec", 25))
     max_retries = int(cfg.get("max_retries", 1))
+    # Models can only satisfy the schema we validate against if they are shown it.
+    system = (
+        f"{system}\n\nReturn ONLY one JSON object (the data itself, not the schema) that conforms to this "
+        f"JSON Schema:\n{json.dumps(schema, ensure_ascii=False)}"
+    )
 
     for provider in providers:
         if not isinstance(provider, dict):
